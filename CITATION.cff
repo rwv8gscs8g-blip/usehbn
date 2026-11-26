@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite a versão e o commit efetivamente consultados / Cite the version and commit actually consulted."
+type: software
+title: "useHBN: quarta exúvia — pedra fundadora pública"
+version: 4.0.0
+authors:
+  - family-names: "Junqueira Zanin"
+    given-names: "Luis Mauricio"
+license: AGPL-3.0-only
+url: "https://usehbn.org"
+abstract: "Protocolo de clareza humana, registro de decisões e revisão por famílias de IA. V4 em construção; ferramenta hbn ainda inexistente. Autoria conforme NOTICE e série 9, resposta 18; inclusão deste arquivo conforme plano v4, seção D."

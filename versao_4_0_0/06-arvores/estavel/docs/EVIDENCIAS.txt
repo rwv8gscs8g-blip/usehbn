@@ -1,0 +1,148 @@
+HOT_VERSION: versao_3_0_0 | BOOT: versao_3_0_0/BOOT.md | CONFIRMACAO_DISCO: SIM
+
+Evidência da execução anterior — 23/11/2026 — EM CONSTRUÇÃO
+Este registro antecede a correção de 24/11; o resumo atual está em docs/VERIFICACAO.md.
+Alvo: aarch64-apple-darwin
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+
+Comando: python3 scripts/construir.py test
+Executa: cargo test --offline --locked
+Resultado: exit 0. Trecho após compilação:
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.33s
+     Running unittests src/lib.rs (target/debug/deps/usehbn-4d0433a359e2b2ff)
+
+running 18 tests
+test crypto::tests::embedded_fingerprint_matches ... ok
+test archive::tests::manifest_rejects_duplicates_exclusions_and_unsafe_paths ... ok
+test archive::tests::zip_symlink_is_rejected_before_any_write ... ok
+test hashing::tests::sha256_known_vector_and_mismatch ... ok
+test archive::tests::oversized_declared_file_and_real_reader_limit_are_refused ... ok
+test hashing::tests::sums_requires_exact_unique_package_entry ... ok
+test install::tests::invalid_signature_cannot_create_destination ... ok
+test network::tests::fixed_origin_and_https_redirect_policy ... ok
+test archive::tests::local_symlink_is_not_followed ... ok
+test install::tests::existing_destination_is_preserved_before_network ... ok
+test crypto::tests::sshsig_accepts_only_correct_key_namespace_and_bytes ... ok
+test archive::tests::changed_missing_and_extra_files_are_detected ... ok
+test archive::tests::collision_and_parent_file_are_rejected_before_write ... ok
+test archive::tests::only_installer_generated_root_paths_are_exempt ... ok
+test archive::tests::changing_manifest_and_content_together_cannot_match_authenticated_archive ... ok
+test archive::tests::valid_package_and_both_unambiguous_manifest_bases ... ok
+test archive::tests::archive_comparison_covers_manifest_exclusions_and_empty_directories ... ok
+test archive::tests::dangerous_names_are_rejected_before_any_write ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/usehbn-5e9f17561824f833)
+
+running 2 tests
+test core_cli::tests::output_does_not_echo_reserved_markers ... ok
+test tests::cli_is_strict ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/core_commands.rs (target/debug/deps/core_commands-3314123d14cd34ea)
+
+running 2 tests
+test commands_succeed_and_errors_keep_notice_without_tool_markers ... ok
+test core_commands_never_call_network_apis_and_negative_control_is_caught ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.45s
+
+     Running unittests src/lib.rs (target/debug/deps/usehbn_nucleo-f9e47aca73af1b75)
+
+running 43 tests
+test reviews::tests::package_rejects_escape_duplicate_names_and_empty_input ... ok
+test reviews::tests::checklist_links_only_explicit_unique_recorded_answers ... ok
+test reviews::tests::adjusted_model_keeps_origin_and_false_family_is_rejected ... ok
+test reviews::tests::origin_unknown_same_family_and_duplicates_cannot_review ... ok
+test reviews::tests::low_goes_forward_and_after_three_cycles_to_holder ... ok
+test reviews::tests::table_is_unique_data_and_program_names_are_not_families ... ok
+test reviews::tests::duplicate_extra_and_malformed_reviews_are_rejected ... ok
+test reviews::tests::any_return_with_two_returns_and_high_security_blocks_three ... ok
+test reviews::tests::all_reviews_are_required_and_invalid_hashes_leave_pending ... ok
+test reviews::tests::integral_package_preserves_bytes_and_detects_new_content ... ok
+test reviews::tests::ok_with_open_high_or_medium_is_not_valid ... ok
+test reviews::tests::mixed_or_unchecked_hashes_have_exact_unverified_label ... ok
+test reviews::tests::outputs_do_not_emit_tool_markers ... ok
+test reviews::tests::unknown_author_and_unregistered_constructor_are_labelled ... ok
+test reviews::tests::scan_stops_secrets_personal_data_and_names_without_echoing_them ... ok
+test reviews::tests::part_expectations_must_come_from_full_current_content ... ok
+test reviews::tests::parts_need_last_receipt_exact_sentences_and_closing ... ok
+test series::testes::entrada_recusa_canal_omitido_adesao_incompativel_e_revisao_opcional ... ok
+test series::testes::gatilho_nao_instala_protocolo_e_saida_prevalece ... ok
+test series::testes::entrada_nao_injeta_marcadores_na_saida_e_nao_presume_autorizacao ... ok
+test series::testes::hash_exclui_so_quebra_final_e_rejeita_origem_alterada ... ok
+test series::testes::exemplo_json_sintetico_e_valido_e_retomavel ... ok
+test series::testes::intencao_vazia_nao_abre_serie_e_fala_precisa_vir_primeiro ... ok
+test series::testes::primeira_serie_recusa_antecessora_inclusive_zero ... ok
+test series::testes::decisao_do_lote_e_explicita_sem_inferencia_da_fala ... ok
+test storage::tests::ledger_matches_python_vector_and_rejects_changes ... ok
+test series::testes::e_vazia_silencio_e_explique_antes_nao_viram_resposta ... ok
+test reviews::tests::rescanning_integral_series_json_keeps_hashes_but_stops_escaped_secrets ... ok
+test series::testes::melhorias_duas_ou_tres_e_ajuste_gera_nova_versao_para_pares ... ok
+test series::testes::conceitos_tecnicos_exigem_explicacao_e_exemplo_antes_da_pergunta ... ok
+test series::testes::interpretacoes_separadas_confirmadas_em_lote_no_inicio_nunca_autorizam ... ok
+test series::testes::serie_completa_preserva_texto_e_tem_aviso_sem_marcadores ... ok
+test storage::tests::paths_cannot_escape_or_alias_protected_classes ... ok
+test series::testes::cinquenta_conta_melhoria_cinquenta_e_um_recusa ... ok
+test storage::tests::atomic_failure_preserves_previous_ledger ... ok
+test storage::tests::read_content_is_never_executed ... ok
+test series::testes::recusas_objetivas_das_regras_4_3_a_4_8 ... ok
+test storage::tests::stale_head_and_broken_chain_do_not_write ... ok
+test storage::tests::symbolic_links_are_refused_at_every_boundary ... ok
+test storage::tests::lock_is_exclusive_and_survives_atomic_replacement ... ok
+test storage::tests::prompts_never_overwrite_and_secret_scan_precedes_creation ... ok
+test storage::tests::protected_paths_and_append_prefix_are_enforced ... ok
+test storage::tests::concurrent_readers_never_observe_half_a_ledger ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+   Doc-tests usehbn
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests usehbn_nucleo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+Comando: python3 scripts/construir.py clippy
+Executa: cargo clippy --offline --locked
+Resultado: exit 0, sem avisos.
+    Checking usehbn-nucleo v4.0.0 (.)
+   Compiling usehbn v4.0.0 (.)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+
+Compatibilidade, leitura apenas do dossiê de origem:
+Comando: usehbn conferir-pasta <hbn-do-dossie>
+Resultado: exit 0; 349 registros.
+Último elo: 706919cdbeb161c192be534b9308fa56e2cc46c0db8ffa5c26fdf289949199cf
+SHA-256 do livro nesse retrato: 9e775827cb48c1921e73fa2cd532541c02c63c6d68aa95c7f835f4f2a398789b
+corrente íntegra, ainda sem âncora — sem proteção contra reescrita por uma IA que escreva na pasta
+(não verificado — sem a ferramenta hbn)
+
+As primeiras execuções encontraram e permitiram corrigir: fixtures de filesystem case-insensitive; fixture de trava já existente; alvo/hash null no livro real; falso positivo numérico em hash JSON escapado. Não são falhas omitidas da execução final.
+
+
+Comando: python3 scripts/construir.py build
+Executa: cargo build --offline --locked --release
+Resultado: exit 0; Finished release profile [optimized] in 42.89s
+usehbn --versao: 4.0.0; aarch64-apple-darwin; rustc 1.99.0
+Fonte SHA-256: 61ac4a5438ed8b7aae11f7be64eb4df6d581a6d3ac74f3f7ffb44ed26f73982d
+Binário SHA-256: 328ad7623da827ac3026cfe79dbef409306e22e251d5be2bdf8d70596db1065f
+Caminho home no binário: false; caminho workspace no binário: false; prefixo pessoal: false.
+Cargo fmt --all -- --check: exit 0.
+Links documentais locais: 160 examinados, zero quebrados (antes dos relatórios finais).
+Arquivos PT sem par EN no workspace: zero.
+
+Conferência documental anterior: 182 links locais, zero quebrados; 12 links dos modelos INICIO conferidos na sobreposição de leitura da estrutura e da Árvore Estável, zero destinos ausentes. Âncoras Markdown não foram validadas automaticamente.
+57 arquivos de entrega examinados; nenhum padrão de caminho pessoal, e-mail, credencial ou identificador de ambiente encontrado na busca descrita. Busca heurística, não prova universal de privacidade.
+Todos os .md PT possuem par .en.md.
+Na execução anterior, os seis módulos de biblioteca do instalador (archive/crypto/hashing/network/install/lib) eram iguais à base. `install.rs` foi alterado na correção atual.
+Artefatos de compilação regeneráveis removidos com cargo clean após registrar resultados e hash do executável, para não transportar metadados locais de cache. O binário não integra esta entrega de fontes.

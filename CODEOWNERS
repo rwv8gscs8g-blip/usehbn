@@ -1,0 +1,14 @@
+# Fonte: série 009, resposta 17; plano v3 §3; plano v4 C, D, G e I.
+# O identificador abaixo é a exceção pública autorizada do titular.
+# Este arquivo só identifica áreas; o ruleset do main não exige revisão de dono.
+/versao_4_0_0/guards/ @rwv8gscs8g-blip
+/versao_4_0_0/02-regras/ @rwv8gscs8g-blip
+/versao_4_0_0/06-arvores/estavel/ @rwv8gscs8g-blip
+/versao_4_0_0/01-estado/autorizacoes/ @rwv8gscs8g-blip
+/.hbn/active-version @rwv8gscs8g-blip
+/.hbn/operators/ @rwv8gscs8g-blip
+/versao_4_0_0/.hbn/operators/ @rwv8gscs8g-blip
+/.github/ @rwv8gscs8g-blip
+/AGENTS.md @rwv8gscs8g-blip
+/CODEOWNERS @rwv8gscs8g-blip
+# AGPL-3.0-only; veja LICENSE e NOTICE na raiz.

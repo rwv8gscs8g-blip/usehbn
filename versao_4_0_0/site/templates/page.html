@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · useHBN{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+{% set family = page.relative_path | split(pat="/") | first %}
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}">
+    <a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span>
+    {% if family == "modulos" or family == "conceitos" %}<a href="/{% if lang == "en" %}en/{% endif %}{{ family }}/">{% if family == "modulos" %}{% if lang == "en" %}Modules{% else %}Módulos{% endif %}{% else %}{% if lang == "en" %}Concepts{% else %}Conceitos{% endif %}{% endif %}</a><span aria-hidden="true">/</span>{% endif %}
+    <span aria-current="page">{{ page.title }}</span>
+  </nav>
+  <header class="page-intro">
+    {% if page.extra.state is defined %}<span class="status {% if page.extra.state == "PRONTO" or page.extra.state == "READY" %}ready{% elif page.extra.state == "DECIDIDO" or page.extra.state == "DECIDED" %}decided{% elif page.extra.state == "EM CONSTRUÇÃO" or page.extra.state == "IN CONSTRUCTION" %}building{% elif page.extra.state == "HISTÓRICO" or page.extra.state == "HISTORICAL" %}historic{% else %}vision{% endif %}">{{ page.extra.state }}</span>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="detail-layout">
+    <article class="prose article-copy">{{ page.content | replace(from="<a href=\"https://", to="<a rel=\"noopener noreferrer\" href=\"https://") | replace(from="<a href=\"http://", to="<a rel=\"noopener noreferrer\" href=\"http://") | replace(from="<a rel=\"external\" href=\"https://", to="<a rel=\"external noopener noreferrer\" href=\"https://") | replace(from="<a rel=\"external\" href=\"http://", to="<a rel=\"external noopener noreferrer\" href=\"http://") | safe }}</article>
+    {% if page.toc %}
+    <aside class="side-panel"><h2>{% if lang == "en" %}On this page{% else %}Nesta página{% endif %}</h2><ul>{% for heading in page.toc %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul></aside>
+    {% endif %}
+  </div>
+  {% if family == "modulos" or family == "conceitos" %}
+  <nav class="page-switcher" aria-label="{% if lang == "en" %}Previous and next pages{% else %}Páginas anterior e próxima{% endif %}">
+    {% if page.lower %}<a href="{{ page.lower.permalink }}"><small>{% if lang == "en" %}← Previous{% else %}← Anterior{% endif %}</small>{{ page.lower.title }}</a>{% else %}<a href="/{% if lang == "en" %}en/{% endif %}{{ family }}/"><small>{% if lang == "en" %}← Back{% else %}← Voltar{% endif %}</small>{% if family == "modulos" %}{% if lang == "en" %}Modules{% else %}Módulos{% endif %}{% else %}{% if lang == "en" %}Concepts{% else %}Conceitos{% endif %}{% endif %}</a>{% endif %}
+    {% if page.higher %}<a href="{{ page.higher.permalink }}"><small>{% if lang == "en" %}Next →{% else %}Próximo →{% endif %}</small>{{ page.higher.title }}</a>{% else %}<a href="/{% if lang == "en" %}en/{% endif %}{{ family }}/"><small>{% if lang == "en" %}Back →{% else %}Voltar →{% endif %}</small>{% if family == "modulos" %}{% if lang == "en" %}Modules{% else %}Módulos{% endif %}{% else %}{% if lang == "en" %}Concepts{% else %}Conceitos{% endif %}{% endif %}</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock content %}

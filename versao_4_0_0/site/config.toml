@@ -1,0 +1,15 @@
+base_url = "https://usehbn.org"
+title = "useHBN"
+description = "Protocolo aberto para pensar e decidir com as IAs."
+default_language = "pt"
+compile_sass = false
+build_search_index = false
+minify_html = false
+
+[languages.en]
+title = "useHBN"
+description = "An open protocol to think and decide with AI."
+build_search_index = false
+
+[extra]
+repositorio = "https://github.com/rwv8gscs8g-blip/usehbn"

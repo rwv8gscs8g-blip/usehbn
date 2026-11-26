@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · useHBN{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}">
+    <a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">{{ page.extra.state }}</span>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+
+  <section class="brand-section" aria-labelledby="brand-symbol-title">
+    <h2 id="brand-symbol-title">{% if lang == "en" %}The symbol{% else %}O símbolo{% endif %}</h2>
+    <p class="brand-kit-rule">{% if lang == "en" %}A warm ivory line draws the human figure on the left. Cyan nodes and circuits form the digital side on the right. Light at the head and the ring that shifts from gold to cyan keep the person at the centre.{% else %}O traço marfim desenha a pessoa à esquerda. Nós e circuitos em ciano formam o lado digital à direita. A luz na cabeça e o anel que passa do ouro ao ciano mantêm a pessoa no centro.{% endif %}</p>
+    <div class="brand-kit-grid">
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--dark brand-kit-media--icon"><img src="/marca/png/icone-256.png" width="256" height="256" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}Main icon{% else %}Ícone principal{% endif %}</strong><span>{% if lang == "en" %}Human and AI within the Vitruvian circle and square.{% else %}Humano e IA no círculo e no quadrado vitruvianos.{% endif %}</span></figcaption>
+      </figure>
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--light brand-kit-media--favicon"><img src="/marca/png/favicon-32.png" width="32" height="32" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>Favicon</strong><span>{% if lang == "en" %}Simplified symbol for sizes below 64 px.{% else %}Símbolo simplificado para tamanhos abaixo de 64 px.{% endif %}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="brand-section" aria-labelledby="brand-signatures-title">
+    <h2 id="brand-signatures-title">{% if lang == "en" %}Signatures{% else %}Assinaturas{% endif %}</h2>
+    <div class="brand-kit-grid">
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--dark"><img src="/marca/png/logo-horizontal-escuro.png" width="1600" height="480" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}Dark background{% else %}Fundo escuro{% endif %}</strong><span>{% if lang == "en" %}The preferred signature: ivory “use” and cyan “Hbn”.{% else %}Assinatura preferida: “use” em marfim e “Hbn” em ciano.{% endif %}</span></figcaption>
+      </figure>
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--light"><img src="/marca/png/logo-horizontal-claro.png" width="1600" height="480" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}Light background{% else %}Fundo claro{% endif %}</strong><span>{% if lang == "en" %}The light version uses blue for “Hbn”.{% else %}A versão clara usa azul para “Hbn”.{% endif %}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="brand-section" aria-labelledby="brand-app-title">
+    <h2 id="brand-app-title">{% if lang == "en" %}App icons{% else %}Ícones do aplicativo{% endif %}</h2>
+    <p class="brand-kit-rule">{% if lang == "en" %}Use the symbol alone at small sizes. The name inside the icon becomes legible from about 128 px.{% else %}Em tamanho pequeno, use apenas o símbolo. O nome dentro do ícone fica legível a partir de cerca de 128 px.{% endif %}</p>
+    <div class="brand-kit-app-grid">
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--app"><img src="/marca/app/png/app-quadrado-simbolo-cantos-192.png" width="192" height="192" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}Symbol · rounded{% else %}Símbolo · cantos arredondados{% endif %}</strong><span>{% if lang == "en" %}Installer, Dock and taskbar.{% else %}Instalador, Dock e barra de tarefas.{% endif %}</span></figcaption>
+      </figure>
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--app"><img src="/marca/app/png/app-quadrado-simbolo-inteiro-192.png" width="192" height="192" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}Symbol · full square{% else %}Símbolo · quadrado inteiro{% endif %}</strong><span>{% if lang == "en" %}App stores that apply their own mask.{% else %}Lojas que aplicam sua própria máscara.{% endif %}</span></figcaption>
+      </figure>
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--app"><img src="/marca/app/png/app-quadrado-com-nome-cantos-192.png" width="192" height="192" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}With name · rounded{% else %}Com nome · cantos arredondados{% endif %}</strong><span>{% if lang == "en" %}Direct use in screens and documents.{% else %}Uso direto em telas e documentos.{% endif %}</span></figcaption>
+      </figure>
+      <figure class="brand-kit-card">
+        <div class="brand-kit-media brand-kit-media--app"><img src="/marca/app/png/app-quadrado-com-nome-inteiro-192.png" width="192" height="192" loading="lazy" decoding="async" alt=""></div>
+        <figcaption><strong>{% if lang == "en" %}With name · full square{% else %}Com nome · quadrado inteiro{% endif %}</strong><span>{% if lang == "en" %}For stores that apply their own mask.{% else %}Para lojas que aplicam sua própria máscara.{% endif %}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="brand-section" aria-labelledby="brand-colors-title">
+    <h2 id="brand-colors-title">{% if lang == "en" %}Colours{% else %}Cores{% endif %}</h2>
+    <ul class="brand-kit-colors">
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--navy" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Navy{% else %}Marinho{% endif %}</strong><code>#0B1F3B</code></span></li>
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--blue" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Blue{% else %}Azul{% endif %}</strong><code>#0F4C81</code></span></li>
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--cyan" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Cyan{% else %}Ciano{% endif %}</strong><code>#00C2DB</code></span></li>
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--ivory" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Ivory{% else %}Marfim{% endif %}</strong><code>#F3E7D2</code></span></li>
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--slate" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Slate text{% else %}Texto cinza-azulado{% endif %}</strong><code>#52657B</code></span></li>
+      <li class="brand-kit-color"><span class="brand-kit-chip brand-kit-chip--mist" aria-hidden="true"></span><span><strong>{% if lang == "en" %}Light supporting text{% else %}Apoio claro{% endif %}</strong><code>#9FB3C8</code></span></li>
+    </ul>
+  </section>
+
+  <section class="brand-section" aria-labelledby="brand-use-title">
+    <h2 id="brand-use-title">{% if lang == "en" %}Use{% else %}Uso{% endif %}</h2>
+    <div class="prose brand-kit-usage">{{ page.content | safe }}</div>
+  </section>
+</div>
+{% endblock content %}

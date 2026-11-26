@@ -1,0 +1,329 @@
+{
+  "numero": 1,
+  "fala_livre": {
+    "texto_literal": "Quero organizar os livros de uma biblioteca comunitária para os moradores.",
+    "origem": {
+      "linha": 1,
+      "texto_da_linha": "Quero organizar os livros de uma biblioteca comunitária para os moradores.",
+      "sha256": "b952e16cafd340bf824be49d981513a001d78daa1a2379c45cf59da7789acf85"
+    }
+  },
+  "entrada": {
+    "hbn_disponivel": false,
+    "pasta_projeto": true,
+    "registro_em_disco": true,
+    "familias_participantes": [
+      "OpenAI"
+    ],
+    "programas_conhecidos": [
+      {
+        "familia": "OpenAI",
+        "programa": "codex"
+      }
+    ],
+    "verificacoes": [
+      {
+        "familia": "OpenAI",
+        "programa": "codex",
+        "comando": "verificação externa registrada neste exemplo sintético",
+        "resultado": "exemplo sintético: usar cópia na tela",
+        "canal": "copia_na_tela"
+      }
+    ],
+    "adesao": {
+      "tipo": "nova_entrevista"
+    },
+    "revisao_de_pares_obrigatoria": true,
+    "autor_conteudo": null
+  },
+  "blocos": [
+    {
+      "ja_decidido": "Organizar os livros para os moradores.",
+      "este_bloco_decide": "O primeiro passo e duas melhorias da entrevista.",
+      "botoes_disponiveis": false,
+      "apresentacao": "lista_numerada",
+      "perguntas": [
+        {
+          "numero": 1,
+          "enunciado_literal": "Por onde começar a biblioteca comunitária?",
+          "origem": {
+            "linha": 2,
+            "texto_da_linha": "Por onde começar a biblioteca comunitária?",
+            "sha256": "5210fd46cc100aa77d7d201ab3d26ab9258f5ca87b262623256eb2902aeb3328"
+          },
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto_literal": "Organizar uma prateleira",
+              "recomendada": true,
+              "motivo_recomendacao": "É um começo pequeno e concreto para este projeto.",
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Organizar uma prateleira",
+              "exemplo_concreto": "Organizar primeiro os livros infantis",
+              "ganho": "Os primeiros livros já ficam disponíveis",
+              "troca": "O restante espera o próximo passo"
+            },
+            {
+              "letra": "B",
+              "texto_literal": "Organizar por tema",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Organizar por tema",
+              "exemplo_concreto": "Separar história, ciência e literatura",
+              "ganho": "O tema fica fácil de encontrar",
+              "troca": "É preciso conhecer o assunto de cada livro"
+            },
+            {
+              "letra": "C",
+              "texto_literal": "Organizar por faixa etária",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Organizar por faixa etária",
+              "exemplo_concreto": "Separar livros infantis e adultos",
+              "ganho": "A pessoa encontra livros adequados à idade",
+              "troca": "Alguns livros servem a várias idades"
+            },
+            {
+              "letra": "D",
+              "texto_literal": "Catalogar primeiro",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Catalogar primeiro",
+              "exemplo_concreto": "Anotar os títulos num caderno",
+              "ganho": "Conhecer o acervo antes da arrumação",
+              "troca": "Adiar a mudança das prateleiras"
+            },
+            {
+              "letra": "E",
+              "texto_literal": "Propor outra organização ou combinar opções",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": true,
+              "pre_marcada": false,
+              "efeito_pratico": "Propor outra organização ou combinar opções",
+              "exemplo_concreto": "Combinar tema e faixa etária",
+              "ganho": "Adaptar ao uso dos moradores",
+              "troca": "Explicar a combinação"
+            }
+          ],
+          "termos_tecnicos": [],
+          "depende_conceito_tecnico": false,
+          "explicacao_previa": null,
+          "melhoria_da_entrevista": false,
+          "resposta": {
+            "texto_literal": "A",
+            "escolha": {
+              "tipo": "alternativa",
+              "valor": "A"
+            },
+            "origem": {
+              "linha": 3,
+              "texto_da_linha": "A",
+              "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+            }
+          }
+        },
+        {
+          "numero": 2,
+          "enunciado_literal": "Como melhorar a clareza desta entrevista?",
+          "origem": {
+            "linha": 4,
+            "texto_da_linha": "Como melhorar a clareza desta entrevista?",
+            "sha256": "e011522eaf292a126e05115328da732cf00ce560ff09190b4b2bfa0d8bffd588"
+          },
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto_literal": "Manter exemplos da biblioteca",
+              "recomendada": true,
+              "motivo_recomendacao": "É um começo pequeno e concreto para este projeto.",
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Manter exemplos da biblioteca",
+              "exemplo_concreto": "Usar o empréstimo de um livro como exemplo",
+              "ganho": "Os exemplos continuam ligados ao projeto",
+              "troca": "Alguns conceitos precisam de outros exemplos"
+            },
+            {
+              "letra": "B",
+              "texto_literal": "Encurtar as explicações",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Encurtar as explicações",
+              "exemplo_concreto": "Usar uma frase para cada opção",
+              "ganho": "Ler com mais rapidez",
+              "troca": "Pode exigir perguntas adicionais"
+            },
+            {
+              "letra": "C",
+              "texto_literal": "Detalhar as consequências",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Detalhar as consequências",
+              "exemplo_concreto": "Mostrar o trabalho de cada escolha",
+              "ganho": "Comparar melhor o esforço",
+              "troca": "Ler mais texto"
+            },
+            {
+              "letra": "D",
+              "texto_literal": "Usar comparações cotidianas",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Usar comparações cotidianas",
+              "exemplo_concreto": "Comparar o índice ao sumário de um livro",
+              "ganho": "Entender conceitos por situações familiares",
+              "troca": "A comparação pode ter limites"
+            },
+            {
+              "letra": "E",
+              "texto_literal": "Descrever outra melhoria",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": true,
+              "pre_marcada": false,
+              "efeito_pratico": "Descrever outra melhoria",
+              "exemplo_concreto": "Pedir exemplos com imagens",
+              "ganho": "Adaptar a entrevista",
+              "troca": "Explicar o formato desejado"
+            }
+          ],
+          "termos_tecnicos": [],
+          "depende_conceito_tecnico": false,
+          "explicacao_previa": null,
+          "melhoria_da_entrevista": true,
+          "resposta": {
+            "texto_literal": "A",
+            "escolha": {
+              "tipo": "alternativa",
+              "valor": "A"
+            },
+            "origem": {
+              "linha": 5,
+              "texto_da_linha": "A",
+              "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+            }
+          }
+        },
+        {
+          "numero": 3,
+          "enunciado_literal": "Como melhorar o ritmo da entrevista?",
+          "origem": {
+            "linha": 6,
+            "texto_da_linha": "Como melhorar o ritmo da entrevista?",
+            "sha256": "0e4c7da8d8d07ddecb7d07ed290d60d5b9accec8a131270fdc44115621e3fda7"
+          },
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto_literal": "Manter três perguntas por bloco",
+              "recomendada": true,
+              "motivo_recomendacao": "É um começo pequeno e concreto para este projeto.",
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Manter três perguntas por bloco",
+              "exemplo_concreto": "Responder este bloco antes do seguinte",
+              "ganho": "Equilibrar leitura e resposta",
+              "troca": "Reservar tempo para três perguntas"
+            },
+            {
+              "letra": "B",
+              "texto_literal": "Uma pergunta por bloco",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Uma pergunta por bloco",
+              "exemplo_concreto": "Tratar só a ordem dos livros primeiro",
+              "ganho": "Concentrar numa decisão",
+              "troca": "Precisar de mais interações"
+            },
+            {
+              "letra": "C",
+              "texto_literal": "Duas perguntas por bloco",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Duas perguntas por bloco",
+              "exemplo_concreto": "Juntar tema e ritmo",
+              "ganho": "Reduzir a leitura por vez",
+              "troca": "Precisar de mais blocos"
+            },
+            {
+              "letra": "D",
+              "texto_literal": "Quatro perguntas por bloco",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": false,
+              "pre_marcada": false,
+              "efeito_pratico": "Quatro perguntas por bloco",
+              "exemplo_concreto": "Agrupar quatro decisões relacionadas",
+              "ganho": "Reduzir a quantidade de blocos",
+              "troca": "Ler mais em cada bloco"
+            },
+            {
+              "letra": "E",
+              "texto_literal": "Propor outro ritmo dentro do limite",
+              "recomendada": false,
+              "motivo_recomendacao": null,
+              "viavel": true,
+              "livre": true,
+              "pre_marcada": false,
+              "efeito_pratico": "Propor outro ritmo dentro do limite",
+              "exemplo_concreto": "Alternar blocos de uma e três perguntas",
+              "ganho": "Adaptar a dificuldade",
+              "troca": "Definir a ordem desejada"
+            }
+          ],
+          "termos_tecnicos": [],
+          "depende_conceito_tecnico": false,
+          "explicacao_previa": null,
+          "melhoria_da_entrevista": true,
+          "resposta": {
+            "texto_literal": "A",
+            "escolha": {
+              "tipo": "alternativa",
+              "valor": "A"
+            },
+            "origem": {
+              "linha": 7,
+              "texto_da_linha": "A",
+              "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interpretacoes": [],
+  "estado": "concluida",
+  "ajustes_modulo": [],
+  "anterior": null
+}

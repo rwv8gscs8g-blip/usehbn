@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · useHBN{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}"><a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ section.title }}</span></nav>
+  <header class="page-intro">
+    <span class="eyebrow">{% if lang == "en" %}Explore useHBN{% else %}Explore o useHBN{% endif %}</span>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}<p class="lead">{{ section.description }}</p>{% endif %}
+  </header>
+  {% if section.pages %}
+  <section class="section-tight" aria-label="{% if lang == "en" %}Pages in this section{% else %}Páginas desta seção{% endif %}">
+    <div class="module-grid">
+      {% for p in section.pages %}
+      <article class="module-card">
+        <span class="module-num">{{ loop.index }}</span>
+        {% if p.extra.state is defined %}<span class="status {% if p.extra.state == "PRONTO" or p.extra.state == "READY" %}ready{% elif p.extra.state == "DECIDIDO" or p.extra.state == "DECIDED" %}decided{% elif p.extra.state == "EM CONSTRUÇÃO" or p.extra.state == "IN CONSTRUCTION" %}building{% elif p.extra.state == "HISTÓRICO" or p.extra.state == "HISTORICAL" %}historic{% else %}vision{% endif %}">{{ p.extra.state }}</span>{% endif %}
+        <h3><a href="{{ p.permalink }}">{{ p.title }}</a></h3>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <div class="mini-rail" aria-label="{% if lang == "en" %}Evolution summary{% else %}Evolução resumida{% endif %}">
+          <span class="complete"><small>{% if lang == "en" %}Done{% else %}Feito{% endif %}</small>{{ p.extra.rail_done | default(value="Source described" if lang == "en" else "Fonte descrita") }}</span>
+          <span class="current"><small>{% if lang == "en" %}Now{% else %}Agora{% endif %}</small>{{ p.extra.rail_now | default(value=p.extra.state) }}</span>
+          <span><small>{% if lang == "en" %}Next{% else %}Próximo{% endif %}</small>{{ p.extra.rail_next | default(value="Read the next step" if lang == "en" else "Ver evolução") }}</span>
+        </div>
+        <a class="text-link" href="{{ p.permalink }}">{% if lang == "en" %}Read the page{% else %}Ler a página{% endif %} <span aria-hidden="true">→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="section-tight section-copy">
+    <div class="prose">{{ section.content | replace(from="<a href=\"https://", to="<a rel=\"noopener noreferrer\" href=\"https://") | replace(from="<a href=\"http://", to="<a rel=\"noopener noreferrer\" href=\"http://") | replace(from="<a rel=\"external\" href=\"https://", to="<a rel=\"external noopener noreferrer\" href=\"https://") | replace(from="<a rel=\"external\" href=\"http://", to="<a rel=\"external noopener noreferrer\" href=\"http://") | safe }}</div>
+  </section>
+</div>
+{% endblock content %}

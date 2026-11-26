@@ -1,0 +1,83 @@
+---
+titulo: SQLite
+slug: sqlite
+categoria: conhecimento-estruturado
+estado-na-origem-maio-2026: under-analysis
+data-entrada: 2026-05-02
+ultima-revisao-historica: 2026-05-02 (E1.1 — Codex análise individual)
+proxima-revisao-planejada-em-maio: 2026-06-02
+licenca-target: usehbn (AGPLv3)
+licenca-tecnologia: public domain
+hbn-track: knowledge
+audiencia: ambos
+revisao-humana-pendente-em-maio: false
+---
+
+> **HISTÓRICO — fonte limpa, não é regra vigente.** Original de maio: sha256 `c94ca15dcad98de3e7554b6b51692a3b37e3e45a6ee7669b6c08397b12d2a2b9`. 8 linha(s) retiradas por privacidade e separação do histórico privado; 4 referência(s) de estado datada(s) para evitar leitura como atual. Veja [AVISO](../AVISO.md).
+
+
+# SQLite
+
+## Por que está no radar
+
+A entrada aparece nas fontes do radar como banco embutido. Interesse específico do useHBN: avaliar se SQLite ajuda a preservar, explicar e validar tecnologias sem substituir o protocolo por uma ferramenta.
+
+
+## Resumo da tecnologia
+
+SQLite é banco embutido. Tecnicamente, engine SQL ACID em arquivo único com índices e transações. Recursos centrais:
+- arquivo único
+- SQL
+- transações
+- índices
+- zero-config
+
+Diferencial para o radar: permite estudar banco embutido com evidência concreta, mantendo a decisão de adoção fora da ferramenta. O posicionamento é útil quando reduz ambiguidade operacional; é inadequado quando cria dependência que o HBN não consegue reverter.
+
+Licença: public domain. Mantenedor: SQLite Consortium. Maturidade: extremamente maduro.
+
+## Convergência com os 10 princípios useHBN
+
+| # | Princípio | Convergência | Justificativa |
+|---|---|---|---|
+| 1 | Preservar antes de transformar | sim | arquivo único deve operar sobre artefatos existentes sem virar fonte única. Sinal E1.1: arquivo único. |
+| 2 | Documentar antes de executar | parcial | SQL facilita documentação se schema, limites e decisão local vierem antes do uso. Sinal E1.1: SQL. |
+| 3 | Testar antes de refatorar | sim | transações pode virar fixture ou contrato; integração real ainda já consegue harness. Sinal E1.1: transações. |
+| 4 | Explicar antes de automatizar | parcial | SQLite torna estrutura ou fluxo visível, mas automação só depois de exemplos revisados. Sinal E1.1: índices. |
+| 5 | Humano no controle por padrão | sim | Controle humano fica fora de sqlite; SQLite Consortium não decide transições do radar. Sinal E1.1: zero-config. |
+| 6 | Toda evolução deve ser reversível | sim | Reversível quando saídas são pequenas, diffáveis e recriáveis; estado oculto é bloqueio. Sinal E1.1: sqlite. |
+| 7 | Nenhuma tecnologia fagocitada perde sua identidade | sim | Funciona como camada de leitura/índice sem apagar a tecnologia fagocitada. Sinal E1.1: sqlite. |
+| 8 | O protocolo importa mais que a ferramenta | sim | Permanece peça descartável ao redor do protocolo; registry e histórico seguem infunciona melhor quandontes. Sinal E1.1: sqlite. |
+| 9 | Frameworks são descartáveis; princípios são permanentes | sim | A licença public domain e o exit plan já conseguem permitir troca sem perda de conhecimento. Sinal E1.1: sqlite. |
+| 10 | Segurança e não-regressão > velocidade | sim | índices pode expor dados ou acionar serviços; sandbox e threat model são obrigatórios. Sinal E1.1: sqlite. |
+
+**Convergência média: 8/10 sim, 2/10 parcial, 0/10 não.**
+
+## Divergências e riscos
+
+- **Vendor risk**: SQLite Consortium. Exit exige manter artefatos e decisões fora da ferramenta.
+- **Velocidade de evolução**: extremamente maduro; pinagem ou revisão periódica é obrigatória antes de uso operacional.
+- **Custo operacional**: envolve treinamento, manutenção e possível infraestrutura/serviço além do repositório.
+- **Lock-in técnico**: médio se banco embutido virar fonte de verdade; baixo se ficar como camada auxiliar documentada.
+- **Compatibilidade AGPLv3**: public domain; confirmar licença de código e termos de serviço antes de incorporar implementação.
+
+## O que precisa para avançar de estado
+
+- Definir POC pequeno, reversível e com dados sintéticos.
+- Registrar entrada, saída, custo e rollback no ERP da esteira.
+- Comparar contra alternativa mais simples baseada em arquivos/protocolo HBN puro.
+- Só avançar de `under-analysis` se o ganho for evidenciado por teste, log ou redução de risco.
+
+## Histórico de transições
+
+| Data | De | Para | Motivo | Decisor |
+|---|---|---|---|---|
+| 2026-05-02 | n/a | under-analysis | Entrada inicial no bootstrap E1 do Radar | Codex CLI, sob spec Opus |
+| 2026-05-02 | under-analysis | under-analysis | Reescrita de conteúdo (E1.1 — Codex análise individual) | Codex CLI |
+
+## Referências
+
+- [Referência oficial/base](https://sqlite.org/docs.html)
+
+---
+Texto público: AGPLv3.

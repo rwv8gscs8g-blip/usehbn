@@ -1,0 +1,81 @@
+# Fonte: plano v3 §4 e §6; plano v4 C, D e I. AGPL-3.0-only.
+name: Publicar Pages
+
+on:
+  workflow_run:
+    workflows: [HBN Shield]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/hbn-shield.yml' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Ler exatamente o main que passou no shield
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Instalar Zola com impressão digital fixa
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hbn-zola"
+          cd "$RUNNER_TEMP/hbn-zola"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            --output zola.tar.gz \
+            https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz
+          printf '%s  zola.tar.gz\n' \
+            0ca09aa40376aaa9ddfb512ff9ad963262ef95edb0d0f2d5ec6961b6f5cf22ef \
+            | sha256sum --check --strict
+          tar --extract --gzip --file zola.tar.gz zola
+          chmod 755 zola
+          printf '%s\n' "$RUNNER_TEMP/hbn-zola" >> "$GITHUB_PATH"
+      - name: Montar o site da versão ativa
+        shell: bash
+        run: |
+          set -euo pipefail
+          ativa=$(cat .hbn/active-version)
+          [[ "$ativa" =~ ^versao_[0-9]+_[0-9]+_[0-9]+$ ]]
+          printf 'HOT_VERSION: %s | BOOT: %s/BOOT.md | CONFIRMACAO_DISCO: SIM\n' "$ativa" "$ativa"
+          test -f "$ativa/site/config.toml"
+          test "$(cat "$ativa/site/static/CNAME")" = usehbn.org
+          zola --root "$ativa/site" build --output-dir "$GITHUB_WORKSPACE/public"
+      - name: Guardar o site para publicação
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: public
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

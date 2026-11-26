@@ -1,0 +1,70 @@
+{
+  "estado": "EM CONSTRUÇÃO",
+  "regra": "Família é quem treinou o modelo; ajuste conserva a origem. O nome do programa não define família. Modelo de origem desconhecida não revisa. Alterar a tabela exige revisão de duas famílias e aprovado do titular.",
+  "limite": "Cadastro inicial extraído das fontes; não autentica o modelo realmente executado nem oferece a proteção A/G da ferramenta hbn.",
+  "fontes": [
+    "R17 §14, série 6 perguntas 19 e 20",
+    "S6, respostas 19 a 21"
+  ],
+  "programas": [
+    {
+      "familia": "OpenAI",
+      "programa": "codex",
+      "fonte": "R17:66"
+    },
+    {
+      "familia": "Google",
+      "programa": "agy",
+      "fonte": "R17:66"
+    },
+    {
+      "familia": "Anthropic",
+      "programa": "claude",
+      "fonte": "D0007"
+    },
+    {
+      "familia": "Anthropic",
+      "programa": "agy",
+      "fonte": "R17:177"
+    }
+  ],
+  "modelos": [
+    {
+      "modelo": "gpt-6-astra",
+      "familia": "OpenAI",
+      "modelo_origem": null,
+      "fonte": "R17:7"
+    },
+    {
+      "modelo": "gpt-6-sol",
+      "familia": "OpenAI",
+      "modelo_origem": null,
+      "fonte": "D0008:26-27"
+    },
+    {
+      "modelo": "gpt-6",
+      "familia": "OpenAI",
+      "modelo_origem": null,
+      "fonte": "R17:8"
+    },
+    {
+      "modelo": "claude-opus-5-5",
+      "familia": "Anthropic",
+      "modelo_origem": null,
+      "fonte": "R17:8"
+    },
+    {
+      "modelo": "gemini-4-neon-medium",
+      "familia": "Google",
+      "modelo_origem": null,
+      "fonte": "D0005:15-18"
+    },
+    {
+      "modelo": "gemini-4-argon-low",
+      "familia": "Google",
+      "modelo_origem": null,
+      "fonte": "D0005:15"
+    }
+  ],
+  "catalogo_fontes": "../../docs/FONTES.md"
+}

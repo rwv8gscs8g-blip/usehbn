@@ -1,0 +1,194 @@
+# Fonte editorial: C2b 05-modulos/INDICE-UNICO.md e C2 05-modulos/INDEX.md.
+# Os estados descrevem o alcance do texto, não a disponibilidade de uma ferramenta.
+
+[[temas]]
+id = 1
+titulo = "Princípios P1–P13 e P14"
+rota = "/principios/"
+estado = "EM CONSTRUÇÃO"
+
+[[temas]]
+id = 2
+titulo = "Expressão “usehbn”"
+rota = "/modulos/expressao-usehbn/"
+estado = "VISÃO"
+
+[[temas]]
+id = 3
+titulo = "Kit mínimo"
+rota = "/modulos/kit-minimo/"
+estado = "VISÃO"
+
+[[temas]]
+id = 4
+titulo = "Chat como abstração humana"
+rota = "/modulos/chat-como-abstracao-humana/"
+estado = "VISÃO"
+
+[[temas]]
+id = 5
+titulo = "Separação de papéis"
+rota = "/modulos/separacao-de-papeis/"
+estado = "VISÃO"
+
+[[temas]]
+id = 6
+titulo = "Barreira da Verdade · módulo"
+rota = "/modulos/barreira-da-verdade/"
+estado = "VISÃO"
+
+[[temas]]
+id = 7
+titulo = "Readback e hearback"
+rota = "/modulos/readback-e-hearback/"
+estado = "VISÃO"
+
+[[temas]]
+id = 8
+titulo = "Livro-razão"
+rota = "/modulos/livro-razao/"
+estado = "VISÃO"
+
+[[temas]]
+id = 9
+titulo = "Auditoria adversarial · módulo Auditoria Cruzada"
+rota = "/modulos/auditoria-cruzada/"
+estado = "DECIDIDO"
+
+[[temas]]
+id = 10
+titulo = "Passagem de bastão"
+rota = "/modulos/passagem-de-bastao/"
+estado = "VISÃO"
+
+[[temas]]
+id = 11
+titulo = "Entreviste-me · módulo"
+rota = "/modulos/entreviste-me/"
+estado = "PRONTO"
+
+[[temas]]
+id = 12
+titulo = "Membrana"
+rota = "/conceitos/membrana/"
+estado = "VISÃO"
+
+[[temas]]
+id = 13
+titulo = "Painel humano"
+rota = "/modulos/painel-humano/"
+estado = "VISÃO"
+
+[[temas]]
+id = 14
+titulo = "Exúvia"
+rota = "/modulos/exuvia/"
+estado = "VISÃO"
+
+[[temas]]
+id = 15
+titulo = "Glacier físico"
+rota = "/modulos/glacier-fisico/"
+estado = "VISÃO"
+
+[[temas]]
+id = 16
+titulo = "Fagocitose · módulo"
+rota = "/modulos/fagocitose/"
+estado = "VISÃO"
+
+[[temas]]
+id = 17
+titulo = "Radar tecnológico · módulo Radar"
+rota = "/modulos/radar/"
+estado = "VISÃO"
+
+[[temas]]
+id = 18
+titulo = "Ciclos semanais"
+rota = "/modulos/ciclos-semanais/"
+estado = "VISÃO"
+
+[[temas]]
+id = 19
+titulo = "“Dormir” e consolidar"
+rota = "/modulos/dormir-e-consolidar/"
+estado = "VISÃO"
+
+[[temas]]
+id = 20
+titulo = "Árvores e Rust · módulo Três Árvores"
+rota = "/modulos/tres-arvores/"
+estado = "VISÃO"
+
+[[temas]]
+id = 21
+titulo = "Aprendizado sem vazamento"
+rota = "/modulos/aprendizado-sem-vazamento/"
+estado = "VISÃO"
+
+[[temas]]
+id = 22
+titulo = "Engenharia reversa"
+rota = "/modulos/engenharia-reversa/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "entreviste-me"
+rota = "/modulos/entreviste-me/"
+estado = "PRONTO"
+
+[[modulos]]
+slug = "marcadores"
+rota = "/modulos/marcadores/"
+estado = "PRONTO"
+
+[[modulos]]
+slug = "auditoria-cruzada"
+rota = "/modulos/auditoria-cruzada/"
+estado = "DECIDIDO"
+
+[[modulos]]
+slug = "ponderacao"
+rota = "/modulos/ponderacao/"
+estado = "DECIDIDO"
+
+[[modulos]]
+slug = "coordenacao-entre-ias"
+rota = "/modulos/coordenacao-entre-ias/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "seguranca"
+rota = "/modulos/seguranca/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "radar"
+rota = "/modulos/radar/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "fagocitose"
+rota = "/modulos/fagocitose/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "capsulas-de-consentimento"
+rota = "/modulos/capsulas-de-consentimento/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "barreira-da-verdade"
+rota = "/modulos/barreira-da-verdade/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "quarta"
+rota = "/modulos/quarta/"
+estado = "VISÃO"
+
+[[modulos]]
+slug = "tres-arvores"
+rota = "/modulos/tres-arvores/"
+estado = "VISÃO"

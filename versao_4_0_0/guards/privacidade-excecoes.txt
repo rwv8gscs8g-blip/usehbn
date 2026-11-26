@@ -1,0 +1,16 @@
+[
+  {"kind":"sha256","path":"versao_4_0_0/06-arvores/estavel/usehbn-nucleo/src/reviews.rs","sha256":"ecef81e1b6aa40b433f3210a5a952816c162f4a67e1b62933e42752c5335a3b2"},
+  {"kind":"public-key","path":"versao_4_0_0/06-arvores/estavel/usehbn/assets/titular.pub"},
+  {"kind":"sha256","path":"versao_4_0_0/06-arvores/estavel/scripts/construir.py","sha256":"d2e8b1762c3ccb18ada4fd67251d324563bd013632227f9e6931e3120b0f047c"},
+  {"kind":"sha256","path":"versao_4_0_0/04-radar/fichas/typer.md","sha256":"c3ba0b105653e4bcf1f61df66e3cc329a18d439d359a61bfe1e91986b4bd4a09"},
+  {"kind":"public-key","path":".hbn/operators/titular.pub"},
+  {"kind":"public-key","path":".hbn/operators/allowed_signers"},
+  {"kind":"public-key","path":"versao_4_0_0/.hbn/operators/titular.pub"},
+  {"kind":"owner","path":"CODEOWNERS","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/site/config.toml","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/Cargo.toml","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/src/lib.rs","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/src/main.rs","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/guards/privacidade-excecoes.txt","value":"rwv8gscs8g-blip"},
+  {"kind":"owner","path":"versao_4_0_0/guards/verify.py","value":"rwv8gscs8g-blip"}
+]

@@ -1,0 +1,33 @@
+GNU Affero General Public License v3.0 only (AGPL-3.0-only)
+
+Copyright (C) 2026 Luis Mauricio Junqueira Zanin
+
+The useHBN v4 project is licensed under the GNU Affero General Public License,
+version 3 only (AGPL-3.0-only), as published by the Free Software Foundation
+on 19 November 2007. Decision 0012, item 4, fixes this version choice.
+
+The authoritative license text is available at:
+https://www.gnu.org/licenses/agpl-3.0.txt
+
+This project is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+For practical use in this repository:
+
+1. You may study, run, copy, and modify this work under AGPL-3.0-only.
+2. If you convey modified versions, you must preserve the same license terms.
+3. If you run modified versions for users over a network, you must provide
+   access to the corresponding source code under AGPL-3.0-only.
+4. There is no warranty except where required by applicable law.
+
+The upstream license text published by the Free Software Foundation governs in
+case of any ambiguity between this summary and the full AGPL-3.0-only license.
+
+Da v4 em diante AGPL-3.0-only; o histórico mantém a licença com que foi publicado.
+Exceção histórica: `versao_4_0_0/05-modulos/barreira-da-verdade/truth_barrier.py`
+e `versao_4_0_0/05-modulos/barreira-da-verdade/TRUTH-BARRIER.md` conservam a
+licença original Apache 2.0. O texto integral Apache 2.0 deve acompanhar
+esses arquivos na integração e na publicação.
+O histórico anterior ficará privado e arquivado. Em público são verificáveis os trechos internalizados (incluindo a origem histórica do aviso de 06fd36c, decisões e séries limpas) e os sha256 de versao_4_0_0/90-ponte-legado/INDICE.md. Fontes: série 9, respostas 13, 18 e 24; decisão 0012, item 4; plano v4, seção I (M2).

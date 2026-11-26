@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">useHBN · v4.0.0</span>
+      <h1>{% if lang == "en" %}You decide, AI executes. The record stays.{% else %}Você decide, a IA executa. O registro fica.{% endif %}</h1>
+      <p class="lead">{% if lang == "en" %}An open protocol to think and decide with AI.{% else %}Protocolo aberto para pensar e decidir com as IAs.{% endif %}</p>
+      <p class="hero-alignment">For AI Alignment anchored in human values.</p>
+      <div class="hero-actions">
+        <a class="button" href="{% if lang == "en" %}/en/exercicio/{% else %}/exercicio/{% endif %}">{% if lang == "en" %}Start the exercise{% else %}Começar o exercício{% endif %} <span aria-hidden="true">→</span></a>
+        <a class="button ghost" href="{% if lang == "en" %}/en/estado/{% else %}/estado/{% endif %}">{% if lang == "en" %}See the current state{% else %}Ver o estado atual{% endif %}</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <div class="shell">
+        <svg class="shell-svg" viewBox="0 0 440 440" role="img" aria-labelledby="symbol-title symbol-desc">
+          <title id="symbol-title">{% if lang == "en" %}The human decision at the centre of the exuvia{% else %}A decisão humana no centro da exúvia{% endif %}</title>
+          <desc id="symbol-desc">{% if lang == "en" %}Three open rings surround a central circle labelled “You decide”. They represent intention, construction and review around a human choice.{% else %}Três anéis abertos cercam um círculo central com o texto “Você decide”. Eles representam intenção, construção e revisão ao redor da escolha humana.{% endif %}</desc>
+          <path class="shell-ring outer" d="M216 23 C113 12 28 93 24 207 C20 326 109 411 218 417 C326 423 418 335 417 221 C416 112 326 30 216 23 Z"/>
+          <path class="shell-ring middle" d="M213 68 C131 61 74 121 67 206 C60 290 127 369 218 373 C301 377 374 306 372 219 C370 134 300 74 213 68 Z"/>
+          <path class="shell-ring inner" d="M219 118 C159 116 117 158 116 216 C115 274 162 321 218 322 C278 323 325 273 324 217 C323 159 275 120 219 118 Z"/>
+          <circle class="shell-human" cx="220" cy="220" r="62"/>
+          <text class="shell-human-text" x="220" y="213" text-anchor="middle">{% if lang == "en" %}You{% else %}Você{% endif %}</text>
+          <text class="shell-human-text" x="220" y="237" text-anchor="middle">{% if lang == "en" %}decide{% else %}decide{% endif %}</text>
+        </svg>
+      </div>
+      <span class="art-note one">{% if lang == "en" %}Intention{% else %}Intenção{% endif %}</span>
+      <span class="art-note two">{% if lang == "en" %}Construction{% else %}Construção{% endif %}</span>
+      <span class="art-note three">{% if lang == "en" %}Review{% else %}Revisão{% endif %}</span>
+      <figcaption class="art-caption">{% if lang == "en" %}The tool changes. Your decision stays at the centre.{% else %}A ferramenta muda. Sua decisão fica no centro.{% endif %}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="truth-strip" aria-label="{% if lang == "en" %}Current state at a glance{% else %}Estado em resumo{% endif %}">
+  <div class="wrap truth-grid">
+    <div class="truth-item"><strong><span class="status ready">{% if lang == "en" %}Ready as text{% else %}Pronto como texto{% endif %}</span></strong><p>{% if lang == "en" %}The approved interview and markers guide the conversation.{% else %}A entrevista e os marcadores aprovados orientam a conversa.{% endif %}</p></div>
+    <div class="truth-item"><strong><span class="status building">{% if lang == "en" %}In construction{% else %}Em construção{% endif %}</span></strong><p>{% if lang == "en" %}The Rust workspace in the Stable tree is IN CONSTRUCTION and needs its own proof.{% else %}O workspace Rust da árvore Estável está EM CONSTRUÇÃO e pede provas próprias.{% endif %}</p></div>
+    <div class="truth-item"><strong><span class="status vision">{% if lang == "en" %}Vision{% else %}Visão{% endif %}</span></strong><p>{% if lang == "en" %}Modules show intended evolution without claiming a release.{% else %}Os módulos mostram a evolução pretendida sem anunciar lançamento.{% endif %}</p></div>
+  </div>
+</section>
+<section class="section" id="comece">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">{% if lang == "en" %}Begin here{% else %}Comece aqui{% endif %}</span><h2>{% if lang == "en" %}A first step you can follow.{% else %}Um primeiro passo que você consegue acompanhar.{% endif %}</h2></div></div>
+    <div class="prose home-prose">{{ section.content | replace(from="<a href=\"https://", to="<a rel=\"noopener noreferrer\" href=\"https://") | replace(from="<a href=\"http://", to="<a rel=\"noopener noreferrer\" href=\"http://") | replace(from="<a rel=\"external\" href=\"https://", to="<a rel=\"external noopener noreferrer\" href=\"https://") | replace(from="<a rel=\"external\" href=\"http://", to="<a rel=\"external noopener noreferrer\" href=\"http://") | safe }}</div>
+  </div>
+</section>
+<section class="section band">
+  <div class="wrap manifesto">
+    <div><span class="eyebrow">{% if lang == "en" %}Our commitment{% else %}Nosso compromisso{% endif %}</span><blockquote>{% if lang == "en" %}You decide, AI executes. The record stays.{% else %}Você decide, a IA executa. O registro fica.{% endif %}</blockquote></div>
+    <div class="aside"><p>{% if lang == "en" %}Every claim should show its source, state and limit. The next step is open to review.{% else %}Cada afirmação deve mostrar fonte, estado e limite. O passo seguinte fica aberto à revisão.{% endif %}</p><a class="button ghost" href="{% if lang == "en" %}/en/principios/{% else %}/principios/{% endif %}">{% if lang == "en" %}Read the principles{% else %}Ler os princípios{% endif %} <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">{% if lang == "en" %}Explore{% else %}Explore{% endif %}</span><h2>{% if lang == "en" %}Open the next door.{% else %}Abra a próxima porta.{% endif %}</h2></div></div>
+    <div class="card-grid">
+      <article class="card feature"><span class="status ready">{% if lang == "en" %}Ready as text{% else %}Pronto como texto{% endif %}</span><h3>{% if lang == "en" %}Interview me{% else %}Entreviste-me{% endif %}</h3><p>{% if lang == "en" %}The human entry point: explain your idea and decide what matters.{% else %}A porta humana: conte sua ideia e decida o que importa.{% endif %}</p><a href="{% if lang == "en" %}/en/modulos/entreviste-me/{% else %}/modulos/entreviste-me/{% endif %}">{% if lang == "en" %}Read this module{% else %}Ler este módulo{% endif %} <span aria-hidden="true">→</span></a></article>
+      <article class="card"><span class="status vision">{% if lang == "en" %}Vision{% else %}Visão{% endif %}</span><h3>{% if lang == "en" %}Modules and topics{% else %}Módulos e temas{% endif %}</h3><p>{% if lang == "en" %}See what is written, what is being built and which ideas still need proof.{% else %}Veja o que está escrito, o que está em construção e o que ainda pede prova.{% endif %}</p><a href="{% if lang == "en" %}/en/modulos/{% else %}/modulos/{% endif %}">{% if lang == "en" %}See the map{% else %}Ver o mapa{% endif %} <span aria-hidden="true">→</span></a></article>
+      <article class="card linen"><span class="status building">{% if lang == "en" %}In construction{% else %}Em construção{% endif %}</span><h3>{% if lang == "en" %}Safety and checks{% else %}Segurança e conferências{% endif %}</h3><p>{% if lang == "en" %}Understand which checks exist and where they act.{% else %}Entenda quais conferências existem e onde atuam.{% endif %}</p><a href="{% if lang == "en" %}/en/guards/{% else %}/guards/{% endif %}">{% if lang == "en" %}Read the limits{% else %}Ler os limites{% endif %} <span aria-hidden="true">→</span></a></article>
+    </div>
+  </div>
+</section>
+{% endblock content %}

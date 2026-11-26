@@ -1,0 +1,40 @@
+{
+  "round": {
+    "author": {
+      "tipo": "model",
+      "modelo": "gpt-6-sol"
+    },
+    "reviewers": [
+      "gemini-4-neon-medium",
+      "claude-opus-5-5"
+    ],
+    "package_id": "PREENCHA_COM_SHA256_DO_PACOTE",
+    "parts": []
+  },
+  "reviews": [
+    {
+      "model": "gemini-4-neon-medium",
+      "package_id": "PREENCHA_COM_SHA256_DO_PACOTE",
+      "hashes": "not_checked",
+      "verdict": "ok",
+      "findings": [],
+      "received_last_part": true,
+      "can_keep_all": true,
+      "parts": []
+    },
+    {
+      "model": "claude-opus-5-5",
+      "package_id": "PREENCHA_COM_SHA256_DO_PACOTE",
+      "hashes": "not_checked",
+      "verdict": "ok",
+      "findings": [],
+      "received_last_part": true,
+      "can_keep_all": true,
+      "parts": []
+    }
+  ],
+  "files": [
+    "entrada/plano.md",
+    "entrevistas/serie-001.md"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "cycle": "ciclo-001",
+  "author": {
+    "tipo": "model",
+    "modelo": "gpt-6-sol"
+  },
+  "reviewers": [
+    "gemini-4-neon-medium",
+    "claude-opus-5-5"
+  ],
+  "files": [
+    "entrada/plano.md",
+    "entrevistas/serie-001.md"
+  ],
+  "plan": "entrada/plano.md",
+  "answers": [
+    {
+      "id": "s1-p1",
+      "source": "hbn/entrevistas/serie-001.md",
+      "text": "A"
+    }
+  ],
+  "registro": {
+    "quando": "2026-11-23T12:00:00-03:00",
+    "quem": "construtora",
+    "familia": "OpenAI"
+  },
+  "anterior": "PREENCHA_COM_O_ULTIMO_ELO_DE_CONFERIR_PASTA"
+}

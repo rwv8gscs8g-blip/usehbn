@@ -1,0 +1,189 @@
+# Fonte: plano v3 §5; plano v4 B, D e G (N09). AGPL-3.0-only.
+# Até a primeira Quarta, o lançamento v4.0.0 é montado localmente pelo titular.
+name: Preparar instalador Linux x86_64
+
+on:
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: Etiqueta de um Release já criado pelo titular (ex. v4.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instalador-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Conferir a etiqueta pedida
+        id: entrada
+        shell: bash
+        env:
+          HBN_ETIQUETA: ${{ inputs.etiqueta }}
+        run: |
+          set -euo pipefail
+          [[ "$HBN_ETIQUETA" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+          printf 'etiqueta=%s\n' "$HBN_ETIQUETA" >> "$GITHUB_OUTPUT"
+      - name: Ler a confiança do main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          path: confianca
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Ler a etiqueta
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: refs/tags/${{ steps.entrada.outputs.etiqueta }}
+          path: fonte
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Conferir etiqueta incorporada ao main e seus guards
+        id: fonte
+        shell: bash
+        env:
+          HBN_ETIQUETA: ${{ steps.entrada.outputs.etiqueta }}
+        run: |
+          set -euo pipefail
+          [[ "$HBN_ETIQUETA" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+          confianca="$GITHUB_WORKSPACE/confianca"
+          fonte="$GITHUB_WORKSPACE/fonte"
+          sha=$(git -C "$fonte" rev-parse HEAD)
+          test "$(git -C "$fonte" cat-file -t "refs/tags/$HBN_ETIQUETA")" = tag
+          test "$(git -C "$fonte" rev-parse "refs/tags/$HBN_ETIQUETA^{commit}")" = "$sha"
+          git -C "$confianca" merge-base --is-ancestor "$sha" HEAD
+          base=$(git -C "$fonte" rev-parse --verify HEAD^ 2>/dev/null || true)
+          if [[ -n "$base" ]]; then
+            # A base ancestral já pertence ao main; sua chave e seu código
+            # verificam a mudança da etiqueta, inclusive mudanças no shield.
+            git -C "$confianca" checkout --quiet --detach "$base"
+          fi
+          ativa=$(cat "$confianca/.hbn/active-version")
+          [[ "$ativa" =~ ^versao_[0-9]+_[0-9]+_[0-9]+$ ]]
+          printf 'HOT_VERSION: %s | BOOT: %s/BOOT.md | CONFIRMACAO_DISCO: SIM\n' "$ativa" "$ativa"
+          if [[ -n "$base" ]]; then
+            HBN_DIFF_BASE="$base" bash "$confianca/$ativa/guards/ci-entry.sh" \
+              --repo "$fonte" --trusted-root "$confianca"
+          else
+            env -u HBN_DIFF_BASE bash "$confianca/$ativa/guards/ci-entry.sh" \
+              --repo "$fonte" --trusted-root "$confianca"
+          fi
+          ativa_fonte=$(cat "$fonte/.hbn/active-version")
+          [[ "$ativa_fonte" =~ ^versao_[0-9]+_[0-9]+_[0-9]+$ ]]
+          test -f "$fonte/$ativa_fonte/06-arvores/estavel/Cargo.toml"
+          test -f "$fonte/$ativa_fonte/06-arvores/estavel/Cargo.lock"
+          printf 'ativa=%s\nsha=%s\n' "$ativa_fonte" "$sha" >> "$GITHUB_OUTPUT"
+      - name: Montar somente o executável Linux x86_64
+        shell: bash
+        env:
+          HBN_ATIVA: ${{ steps.fonte.outputs.ativa }}
+          HBN_COMMIT: ${{ steps.fonte.outputs.sha }}
+          HBN_ETIQUETA: ${{ steps.entrada.outputs.etiqueta }}
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/hbn-target"
+          export RUSTFLAGS="--remap-path-prefix=$GITHUB_WORKSPACE=/src --remap-path-prefix=$RUNNER_TEMP=/build --remap-path-prefix=$HOME=/toolchain"
+          cd "$GITHUB_WORKSPACE/fonte/$HBN_ATIVA/06-arvores/estavel"
+          rustup toolchain install 1.89.0 --profile minimal --target x86_64-unknown-linux-gnu
+          export RUSTUP_TOOLCHAIN=1.89.0
+          export USEHBN_RUSTC_VERSION="$(rustc --version)"
+          cargo test --locked --target x86_64-unknown-linux-gnu
+          cargo build --release --locked --target x86_64-unknown-linux-gnu \
+            -p usehbn --bin usehbn \
+            --message-format=json-render-diagnostics > "$RUNNER_TEMP/hbn-build.jsonl"
+          mkdir -p "$GITHUB_WORKSPACE/artefatos"
+          python3 - <<'PY'
+          import json, os, pathlib, re, shutil
+          root = pathlib.Path(os.environ['CARGO_TARGET_DIR']).resolve()
+          artifacts = set()
+          unexpected = set()
+          log = pathlib.Path(os.environ['RUNNER_TEMP']) / 'hbn-build.jsonl'
+          for line in log.read_text().splitlines():
+              item = json.loads(line)
+              if item.get('reason') == 'compiler-artifact' and 'bin' in item.get('target', {}).get('kind', []) and item.get('executable'):
+                  target = item['target'].get('name')
+                  (artifacts if target == 'usehbn' else unexpected).add(pathlib.Path(item['executable']))
+          if len(artifacts) != 1 or unexpected:
+              raise SystemExit('Esperado exatamente um executável usehbn.')
+          binary = artifacts.pop()
+          if binary.name != 'usehbn' or binary.is_symlink() or not binary.is_file() or root not in binary.resolve().parents:
+              raise SystemExit('Executável fora da pasta de montagem ou arquivo irregular.')
+          data = binary.read_bytes()
+          private_prefixes = [os.environ[key].encode() for key in ('GITHUB_WORKSPACE', 'RUNNER_TEMP', 'HOME')]
+          normalized = data.lower().replace(b'\\', b'/')
+          has_exact_path = any(prefix.lower().replace(b'\\', b'/') in normalized for prefix in private_prefixes)
+          has_named_home = re.search(rb'/(?:users|home)/[a-z0-9_][a-z0-9._-]*/', normalized) is not None
+          if has_exact_path or has_named_home:
+              raise SystemExit('Caminho de ambiente encontrado no binário; publicação recusada.')
+          output = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'artefatos' / 'usehbn-linux-x86_64'
+          shutil.copyfile(binary, output)
+          output.chmod(0o755)
+          PY
+          {
+            printf 'Estado: EM CONSTRUÇÃO — aguarda assinatura do titular.\n'
+            printf 'Repositório: https://github.com/%s\n' "$GITHUB_REPOSITORY"
+            printf 'Etiqueta: %s\nRegistro: %s\n' "$HBN_ETIQUETA" "$HBN_COMMIT"
+            printf 'Alvo: x86_64-unknown-linux-gnu\n'
+            rustc --version
+            cargo --version
+            printf 'Licença: AGPL-3.0-only; veja LICENSE e NOTICE no repositório.\n'
+          } > "$GITHUB_WORKSPACE/artefatos/ORIGEM-linux-x86_64.txt"
+      - name: Preparar uma lista SHA256SUMS para assinatura do titular
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HBN_ATIVA: ${{ steps.fonte.outputs.ativa }}
+          HBN_ETIQUETA: ${{ steps.entrada.outputs.etiqueta }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hbn-lista"
+          gh release download "$HBN_ETIQUETA" --repo "$GITHUB_REPOSITORY" \
+            --pattern SHA256SUMS --pattern SHA256SUMS.sig --dir "$RUNNER_TEMP/hbn-lista"
+          test -s "$RUNNER_TEMP/hbn-lista/SHA256SUMS"
+          test -s "$RUNNER_TEMP/hbn-lista/SHA256SUMS.sig"
+          printf 'titular %s\n' "$(cat "$GITHUB_WORKSPACE/fonte/$HBN_ATIVA/.hbn/operators/titular.pub")" \
+            > "$RUNNER_TEMP/hbn-lista/allowed_signers"
+          ssh-keygen -Y verify -f "$RUNNER_TEMP/hbn-lista/allowed_signers" \
+            -I titular -n usehbn-binarios -s "$RUNNER_TEMP/hbn-lista/SHA256SUMS.sig" \
+            < "$RUNNER_TEMP/hbn-lista/SHA256SUMS"
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          old = pathlib.Path(os.environ['RUNNER_TEMP']) / 'hbn-lista' / 'SHA256SUMS'
+          output = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'artefatos' / 'SHA256SUMS'
+          current = old.read_bytes()
+          if not current.endswith(b'\n'):
+              raise SystemExit('SHA256SUMS publicado não termina com nova linha.')
+          names = set()
+          for line in current.splitlines():
+              digest, separator, name = line.partition(b'  ')
+              if len(digest) != 64 or separator != b'  ' or not name or name in names:
+                  raise SystemExit('SHA256SUMS publicado tem formato inválido ou nome repetido.')
+              names.add(name)
+          additions = (b'usehbn-linux-x86_64', b'ORIGEM-linux-x86_64.txt')
+          if any(name in names for name in additions):
+              raise SystemExit('SHA256SUMS já inclui um destes artefatos; não substituir.')
+          new = subprocess.check_output(['sha256sum', *(name.decode() for name in additions)], cwd=output.parent)
+          output.write_bytes(current + new)
+          PY
+          cd "$GITHUB_WORKSPACE/artefatos"
+          sha256sum --check --strict <(tail -n 2 SHA256SUMS)
+      - name: Guardar a montagem e a lista única candidata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: candidato-linux-x86_64
+          path: artefatos/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,120 @@
+# Fonte: plano v3 §3; plano v4 B, C, G e I. AGPL-3.0-only.
+name: HBN Shield
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+    tags: ['**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbn-shield-${{ github.event_name == 'push' && github.sha || format('pr-{0}', github.event.pull_request.number) }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    name: HBN Shield / conferir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # No PR, esta definição e o código vêm do main. Nunca usar actions
+      # locais, scripts, testes, Cargo, cache ou checkout dos arquivos do PR.
+      - name: Ler a base confiável em pasta separada
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ startsWith(github.ref, 'refs/tags/') && 'main' || (github.event_name == 'push' && (github.event.before != '0000000000000000000000000000000000000000' && github.event.before || github.sha) || 'main') }}
+          path: confianca
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Conferir somente os objetos Git da proposta
+        shell: bash
+        env:
+          HBN_EVENTO: ${{ github.event_name }}
+          HBN_HEAD_PR: ${{ github.event.pull_request.head.sha }}
+          HBN_RAMO_PR: ${{ github.event.pull_request.head.ref }}
+          HBN_PR_NUM: ${{ github.event.pull_request.number }}
+          HBN_ANTES: ${{ github.event.before }}
+          HBN_SHA_ENVIO: ${{ github.sha }}
+          HBN_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          confianca="$GITHUB_WORKSPACE/confianca"
+          candidata="$RUNNER_TEMP/hbn-candidata"
+          ativa=$(cat "$confianca/.hbn/active-version")
+          [[ "$ativa" =~ ^versao_[0-9]+_[0-9]+_[0-9]+$ ]]
+          printf 'HOT_VERSION: %s | BOOT: %s/BOOT.md | CONFIRMACAO_DISCO: SIM\n' "$ativa" "$ativa"
+          if [[ "$HBN_EVENTO" == pull_request_target ]]; then
+            [[ "$HBN_RAMO_PR" =~ ^quarta/.+$ ]] || {
+              echo 'O ramo do PR deve começar por quarta/.' >&2
+              exit 1
+            }
+            proposta="$HBN_HEAD_PR"
+            base=$(git -C "$confianca" rev-parse HEAD)
+          elif [[ "$HBN_REF" == refs/tags/* ]]; then
+            # Uma etiqueta só pode nascer na ponta já conferida do main.
+            proposta=$(git -C "$confianca" rev-parse HEAD)
+            base="$proposta"
+            [[ "$HBN_REF" =~ ^refs/tags/[A-Za-z0-9._/-]+$ ]]
+          else
+            proposta="$HBN_SHA_ENVIO"
+            base="$HBN_ANTES"
+            if [[ "$base" == 0000000000000000000000000000000000000000 ]]; then
+              base=''
+            fi
+          fi
+          [[ "$proposta" =~ ^[0-9a-f]{40}$ ]]
+          [[ -z "$base" || "$base" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_SERVER_URL" == https://github.com ]]
+          [[ "$GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          git init --quiet "$candidata"
+          if [[ "$HBN_EVENTO" == pull_request_target ]]; then
+            [[ "$HBN_PR_NUM" =~ ^[1-9][0-9]*$ ]]
+          fi
+          if [[ "$HBN_REF" == refs/tags/* ]]; then
+            git -C "$candidata" -c protocol.file.allow=never fetch --quiet \
+              --no-tags --no-recurse-submodules \
+              "https://github.com/$GITHUB_REPOSITORY.git" \
+              "$HBN_REF:$HBN_REF"
+            test "$(git -C "$candidata" cat-file -t "$HBN_REF")" = tag
+            test "$(git -C "$candidata" rev-parse "$HBN_REF^{commit}")" = "$proposta"
+            tag_obj=$(git -C "$candidata" rev-parse "$HBN_REF")
+            [[ "$HBN_SHA_ENVIO" == "$tag_obj" || "$HBN_SHA_ENVIO" == "$proposta" ]]
+          elif ! git -C "$candidata" -c protocol.file.allow=never fetch --quiet \
+            --no-tags --no-recurse-submodules \
+            "https://github.com/$GITHUB_REPOSITORY.git" "$proposta"; then
+            [[ "$HBN_EVENTO" == pull_request_target ]]
+            git -C "$candidata" -c protocol.file.allow=never fetch --quiet \
+              --no-tags --no-recurse-submodules \
+              "https://github.com/$GITHUB_REPOSITORY.git" \
+              "refs/pull/$HBN_PR_NUM/head:refs/remotes/pr/head"
+          fi
+          git -C "$candidata" cat-file -e "$proposta^{commit}"
+          git -C "$candidata" update-ref refs/heads/candidata "$proposta"
+          git -C "$candidata" symbolic-ref HEAD refs/heads/candidata
+          test "$(git -C "$candidata" rev-parse HEAD)" = "$proposta" || {
+            echo 'A ponta conferida diverge do SHA do evento.' >&2
+            exit 1
+          }
+          if [[ -n "$base" ]]; then
+            git -C "$candidata" fetch --quiet --no-tags --no-recurse-submodules \
+              "$confianca" "$base"
+            # Uma proposta desatualizada deve incorporar o main e ser revista.
+            git -C "$candidata" merge-base --is-ancestor "$base" HEAD
+            HBN_DIFF_BASE="$base" bash "$confianca/$ativa/guards/ci-entry.sh" \
+              --repo "$candidata" --trusted-root "$confianca"
+          else
+            # Primeiro registro: confiança no próprio candidato; ver CONTRATO.
+            env -u HBN_DIFF_BASE bash "$confianca/$ativa/guards/ci-entry.sh" \
+              --repo "$candidata" --trusted-root "$confianca"
+          fi
+          # A suíte executada é exclusivamente a da base confiável.
+          bash "$confianca/$ativa/guards/tests/run-guard-tests.sh"
