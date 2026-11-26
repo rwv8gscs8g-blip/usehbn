@@ -24,25 +24,25 @@
   <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
   <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
   <title>Instalar e começar · useHBN</title>
-  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
-  <link rel="stylesheet" href="/estilo.css">
+  <link rel="icon" type="image/svg+xml" href="/usehbn-validacao/marca/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/usehbn-validacao/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/usehbn-validacao/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/usehbn-validacao/estilo.css">
 </head>
 <body><div role="note" style="position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB">Prévia de validação do useHBN v4 — ainda não é a versão oficial. O instalador e a versão v4.0.0 saem no lançamento. Comentários: <a style="color:#00C2DB" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">issues da prévia</a>.</div>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
       <nav class="main-nav" aria-label="Navegação principal">
-        <a href="/principios/">Princípios</a>
-        <a href="/modulos/">Módulos</a>
-        <a href="/conceitos/">Conceitos</a>
-        <a href="/exercicio/">Exercício</a>
-        <a href="/instalar/">Instalar</a>
-        <a href="/estado/">Estado</a>
-        <a href="/guards/">Segurança</a>
-        <a href="/contribuir/">Contribuir</a>
+        <a href="/usehbn-validacao/principios/">Princípios</a>
+        <a href="/usehbn-validacao/modulos/">Módulos</a>
+        <a href="/usehbn-validacao/conceitos/">Conceitos</a>
+        <a href="/usehbn-validacao/exercicio/">Exercício</a>
+        <a href="/usehbn-validacao/instalar/">Instalar</a>
+        <a href="/usehbn-validacao/estado/">Estado</a>
+        <a href="/usehbn-validacao/guards/">Segurança</a>
+        <a href="/usehbn-validacao/contribuir/">Contribuir</a>
         
           <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/instalar/" lang="en" hreflang="en">English</a>
         
@@ -53,7 +53,7 @@
 
 <div class="wrap">
   <nav class="breadcrumb" aria-label="Você está em">
-    <a href="/">Início</a><span aria-hidden="true">/</span>
+    <a href="/usehbn-validacao/">Início</a><span aria-hidden="true">/</span>
     
     <span aria-current="page">Instalar e começar</span>
   </nav>
@@ -121,7 +121,7 @@ Set-Location $projeto
 <p>No Windows, no PowerShell:</p>
 <pre><code data-lang="powershell">cmd /c &quot;ssh-keygen -Y verify -f allowed_signers -I titular -n usehbn-pacote -s usehbn-v4.0.0.zip.sig &lt; usehbn-v4.0.0.zip&quot;
 </code></pre>
-<p>A saída correta é <code>Good "usehbn-pacote" signature for titular</code>. Qualquer outra saída, hash divergente ou arquivo ausente: <strong>não use o pacote</strong>. Depois da conferência, extraia o <code>.zip</code>, abra <code>00-LEIA-PRIMEIRO.md</code> e siga o <a href="/exercicio/">exercício dos alunos</a>. No navegador ou celular, cole a variante indicada ali e guarde o registro da conversa. Dizer apenas “usehbn” a uma IA sem os textos carregados não instala o protocolo.</p>
+<p>A saída correta é <code>Good "usehbn-pacote" signature for titular</code>. Qualquer outra saída, hash divergente ou arquivo ausente: <strong>não use o pacote</strong>. Depois da conferência, extraia o <code>.zip</code>, abra <code>00-LEIA-PRIMEIRO.md</code> e siga o <a href="/usehbn-validacao/exercicio/">exercício dos alunos</a>. No navegador ou celular, cole a variante indicada ali e guarde o registro da conversa. Dizer apenas “usehbn” a uma IA sem os textos carregados não instala o protocolo.</p>
 <h2 id="o-que-o-programa-faz-e-o-que-ainda-falta">O que o programa faz e o que ainda falta</h2>
 <p>Os comandos <code>usehbn instalar</code>, <code>usehbn verificar</code>, <code>entrevista</code>, <code>pedidos</code>, <code>pareceres</code> e <code>conferir-pasta</code> pertencem ao workspace Rust em <code>06-arvores/estavel/</code>, <strong>EM CONSTRUÇÃO</strong>. A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Ele não autentica a pessoa nem os pareceres, não emite selo da ferramenta <code>hbn</code> e não autoriza atos sem volta. Uma corrente íntegra sem âncora externa pode ser reescrita por quem controla toda a pasta. Fontes: J2 §§J1.2(e), J1.3; <code>06-arvores/estavel/README.md</code> e <code>ESTADO.md</code>.</p>
 </article>
@@ -134,11 +134,11 @@ Set-Location $projeto
 </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>A decisão humana no centro do trabalho com IAs.</p></div>
-      <div><h2>Explore</h2><ul><li><a href="/principios/">Princípios</a></li><li><a href="/modulos/">Módulos</a></li><li><a href="/conceitos/">Conceitos</a></li><li><a href="/guards/">Segurança</a></li></ul></div>
-      <div><h2>Participe</h2><ul><li><a href="/exercicio/">Exercício</a></li><li><a href="/instalar/">Instalar</a></li><li><a href="/contribuir/">Contribuir</a></li><li><a href="/marca/">Marca</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li></ul></div>
+      <div><a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>A decisão humana no centro do trabalho com IAs.</p></div>
+      <div><h2>Explore</h2><ul><li><a href="/usehbn-validacao/principios/">Princípios</a></li><li><a href="/usehbn-validacao/modulos/">Módulos</a></li><li><a href="/usehbn-validacao/conceitos/">Conceitos</a></li><li><a href="/usehbn-validacao/guards/">Segurança</a></li></ul></div>
+      <div><h2>Participe</h2><ul><li><a href="/usehbn-validacao/exercicio/">Exercício</a></li><li><a href="/usehbn-validacao/instalar/">Instalar</a></li><li><a href="/usehbn-validacao/contribuir/">Contribuir</a></li><li><a href="/usehbn-validacao/marca/">Marca</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li></ul></div>
     </div>
-    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/licenca/">AGPL-3.0-only</a></span><span>Humano no centro.</span></div>
+    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/usehbn-validacao/licenca/">AGPL-3.0-only</a></span><span>Humano no centro.</span></div>
   </footer>
 </body>
 </html>
