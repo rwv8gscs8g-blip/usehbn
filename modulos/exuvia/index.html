@@ -1,0 +1,143 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Exúvia">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/modulos/exuvia/">
+  <meta property="og:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exúvia">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <title>Exúvia · useHBN</title>
+  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body><div role="note" style="position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB">Prévia de validação do useHBN v4 — ainda não é a versão oficial. O instalador e a versão v4.0.0 saem no lançamento. Comentários: <a style="color:#00C2DB" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">issues da prévia</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="/principios/">Princípios</a>
+        <a href="/modulos/">Módulos</a>
+        <a href="/conceitos/">Conceitos</a>
+        <a href="/exercicio/">Exercício</a>
+        <a href="/instalar/">Instalar</a>
+        <a href="/estado/">Estado</a>
+        <a href="/guards/">Segurança</a>
+        <a href="/contribuir/">Contribuir</a>
+        
+          <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/modulos/exuvia/" lang="en" hreflang="en">English</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span>
+    <a href="/modulos/">Módulos</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Exúvia</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status vision">VISÃO</span>
+    <h1>Exúvia</h1>
+    
+  </header>
+  <div class="detail-layout">
+    <article class="prose article-copy"><p><a href="/conceitos/exuvia-exoesqueleto/">Conceito: origem, estado e evolução</a>.</p>
+<p><strong>Estado desta página: VISÃO. A escolha de fazer a v4 em um repositório novo está DECIDIDA; a construção e a verificação da mudança estão EM CONSTRUÇÃO.</strong> A página não promove a v4 nem declara uma migração concluída. A licença escolhida é AGPL-3.0-only. <sup class="footnote-reference"><a href="#d11">1</a></sup> <sup class="footnote-reference"><a href="#d12">2</a></sup> <sup class="footnote-reference"><a href="#plano">3</a></sup> <sup class="footnote-reference"><a href="#s9">4</a></sup></p>
+<h2 id="o-que-existe-hoje">O que existe hoje</h2>
+<p>Na metáfora fundadora, o exoesqueleto protege e também pode limitar o crescimento. A exúvia troca a casca por outra capaz de sustentar e proteger melhor, enquanto o passado fica preservado como história. <sup class="footnote-reference"><a href="#fitness">5</a></sup> <sup class="footnote-reference"><a href="#cat">6</a></sup></p>
+<p>Há <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/TRANSICAO.md">plano de transição</a>, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/MAPA.md">mapa da v4</a> e decisão de criar a v4 como pedra fundadora pública em repositório novo. O histórico anterior ficará privado e arquivado, segundo o plano v4 corrigido; trechos internalizados e impressões digitais mantêm uma ponte pública de proveniência. <sup class="footnote-reference"><a href="#d11">1</a></sup> <sup class="footnote-reference"><a href="#plano">3</a></sup> <sup class="footnote-reference"><a href="#ponte">7</a></sup> <sup class="footnote-reference"><a href="#transicao">8</a></sup></p>
+<p>Em 25/09, o catálogo registrava o rito da v3 e a lacuna de curadoria semântica. Em 23/11, o titular decidiu a v4 completa e o repositório novo. Em 24/11, a decisão 0012 fixou AGPL-3.0-only e o fluxo de ramos <code>quarta/*</code>. <sup class="footnote-reference"><a href="#d12">2</a></sup> O plano v4 passou a exigir manifesto, assinatura do titular, revisão cruzada e guarda do histórico privado. Ainda falta demonstrar a execução da passagem e conferir item por item o que atravessou. <sup class="footnote-reference"><a href="#cat">6</a></sup> <sup class="footnote-reference"><a href="#s9">4</a></sup> <sup class="footnote-reference"><a href="#d11">1</a></sup> <sup class="footnote-reference"><a href="#plano">3</a></sup> <sup class="footnote-reference"><a href="#mapa">9</a></sup></p>
+<p><strong>Conta única, decisão 0012.</strong> O titular cria um ramo <code>quarta/*</code>, abre pull request e o mescla após Shield verde, pareceres exigidos e autorização assinada. O ruleset exige zero aprovações de conta; a assinatura do titular faz o papel da revisão. No primeiro envio, o candidato confere a si mesmo; apagar e recriar <code>main</code> reabre esse limite. O ensaio deve incluir um envio que altera <code>hbn-shield.yml</code> e outro workflow chamado “HBN Shield”; a conferência no envio detecta, mas só a proteção no servidor com assinatura impede a entrada. Configuração e ensaio remoto não ocorreram nesta oficina. <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/.github/workflows/CONTRATO.md">Contrato dos workflows</a>.</p>
+<h2 id="como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</h2>
+<p>Veja também <a href="/modulos/glacier-fisico/">Glacier físico</a>. A relação descrita na visão não cria garantia nova.</p>
+<h2 id="para-onde-vai">Para onde vai</h2>
+<p>Uma versão nova deve reunir o que funcionou, registrar o que foi deixado e provar que a nova proteção é suficiente. O rito da v3 descreve inventário, confronto entre versões, auditoria por famílias distintas e decisão humana; esses critérios são fonte de desenho, não prova automática de que a v4 já os cumpriu. <sup class="footnote-reference"><a href="#fitness">5</a></sup> <sup class="footnote-reference"><a href="#rito">10</a></sup> <sup class="footnote-reference"><a href="#mapa">9</a></sup></p>
+<p>Conferir destino de regras, decisões, intenções adiadas, testes e dívidas; verificar hashes e links; ensaiar recuperação; colher pareceres e autorização sobre os bytes finais. A mera cópia de arquivos não prova que as ideias sobreviveram. <sup class="footnote-reference"><a href="#cat">6</a></sup> <sup class="footnote-reference"><a href="#fitness">5</a></sup> <sup class="footnote-reference"><a href="#plano">3</a></sup></p>
+<h2 id="linha-de-evolucao">Linha de evolução</h2>
+<ol>
+<li><strong>Feito:</strong> Há plano de transição, mapa da v4 e decisão de criar a v4 como pedra fundadora pública em repositório novo.</li>
+<li><strong>Próxima Quarta:</strong> A fonte não fixa data; propõe: Revisar o mapa contra o índice da ponte legada e registrar lacunas ou conflitos de proveniência para a revisão por pares.</li>
+<li><strong>Depois (VISÃO):</strong> Conferir destino de regras, decisões, intenções adiadas, testes e dívidas; verificar hashes e links; ensaiar recuperação; colher pareceres e autorização sobre os bytes finais.</li>
+</ol>
+<h2 id="onde-esta-no-codigo">Onde está no código</h2>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/tree/main/versao_4_0_0/05-modulos/exuvia/">Visão do tema</a>. A visão não equivale a código executável entregue.</p>
+<h2 id="como-contribuir">Como contribuir</h2>
+<p>Revisar o <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/MAPA.md">mapa</a> contra o <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/90-ponte-legado/INDICE.md">índice da ponte legada</a> e registrar lacunas ou conflitos de proveniência para a revisão por pares. Quem contribuir pode trazer um caso perdido, com fonte e destino proposto, sem tratar o histórico como norma vigente. <sup class="footnote-reference"><a href="#mapa">9</a></sup> <sup class="footnote-reference"><a href="#ponte">7</a></sup> <sup class="footnote-reference"><a href="#plano">3</a></sup></p>
+<p>O que jamais pode ficar para trás quando uma versão inteira envelhece? O catálogo deixou a pergunta aberta para o titular. <sup class="footnote-reference"><a href="#cat">6</a></sup></p>
+<h2 id="fontes">Fontes</h2>
+<div class="footnote-definition" id="cat"><sup class="footnote-definition-label">6</sup>
+<p>Catálogo histórico de 25/09, <code>versao_3_0_0/site/data/temas.toml</code>, tema 14. Proveniência externa à v4; o arquivo não foi copiado neste pacote.</p>
+</div>
+<div class="footnote-definition" id="fitness"><sup class="footnote-definition-label">5</sup>
+<p><code>versao_3_0_0/core/exuvia-fitness-criteria.md</code>, seções “Para humanos” e “Os oito critérios”. Fonte histórica externa; não é regra vigente da v4.</p>
+</div>
+<div class="footnote-definition" id="rito"><sup class="footnote-definition-label">10</sup>
+<p><code>versao_3_0_0/core/06-freeze-fitness-exuvia.md</code>, seção “Ciclo de muda”. Fonte histórica externa; não é regra vigente da v4.</p>
+</div>
+<div class="footnote-definition" id="d11"><sup class="footnote-definition-label">1</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/08-historia/decisoes/0011-lancamento-23-11-escopo-e-repositorio-novo.md">Decisão 0011</a>, itens 1–5.</p>
+</div>
+<div class="footnote-definition" id="d12"><sup class="footnote-definition-label">2</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/08-historia/decisoes/0012-serie-10-lancamento-da-v4.md">Decisão 0012</a>, itens 3–4.</p>
+</div>
+<div class="footnote-definition" id="s9"><sup class="footnote-definition-label">4</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/08-historia/entrevistas/serie-009.md">Série 9</a>, respostas 12–20 e 23–24.</p>
+</div>
+<div class="footnote-definition" id="plano"><sup class="footnote-definition-label">3</sup>
+<p><code>PLANO-EXUVIA-V4-v4.md</code>, seções B, H e I; <code>PLANO-EXUVIA-V4-J2.md</code>, §0 e J1. Proveniência da oficina, externa ao pacote público.</p>
+</div>
+<div class="footnote-definition" id="mapa"><sup class="footnote-definition-label">9</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/MAPA.md">Mapa público da v4</a>, itens 3.12 e 4.01; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/90-ponte-legado/INDICE.md">ponte legada</a>.</p>
+</div>
+<div class="footnote-definition" id="ponte"><sup class="footnote-definition-label">7</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/90-ponte-legado/INDICE.md">Índice da ponte legada</a>.</p>
+</div>
+<div class="footnote-definition" id="transicao"><sup class="footnote-definition-label">8</sup>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/TRANSICAO.md">Transição da v4</a>.</p>
+</div>
+<p><em>Licença: AGPL-3.0-only para este texto público; fontes históricas conservam sua licença própria.</em></p>
+</article>
+    
+    <aside class="side-panel"><h2>Nesta página</h2><ul><li><a href="#o-que-existe-hoje">O que existe hoje</a></li><li><a href="#como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</a></li><li><a href="#para-onde-vai">Para onde vai</a></li><li><a href="#linha-de-evolucao">Linha de evolução</a></li><li><a href="#onde-esta-no-codigo">Onde está no código</a></li><li><a href="#como-contribuir">Como contribuir</a></li><li><a href="#fontes">Fontes</a></li></ul></aside>
+    
+  </div>
+  
+  <nav class="page-switcher" aria-label="Páginas anterior e próxima">
+    <a href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/modulos/painel-humano/"><small>← Anterior</small>Painel humano</a>
+    <a href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/modulos/glacier-fisico/"><small>Próximo →</small>Glacier físico</a>
+  </nav>
+  
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>A decisão humana no centro do trabalho com IAs.</p></div>
+      <div><h2>Explore</h2><ul><li><a href="/principios/">Princípios</a></li><li><a href="/modulos/">Módulos</a></li><li><a href="/conceitos/">Conceitos</a></li><li><a href="/guards/">Segurança</a></li></ul></div>
+      <div><h2>Participe</h2><ul><li><a href="/exercicio/">Exercício</a></li><li><a href="/instalar/">Instalar</a></li><li><a href="/contribuir/">Contribuir</a></li><li><a href="/marca/">Marca</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/licenca/">AGPL-3.0-only</a></span><span>Humano no centro.</span></div>
+  </footer>
+</body>
+</html>

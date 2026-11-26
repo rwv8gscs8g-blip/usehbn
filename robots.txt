@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+Allow: /
+Sitemap: https://rwv8gscs8g-blip.github.io/usehbn-validacao/sitemap.xml

@@ -1,0 +1,362 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Princípios P1–P14">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/principios/">
+  <meta property="og:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Princípios P1–P14">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <title>Princípios P1–P14 · useHBN</title>
+  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body><div role="note" style="position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB">Prévia de validação do useHBN v4 — ainda não é a versão oficial. O instalador e a versão v4.0.0 saem no lançamento. Comentários: <a style="color:#00C2DB" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">issues da prévia</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="/principios/" aria-current="page">Princípios</a>
+        <a href="/modulos/">Módulos</a>
+        <a href="/conceitos/">Conceitos</a>
+        <a href="/exercicio/">Exercício</a>
+        <a href="/instalar/">Instalar</a>
+        <a href="/estado/">Estado</a>
+        <a href="/guards/">Segurança</a>
+        <a href="/contribuir/">Contribuir</a>
+        
+          <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/principios/" lang="en" hreflang="en">English</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span>
+    
+    <span aria-current="page">Princípios P1–P14</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status building">EM CONSTRUÇÃO</span>
+    <h1>Princípios P1–P14</h1>
+    
+  </header>
+  <div class="detail-layout">
+    <article class="prose article-copy"><p><strong>Estado do documento:</strong> EM CONSTRUÇÃO para a v4. P1–P13 são <strong>VISÃO — texto herdado da v3, sem aprovação na v4</strong> (decisão 0011, item 2). P14 está <strong>DECIDIDO</strong> pelo
+titular, com redação ainda <strong>proposta</strong>. O texto integral original de maio
+permanece em origem, marcado <strong>HISTÓRICO</strong>.</p>
+<p><strong>Fonte de P1–P13:</strong> <code>core/01-principios.md</code> da v3, seções “P1–P13” e
+“Cadência de revisão”; MAPA-V4-COMPLETA, §1/A1, itens 1.01, 1.05, 1.06 e
+1.09–1.12; Plano v4, §D. As declarações, axiomas, critérios e relações abaixo
+foram transcritos da v3. Ajustaram-se referências históricas e termos de
+privacidade. Nenhuma proposta de P14, P13 ou cadência foi promovida a regra.</p>
+<h2 id="como-ler-os-estados">Como ler os estados</h2>
+<ul>
+<li><strong>VISÃO — texto herdado da v3, sem aprovação na v4:</strong> P1–P13 eram regra ativa na v3 e tinham peso constitucional igual; na v4 não valem como regra adotada (decisão 0011, item 2).</li>
+<li><strong>DECIDIDO:</strong> escolha do titular que ainda precisa de redação, revisão ou
+promulgação; não substitui a regra herdada.</li>
+<li><strong>HISTÓRICO:</strong> origem preservada para consulta, sem vigência própria.</li>
+</ul>
+<p>A isonomia dos 13 princípios e o seu uso para avaliar tecnologias, módulos e
+decisões arquiteturais por convergência constam de <code>core/01-principios.md</code>,
+introdução e nota de isonomia. O mapa §1/A1, 1.01, avisa que P11–P13 aparecem
+na v3 em forma condensada, sem aprovado próprio para essa forma curta.</p>
+<h2 id="p1-p13-texto-herdado-da-v3">P1–P13 — texto herdado da v3</h2>
+<h3 id="p1-preservar-antes-de-transformar">P1 — Preservar antes de transformar</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P1.</p>
+<p><strong>Declaração canônica:</strong> Todo artefato existente é preservado em estado
+original antes de qualquer transformação. Cópias sanitizadas operam sobre o
+original; o original fica intocado.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>Backups versionados antes de mudança estrutural</li>
+<li>Cópia de espelho local antes de migração</li>
+<li>Original sobrevive a falha da transformação</li>
+</ul>
+<p><strong>Como verificar:</strong> existe snapshot/backup do estado pré-transformação
+recuperável sem perda?</p>
+<p><strong>Materializa-se em:</strong> Cápsulas (cópia sanitizada), Fagocitose (cada fase
+preserva o estado anterior).</p>
+<h3 id="p2-documentar-antes-de-executar">P2 — Documentar antes de executar</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P2.</p>
+<p><strong>Declaração canônica:</strong> Antes de executar mudança não-trivial, a intenção, o
+escopo e o critério de sucesso ficam documentados em arquivo do repositório.
+Execução sem documentação prévia é violação.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>ADR (Architecture Decision Record) precede mudança estrutural</li>
+<li>Plano de microdelta precede execução em ondas</li>
+<li>Readback vazio é execução não documentada</li>
+</ul>
+<p><strong>Como verificar:</strong> existe documento (ADR, plano, readback) anterior ao commit
+que executa a mudança?</p>
+<p><strong>Materializa-se em:</strong> Coordenação inter-IA (mensageria + readbacks), Auditoria
+Cruzada (audit-trail YAML por pedido).</p>
+<h3 id="p3-testar-antes-de-refatorar">P3 — Testar antes de refatorar</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P3.</p>
+<p><strong>Declaração canônica:</strong> Refatoração só ocorre sobre código com cobertura de
+teste ativa. Refatorar sem testes verdes equivale a reescrita às escuras.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>"Trio mínimo verde" antes e depois da refatoração</li>
+<li>Suíte de teste é primeira coisa a estabilizar</li>
+<li>Testes ausentes implicam refatoração proibida até suíte existir</li>
+</ul>
+<p><strong>Como verificar:</strong> baseline de testes verdes documentado antes do diff de
+refatoração?</p>
+<p><strong>Materializa-se em:</strong> Fagocitose (gates F2 -&gt; F3 exigem testes verdes),
+Cápsulas (validação de schema é teste).</p>
+<h3 id="p4-explicar-antes-de-automatizar">P4 — Explicar antes de automatizar</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P4.</p>
+<p><strong>Declaração canônica:</strong> Toda automação tem explicação textual em documento
+canônico antes de ser implementada. Comportamento automático sem explicação
+humana legível é caixa-preta proibida.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>Pipelines CI/CD têm README explicativo</li>
+<li>Hooks de protocolo têm documento de origem</li>
+<li>Comando <code>hbn</code> tem <code>--help</code> que cita o documento canônico</li>
+</ul>
+<p><strong>Como verificar:</strong> se um humano ler apenas a documentação, ela explica o que o
+automatismo faz e por quê?</p>
+<p><strong>Materializa-se em:</strong> Marcadores (vocabulário documentado), Fagocitose (cada
+fase tem doc/01).</p>
+<h3 id="p5-humano-no-controle-por-padrao">P5 — Humano no controle por padrão</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P5.</p>
+<p><strong>Declaração canônica:</strong> Decisões irreversíveis ou de impacto sistêmico exigem
+confirmação humana explícita. IAs podem propor, executar operações reversíveis e
+validar; aprovação final em pontos de risco é sempre humana.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>Operador é tiebreaker em conflito entre IAs</li>
+<li>Promoção para repositório público exige consentimento explícito</li>
+<li>Cápsula assinada exige <code>consent.json</code> com humano nomeado</li>
+</ul>
+<p><strong>Como verificar:</strong> existe trilha de aprovação humana para cada decisão de
+impacto irreversível?</p>
+<p><strong>Materializa-se em:</strong> Cápsulas de Consentimento (humano assina), Coordenação
+inter-IA (operador é tiebreaker), Auditoria Cruzada (decisão do titular após
+síntese).</p>
+<h3 id="p6-toda-evolucao-deve-ser-reversivel">P6 — Toda evolução deve ser reversível</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P6.</p>
+<p><strong>Declaração canônica:</strong> Cada mudança tem caminho de rollback testado e
+documentado. Evoluções sem reversão definida ferem o princípio, mesmo que
+pareçam inofensivas.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>Rollback é testado, não presumido</li>
+<li>Despromoção de tecnologia (F4 -&gt; F0) é caminho válido</li>
+<li>Migrations têm <code>down</code> antes de <code>up</code> ser aplicada em produção</li>
+</ul>
+<p><strong>Como verificar:</strong> existe procedimento documentado e exercitado de reverter a
+mudança?</p>
+<p><strong>Materializa-se em:</strong> Fagocitose (despromoção via ADR), Radar (estado
+<code>archived</code> permite reentrada), Cápsulas (revogação por hash).</p>
+<h3 id="p7-nenhuma-tecnologia-fagocitada-perde-sua-identidade">P7 — Nenhuma tecnologia fagocitada perde sua identidade</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P7.</p>
+<p><strong>Declaração canônica:</strong> Quando o useHBN incorpora uma tecnologia, o contexto, a
+fonte e o racional originais são preservados. A incorporação não apaga a
+história do que foi absorvido.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li><code>lesson.md</code> da cápsula referencia origem</li>
+<li><code>evidence.json</code> carrega refs do material original</li>
+<li>Histórico de transições é append-only</li>
+</ul>
+<p><strong>Como verificar:</strong> alguém olhando a tecnologia incorporada consegue chegar à
+fonte original?</p>
+<p><strong>Materializa-se em:</strong> Cápsulas (<code>evidence.json</code> + redução não destrói
+referências), Radar (histórico de transições preservado).</p>
+<h3 id="p8-o-protocolo-importa-mais-que-a-ferramenta">P8 — O protocolo importa mais que a ferramenta</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P8.</p>
+<p><strong>Declaração canônica:</strong> Convenções textuais e schemas formais são a camada
+permanente; ferramentas que os implementam são intercambiáveis. Quando
+ferramenta e protocolo divergem, protocolo vence.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>CLI <code>hbn</code> é uma implementação possível, não a única</li>
+<li>Cápsulas são spec textual; podem ser implementadas em qualquer linguagem</li>
+<li>Marcadores são labels textuais; emojis são afetação humana</li>
+</ul>
+<p><strong>Como verificar:</strong> o protocolo sobrevive a substituição da ferramenta de
+implementação atual?</p>
+<p><strong>Materializa-se em:</strong> Marcadores (vocabulário independe de tooling), Cápsulas
+(JSON + Markdown ferramenta-agnóstico), Coordenação inter-IA (arquivos no
+filesystem, não daemon).</p>
+<h3 id="p9-frameworks-sao-descartaveis-principios-sao-permanentes">P9 — Frameworks são descartáveis; princípios são permanentes</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P9.</p>
+<p><strong>Declaração canônica:</strong> Adoção de framework ou biblioteca é decisão revisável
+conforme contexto evolui. Os princípios constitucionais são o que não muda.
+Lock-in em framework é falha de design.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>Toda dependência externa tem critério de saída documentado</li>
+<li>Substituição de framework é evento esperado, não trauma</li>
+<li>Framework arquivado vira ficha em <code>archived</code> no radar</li>
+</ul>
+<p><strong>Como verificar:</strong> se a dependência X for descontinuada amanhã, o useHBN
+sobrevive sem reescrita massiva?</p>
+<p><strong>Materializa-se em:</strong> Radar (estado <code>archived</code> é caminho normal), P11
+(Minimalismo de Cadeia herda este princípio diretamente).</p>
+<h3 id="p10-seguranca-e-nao-regressao-velocidade">P10 — Segurança e não-regressão &gt; velocidade</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P10.</p>
+<p><strong>Declaração canônica:</strong> Quando há tensão entre velocidade de entrega e gates de
+segurança/não-regressão, segurança vence. Onda fechada com gate de segurança
+violado não é onda fechada.</p>
+<p><strong>Axiomas derivados:</strong></p>
+<ul>
+<li>8 vetores Glasswing (G1-G8) bloqueiam fechamento se violados</li>
+<li>Trio mínimo verde antes de tag de release</li>
+<li>Truth Barrier impede claims sem evidência</li>
+</ul>
+<p><strong>Como verificar:</strong> existe gate automatizado que bloqueia entrega se
+segurança/não-regressão for comprometida?</p>
+<p><strong>Materializa-se em:</strong> Segurança (G1-G8 inteiro), Auditoria Cruzada (gate de
+aprovação multi-IA), Fagocitose (F4 -&gt; F5 exige &gt;= 30 dias sem regressão).</p>
+<h3 id="p11-minimalismo-de-cadeia">P11 — Minimalismo de Cadeia</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P11.</p>
+<p><strong>Declaração condensada:</strong> Cada nova dependência adicionada ao useHBN deve
+passar pelo filtro: a cadeia mínima que ela traz tem ganho desproporcional ao
+seu custo de manutenção?</p>
+<p><strong>Origem histórica:</strong> arquivamento de Typer (2026-05-06) — cadeia Click+Rich+
+alternatives sem ganho proporcional sobre argparse.</p>
+<p><strong>Marker histórico:</strong> HBN MINIMALIST GATE.</p>
+<p><strong>Regra herdada da v3:</strong> esta seção.
+<strong>Consulta histórica:</strong> texto integral de maio.</p>
+<h3 id="p12-substrato-solido">P12 — Substrato Sólido</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P12.</p>
+<p><strong>Declaração condensada:</strong> O substrato comum dos módulos do useHBN deve ser
+linguagem que oferece estabilidade de décadas, não conforto imediato. Rust é a
+escolha (linguagem-base da Árvore Estável).</p>
+<p><strong>Origem histórica:</strong> inversão arquitetural do uv (2026-05-06) — se a vantagem é
+Rust, o substrato deveria ser escrito em Rust direto.</p>
+<p><strong>Marker histórico:</strong> HBN SUBSTRATO GATE.</p>
+<p><strong>Regra herdada da v3:</strong> esta seção.
+<strong>Consulta histórica:</strong> texto integral de maio.</p>
+<blockquote>
+<p><strong>Nota — sobrecarga semântica resolvida 2026-05-09:</strong> o sentido de "regras só
+mudam após N ciclos" usado em alguns docs anteriores é agora chamado de
+<strong>"Cadência Constitucional"</strong> e vive como cláusula operacional do ADR-001
+(Quarta de Sanitização), não como princípio numerado novo. P12 canônico é
+exclusivamente "linguagem-base estável".</p>
+</blockquote>
+<blockquote>
+<p><strong>HISTÓRICO:</strong> nesta nota da v3, “atual” refere-se à época da v3; ela não
+atesta o estado do código v4.</p>
+<p><strong>Nota — P12 e o runtime Python atual (ajuste cross-IA Codex 2026-05-10):</strong>
+P12 orienta a Árvore Estável <strong>futura</strong> do useHBN. <strong>NÃO invalida</strong> o runtime
+Python v0.3.0 atual; runtime Python e P12 coexistem. A transição para Rust é
+processo plurianual via fagocitose (estágios Routed -&gt; Studied -&gt; Digested -&gt;
+Mastered -&gt; Contributed). Bumpar v0.3.0 para reescrever em Rust não é ação
+imediata nem prevista para próximas releases. P12 é farol de longo prazo, não
+mandato operacional.</p>
+</blockquote>
+<h3 id="p13-ai-language-abstraction">P13 — AI-Language-Abstraction</h3>
+<p><strong>Estado:</strong> VISÃO — texto herdado da v3, sem aprovação na v4. <strong>Fonte:</strong> <code>core/01-principios.md</code> da v3, seção P13.</p>
+<p><strong>Declaração condensada:</strong> O operador humano é fluente em qualquer linguagem que
+sua IA fala. Decisões de linguagem são tomadas para otimizar a IA como cliente
+prioritário, não a ergonomia humana direta.</p>
+<p><strong>Em palavras simples (explicação para este site, sem criar regra):</strong> a pessoa decide o objetivo e confere o resultado. A IA pode traduzir entre a conversa e a linguagem do código; isso não dispensa a decisão humana nem significa que a pessoa saiba programar em toda linguagem.</p>
+<p><strong>Origem histórica:</strong> decisão do titular por Rust (2026-05-06) apesar de nunca
+ter digitado Rust — IA traduz, humano supervisiona.</p>
+<p><strong>Marker histórico:</strong> HBN AI-ABSTRACTION GATE.</p>
+<p><strong>Regra herdada da v3:</strong> esta seção.
+<strong>Consulta histórica:</strong> texto integral de maio.</p>
+<h2 id="p14-durar-alem-das-pessoas-e-tecnologias-e-fazer-o-bem">P14 — Durar além das pessoas e tecnologias e fazer o bem</h2>
+<p><strong>Estado: DECIDIDO pelo titular; redação proposta, ainda sem vigência como
+princípio.</strong> A fala preservada de 01/10, seção “P14”, diz literalmente:</p>
+<blockquote>
+<p>"P14 — Durar além das pessoas e tecnologias e fazer o bem."</p>
+</blockquote>
+<p>A decisão 0001, item 7, registra literalmente: “7)=A. p14 entra, Pelo menos
+2 IAS.” A mesma resposta permite mais IAs e fixa no mínimo duas famílias
+diferentes. A fala de 01/10 também disse: “Esse é um princípio que queremos
+incorporar como proposta.”</p>
+<p><strong>Redação proposta pela construtora, não aprovada:</strong> O useHBN deve buscar
+durar além de pessoas e tecnologias e orientar sua evolução para fazer o bem,
+mantendo as pessoas no comando. Essa frase sintetiza a fala de 01/10, seção
+“P14”; ainda precisa de delimitação, evidência e aprovação.</p>
+<p>A v3 exige, para adicionar P14+, duas incidências reais documentadas,
+auditoria cruzada, decisão humana, cápsula de auditoria e nova versão
+constitucional (<code>core/01-principios.md</code>, “Cadência de revisão”;
+<code>ADR-009-constituicao-p1-p13.md</code>, §4). O mapa §1/A1, 1.06 e 1.09,
+registra que a aplicação de todo esse rito ao P14 ainda precisa de
+esclarecimento. A escolha do titular sobre duas famílias não transforma
+esta proposta em regra pronta.</p>
+<h2 id="decisoes-pendentes-de-redacao">Decisões pendentes de redação</h2>
+<ul>
+<li><strong>P13 — DECIDIDO para revisão:</strong> a fala de 01/10, seção “P13”, pede revisão
+à luz do chat como interface. A declaração condensada da v3 permanece
+acima até o rito de mudança. Fonte: fala preservada de 01/10, seção P13;
+MAPA-V4-COMPLETA, §1/A1, 1.05.</li>
+<li><strong>P5 e P14 — DECIDIDO em rodada conceitual, sem promulgação:</strong> suspender
+ação diante de risco fundamentado de dano grave e tratar sucessão
+autorizada pelo humano. A escolha registrada foi apenas a letra das
+opções; o texto das alternativas não é fala literal do titular.
+Fonte: respostas-principios-serie-01, tabela UH-01-06/07;
+MAPA-V4-COMPLETA, §1/A1, 1.07.</li>
+<li><strong>Cadência — DECIDIDO como direção de revisão, sem alterar a regra:</strong>
+a resposta UH-01-11 escolheu revisão contínua; o próprio registro diz
+que isso não muda a cadência anual vigente. Fonte:
+respostas-principios-serie-01, UH-01-11; MAPA-V4-COMPLETA, §1/A1, 1.10.</li>
+</ul>
+<h2 id="revisao-dos-principios">Revisão dos princípios</h2>
+<p>Na v3, a revisão de P1–P13 é <strong>anual</strong> e fora da Quarta de Sanitização.
+Mudança de redação ou novo princípio exige auditoria cruzada de pelo menos
+duas famílias de IA, decisão humana após síntese, cápsula que registre o
+motivo e preservação do texto anterior com <code>superseded-by</code>. A adição de P14+
+exige ainda duas incidências reais documentadas. A decisão 0001, item 7,
+confirmou o mínimo de duas famílias diferentes. A revisão contínua proposta
+na rodada conceitual não alterou essa regra. Fontes:
+<code>core/01-principios.md</code>, “Cadência de revisão”;
+<code>ADR-009-constituicao-p1-p13.md</code>, §4–5; decisão 0001, item 7;
+MAPA-V4-COMPLETA, §1/A1, 1.09–1.10.</p>
+<h2 id="limites-desta-transcricao">Limites desta transcrição</h2>
+<p>A tabela princípio→módulo e os exemplos de implementação da v3 indicam
+relações de desenho; não provam que cada módulo ou guard esteja operacional
+na v4. Em especial, a menção herdada a oito vetores Glasswing em P10
+não comprova oito vetores implantados (MAPA-V4-COMPLETA, §2/A2, 2.11).
+A matriz princípio→teste→responsável→exceção ainda <strong>não existe</strong>
+(MAPA-V4-COMPLETA, §1/A1, 1.13). Os textos integrais de maio em
+origem são <strong>HISTÓRICO</strong>.</p>
+<hr />
+<p><em>Licença: AGPLv3. Consulte o arquivo LICENSE da raiz do repositório.</em></p>
+</article>
+    
+    <aside class="side-panel"><h2>Nesta página</h2><ul><li><a href="#como-ler-os-estados">Como ler os estados</a></li><li><a href="#p1-p13-texto-herdado-da-v3">P1–P13 — texto herdado da v3</a></li><li><a href="#p14-durar-alem-das-pessoas-e-tecnologias-e-fazer-o-bem">P14 — Durar além das pessoas e tecnologias e fazer o bem</a></li><li><a href="#decisoes-pendentes-de-redacao">Decisões pendentes de redação</a></li><li><a href="#revisao-dos-principios">Revisão dos princípios</a></li><li><a href="#limites-desta-transcricao">Limites desta transcrição</a></li></ul></aside>
+    
+  </div>
+  
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>A decisão humana no centro do trabalho com IAs.</p></div>
+      <div><h2>Explore</h2><ul><li><a href="/principios/">Princípios</a></li><li><a href="/modulos/">Módulos</a></li><li><a href="/conceitos/">Conceitos</a></li><li><a href="/guards/">Segurança</a></li></ul></div>
+      <div><h2>Participe</h2><ul><li><a href="/exercicio/">Exercício</a></li><li><a href="/instalar/">Instalar</a></li><li><a href="/contribuir/">Contribuir</a></li><li><a href="/marca/">Marca</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/licenca/">AGPL-3.0-only</a></span><span>Humano no centro.</span></div>
+  </footer>
+</body>
+</html>

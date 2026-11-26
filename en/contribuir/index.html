@@ -1,0 +1,102 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contribute">
+  <meta property="og:description" content="An open protocol to think and decide with AI.">
+  <meta property="og:url" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/contribuir/">
+  <meta property="og:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contribute">
+  <meta name="twitter:description" content="An open protocol to think and decide with AI.">
+  <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <title>Contribute · useHBN</title>
+  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body><div role="note" style="position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB">useHBN v4 validation preview — not the official release yet. The installer and v4.0.0 come with the launch. Feedback: <a style="color:#00C2DB" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">preview issues</a>.</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/" aria-label="useHbn, home"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/en/principios/">Principles</a>
+        <a href="/en/modulos/">Modules</a>
+        <a href="/en/conceitos/">Concepts</a>
+        <a href="/en/exercicio/">Exercise</a>
+        <a href="/en/instalar/">Install</a>
+        <a href="/en/estado/">Status</a>
+        <a href="/en/guards/">Safety</a>
+        <a href="/en/contribuir/">Contribute</a>
+        
+          <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/contribuir/" lang="pt" hreflang="pt">Português</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="You are here">
+    <a href="/en/">Home</a><span aria-hidden="true">/</span>
+    
+    <span aria-current="page">Contribute</span>
+  </nav>
+  <header class="page-intro">
+    
+    <h1>Contribute</h1>
+    
+  </header>
+  <div class="detail-layout">
+    <article class="prose article-copy"><p>A contribution starts by <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues/new?template=proposta.md">opening a proposal issue</a>. State whom it serves, what happens today, what should change and what evidence supports the proposal. Contributions may be text, usage examples, translations, module visions or code. Blank issues are disabled. Source: decision 0012, item 9; series 9, answers 9 and 15; Entreviste-me r17 §§1, 4 and 9.</p>
+<h2 id="from-proposal-to-adoption">From proposal to adoption</h2>
+<ol>
+<li>Record intent and sources. Separate exact human words, interpretation, hypothesis and decision. Do not publish project or third-party data without authorization. Use the map statuses.</li>
+<li>Prepare a plan with files and expected effects. The planner does not implement their own design. The builder works in a workshop using final paths and states what was verified.</li>
+<li>Two AI families, different from each other and the builder, review the full content of the same version. A family is defined by who trained the model, checked in the execution record; a different program name does not create another family.</li>
+<li>Keep both complete reviews. “Ok” means no high or medium findings. Low findings move to the next version; one open for three cycles goes to the owner. Changes after review require a new review of the new bytes.</li>
+<li>The owner decides adoption and authorizes the protected act. Their approval does not replace a missing review. Without <code>hbn</code>, state “reviewed without the hbn tool”; do not issue a mechanical approval seal.</li>
+</ol>
+<p>Sources: r17 §§4, 7b.8, 9 and 14; decision 0009. The arrangement where Anthropic plans, OpenAI builds, and Google plus a separate Claude process review was chosen for this dossier; extending it to every project remains undecided (r17 §9.1).</p>
+<h2 id="propose-a-check-that-can-be-tested">Propose a check that can be tested</h2>
+<p>For a guard, show a legitimate change being accepted and a violation being rejected in a test repository with no real data. State its limits. The technical rule lives in guards; the Security module refers to it. Changes to protected areas need a new owner authorization with exact paths and hashes, signed under <code>usehbn-exuvia</code>. A used authorization cannot be reused. Sources: plan v3 §3; plan v4 §§B, D and G.</p>
+<p>After the issue, changes bound for <code>main</code> use <code>quarta/*</code> branches and enter only through pull requests. The <code>main</code> ruleset must require the <strong>HBN Shield</strong> check for the PR SHA, block direct pushes, deletions and force pushes, and require <strong>zero GitHub account approvals</strong>. The owner's signature authorizes the change and serves as the account review; the two independent AI family reviews above remain required. Branch creation must allow only <code>main</code> and <code>quarta/*</code>, without bypass actors. Files under <code>.github/</code>, including the issue template, are protected and enter in the first signed record. GitHub configuration and trial remain pending. Source: decision 0012, items 3 and 9; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/.github/workflows/CONTRATO.md">workflow contract</a>.</p>
+<p>See the <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao">useHBN repository</a> to learn about the project. To contribute, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues/new?template=proposta.md">open a proposal issue</a> in the repository.</p>
+<h2 id="wednesday">Wednesday</h2>
+<p><strong>DECIDED:</strong> evolution and releases every Wednesday. The cycle brings together pending issues, lessons, effort required from the owner and resource use. The first task is the complete real-person test, which has not been done. The detailed Wednesday module remains <strong>VISION</strong>, and the older schedule with fixed hours is <strong>HISTORICAL</strong>. Sources: series 9, answer 12; decisions 0010 and 0011; source map §§1/A1, 1.33–1.36.</p>
+<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues/new?template=proposta.md">Open a proposal issue</a> with clear sources and limits. Publication remains subject to owner authorization. V4 uses AGPL-3.0-only; earlier history keeps its original license and is private and archived. Sources: decision 0012, items 4 and 9; series 9, answers 13, 18 and 24; plan v4 §I.</p>
+<p>AGPL-3.0-only — <a rel="noopener noreferrer" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/licenca/">full license</a>.</p>
+<p><strong>Source:</strong> <code>versao_4_0_0/CONTRIBUA.en.md</code>.</p>
+</article>
+    
+    <aside class="side-panel"><h2>On this page</h2><ul><li><a href="#from-proposal-to-adoption">From proposal to adoption</a></li><li><a href="#propose-a-check-that-can-be-tested">Propose a check that can be tested</a></li><li><a href="#wednesday">Wednesday</a></li></ul></aside>
+    
+  </div>
+  
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="/en/" aria-label="useHbn, home"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Human decisions at the centre of work with AI.</p></div>
+      <div><h2>Explore</h2><ul><li><a href="/en/principios/">Principles</a></li><li><a href="/en/modulos/">Modules</a></li><li><a href="/en/conceitos/">Concepts</a></li><li><a href="/en/guards/">Safety</a></li></ul></div>
+      <div><h2>Participate</h2><ul><li><a href="/en/exercicio/">Exercise</a></li><li><a href="/en/instalar/">Install</a></li><li><a href="/en/contribuir/">Contribute</a></li><li><a href="/en/marca/">Brand</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repository</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/en/licenca/">AGPL-3.0-only</a></span><span>Human at the centre.</span></div>
+  </footer>
+</body>
+</html>

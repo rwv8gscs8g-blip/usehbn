@@ -1,0 +1,144 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Install and start">
+  <meta property="og:description" content="An open protocol to think and decide with AI.">
+  <meta property="og:url" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/instalar/">
+  <meta property="og:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install and start">
+  <meta name="twitter:description" content="An open protocol to think and decide with AI.">
+  <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
+  <title>Install and start · useHBN</title>
+  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body><div role="note" style="position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB">useHBN v4 validation preview — not the official release yet. The installer and v4.0.0 come with the launch. Feedback: <a style="color:#00C2DB" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">preview issues</a>.</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/" aria-label="useHbn, home"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/en/principios/">Principles</a>
+        <a href="/en/modulos/">Modules</a>
+        <a href="/en/conceitos/">Concepts</a>
+        <a href="/en/exercicio/">Exercise</a>
+        <a href="/en/instalar/">Install</a>
+        <a href="/en/estado/">Status</a>
+        <a href="/en/guards/">Safety</a>
+        <a href="/en/contribuir/">Contribute</a>
+        
+          <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/instalar/" lang="pt" hreflang="pt">Português</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="You are here">
+    <a href="/en/">Home</a><span aria-hidden="true">/</span>
+    
+    <span aria-current="page">Install and start</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status vision">UNDER CONSTRUCTION</span>
+    <h1>Install and start</h1>
+    
+  </header>
+  <div class="detail-layout">
+    <article class="prose article-copy"><p><strong>UNDER CONSTRUCTION.</strong> Release <code>v4.0.0</code> still needs assembly, review and signing; this page does not claim it is published. For launch, the holder builds locally and signs binaries for <strong>Mac Apple Silicon</strong> and <strong>Linux ARM</strong>, plus the <strong><code>.zip</code></strong> package. <strong>Windows</strong> and <strong>Linux x86_64</strong> binaries come on the first Wednesday; use the manual <code>.zip</code> path on those systems at launch. There are two paths: use the <code>usehbn</code> program to place the package in your project, or download and verify the <code>.zip</code> yourself. The future <code>hbn</code> verification tool does not exist yet. Sources: decision 0012, item 10; v4 plan §§B, D, G, I; J2 plan §§J1.2–J1.5.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>In <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/releases/tag/v4.0.0">Release v4.0.0</a>, look for <code>usehbn-v4.0.0.zip</code>, <code>usehbn-v4.0.0.zip.sig</code>, <code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code>. The signed <code>SHA256SUMS</code> contains hashes for the <code>.zip</code> and published binaries. The launch binaries are <code>usehbn-macos-arm64</code> for <strong>Mac Apple Silicon</strong> and <code>usehbn-linux-arm64</code> for <strong>Linux ARM</strong>. On Windows or Linux x86_64, follow <a rel="noopener noreferrer" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/instalar/#without-the-installer-verify-the-package-yourself">the manual <code>.zip</code> path</a>. Keep downloaded files together in a verification folder.</p>
+<p>Open <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/blob/main/versao_4_0_0/.hbn/operators/titular.pub">the public titular.pub file in the repository</a>, click <strong>Raw</strong>, and save it as <code>titular.pub</code> in that folder. This page does not paste the key. Its expected fingerprint is <code>SHA256:M7I0BUdYFErvGQjp+tL016D9j89pFQ5wS0qgbi/D6KQ</code>; also compare the holder's publication through a <strong>separate channel</strong>. A key downloaded from the package's own source is not independent proof without that comparison.</p>
+<p>An AI <strong>family</strong> is the organization that trained the model. A new program name or another model from that organization is still the same family. A builder and two reviewers must come from three different families for a reviewed delivery.</p>
+<h2 id="verify-the-signed-hash-list">Verify the signed hash list</h2>
+<p><code>allowed_signers</code> is a local file containing the identity <code>titular</code> and its public key. A <strong>namespace</strong> labels the purpose of a signature: <code>usehbn-binarios</code> is for the hash list, and <code>usehbn-pacote</code> is for the <code>.zip</code>. It prevents using a signature made for one purpose as proof of another.</p>
+<p>On macOS or Linux, open a terminal in the verification folder:</p>
+<pre><code data-lang="sh">ssh-keygen -lf titular.pub
+printf &#39;titular %s\n&#39; &quot;$(cat titular.pub)&quot; &gt; allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I titular -n usehbn-binarios -s SHA256SUMS.sig &lt; SHA256SUMS
+</code></pre>
+<p>On Windows, open PowerShell in the verification folder:</p>
+<pre><code data-lang="powershell">ssh-keygen -lf .\titular.pub
+$key = (Get-Content -Raw .\titular.pub).Trim()
+&quot;titular $key&quot; | Set-Content -Encoding ascii .\allowed_signers
+cmd /c &quot;ssh-keygen -Y verify -f allowed_signers -I titular -n usehbn-binarios -s SHA256SUMS.sig &lt; SHA256SUMS&quot;
+</code></pre>
+<p>Compare the <code>ssh-keygen -lf</code> fingerprint with this page <strong>and</strong> the holder's separate publication. Signature verification must say <code>Good "usehbn-binarios" signature for titular</code>. On any error or mismatch, <strong>do not use the package</strong>.</p>
+<h2 id="use-the-installer-on-your-system">Use the installer on your system</h2>
+<p>After verifying the signed list, check the hash <strong>of the binary you downloaded</strong>. Use its exact Release name. The output must say <code>OK</code> for that file. The signed <code>SHA256SUMS</code> is the hash reference.</p>
+<h3 id="mac-apple-silicon-launch">Mac Apple Silicon — launch</h3>
+<pre><code data-lang="sh">shasum -a 256 -c SHA256SUMS --ignore-missing
+</code></pre>
+<p>After seeing <code>OK</code> for the binary, replace these two placeholders with your actual paths. These correspond to <code>usehbn instalar</code> and <code>usehbn verificar</code> without assuming the published file's name:</p>
+<pre><code data-lang="sh">BINARIO=&quot;ABSOLUTE_PATH_TO_VERIFIED_BINARY&quot;
+PROJETO=&quot;ABSOLUTE_PATH_TO_PROJECT_FOLDER&quot;
+chmod +x &quot;$BINARIO&quot;
+cd &quot;$PROJETO&quot;
+&quot;$BINARIO&quot; instalar
+&quot;$BINARIO&quot; verificar
+</code></pre>
+<p>The program verifies the package signature and SHA-256 using its embedded key and <strong>does not execute package contents</strong>.</p>
+<h3 id="linux-arm-launch">Linux ARM — launch</h3>
+<pre><code data-lang="sh">sha256sum -c SHA256SUMS --ignore-missing
+</code></pre>
+<p>After seeing <code>OK</code> for the ARM binary, use the same execution commands as on macOS, with the actual binary and project paths. Run <code>instalar</code> and <code>verificar</code> from that project folder. On Linux x86_64, use the manual <code>.zip</code> until the first Wednesday.</p>
+<h3 id="windows-binary-planned-for-the-first-wednesday">Windows — binary planned for the first Wednesday</h3>
+<p>At the v4.0.0 launch, use the manual <code>.zip</code> described below. When the Windows binary ships on the first Wednesday, replace these paths in PowerShell with the binary listed in the Release and your project folder:</p>
+<pre><code data-lang="powershell">$binary = &quot;ABSOLUTE_PATH_TO_VERIFIED_BINARY&quot;
+$project = &quot;ABSOLUTE_PATH_TO_PROJECT_FOLDER&quot;
+certutil -hashfile &quot;$binary&quot; SHA256
+Set-Location $project
+&amp; $binary instalar
+&amp; $binary verificar
+</code></pre>
+<p>Compare the <code>certutil</code> hash with that file's line in the <strong>authenticated</strong> <code>SHA256SUMS</code>. Run the binary only after they match. The last two commands correspond to <code>usehbn instalar</code> and <code>usehbn verificar</code>.</p>
+<p><strong>Operating system warning:</strong> these binaries have no operating system code signature yet. Gatekeeper on macOS and SmartScreen on Windows may warn. If you proceed, allow <strong>only the file you verified</strong>, after comparing its signature and hash. Do not disable protection for the whole system. Real Release installation trials remain open.</p>
+<h2 id="without-the-installer-verify-the-package-yourself">Without the installer: verify the package yourself</h2>
+<p>Download <code>usehbn-v4.0.0.zip</code> and <code>usehbn-v4.0.0.zip.sig</code> from the same Release. After checking the key and signed <code>SHA256SUMS</code>, compare the <code>.zip</code> hash with its line in that signed list. On macOS or Linux, the hash command above also checks the <code>.zip</code> if it is in the same folder; look for <code>usehbn-v4.0.0.zip: OK</code>. On Windows, use:</p>
+<pre><code data-lang="powershell">certutil -hashfile .\usehbn-v4.0.0.zip SHA256
+</code></pre>
+<p>Compare the result with the <code>.zip</code> line in <code>SHA256SUMS</code>. Then verify the <strong>zip's own signature</strong>. On macOS or Linux:</p>
+<pre><code data-lang="sh">ssh-keygen -Y verify -f allowed_signers -I titular -n usehbn-pacote -s usehbn-v4.0.0.zip.sig &lt; usehbn-v4.0.0.zip
+</code></pre>
+<p>On Windows PowerShell:</p>
+<pre><code data-lang="powershell">cmd /c &quot;ssh-keygen -Y verify -f allowed_signers -I titular -n usehbn-pacote -s usehbn-v4.0.0.zip.sig &lt; usehbn-v4.0.0.zip&quot;
+</code></pre>
+<p>The correct result is <code>Good "usehbn-pacote" signature for titular</code>. With any other result, a wrong hash or missing file, <strong>do not use the package</strong>. After verification, extract the <code>.zip</code>, open <code>00-LEIA-PRIMEIRO.md</code>, and follow the <a href="/en/exercicio/">student exercise</a>. In a browser or on a phone, paste its browser variant and keep the conversation record yourself. Saying “usehbn” alone to an AI without the documents does not install the protocol.</p>
+<h2 id="what-the-program-does-and-its-limits">What the program does and its limits</h2>
+<p>The <code>usehbn instalar</code>, <code>usehbn verificar</code>, <code>entrevista</code>, <code>pedidos</code>, <code>pareceres</code> and <code>conferir-pasta</code> commands belong to the Rust workspace in <code>06-arvores/estavel/</code>, <strong>UNDER CONSTRUCTION</strong>. Technical validation is done by peer reviewers; the core only organizes and shows traceability. It does not authenticate people or reports, issue a <code>hbn</code> tool seal or authorize irreversible acts. A consistent chain without an external anchor can be rewritten by someone controlling the whole folder. Sources: J2 §§J1.2(e), J1.3; <code>06-arvores/estavel/README.md</code> and <code>ESTADO.md</code>.</p>
+</article>
+    
+    <aside class="side-panel"><h2>On this page</h2><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#verify-the-signed-hash-list">Verify the signed hash list</a></li><li><a href="#use-the-installer-on-your-system">Use the installer on your system</a></li><li><a href="#without-the-installer-verify-the-package-yourself">Without the installer: verify the package yourself</a></li><li><a href="#what-the-program-does-and-its-limits">What the program does and its limits</a></li></ul></aside>
+    
+  </div>
+  
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="/en/" aria-label="useHbn, home"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Human decisions at the centre of work with AI.</p></div>
+      <div><h2>Explore</h2><ul><li><a href="/en/principios/">Principles</a></li><li><a href="/en/modulos/">Modules</a></li><li><a href="/en/conceitos/">Concepts</a></li><li><a href="/en/guards/">Safety</a></li></ul></div>
+      <div><h2>Participate</h2><ul><li><a href="/en/exercicio/">Exercise</a></li><li><a href="/en/instalar/">Install</a></li><li><a href="/en/contribuir/">Contribute</a></li><li><a href="/en/marca/">Brand</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repository</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/en/licenca/">AGPL-3.0-only</a></span><span>Human at the centre.</span></div>
+  </footer>
+</body>
+</html>
