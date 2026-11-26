@@ -472,3 +472,7 @@ small { font-size: .82rem; }
   .main-nav a, .topic-detail summary strong { overflow-wrap: anywhere; }
   .status { max-width: 100%; white-space: normal; }
 }
+
+/* prévia de validação — só nesta cópia publicada */
+.aviso-previa{position:sticky;top:0;z-index:9999;background:#0B2E52;color:#F5F8FC;font:14px/1.45 -apple-system,system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:2px solid #00C2DB}
+.aviso-previa a{color:#00C2DB;text-decoration:underline}
