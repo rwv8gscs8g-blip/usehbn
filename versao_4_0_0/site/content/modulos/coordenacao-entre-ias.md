@@ -31,7 +31,7 @@ A visão é uma coordenação que mostre à pessoa quem escreve, quem revisa, o 
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/coordenacao-entre-ias/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/coordenacao-entre-ias/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

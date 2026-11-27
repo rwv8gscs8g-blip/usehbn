@@ -1,0 +1,28 @@
+{% set mapa = load_data(path="data/temas.toml", format="toml") %}
+{% for tema in mapa.temas %}{% if page.path is ending_with(pat=tema.rota) %}
+<section class="theme-detail-intro" aria-label="{% if lang == "en" %}Topic at a glance{% else %}Tema em resumo{% endif %}">
+  <p class="module-num">{{ tema.numero }} / 22 · {% if lang == "en" %}Topic{% else %}Tema{% endif %}</p>
+  <h2>{% if lang == "en" %}What this topic does for you{% else %}O que este tema faz por você{% endif %}</h2>
+  <p>{% if lang == "en" %}{{ tema.para_que_en }}{% else %}{{ tema.para_que }}{% endif %}</p>
+  <p><span class="status {{ tema.selo_classe }}">{% if lang == "en" %}{{ tema.selo_en }}{% else %}{{ tema.selo }}{% endif %}</span> {% if lang == "en" %}{{ tema.selo_seguinte_en }}{% else %}{{ tema.selo_seguinte }}{% endif %}</p>
+  <dl class="theme-meta">
+    <div><dt>{% if lang == "en" %}What remains{% else %}O que falta{% endif %}</dt><dd>{% if lang == "en" %}{{ tema.falta_en }}{% else %}{{ tema.falta }}{% endif %}</dd></div>
+    <div><dt>{% if lang == "en" %}Author's decision{% else %}Decisão do autor{% endif %}</dt><dd>{% if lang == "en" %}{{ tema.decisao_en }}{% else %}{{ tema.decisao }}{% endif %}</dd></div>
+    <div><dt>{% if lang == "en" %}Where it is{% else %}Onde está{% endif %}</dt><dd><a href="{{ config.extra.repositorio | trim_end(pat="/") }}/blob/main/{{ tema.fonte }}" rel="noopener noreferrer">{% if lang == "en" %}Public v4 source{% else %}Fonte pública da v4{% endif %}</a></dd></div>
+  </dl>
+  <p><a href="{% if lang == "en" %}/en/temas/{% else %}/temas/{% endif %}#tema-{{ tema.numero }}">{% if lang == "en" %}Back to the 22-topic map{% else %}Volte ao mapa dos 22 temas{% endif %} <span aria-hidden="true">→</span></a></p>
+</section>
+{% endif %}{% endfor %}
+{% for modulo in mapa.modulos %}{% if page.path is ending_with(pat=modulo.rota) %}
+<section class="theme-detail-intro" aria-label="{% if lang == "en" %}Supporting module at a glance{% else %}Módulo de apoio em resumo{% endif %}">
+  <p class="module-num">{% if lang == "en" %}Supporting module{% else %}Peça de apoio{% endif %}</p>
+  <h2>{% if lang == "en" %}What this module does for you{% else %}O que este módulo faz por você{% endif %}</h2>
+  <p>{% if lang == "en" %}{{ modulo.para_que_en }}{% else %}{{ modulo.para_que }}{% endif %}</p>
+  <p>{% if lang == "en" %}{{ modulo.alcance_en }}{% else %}{{ modulo.alcance }}{% endif %}</p>
+  <dl class="theme-meta">
+    <div><dt>{% if lang == "en" %}What remains{% else %}O que falta{% endif %}</dt><dd>{% if lang == "en" %}{{ modulo.falta_en }}{% else %}{{ modulo.falta }}{% endif %}</dd></div>
+    <div><dt>{% if lang == "en" %}Where it is{% else %}Onde está{% endif %}</dt><dd><a href="{{ config.extra.repositorio | trim_end(pat="/") }}/blob/main/{{ modulo.fonte }}" rel="noopener noreferrer">{% if lang == "en" %}Public v4 source{% else %}Fonte pública da v4{% endif %}</a></dd></div>
+  </dl>
+  <p><a href="{% if lang == "en" %}/en/temas/{% else %}/temas/{% endif %}#{{ modulo.grupo }}">{% if lang == "en" %}Back to the 22-topic map{% else %}Volte ao mapa dos 22 temas{% endif %} <span aria-hidden="true">→</span></a></p>
+</section>
+{% endif %}{% endfor %}

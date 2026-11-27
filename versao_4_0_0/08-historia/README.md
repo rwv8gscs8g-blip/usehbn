@@ -1,6 +1,6 @@
 # História pública internalizada
 
-**HISTÓRICO.** O acervo anterior fica privado e arquivado. Aqui estão o relatório dos ciclos 001–015 e as cópias públicas limpas das 12 decisões e dez séries do dossiê. Fontes: plano v3, §4, `08-historia/`; plano v4, §I, M2; série 9, resposta 24; decisão 0012. A decisão de privacidade não prova que o arquivamento remoto já aconteceu.
+**HISTÓRICO.** O acervo anterior fica privado e arquivado. Aqui estão o relatório dos ciclos 001–015 e as cópias públicas limpas das 13 decisões e onze séries do dossiê. Fontes: plano v3, §4, `08-historia/`; plano v4, §I, M2; série 9, resposta 24; decisão 0012. A decisão de privacidade não prova que o arquivamento remoto já aconteceu.
 
 O público pode conferir estes trechos internalizados e as impressões digitais dos originais no [índice do legado](../90-ponte-legado/INDICE.md). Os hashes não dão acesso ao acervo privado. Nenhum livro bruto, registro de sessão, JSON de entrevista ou parecer bruto foi republicado nesta pasta.
 
@@ -24,6 +24,7 @@ As cópias preservam as falas do titular que podem ser públicas, incluindo graf
 - [0010-aplicacao-da-serie-8-primeira-etapa](decisoes/0010-aplicacao-da-serie-8-primeira-etapa.md).
 - [0011-lancamento-23-11-escopo-e-repositorio-novo (com adendo J)](decisoes/0011-lancamento-23-11-escopo-e-repositorio-novo.md).
 - [0012-serie-10-lancamento-da-v4](decisoes/0012-serie-10-lancamento-da-v4.md).
+- [0013-menu-cabecalho-e-simbolo-sem-fundo](decisoes/0013-menu-cabecalho-e-simbolo-sem-fundo.md).
 
 ## Séries
 
@@ -37,6 +38,7 @@ As cópias preservam as falas do titular que podem ser públicas, incluindo graf
 - [serie-008](entrevistas/serie-008.md).
 - [serie-009](entrevistas/serie-009.md).
 - [serie-010](entrevistas/serie-010.md), com nomes, contas e endereços privados retirados.
+- [serie-011](entrevistas/serie-011.md), site que vende o useHBN.
 
 ## Verificação antes de publicar
 

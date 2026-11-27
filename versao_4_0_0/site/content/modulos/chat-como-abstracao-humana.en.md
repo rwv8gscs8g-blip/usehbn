@@ -37,7 +37,7 @@ Testing with newcomers must show that conversation explains scope, evidence, rev
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/chat-como-abstracao-humana/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/chat-como-abstracao-humana/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

@@ -33,7 +33,7 @@ Um ciclo de lapidação precisa conferir fontes, reparar as 16 fichas com texto 
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/radar/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/radar/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

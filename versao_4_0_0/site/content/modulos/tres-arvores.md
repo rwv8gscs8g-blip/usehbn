@@ -9,7 +9,7 @@ rail_now = "Distinguir sentidos e definir o que cada árvore guarda."
 rail_next = "Testar critérios de promoção e recuo com prova e aprovado."
 +++
 
-**Estado do módulo: VISÃO.** O modelo original de maio é **HISTÓRICO**. A resposta literal “2)=a” do titular na decisão 0001, item 2, foi registrada com a interpretação de retomar o sentido original das três árvores; a interpretação ainda precisa de lapidação. A série 2, resposta 8, previa a fábrica Rust no Desenvolvimento. O J2 §0 a levou para a Estável como workspace **EM CONSTRUÇÃO**, ainda não **ESTÁVEL**; a leitura do J1.1 foi confirmada pela série 10 (decisão 0012, item 8). {{< repositorio config caminho="versao_4_0_0/06-arvores/" texto="Exploração e Desenvolvimento" />}} permanecem vazios, com arquivos de estado. A promoção exige testes, revisão por duas famílias e aprovado do titular.
+**Estado do módulo: VISÃO.** O modelo original de maio é **HISTÓRICO**. A resposta literal “2)=a” do titular na decisão 0001, item 2, foi registrada com a interpretação de retomar o sentido original das três árvores; a interpretação ainda precisa de lapidação. A série 2, resposta 8, previa a fábrica Rust no Desenvolvimento. O J2 §0 a levou para a Estável como workspace **EM CONSTRUÇÃO**, ainda não **ESTÁVEL**; a leitura do J1.1 foi confirmada pela série 10 (decisão 0012, item 8). {{< repositorio config caminho="versao_4_0_0/06-arvores/INDEX.md" texto="Exploração e Desenvolvimento" />}} permanecem vazios, com arquivos de estado. A promoção exige testes, revisão por duas famílias e aprovado do titular.
 
 ## O que existe hoje
 
@@ -33,7 +33,7 @@ Um primeiro ciclo distingue os três sentidos e define o que uma árvore guarda.
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/tres-arvores/" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/" texto="As três árvores" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/tres-arvores/VISAO.md" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/INDEX.md" texto="As três árvores" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**; ele não prova identidade das IAs nem substitui a futura ferramenta `hbn` e as garantias do r11.
 

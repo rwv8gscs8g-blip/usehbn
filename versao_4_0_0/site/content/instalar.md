@@ -5,11 +5,13 @@ template = "page.html"
 state = "EM CONSTRUÇÃO"
 +++
 
+Esta é a referência detalhada para o caminho **com disco**. [Veja primeiro os caminhos para começar](/comece/).
+
 **EM CONSTRUÇÃO.** O Release `v4.0.0` ainda depende de montagem, revisão e assinatura; esta página não afirma que já foi publicado. No lançamento, o titular monta localmente e assina os binários para **Mac Apple Silicon** e **Linux ARM**, além do pacote **`.zip`**. Os binários para **Windows** e **Linux x86_64** ficam para a primeira Quarta; nesses sistemas, use o caminho manual do `.zip` no lançamento. Há dois caminhos: usar o programa `usehbn` para colocar o pacote no projeto ou baixar e conferir o `.zip` à mão. A futura ferramenta de verificação `hbn` ainda não existe. Fontes: decisão 0012, item 10; plano v4 §§B, D, G e I; plano J2 §§J1.2–J1.5.
 
 ## Antes de começar
 
-No {{< repositorio config caminho="releases/tag/v4.0.0" texto="Release v4.0.0" />}}, procure `usehbn-v4.0.0.zip`, `usehbn-v4.0.0.zip.sig`, `SHA256SUMS` e `SHA256SUMS.sig`. A lista assinada `SHA256SUMS` reúne os hashes do `.zip` e dos binários publicados. Os binários previstos no lançamento são `usehbn-macos-arm64` para **Mac Apple Silicon** e `usehbn-linux-arm64` para **Linux ARM**. Em Windows ou Linux x86_64, siga [o caminho manual do `.zip`](#sem-instalador-confira-o-pacote-a-mao). Guarde os arquivos baixados juntos numa pasta de conferência.
+Quando o Release `v4.0.0` for publicado, procure `usehbn-v4.0.0.zip`, `usehbn-v4.0.0.zip.sig`, `SHA256SUMS` e `SHA256SUMS.sig`. A lista assinada `SHA256SUMS` reúne os hashes do `.zip` e dos binários publicados. Os binários previstos no lançamento são `usehbn-macos-arm64` para **Mac Apple Silicon** e `usehbn-linux-arm64` para **Linux ARM**. Em Windows ou Linux x86_64, siga [o caminho manual do `.zip`](#sem-instalador-confira-o-pacote-a-mao). Guarde os arquivos baixados juntos numa pasta de conferência.
 
 Obtenha {{< repositorio config caminho="blob/main/versao_4_0_0/.hbn/operators/titular.pub" texto="a chave pública titular.pub no repositório" />}} pelo botão **Raw** e salve o arquivo como `titular.pub` nessa pasta. A chave não está copiada nesta página. A impressão digital esperada é `SHA256:M7I0BUdYFErvGQjp+tL016D9j89pFQ5wS0qgbi/D6KQ`; confira também a publicação do titular em um **canal externo** antes de confiar nela. Uma chave baixada do mesmo lugar que o pacote, sem essa comparação, não é prova independente.
 

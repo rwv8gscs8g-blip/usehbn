@@ -37,7 +37,7 @@ Proof of the AI identity behind each opinion and a barrier preventing writes out
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/separacao-de-papeis/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/separacao-de-papeis/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

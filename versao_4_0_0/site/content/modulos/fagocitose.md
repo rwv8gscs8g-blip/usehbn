@@ -33,7 +33,7 @@ A primeira lapidação deve mostrar, numa tabela, como os modelos de estágio se
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/fagocitose/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/fagocitose/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

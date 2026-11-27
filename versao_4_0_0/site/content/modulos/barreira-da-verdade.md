@@ -37,7 +37,7 @@ O próximo ciclo deve separar afirmação, fonte, teste e limite em casos reais,
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/barreira-da-verdade/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/barreira-da-verdade/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

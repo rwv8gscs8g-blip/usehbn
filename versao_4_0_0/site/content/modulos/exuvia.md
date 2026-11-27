@@ -41,7 +41,7 @@ Conferir destino de regras, decisões, intenções adiadas, testes e dívidas; v
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/exuvia/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/exuvia/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

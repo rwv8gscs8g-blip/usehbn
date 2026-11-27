@@ -39,7 +39,7 @@ Executar a primeira Quarta, medir esforço humano e resultado, decidir tamanho d
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/ciclos-semanais/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/ciclos-semanais/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

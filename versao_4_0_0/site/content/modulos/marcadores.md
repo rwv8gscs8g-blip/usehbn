@@ -33,7 +33,7 @@ A visão é que a ferramenta emita cada sinal após conferir no disco a condiç�
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/marcadores/" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-MARCADORES-r7.md" texto="Marcadores r7" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/marcadores/VISAO.md" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-MARCADORES-r7.md" texto="Marcadores r7" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

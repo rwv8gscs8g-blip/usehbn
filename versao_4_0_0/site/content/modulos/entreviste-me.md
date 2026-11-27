@@ -33,7 +33,7 @@ A visão é uma entrada utilizável em computador ou celular, com texto para col
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/VISAO.md" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**; ele não prova identidade das IAs nem substitui a futura ferramenta `hbn` e as garantias do r11.
 

@@ -37,7 +37,7 @@ Falta definir uma apresentação curta e completa do escopo no chat, ligar essa 
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/readback-e-hearback/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/readback-e-hearback/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

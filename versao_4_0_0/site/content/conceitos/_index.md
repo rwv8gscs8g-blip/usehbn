@@ -1,29 +1,26 @@
 +++
-title = "Conceitos fundadores"
-template = "section.html"
+title = "Glossário"
+description = "As ideias que ajudam a entender o useHBN, em palavras simples."
+template = "glossario.html"
 sort_by = "weight"
 +++
 
-**Estado deste índice: EM CONSTRUÇÃO.** Estas páginas separam origem, estado, linha de evolução e dúvidas para novas séries do Entreviste-me. São a camada conceitual pedida no acréscimo 3 do briefing; não promovem uma visão a regra. A situação dos textos aprovados está na nota de estado, e os conceitos que também são módulos têm o detalhe no índice de módulos. Fontes: decisão 0001, fala adicional e decisão 0011, item 2.
+As páginas explicam de onde vem cada ideia, seu estado na v4, a linha de evolução e o que ainda pede esclarecimento. Uma visão não vira regra por aparecer aqui. O [mapa dos 22 temas](/temas/) mostra onde cada ideia entra no protocolo.
 
-| Conceito | Estado descrito na página | Tema ou módulo |
-| --- | --- | --- |
-| [Exúvia e fortalecimento do exoesqueleto](/conceitos/exuvia-exoesqueleto/) | DECIDIDO; transição EM CONSTRUÇÃO | [Página própria](/modulos/exuvia/) |
-| [Darwinismo da evolução da ferramenta](/conceitos/darwinismo-evolucao-ferramenta/) | HISTÓRICO; aplicação VISÃO | — |
-| [Membrana](/conceitos/membrana/) | VISÃO de contenção; gabarito PRONTO | — |
-| [Bastão](/conceitos/bastao/) | VISÃO de posse verificável; regra escrita PRONTO | [Página própria](/modulos/passagem-de-bastao/) |
-| [Livro-razão](/conceitos/livro-razao/) | VISÃO; formato PRONTO como texto; verificação EM CONSTRUÇÃO | [Página própria](/modulos/livro-razao/) |
-| [Barreira da Verdade](/conceitos/barreira-da-verdade/) | procedimento PRONTO; módulo VISÃO | [Página própria](/modulos/barreira-da-verdade/) |
-| [Fagocitose](/conceitos/fagocitose/) | VISÃO | [Página própria](/modulos/fagocitose/) |
-| [Radar](/conceitos/radar/) | VISÃO; acervo HISTÓRICO | [Página própria](/modulos/radar/) |
-| [A Quarta](/conceitos/quarta/) | cadência DECIDIDA; módulo VISÃO | [Página própria](/modulos/quarta/) |
-| [“Dormir” e consolidar](/conceitos/dormir-e-consolidar/) | VISÃO | [Página própria](/modulos/dormir-e-consolidar/) |
-| [Glacier](/conceitos/glacier/) | guarda física VISÃO; acervo HISTÓRICO | [Página própria](/modulos/glacier-fisico/) |
-| [Aprendizado sem vazamento](/conceitos/aprendizado-sem-vazamento/) | VISÃO | [Página própria](/modulos/aprendizado-sem-vazamento/) |
-| [Engenharia reversa](/conceitos/engenharia-reversa/) | VISÃO | [Página própria](/modulos/engenharia-reversa/) |
+## As ideias
 
-## Linha das exúvias
+- **[Exúvia e exoesqueleto](/conceitos/exuvia-exoesqueleto/):** trocar a estrutura que protege o trabalho, levando adiante o que passou por prova.
+- **[Darwinismo da evolução da ferramenta](/conceitos/darwinismo-evolucao-ferramenta/):** manter e aperfeiçoar o que funciona, sem transformar uma ferramenta em destino obrigatório.
+- **[Membrana](/conceitos/membrana/):** a fronteira que define onde a IA pode agir; a barreira completa ainda não opera.
+- **[Bastão](/conceitos/bastao/):** deixar claro quem está autorizado a conduzir o próximo passo.
+- **[Livro-razão](/conceitos/livro-razao/):** registrar a sequência de decisões e ações, com limites declarados para sua verificação.
+- **[Barreira da Verdade](/conceitos/barreira-da-verdade/):** pedir que a IA mostre a diferença entre o que afirmou e o que fez.
+- **[Fagocitose](/conceitos/fagocitose/):** estudar uma tecnologia antes de incorporá-la.
+- **[Radar](/conceitos/radar/):** acompanhar ideias e ferramentas candidatas sem afirmar que já foram adotadas.
+- **[A Quarta](/conceitos/quarta/):** o ciclo de evolução previsto para as quartas, ainda sem execução demonstrada.
+- **[“Dormir” e consolidar](/conceitos/dormir-e-consolidar/):** reservar um momento para reunir lições antes de avançar.
+- **[Glacier](/conceitos/glacier/):** pensar na guarda de longo prazo e na recuperação do histórico.
+- **[Aprendizado sem vazamento](/conceitos/aprendizado-sem-vazamento/):** reaproveitar lições sem expor dados privados.
+- **[Engenharia reversa](/conceitos/engenharia-reversa/):** entender sistemas antigos pelo que ainda existe deles.
 
-**HISTÓRICO:** a v0.3 reuniu a fundação; a v2 desenhou uma entrada menor e nunca foi ativada; a v3 trouxe trava da versão quente. **DECIDIDO / EM CONSTRUÇÃO:** o plano faz a v4 nascer em repositório novo, com o Entreviste-me como porta humana e o passado recuperado em textos, visões e ponte de hashes. A publicação e a migração física ainda exigem suas provas próprias. Fontes: TRANSICAO, ponte do legado e nota de estado.
-
-As dúvidas ao fim de cada página são **séries propostas**, não escolhas feitas pelo titular. O Entreviste-me aprovado é o rito para esclarecê-las. Texto novo sob AGPLv3.
+A linha das exúvias vai de v0.3 a v4; a v2 foi desenhada e não ativada. A transição da v4 e seus limites estão em [Exúvia e exoesqueleto](/conceitos/exuvia-exoesqueleto/). Fontes: {{< repositorio config caminho="versao_4_0_0/TRANSICAO.md" texto="transição" />}}, {{< repositorio config caminho="versao_4_0_0/05-modulos/INDICE-UNICO.md" texto="índice único" />}} e as fontes de cada verbete.

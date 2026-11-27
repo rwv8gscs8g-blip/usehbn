@@ -31,7 +31,7 @@ The first cycle should record what was reviewed, deferred, proven and how much w
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/quarta/" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/quarta/VISAO.md" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

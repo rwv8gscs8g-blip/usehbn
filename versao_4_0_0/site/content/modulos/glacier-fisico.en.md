@@ -39,7 +39,7 @@ Define what may leave the active area; produce a manifest, hashes and a checked 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/glacier-fisico/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/glacier-fisico/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

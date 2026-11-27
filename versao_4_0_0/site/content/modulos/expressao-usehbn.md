@@ -37,7 +37,7 @@ Faltam um modo de localizar a versão correta em cada ambiente, a configuração
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/expressao-usehbn/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/expressao-usehbn/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

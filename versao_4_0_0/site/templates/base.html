@@ -24,43 +24,43 @@
   <meta name="twitter:description" content="{{ descricao_social }}">
   <meta name="twitter:image" content="{{ config.base_url | trim_end(pat="/") }}/marca/png/redes-og-1200x630.png">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="icon" type="image/svg+xml" href="/marca/svg/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
   <link rel="stylesheet" href="/estilo.css">
+  {% if current_path is defined and (current_path == "/" or current_path == "/en/") %}<link rel="stylesheet" href="/home-c7d.css">{% endif %}
+  {% if current_path is defined and (current_path == "/principios/" or current_path == "/en/principios/") %}<link rel="stylesheet" href="/principios.css">{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">{% if lingua == "en" %}Skip to content{% else %}Pular para o conteúdo{% endif %}</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{% if lingua == "en" %}/en/{% else %}/{% endif %}" aria-label="useHbn, {% if lingua == "en" %}home{% else %}página inicial{% endif %}"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
-      <nav class="main-nav" aria-label="{% if lingua == "en" %}Main navigation{% else %}Navegação principal{% endif %}">
-        <a href="{% if lingua == "en" %}/en/principios/{% else %}/principios/{% endif %}"{% if current_path is defined and (current_path == "/principios/" or current_path == "/en/principios/") %} aria-current="page"{% endif %}>{% if lingua == "en" %}Principles{% else %}Princípios{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/modulos/{% else %}/modulos/{% endif %}"{% if current_path is defined and (current_path == "/modulos/" or current_path == "/en/modulos/") %} aria-current="page"{% endif %}>{% if lingua == "en" %}Modules{% else %}Módulos{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/conceitos/{% else %}/conceitos/{% endif %}"{% if current_path is defined and (current_path == "/conceitos/" or current_path == "/en/conceitos/") %} aria-current="page"{% endif %}>{% if lingua == "en" %}Concepts{% else %}Conceitos{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/exercicio/{% else %}/exercicio/{% endif %}">{% if lingua == "en" %}Exercise{% else %}Exercício{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/instalar/{% else %}/instalar/{% endif %}">{% if lingua == "en" %}Install{% else %}Instalar{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/estado/{% else %}/estado/{% endif %}">{% if lingua == "en" %}Status{% else %}Estado{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/guards/{% else %}/guards/{% endif %}">{% if lingua == "en" %}Safety{% else %}Segurança{% endif %}</a>
-        <a href="{% if lingua == "en" %}/en/contribuir/{% else %}/contribuir/{% endif %}">{% if lingua == "en" %}Contribute{% else %}Contribuir{% endif %}</a>
-        {% if page is defined and page.translations %}
-          {% for outra in page.translations %}{% if (lingua == "en" and outra.lang != "en") or (lingua != "en" and outra.lang == "en") %}<a class="nav-lang" href="{{ outra.permalink }}" lang="{% if lingua == "en" %}pt{% else %}en{% endif %}" hreflang="{% if lingua == "en" %}pt{% else %}en{% endif %}">{% if lingua == "en" %}Português{% else %}English{% endif %}</a>{% endif %}{% endfor %}
-        {% elif section is defined and section.translations %}
-          {% for outra in section.translations %}{% if (lingua == "en" and outra.lang != "en") or (lingua != "en" and outra.lang == "en") %}<a class="nav-lang" href="{{ outra.permalink }}" lang="{% if lingua == "en" %}pt{% else %}en{% endif %}" hreflang="{% if lingua == "en" %}pt{% else %}en{% endif %}">{% if lingua == "en" %}Português{% else %}English{% endif %}</a>{% endif %}{% endfor %}
-        {% else %}
-          <a class="nav-lang" href="{% if lingua == "en" %}/{% else %}/en/{% endif %}" lang="{% if lingua == "en" %}pt{% else %}en{% endif %}" hreflang="{% if lingua == "en" %}pt{% else %}en{% endif %}">{% if lingua == "en" %}Português{% else %}English{% endif %}</a>
-        {% endif %}
-      </nav>
+      <a class="brand" href="{% if lingua == "en" %}/en/{% else %}/{% endif %}" aria-label="useHbn, {% if lingua == "en" %}home{% else %}página inicial{% endif %}"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="{% if lingua == "en" %}Main navigation{% else %}Navegação principal{% endif %}">{% include "partials/menu.html" %}</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="{% if lingua == "en" %}Mobile navigation{% else %}Navegação no celular{% endif %}">{% include "partials/menu.html" %}</nav></details>
+      <a class="mobile-cta" href="{% if lingua == "en" %}/en/comece/{% else %}/comece/{% endif %}"{% if current_path is defined and (current_path == "/comece/" or current_path == "/en/comece/") %} aria-current="page"{% endif %}>{% if lingua == "en" %}Try it now{% else %}Experimente agora{% endif %}</a>
     </div>
   </header>
   <main id="main">{% block content %}{% endblock content %}</main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div><a class="brand" href="{% if lingua == "en" %}/en/{% else %}/{% endif %}" aria-label="useHbn, {% if lingua == "en" %}home{% else %}página inicial{% endif %}"><img class="brand-mark" src="/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>{% if lingua == "en" %}Human decisions at the centre of work with AI.{% else %}A decisão humana no centro do trabalho com IAs.{% endif %}</p></div>
-      <div><h2>{% if lingua == "en" %}Explore{% else %}Explore{% endif %}</h2><ul><li><a href="{% if lingua == "en" %}/en/principios/{% else %}/principios/{% endif %}">{% if lingua == "en" %}Principles{% else %}Princípios{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/modulos/{% else %}/modulos/{% endif %}">{% if lingua == "en" %}Modules{% else %}Módulos{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/conceitos/{% else %}/conceitos/{% endif %}">{% if lingua == "en" %}Concepts{% else %}Conceitos{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/guards/{% else %}/guards/{% endif %}">{% if lingua == "en" %}Safety{% else %}Segurança{% endif %}</a></li></ul></div>
-      <div><h2>{% if lingua == "en" %}Participate{% else %}Participe{% endif %}</h2><ul><li><a href="{% if lingua == "en" %}/en/exercicio/{% else %}/exercicio/{% endif %}">{% if lingua == "en" %}Exercise{% else %}Exercício{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/instalar/{% else %}/instalar/{% endif %}">{% if lingua == "en" %}Install{% else %}Instalar{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/contribuir/{% else %}/contribuir/{% endif %}">{% if lingua == "en" %}Contribute{% else %}Contribuir{% endif %}</a></li><li><a href="{% if lingua == "en" %}/en/marca/{% else %}/marca/{% endif %}">{% if lingua == "en" %}Brand{% else %}Marca{% endif %}</a></li>{% if config.extra is defined and config.extra.repositorio is defined %}<li><a href="{{ config.extra.repositorio }}" rel="noopener noreferrer">{% if lingua == "en" %}Repository{% else %}Repositório{% endif %}</a></li>{% endif %}</ul></div>
+      <div class="footer-intro"><a class="brand" href="{% if lingua == "en" %}/en/{% else %}/{% endif %}" aria-label="useHbn, {% if lingua == "en" %}home{% else %}página inicial{% endif %}"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>{% if lingua == "en" %}You decide, AI executes. The record stays.{% else %}Você decide, a IA executa. O registro fica.{% endif %}</p></div>
+      <div><h2>{% if lingua == "en" %}Understand{% else %}Entenda{% endif %}</h2><ul>
+        <li><a href="{% if lingua == "en" %}/en/conceitos/{% else %}/conceitos/{% endif %}">{% if lingua == "en" %}Glossary{% else %}Glossário{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/principios/{% else %}/principios/{% endif %}">{% if lingua == "en" %}Principles{% else %}Princípios{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/estado/{% else %}/estado/{% endif %}">{% if lingua == "en" %}Full status list{% else %}Lista completa do estado{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/decisoes/{% else %}/decisoes/{% endif %}">{% if lingua == "en" %}Decisions{% else %}Decisões{% endif %}</a></li>
+      </ul></div>
+      <div><h2>{% if lingua == "en" %}Take part{% else %}Participe{% endif %}</h2><ul>
+        <li><a href="{% if lingua == "en" %}/en/exercicio/{% else %}/exercicio/{% endif %}">{% if lingua == "en" %}For students{% else %}Para estudantes{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/comece/#com-disco{% else %}/comece/#com-disco{% endif %}">{% if lingua == "en" %}Install with local files{% else %}Instalar com disco{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/contribuir/{% else %}/contribuir/{% endif %}">{% if lingua == "en" %}Contribute{% else %}Contribuir{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/licenca/{% else %}/licenca/{% endif %}">{% if lingua == "en" %}AGPL-3.0 license{% else %}Licença AGPL-3.0{% endif %}</a></li>
+        <li><a href="{% if lingua == "en" %}/en/marca/{% else %}/marca/{% endif %}">{% if lingua == "en" %}Brand{% else %}Marca{% endif %}</a></li>
+        {% if config.extra is defined and config.extra.repositorio is defined %}<li><a href="{{ config.extra.repositorio }}" rel="noopener noreferrer">{% if lingua == "en" %}Repository{% else %}Repositório{% endif %}</a></li>{% endif %}
+        <li><a href="{% if lingua == "en" %}/{% else %}/en/{% endif %}" lang="{% if lingua == "en" %}pt{% else %}en{% endif %}" hreflang="{% if lingua == "en" %}pt{% else %}en{% endif %}">{% if lingua == "en" %}Português{% else %}English{% endif %}</a></li>
+      </ul></div>
     </div>
-    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="{% if lingua == "en" %}/en/licenca/{% else %}/licenca/{% endif %}">AGPL-3.0-only</a></span><span>{% if lingua == "en" %}Human at the centre.{% else %}Humano no centro.{% endif %}</span></div>
+    <div class="wrap footer-bottom"><span>{% if lingua == "en" %}Version 4.0.0 in preparation.{% else %}Versão 4.0.0 em preparação.{% endif %} <a href="{% if lingua == "en" %}/en/prova/{% else %}/prova/{% endif %}">{% if lingua == "en" %}See what holds today{% else %}Veja o que já vale hoje{% endif %} <span aria-hidden="true">→</span></a></span></div>
   </footer>
 </body>
 </html>

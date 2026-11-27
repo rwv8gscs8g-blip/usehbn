@@ -37,7 +37,7 @@ A view tested with people is still needed. It must draw on real status and show 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/painel-humano/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/painel-humano/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

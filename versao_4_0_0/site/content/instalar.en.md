@@ -5,11 +5,13 @@ template = "page.html"
 state = "UNDER CONSTRUCTION"
 +++
 
+This is the detailed reference for the path **with local files**. [See the ways to start first](/en/comece/).
+
 **UNDER CONSTRUCTION.** Release `v4.0.0` still needs assembly, review and signing; this page does not claim it is published. For launch, the holder builds locally and signs binaries for **Mac Apple Silicon** and **Linux ARM**, plus the **`.zip`** package. **Windows** and **Linux x86_64** binaries come on the first Wednesday; use the manual `.zip` path on those systems at launch. There are two paths: use the `usehbn` program to place the package in your project, or download and verify the `.zip` yourself. The future `hbn` verification tool does not exist yet. Sources: decision 0012, item 10; v4 plan §§B, D, G, I; J2 plan §§J1.2–J1.5.
 
 ## Before you start
 
-In {{< repositorio config caminho="releases/tag/v4.0.0" texto="Release v4.0.0" />}}, look for `usehbn-v4.0.0.zip`, `usehbn-v4.0.0.zip.sig`, `SHA256SUMS` and `SHA256SUMS.sig`. The signed `SHA256SUMS` contains hashes for the `.zip` and published binaries. The launch binaries are `usehbn-macos-arm64` for **Mac Apple Silicon** and `usehbn-linux-arm64` for **Linux ARM**. On Windows or Linux x86_64, follow [the manual `.zip` path](#without-the-installer-verify-the-package-yourself). Keep downloaded files together in a verification folder.
+When Release `v4.0.0` is published, look for `usehbn-v4.0.0.zip`, `usehbn-v4.0.0.zip.sig`, `SHA256SUMS` and `SHA256SUMS.sig`. The signed `SHA256SUMS` contains hashes for the `.zip` and published binaries. The launch binaries are `usehbn-macos-arm64` for **Mac Apple Silicon** and `usehbn-linux-arm64` for **Linux ARM**. On Windows or Linux x86_64, follow [the manual `.zip` path](#without-the-installer-verify-the-package-yourself). Keep downloaded files together in a verification folder.
 
 Open {{< repositorio config caminho="blob/main/versao_4_0_0/.hbn/operators/titular.pub" texto="the public titular.pub file in the repository" />}}, click **Raw**, and save it as `titular.pub` in that folder. This page does not paste the key. Its expected fingerprint is `SHA256:M7I0BUdYFErvGQjp+tL016D9j89pFQ5wS0qgbi/D6KQ`; also compare the holder's publication through a **separate channel**. A key downloaded from the package's own source is not independent proof without that comparison.
 

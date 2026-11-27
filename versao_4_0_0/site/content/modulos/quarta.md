@@ -35,7 +35,7 @@ No primeiro ciclo, registrar o que foi revisado, o que foi adiado, a prova e o c
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/quarta/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/quarta/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

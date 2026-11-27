@@ -39,7 +39,7 @@ Define consent, allowed data, duration, cost, verifiable output and human review
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/dormir-e-consolidar/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/dormir-e-consolidar/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

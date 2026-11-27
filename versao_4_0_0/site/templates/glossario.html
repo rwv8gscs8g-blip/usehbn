@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · useHBN{% endblock title %}
+{% block content %}
+<div class="wrap">
+  {% if lang == "en" %}<p class="translation-note">Provisional translation; the Portuguese text is the reference.</p>{% endif %}
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}"><a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ section.title }}</span></nav>
+  <header class="page-intro"><span class="eyebrow">{% if lang == "en" %}Founding ideas{% else %}Ideias fundadoras{% endif %}</span><h1>{{ section.title }}</h1><p class="lead">{{ section.description }}</p></header>
+  <div class="detail-layout"><article class="prose article-copy">{{ section.content | safe }}</article></div>
+</div>
+{% endblock content %}

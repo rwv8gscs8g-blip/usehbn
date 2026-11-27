@@ -5,7 +5,7 @@ weight = 3
 [extra]
 state = "VISÃO"
 rail_done = "snapshot e fronteira entre repositório do protocolo e projeto consumidor, sem promoção automática dos scripts antigos."
-rail_now = "exigir escopo de escrita."
+rail_now = "exigir escopo de escrita, proteção de fontes, teste negativo da barreira e aviso quando a contenção não puder ser provada."
 rail_next = "ensaiar escrita fora do plano e ato protegido por caminho externo no ambiente real, declarando o alcance por ferramenta."
 +++
 

@@ -31,7 +31,7 @@ A future tool should emit a signal only after checking its written condition on 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/marcadores/" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-MARCADORES-r7.md" texto="Markers r7" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/marcadores/VISAO.md" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-MARCADORES-r7.md" texto="Markers r7" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

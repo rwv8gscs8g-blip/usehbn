@@ -13,7 +13,7 @@ A contribution starts by {{< proposta config texto="opening a proposal issue" />
 4. Keep both complete reviews. “Ok” means no high or medium findings. Low findings move to the next version; one open for three cycles goes to the owner. Changes after review require a new review of the new bytes.
 5. The owner decides adoption and authorizes the protected act. Their approval does not replace a missing review. Without `hbn`, state “reviewed without the hbn tool”; do not issue a mechanical approval seal.
 
-Sources: r17 §§4, 7b.8, 9 and 14; decision 0009. The arrangement where Anthropic plans, OpenAI builds, and Google plus a separate Claude process review was chosen for this dossier; extending it to every project remains undecided (r17 §9.1).
+Sources: r17 §§4, 7b.8, 9 and 14; decision 0009. The arrangement with one family planning, another building and two other families reviewing was chosen for this dossier; extending it to every project remains undecided (r17 §9.1).
 
 ## Propose a check that can be tested
 

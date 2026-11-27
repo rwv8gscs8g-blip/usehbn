@@ -3,6 +3,7 @@
 {% block description %}{{ page.description }}{% endblock description %}
 {% block content %}
 <div class="wrap">
+  {% if lang == "en" %}<p class="translation-note">Provisional translation; the Portuguese text is the reference.</p>{% endif %}
   <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}">
     <a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
   </nav>

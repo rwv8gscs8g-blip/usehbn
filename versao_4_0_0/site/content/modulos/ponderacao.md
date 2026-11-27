@@ -31,7 +31,7 @@ A visão é comparar modelos dentro de cada família por resultados observados, 
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/ponderacao/" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/ponderacao/VISAO.md" texto="Visão do módulo" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
 
 ## Como contribuir
 

@@ -1,29 +1,26 @@
 +++
-title = "Founding concepts"
-template = "section.html"
+title = "Glossary"
+description = "The ideas behind useHBN, in plain language."
+template = "glossario.html"
 sort_by = "weight"
 +++
 
-**Index status: UNDER CONSTRUCTION.** These pages separate origin, status, evolution line and questions for new Interview series. They are the conceptual layer requested in briefing addendum 3; they do not promote a vision into a rule. The status of approved texts is in the status note, and concepts that are also modules have detail in the module index. Sources: decision 0001, additional statement and decision 0011, item 2.
+These pages explain where each idea comes from, its v4 status, its path of evolution and what still needs clarification. A vision does not become a rule by appearing here. The [map of 22 topics](/en/temas/) shows where each idea fits in the protocol.
 
-| Concept | Status described on its page | Theme or module |
-| --- | --- | --- |
-| [Exuvia and a stronger exoskeleton](/en/conceitos/exuvia-exoesqueleto/) | DECIDED; transition UNDER CONSTRUCTION | [Own page](/en/modulos/exuvia/) |
-| [Darwinian evolution of the tool](/en/conceitos/darwinismo-evolucao-ferramenta/) | HISTORICAL; application VISION | — |
-| [Membrane](/en/conceitos/membrana/) | containment VISION; specification READY | — |
-| [Baton](/en/conceitos/bastao/) | verifiable ownership VISION; written rule READY | [Own page](/en/modulos/passagem-de-bastao/) |
-| [Ledger](/en/conceitos/livro-razao/) | VISION; format READY as text; verification UNDER CONSTRUCTION | [Own page](/en/modulos/livro-razao/) |
-| [Truth Barrier](/en/conceitos/barreira-da-verdade/) | procedure READY; module VISION | [Own page](/en/modulos/barreira-da-verdade/) |
-| [Phagocytosis](/en/conceitos/fagocitose/) | VISION | [Own page](/en/modulos/fagocitose/) |
-| [Radar](/en/conceitos/radar/) | VISION; HISTORICAL collection | [Own page](/en/modulos/radar/) |
-| [Wednesday cycle](/en/conceitos/quarta/) | cadence DECIDED; module VISION | [Own page](/en/modulos/quarta/) |
-| [“Sleep” and consolidate](/en/conceitos/dormir-e-consolidar/) | VISION | [Own page](/en/modulos/dormir-e-consolidar/) |
-| [Glacier](/en/conceitos/glacier/) | physical storage VISION; HISTORICAL archive | [Own page](/en/modulos/glacier-fisico/) |
-| [Learning without leakage](/en/conceitos/aprendizado-sem-vazamento/) | VISION | [Own page](/en/modulos/aprendizado-sem-vazamento/) |
-| [Reverse engineering](/en/conceitos/engenharia-reversa/) | VISION | [Own page](/en/modulos/engenharia-reversa/) |
+## The ideas
 
-## Exuvia timeline
+- **[Exuvia and exoskeleton](/en/conceitos/exuvia-exoesqueleto/):** changing the structure that protects the work while carrying forward what has passed review.
+- **[Darwinian evolution of the tool](/en/conceitos/darwinismo-evolucao-ferramenta/):** keeping and improving what works without making one tool mandatory forever.
+- **[Membrane](/en/conceitos/membrana/):** the boundary that defines where AI may act; the complete barrier is not operating yet.
+- **[Baton](/en/conceitos/bastao/):** making clear who is authorized to lead the next step.
+- **[Ledger](/en/conceitos/livro-razao/):** recording the sequence of decisions and actions, while stating the limits of verification.
+- **[Truth Barrier](/en/conceitos/barreira-da-verdade/):** asking AI to show the difference between what it claimed and what it did.
+- **[Phagocytosis](/en/conceitos/fagocitose/):** studying a technology before incorporating it.
+- **[Radar](/en/conceitos/radar/):** following candidate ideas and tools without claiming they have been adopted.
+- **[Wednesday](/en/conceitos/quarta/):** the planned Wednesday evolution cycle, with no demonstrated execution yet.
+- **[“Sleep” and consolidate](/en/conceitos/dormir-e-consolidar/):** setting aside time to gather lessons before moving forward.
+- **[Glacier](/en/conceitos/glacier/):** considering long term storage and recovery of history.
+- **[Learning without leakage](/en/conceitos/aprendizado-sem-vazamento/):** reusing lessons without exposing private data.
+- **[Reverse engineering](/en/conceitos/engenharia-reversa/):** understanding old systems from what remains of them.
 
-**HISTORICAL:** v0.3 assembled the foundation; v2 designed a shorter entry and was never activated; v3 added the hot-version lock. **DECIDED / UNDER CONSTRUCTION:** the plan has v4 start in a new repository, with the Interview as its human entry and earlier work recovered as texts, visions and a hash bridge. Publication and physical migration still require their own evidence. Sources: TRANSICAO, legacy bridge and status note.
-
-The questions at the end of each page are **proposed interview series**, not choices made by the owner. The approved Interview is the path to clarify them. New text under AGPLv3.
+The exuvia timeline runs from v0.3 to v4; v2 was designed but never activated. The v4 transition and its limits are described in [Exuvia and exoskeleton](/en/conceitos/exuvia-exoesqueleto/). Sources: {{< repositorio config caminho="versao_4_0_0/TRANSICAO.md" texto="transition" />}}, {{< repositorio config caminho="versao_4_0_0/05-modulos/INDICE-UNICO.md" texto="unified index" />}} and the sources on each glossary page.

@@ -31,7 +31,7 @@ The goal is an entry usable on desktop or phone, with pasteable text when there 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Interview Me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Rust core — IN CONSTRUCTION" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/VISAO.md" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Interview Me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Rust core — IN CONSTRUCTION" />}}. A vision path does not certify a ready executable tool.
 
 Technical validation is done by peer reviewers; the core only organizes and displays traceability. Its commands are **IN CONSTRUCTION**; it does not prove AI identity or replace the future `hbn` tool and r11 guarantees.
 

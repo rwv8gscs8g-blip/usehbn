@@ -31,7 +31,7 @@ The vision extends verifiable guard coverage and builds the tool against the app
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/seguranca/" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/guards/" texto="V4 guards" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md" texto="R11 specification" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/seguranca/VISAO.md" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/guards/README.md" texto="V4 guards" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md" texto="R11 specification" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

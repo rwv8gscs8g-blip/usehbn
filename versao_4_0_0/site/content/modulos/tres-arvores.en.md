@@ -31,7 +31,7 @@ First distinguish the three meanings and define what a tree holds. Then propose 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/tres-arvores/" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/" texto="Three trees" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Rust core — IN CONSTRUCTION" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/tres-arvores/VISAO.md" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/INDEX.md" texto="Three trees" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Rust core — IN CONSTRUCTION" />}}. A vision path does not certify a ready executable tool.
 
 Technical validation is done by peer reviewers; the core only organizes and displays traceability. Its commands are **IN CONSTRUCTION**; it does not prove AI identity or replace the future `hbn` tool and r11 guarantees.
 

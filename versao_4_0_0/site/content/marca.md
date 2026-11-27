@@ -1,6 +1,6 @@
 +++
 title = "Marca useHbn"
-description = "Símbolo, assinaturas, ícones de aplicativo e cores do kit v1.3 aprovado pelo titular."
+description = "Símbolo, assinaturas, ícones de aplicativo e cores do kit v1.4 aprovado pelo titular."
 template = "marca.html"
 [extra]
 state = "MARCA APROVADA"
@@ -12,3 +12,5 @@ state = "MARCA APROVADA"
 - Não distorça a marca, não recolora o anel e não separe o humano da máquina.
 
 No logo, a grafia é **useHbn**. Nos textos sobre o protocolo, a grafia é **useHBN**.
+
+O símbolo sem fundo foi aprovado como peça nova da marca na {{< repositorio config caminho="versao_4_0_0/08-historia/decisoes/0013-menu-cabecalho-e-simbolo-sem-fundo.md" texto="decisão 0013" />}} (27/11/2026).

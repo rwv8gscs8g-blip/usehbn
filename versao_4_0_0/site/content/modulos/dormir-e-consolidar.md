@@ -39,7 +39,7 @@ Definir consentimento, dados permitidos, duração, custo, saída verificável e
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/dormir-e-consolidar/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/dormir-e-consolidar/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

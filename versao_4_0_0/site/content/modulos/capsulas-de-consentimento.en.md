@@ -31,7 +31,7 @@ One cycle must decide with the holder what needs consent and what can be publish
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/capsulas-de-consentimento/" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/capsulas-de-consentimento/VISAO.md" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

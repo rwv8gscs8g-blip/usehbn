@@ -39,7 +39,7 @@ Faltam capacidade não legível por outras IAs, trava atômica, recuperação ap
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/passagem-de-bastao/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/passagem-de-bastao/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

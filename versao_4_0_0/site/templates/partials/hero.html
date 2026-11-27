@@ -1,0 +1,18 @@
+<section class="hero-card" aria-labelledby="hero-title">
+  <div class="wrap hero-card__grid">
+    <div class="hero-card__symbol">
+      <picture>
+        <source type="image/webp" srcset="/marca/simbolo-sem-fundo-640.webp 640w, /marca/simbolo-sem-fundo-1200.webp 1200w" sizes="(max-width: 767px) 60vw, 45vw">
+        <img src="/marca/simbolo-sem-fundo-640.png" srcset="/marca/simbolo-sem-fundo-640.png 640w" sizes="(max-width: 767px) 60vw, 45vw" width="640" height="640" decoding="async" fetchpriority="high" alt="{% if lingua == "en" %}useHbn symbol: human on the left, machine on the right, light at the head.{% else %}Símbolo useHbn: humano à esquerda, máquina à direita e luz na cabeça.{% endif %}">
+      </picture>
+    </div>
+    <div class="hero-card__copy">
+      <h1 id="hero-title" class="hero-card__name">use<span>Hbn</span></h1>
+      <p class="hero-card__expansion">HUMAN BRAIN NET</p>
+      <p class="hero-card__promise">{% if lingua == "en" %}You decide, AI executes.<br>The record stays.{% else %}Você decide, a IA executa.<br>O registro fica.{% endif %}</p>
+      <p class="hero-card__description">{% if lingua == "en" %}An open protocol to think and decide with AI.{% else %}Protocolo aberto para pensar e decidir com as IAs.{% endif %}</p>
+      <p class="hero-card__alignment">For AI Alignment anchored in human values.</p>
+      <p class="hero-card__url">usehbn.org</p>
+    </div>
+  </div>
+</section>

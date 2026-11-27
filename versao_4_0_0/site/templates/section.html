@@ -3,6 +3,7 @@
 {% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
 {% block content %}
 <div class="wrap">
+  {% if lang == "en" %}<p class="translation-note">Provisional translation; the Portuguese text is the reference.</p>{% endif %}
   <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}"><a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ section.title }}</span></nav>
   <header class="page-intro">
     <span class="eyebrow">{% if lang == "en" %}Explore useHBN{% else %}Explore o useHBN{% endif %}</span>
@@ -15,7 +16,7 @@
       {% for p in section.pages %}
       <article class="module-card">
         <span class="module-num">{{ loop.index }}</span>
-        {% if p.extra.state is defined %}<span class="status {% if p.extra.state == "PRONTO" or p.extra.state == "READY" %}ready{% elif p.extra.state == "DECIDIDO" or p.extra.state == "DECIDED" %}decided{% elif p.extra.state == "EM CONSTRUÇÃO" or p.extra.state == "IN CONSTRUCTION" %}building{% elif p.extra.state == "HISTÓRICO" or p.extra.state == "HISTORICAL" %}historic{% else %}vision{% endif %}">{{ p.extra.state }}</span>{% endif %}
+        {% if p.extra.state is defined %}<span class="status {% if p.extra.state == "PRONTO" or p.extra.state == "READY" %}ready{% elif p.extra.state == "DECIDIDO" or p.extra.state == "DECIDED" %}decided{% elif p.extra.state == "EM CONSTRUÇÃO" or p.extra.state == "IN CONSTRUCTION" or p.extra.state == "UNDER CONSTRUCTION" %}building{% elif p.extra.state == "HISTÓRICO" or p.extra.state == "HISTORICAL" %}historic{% else %}vision{% endif %}">{{ p.extra.state }}</span>{% endif %}
         <h3><a href="{{ p.permalink }}">{{ p.title }}</a></h3>
         {% if p.description %}<p>{{ p.description }}</p>{% endif %}
         <div class="mini-rail" aria-label="{% if lang == "en" %}Evolution summary{% else %}Evolução resumida{% endif %}">

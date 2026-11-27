@@ -37,7 +37,7 @@ A way to find the correct version in each environment, tested basic setup, and p
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/expressao-usehbn/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/expressao-usehbn/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

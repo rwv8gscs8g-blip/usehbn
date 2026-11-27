@@ -39,7 +39,7 @@ Definir captura de comportamento com amostras seguras, testes de regressão, lim
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/engenharia-reversa/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/engenharia-reversa/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

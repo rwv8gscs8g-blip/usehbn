@@ -10,7 +10,7 @@ state = "EM CONSTRUÇÃO"
 ## Sete partes
 
 1. **Estude a v4.** Leia a porta de entrada, os estados e o Entreviste-me r17. Separe regra aprovada de visão.
-2. **Prepare a entrada e configure a conversa.** No lançamento, há instalador para Mac Apple Silicon e Linux ARM: obtenha o binário correspondente no Release, confira o arquivo e rode `usehbn instalar` e `usehbn verificar`. Em Windows e Linux x86_64, use o `.zip` manualmente até a primeira Quarta: confira assinatura e hash e siga o roteiro. Veja o [passo a passo de instalação](/instalar/). Diga o nome e a família da IA, idioma, objetivo e pasta autorizada. No navegador ou celular sem disco, guarde a conversa manualmente. Não entregue dados de terceiros sem autorização.
+2. **Prepare a entrada e configure a conversa.** O Release ainda não foi publicado. Quando estiver disponível e conferido, o caminho com disco terá instalador para Mac Apple Silicon e Linux ARM; Windows e Linux x86_64 seguirão o `.zip` manualmente até seus binários saírem. Veja [como começar](/comece/) e o [passo a passo de instalação](/instalar/). Diga a família da IA, idioma, objetivo e pasta autorizada. No navegador ou celular sem disco, guarde a conversa manualmente. Não entregue dados de terceiros sem autorização.
 3. **Faça a entrevista.** Use a variante adequada abaixo. Fale livremente antes das séries. No final, guarde as decisões e o pedido completo de construção.
 4. **Construa a primeira versão.** Entregue o pedido completo a uma IA agente construtora, ou à mesma IA com esforço maior, e salve o resultado na pasta escolhida.
 5. **Peça avaliação.** Outra IA, com esforço alto e de família diferente da construtora, avalia o material integral e registra achados e limites.

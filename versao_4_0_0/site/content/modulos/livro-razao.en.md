@@ -39,9 +39,9 @@ Tool-mediated writing and verification with baton possession, generated status, 
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/livro-razao/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/livro-razao/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
-{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Rust core — IN CONSTRUCTION" />}}. Technical validation is done by peer reviewers; the core only organizes and displays traceability. Its commands are **IN CONSTRUCTION**.
+{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Rust core — IN CONSTRUCTION" />}}. Technical validation is done by peer reviewers; the core only organizes and displays traceability. Its commands are **IN CONSTRUCTION**.
 
 ## How to contribute
 

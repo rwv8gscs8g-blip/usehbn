@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · useHBN{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block content %}
+{% set mapa = load_data(path="data/temas.toml", format="toml") %}
+<div class="wrap">
+  {% if lang == "en" %}<p class="translation-note">Provisional translation; the Portuguese text is the reference.</p>{% endif %}
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}">
+    <a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ section.title }}</span>
+  </nav>
+  <header class="page-intro">
+    <span class="eyebrow">{% if lang == "en" %}The map of useHBN{% else %}O mapa do useHBN{% endif %}</span>
+    <h1>{{ section.title }}</h1>
+    <p class="lead">{{ section.description }}</p>
+    <p class="theme-count">{% if lang == "en" %}<strong>6 with written rules in force</strong> · 8 decided · 8 destinations{% else %}<strong>6 com regra escrita em vigor</strong> · 8 decididos · 8 como destino{% endif %}</p>
+    <p class="theme-count-note">{% if lang == "en" %}Topic 12 counts among the six because Requirement G is a written template; its barrier does not exist.{% else %}O tema 12 entra nos seis pelo Requisito G escrito como gabarito; a barreira não existe.{% endif %}</p>
+  </header>
+  <section id="decidir" class="theme-decision-intro section-tight" aria-labelledby="theme-decisions-title">
+    <span class="eyebrow">{% if lang == "en" %}Your next step{% else %}Seu próximo passo{% endif %}</span>
+    <h2 id="theme-decisions-title">{% if lang == "en" %}What awaits the author's decision{% else %}O que espera a decisão do autor{% endif %}</h2>
+    <p>{% if lang == "en" %}The map shows the current state of every topic. The open questions are gathered with their sources so the author can take them through Entreviste-me, one decision at a time.{% else %}O mapa mostra o estado de cada tema. As perguntas abertas ficam reunidas com suas fontes para o autor levá-las ao Entreviste-me, uma decisão por vez.{% endif %}</p>
+    <a class="text-link" href="{% if lang == "en" %}/en/decisoes/{% else %}/decisoes/{% endif %}">{% if lang == "en" %}See pending decisions{% else %}Veja o que falta decidir{% endif %} <span aria-hidden="true">→</span></a>
+  </section>
+  <div class="theme-intro prose">{{ section.content | safe }}</div>
+  <nav class="theme-nav" aria-label="{% if lang == "en" %}Filter by group{% else %}Filtrar por grupo{% endif %}">
+    {% for grupo in mapa.grupos %}<a href="#{{ grupo.id }}">{% if lang == "en" %}{{ grupo.titulo_en }}{% else %}{{ grupo.titulo }}{% endif %}</a>{% endfor %}
+  </nav>
+  <p class="theme-legend">{% if lang == "en" %}Choose a group above. Labels remain visible on every card; there is no combined status filter.{% else %}Escolha um grupo acima. Os selos ficam visíveis em cada cartão; o filtro é apenas por grupo.{% endif %}</p>
+  {% for grupo in mapa.grupos %}
+  <section class="theme-group section-tight" id="{{ grupo.id }}" aria-labelledby="titulo-{{ grupo.id }}">
+    <div class="section-head">
+      <div><span class="eyebrow">{% if lang == "en" %}Part {{ loop.index }} of 5{% else %}Parte {{ loop.index }} de 5{% endif %}</span><h2 id="titulo-{{ grupo.id }}">{% if lang == "en" %}{{ grupo.titulo_en }}{% else %}{{ grupo.titulo }}{% endif %}</h2></div>
+      <p>{% if lang == "en" %}{{ grupo.descricao_en }}{% else %}{{ grupo.descricao }}{% endif %}</p>
+    </div>
+    <div class="theme-grid">
+      {% for tema in mapa.temas %}{% if tema.grupo == grupo.id %}
+      <article class="theme-card" id="tema-{{ tema.numero }}">
+        <div class="theme-card-head"><span class="module-num">{{ tema.numero }} / 22</span><span class="status {{ tema.selo_classe }}">{% if lang == "en" %}{{ tema.selo_en }}{% else %}{{ tema.selo }}{% endif %}</span></div>
+        <h3>{% if lang == "en" %}{{ tema.titulo_en }}{% else %}{{ tema.titulo }}{% endif %}</h3>
+        <p class="theme-benefit"><strong>{% if lang == "en" %}What it does for you:{% else %}O que faz por você:{% endif %}</strong> {% if lang == "en" %}{{ tema.para_que_en }}{% else %}{{ tema.para_que }}{% endif %}</p>
+        <p class="theme-scope">{% if lang == "en" %}{{ tema.selo_seguinte_en }}{% else %}{{ tema.selo_seguinte }}{% endif %}</p>
+        <dl class="theme-meta">
+          <div><dt>{% if lang == "en" %}Where it is{% else %}Onde está{% endif %}</dt><dd><a href="{% if lang == "en" %}/en{% endif %}{{ tema.rota }}">{% if lang == "en" %}Read the public topic page{% else %}Leia a ficha pública{% endif %}</a></dd></div>
+          <div><dt>{% if lang == "en" %}What remains{% else %}O que falta{% endif %}</dt><dd>{% if lang == "en" %}{{ tema.falta_en }}{% else %}{{ tema.falta }}{% endif %}</dd></div>
+          <div><dt>{% if lang == "en" %}Author's decision{% else %}Decisão do autor{% endif %}</dt><dd>{% if lang == "en" %}{{ tema.decisao_en }}{% else %}{{ tema.decisao }}{% endif %}</dd></div>
+        </dl>
+        <a class="theme-source" href="{{ config.extra.repositorio | trim_end(pat="/") }}/blob/main/{{ tema.fonte }}" rel="noopener noreferrer">{% if lang == "en" %}View the v4 source{% else %}Ver fonte da v4{% endif %} <span aria-hidden="true">↗</span></a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+    {% if grupo.apoio %}<div class="theme-support">
+      <h3>{% if lang == "en" %}Supporting modules{% else %}Peças de apoio{% endif %}</h3>
+      <ul>{% for modulo in mapa.modulos %}{% if modulo.grupo == grupo.id %}<li><a href="{% if lang == "en" %}/en{% endif %}{{ modulo.rota }}">{% if lang == "en" %}{{ modulo.titulo_en }}{% else %}{{ modulo.titulo }}{% endif %}</a><span class="status {{ modulo.selo_classe }}">{% if modulo.selo_classe == "ready" %}{% if lang == "en" %}In force today{% else %}Vale hoje{% endif %}{% elif modulo.selo_classe == "decided" %}{% if lang == "en" %}Decided{% else %}Decidido{% endif %}{% else %}{% if lang == "en" %}Destination{% else %}Destino{% endif %}{% endif %}</span><span>{% if lang == "en" %}{{ modulo.alcance_en }}{% else %}{{ modulo.alcance }}{% endif %}</span></li>{% endif %}{% endfor %}</ul>
+    </div>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

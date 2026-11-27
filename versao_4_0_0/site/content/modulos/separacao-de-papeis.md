@@ -37,7 +37,7 @@ Faltam prova da identidade da IA que produziu cada parecer e uma barreira que im
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/separacao-de-papeis/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/separacao-de-papeis/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

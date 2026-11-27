@@ -41,7 +41,7 @@ Check the destination of rules, decisions, deferred intentions, tests and debts;
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/exuvia/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/exuvia/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

@@ -39,7 +39,7 @@ Definir o que pode sair da área ativa; produzir manifesto, hashes e cópia conf
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/glacier-fisico/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/glacier-fisico/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
 ## Como contribuir
 

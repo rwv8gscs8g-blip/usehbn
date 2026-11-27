@@ -1,0 +1,142 @@
+# Resumos editoriais fiéis a 02-regras/principios/PRINCIPIOS.md.
+# A linha aponta ao início da seção exata no arquivo-fonte público da v4.
+
+[[principios]]
+numero = "P1"
+nome_pt = "Preservar antes de transformar"
+nome_en = "Preserve before transforming"
+resumo_pt = "Guarde o artefato original antes de transformá-lo; trabalhe em cópias e preserve o original."
+resumo_en = "Keep the original artifact before changing it; work on copies and leave the original intact."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 27
+
+[[principios]]
+numero = "P2"
+nome_pt = "Documentar antes de executar"
+nome_en = "Document before executing"
+resumo_pt = "Antes de uma mudança não trivial, registre no repositório a intenção, o escopo e o critério de sucesso."
+resumo_en = "Before a nontrivial change, record its intent, scope and success criterion in the repository."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 47
+
+[[principios]]
+numero = "P3"
+nome_pt = "Testar antes de refatorar"
+nome_en = "Test before refactoring"
+resumo_pt = "Só refatore código com testes ativos e verdes; sem eles, primeiro estabeleça a suíte."
+resumo_en = "Refactor only code with active, passing tests; establish the test suite first if it is missing."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 67
+
+[[principios]]
+numero = "P4"
+nome_pt = "Explicar antes de automatizar"
+nome_en = "Explain before automating"
+resumo_pt = "Explique em um documento legível o que uma automação faz e por quê, antes de implementá-la."
+resumo_en = "Explain what an automation does and why in a readable document before implementing it."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 86
+
+[[principios]]
+numero = "P5"
+nome_pt = "Humano no controle por padrão"
+nome_en = "Human in control by default"
+resumo_pt = "Decisões irreversíveis ou de impacto sistêmico pedem confirmação humana explícita; a aprovação final nos pontos de risco é humana."
+resumo_en = "Irreversible or system-wide decisions require explicit human confirmation; final approval at risk points belongs to a person."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 106
+
+[[principios]]
+numero = "P6"
+nome_pt = "Toda evolução deve ser reversível"
+nome_en = "Every change must be reversible"
+resumo_pt = "Toda mudança precisa de um caminho de reversão documentado e testado."
+resumo_en = "Every change needs a documented and tested way back."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 127
+
+[[principios]]
+numero = "P7"
+nome_pt = "Nenhuma tecnologia fagocitada perde sua identidade"
+nome_en = "Incorporated technology keeps its identity"
+resumo_pt = "Ao incorporar uma tecnologia, preserve seu contexto, sua fonte, seu motivo original e sua história."
+resumo_en = "When incorporating a technology, preserve its original context, source, rationale and history."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 147
+
+[[principios]]
+numero = "P8"
+nome_pt = "O protocolo importa mais que a ferramenta"
+nome_en = "The protocol matters more than the tool"
+resumo_pt = "Convenções e esquemas do protocolo permanecem; ferramentas podem mudar. Em caso de divergência, vale o protocolo."
+resumo_en = "The protocol’s conventions and schemas endure while tools can change. If they conflict, the protocol prevails."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 167
+
+[[principios]]
+numero = "P9"
+nome_pt = "Frameworks são descartáveis; princípios são permanentes"
+nome_en = "Frameworks are replaceable; principles endure"
+resumo_pt = "Revise frameworks e bibliotecas quando o contexto mudar; os princípios orientam a escolha."
+resumo_en = "Revisit frameworks and libraries as circumstances change; the principles guide the choice."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 188
+
+[[principios]]
+numero = "P10"
+nome_pt = "Segurança e não-regressão > velocidade"
+nome_en = "Safety and no regression > speed"
+resumo_pt = "Se rapidez conflitar com segurança ou não regressão, os controles de segurança prevalecem."
+resumo_en = "When speed conflicts with safety or preventing regressions, safety checks take precedence."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 208
+
+[[principios]]
+numero = "P11"
+nome_pt = "Minimalismo de Cadeia"
+nome_en = "Minimal dependency chain"
+resumo_pt = "Avalie se o ganho de cada nova dependência supera com folga o custo de manter a cadeia que ela traz."
+resumo_en = "Check whether each new dependency’s benefit greatly outweighs the cost of maintaining the chain it brings."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 228
+
+[[principios]]
+numero = "P12"
+nome_pt = "Substrato Sólido"
+nome_en = "Solid foundation"
+resumo_pt = "O substrato comum futuro deve usar linguagem estável por décadas; Rust é a escolha para a Árvore Estável."
+resumo_en = "The future common foundation should use a language stable for decades; Rust is the choice for the Stable Tree."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 244
+
+[[principios]]
+numero = "P13"
+nome_pt = "AI-Language-Abstraction"
+nome_en = "AI-Language-Abstraction"
+resumo_pt = "A IA traduz as linguagens para o operador humano, que supervisiona; a escolha de linguagem prioriza a IA como cliente."
+resumo_en = "AI translates languages for the human operator, who supervises; language choices prioritize AI as the client."
+estado_pt = "VISÃO — texto herdado da v3, sem aprovação na v4"
+estado_en = "VISION — inherited v3 text, not approved in v4"
+linha_fonte = 277
+
+[[principios]]
+numero = "P14"
+nome_pt = "Durar além das pessoas e tecnologias e fazer o bem"
+nome_en = "Endure beyond people and technologies, and do good"
+resumo_pt = "O titular decidiu incorporar essa direção; a redação proposta busca duração, benefício e pessoas no comando, mas ainda não vigora como princípio."
+resumo_en = "The human owner chose this direction; proposed wording seeks longevity, benefit and people in control, but it is not yet an adopted principle."
+estado_pt = "DECIDIDO pelo titular; redação proposta, ainda sem vigência como princípio"
+estado_en = "DECIDED by the human owner; proposed wording, not yet in force as a principle"
+linha_fonte = 293

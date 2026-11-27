@@ -39,7 +39,7 @@ A capability unreadable by other AIs, an atomic lock, recovery after failure, an
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/passagem-de-bastao/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/passagem-de-bastao/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

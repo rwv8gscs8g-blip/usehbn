@@ -37,7 +37,7 @@ A short but complete scope presentation in chat, a binding from that presentatio
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/readback-e-hearback/" texto="Topic vision" />}}. A vision does not certify delivered executable code.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/readback-e-hearback/VISAO.md" texto="Topic vision" />}}. A vision does not certify delivered executable code.
 
 ## How to contribute
 

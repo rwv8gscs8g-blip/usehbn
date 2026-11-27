@@ -37,9 +37,9 @@ Faltam o texto para colar, a conferência de links e idioma, a verificação do 
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/kit-minimo/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/kit-minimo/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
-{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Núcleo Rust — EM CONSTRUÇÃO" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn/" texto="Instalador — EM CONSTRUÇÃO" />}}. A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**.
+{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Núcleo Rust — EM CONSTRUÇÃO" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn/Cargo.toml" texto="Instalador — EM CONSTRUÇÃO" />}}. A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**.
 
 ## Como contribuir
 

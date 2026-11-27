@@ -31,7 +31,7 @@ The first revision should map stage models, distinguishing evidence from hypothe
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/fagocitose/" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/fagocitose/VISAO.md" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

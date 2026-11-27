@@ -31,7 +31,7 @@ Further stages remain a VISION and require their own evidence.
 
 ## Where it is in the code
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/barreira-da-verdade/" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/barreira-da-verdade/VISAO.md" texto="Module vision" />}}. A vision path does not certify a ready executable tool.
 
 ## How to contribute
 

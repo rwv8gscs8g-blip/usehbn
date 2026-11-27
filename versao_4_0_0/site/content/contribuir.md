@@ -13,7 +13,7 @@ Uma contribuição começa por {{< proposta config texto="abrir uma issue de pro
 4. Guarde os dois pareceres integrais. “Ok” significa sem achado alto ou médio. Baixos vão para a próxima versão; baixo aberto por três ciclos chega ao titular. Mudança depois dos pareceres exige nova revisão dos novos bytes.
 5. O titular decide a adoção e autoriza o ato protegido. Seu aprovado não substitui parecer faltante. Sem a ferramenta `hbn`, declare “revisado sem a ferramenta hbn”; não emita selo mecânico de aprovação.
 
-Fontes: r17 §§4, 7b.8, 9 e 14; decisão 0009. O arranjo Anthropic planeja, OpenAI constrói, Google e Claude em processo separado revisam foi decidido para este dossiê; sua extensão a todo projeto não foi decidida (r17 §9.1).
+Fontes: r17 §§4, 7b.8, 9 e 14; decisão 0009. O arranjo de uma família que planeja, outra que constrói e duas revisoras de outras famílias foi decidido para este dossiê; sua extensão a todo projeto não foi decidida (r17 §9.1).
 
 ## Proponha uma trava que possa ser conferida
 

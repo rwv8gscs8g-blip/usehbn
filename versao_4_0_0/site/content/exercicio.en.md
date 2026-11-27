@@ -10,7 +10,7 @@ state = "UNDER CONSTRUCTION"
 ## Seven parts
 
 1. **Study v4.** Read the entry page, status map and approved Interview me r17. Distinguish approved rules from visions.
-2. **Prepare your entry and conversation.** At launch, the installer is available for Mac Apple Silicon and Linux ARM: get the matching binary from the Release, verify it, then run `usehbn instalar` and `usehbn verificar`. On Windows and Linux x86_64, use the `.zip` manually until the first Wednesday: verify its signature and hash, then follow the exercise. See the [installation steps](/en/instalar/). State the AI and its model family, language, project goal and authorized folder. In a browser or on a phone without disk access, save the conversation yourself. Do not disclose other people's data without permission.
+2. **Prepare your entry and conversation.** The Release has not been published yet. Once available and verified, the disk path will have an installer for Mac Apple Silicon and Linux ARM; Windows and Linux x86_64 will use the `.zip` manually until their binaries are released. See [how to begin](/en/comece/) and the [installation steps](/en/instalar/). State the AI family, language, project goal and authorized folder. In a browser or on a phone without disk access, save the conversation yourself. Do not disclose other people's data without permission.
 3. **Run the interview.** Use the matching variant below. Speak freely before question series. Save decisions and the complete construction request.
 4. **Build v1.** Give the request to a builder AI, or the same AI with higher effort, and save the result in the chosen folder.
 5. **Request evaluation.** Another AI, with high effort and from a different model family, reviews the complete work and records findings and limits.

@@ -39,9 +39,9 @@ Definir classificação de dados, autorização humana por lição, sanitizaçã
 
 ## Onde está no código
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/aprendizado-sem-vazamento/" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
+{{< repositorio config caminho="versao_4_0_0/05-modulos/aprendizado-sem-vazamento/VISAO.md" texto="Visão do tema" />}}. A visão não equivale a código executável entregue.
 
-{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**.
+{{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**.
 
 ## Como contribuir
 

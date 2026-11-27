@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · useHBN{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+{% set dados = load_data(path="data/principios.toml", format="toml") %}
+{% set fonte = config.extra.repositorio | trim_end(pat="/") %}
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="{% if lang == "en" %}You are here{% else %}Você está em{% endif %}">
+    <a href="{% if lang == "en" %}/en/{% else %}/{% endif %}">{% if lang == "en" %}Home{% else %}Início{% endif %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+  </nav>
+  <header class="page-intro">
+    {% include "partials/theme-header-status.html" %}
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+  <article class="principles-content">
+    {% if lang == "en" %}<p class="translation-note">Provisional translation; the Portuguese text is the reference.</p>{% endif %}
+    <div class="principles-context">
+      {% if lang == "en" %}
+      <p><strong>State of this document: IN PROGRESS for v4.</strong> P1–P13 are inherited v3 text held as <strong>VISION</strong>, without approval in v4. P14 is <strong>DECIDED</strong> by the human owner, but its wording remains a proposal and it is not yet in force as a principle.</p>
+      {% else %}
+      <p><strong>Estado do documento: EM CONSTRUÇÃO para a v4.</strong> P1–P13 são texto herdado da v3 mantido como <strong>VISÃO</strong>, sem aprovação na v4. P14 está <strong>DECIDIDO</strong> pelo titular, mas sua redação permanece proposta e ainda não vigora como princípio.</p>
+      {% endif %}
+    </div>
+    <table class="principles-table">
+      <caption>{% if lang == "en" %}The 14 principles, their meaning, state and source{% else %}Os 14 princípios, seu sentido, estado e fonte{% endif %}</caption>
+      <thead><tr><th scope="col">{% if lang == "en" %}Principle{% else %}Princípio{% endif %}</th><th scope="col">{% if lang == "en" %}Meaning, state and source{% else %}Sentido, estado e fonte{% endif %}</th></tr></thead>
+      <tbody>
+      {% for principio in dados.principios %}
+        <tr>
+          <th scope="row"><span class="principle-number">{{ principio.numero }}</span><span class="principle-name">{% if lang == "en" %}{{ principio.nome_en }}{% else %}{{ principio.nome_pt }}{% endif %}</span></th>
+          <td>
+            <p class="principle-meaning">{% if lang == "en" %}{{ principio.resumo_en }}{% else %}{{ principio.resumo_pt }}{% endif %}</p>
+            <p class="principle-state"><strong>{% if lang == "en" %}State:{% else %}Estado:{% endif %}</strong> {% if lang == "en" %}{{ principio.estado_en }}{% else %}{{ principio.estado_pt }}{% endif %}.</p>
+            <a class="principle-source" href="{{ fonte }}/blob/main/versao_4_0_0/02-regras/principios/PRINCIPIOS.md?plain=1#L{{ principio.linha_fonte }}" rel="noopener noreferrer">{% if lang == "en" %}Read {{ principio.numero }} in the v4 source{% else %}Leia {{ principio.numero }} na fonte da v4{% endif %} <span aria-hidden="true">↗</span></a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="principles-outro">
+      {% if lang == "en" %}
+      <p>The source also records pending wording decisions for P13, P5 and P14 and describes how the inherited principles were reviewed in v3. Those notes do not turn proposals into current v4 rules.</p>
+      <a href="/en/temas/">Explore the 22 topics <span aria-hidden="true">→</span></a>
+      {% else %}
+      <p>A fonte também registra decisões de redação pendentes para P13, P5 e P14 e descreve como se revisavam os princípios herdados na v3. Essas notas não transformam propostas em regras vigentes da v4.</p>
+      <a href="/temas/">Explore os 22 temas <span aria-hidden="true">→</span></a>
+      {% endif %}
+    </div>
+  </article>
+</div>
+{% endblock content %}
