@@ -24,29 +24,40 @@
   <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
   <meta name="twitter:image" content="https://rwv8gscs8g-blip.github.io/usehbn-validacao/marca/png/redes-og-1200x630.png">
   <title>Exercício dos alunos · useHBN</title>
-  <link rel="icon" type="image/svg+xml" href="/usehbn-validacao/marca/svg/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/usehbn-validacao/marca/png/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/usehbn-validacao/marca/png/icone-180.png">
   <link rel="stylesheet" href="/usehbn-validacao/estilo.css">
+  
+  
 </head>
 <body><div role="note" class="aviso-previa">Prévia de validação do useHBN v4 — ainda não é a versão oficial. O instalador e a versão v4.0.0 saem no lançamento. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao/issues">issues da prévia</a>.</div>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="/usehbn-validacao/principios/">Princípios</a>
-        <a href="/usehbn-validacao/modulos/">Módulos</a>
-        <a href="/usehbn-validacao/conceitos/">Conceitos</a>
-        <a href="/usehbn-validacao/exercicio/">Exercício</a>
-        <a href="/usehbn-validacao/instalar/">Instalar</a>
-        <a href="/usehbn-validacao/estado/">Estado</a>
-        <a href="/usehbn-validacao/guards/">Segurança</a>
-        <a href="/usehbn-validacao/contribuir/">Contribuir</a>
-        
-          <a class="nav-lang" href="https://rwv8gscs8g-blip.github.io/usehbn-validacao/en/exercicio/" lang="en" hreflang="en">English</a>
-        
-      </nav>
+      <a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/png/simbolo-sem-fundo-64.png" srcset="/usehbn-validacao/marca/png/simbolo-sem-fundo-64.png 64w, /usehbn-validacao/marca/png/simbolo-sem-fundo-96.png 96w, /usehbn-validacao/marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/usehbn-validacao/#o-que-e">O que é</a>
+<a href="/usehbn-validacao/como-funciona/">Como funciona</a>
+<a href="/usehbn-validacao/temas/">22 temas</a>
+<a href="/usehbn-validacao/seguranca/">Segurança</a>
+<a href="/usehbn-validacao/prova/">Prova</a>
+<a href="/usehbn-validacao/decisoes/">Decisões</a>
+<a class="nav-cta" href="/usehbn-validacao/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/usehbn-validacao/en/exercicio/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/usehbn-validacao/#o-que-e">O que é</a>
+<a href="/usehbn-validacao/como-funciona/">Como funciona</a>
+<a href="/usehbn-validacao/temas/">22 temas</a>
+<a href="/usehbn-validacao/seguranca/">Segurança</a>
+<a href="/usehbn-validacao/prova/">Prova</a>
+<a href="/usehbn-validacao/decisoes/">Decisões</a>
+<a class="nav-cta" href="/usehbn-validacao/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/usehbn-validacao/en/exercicio/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/usehbn-validacao/comece/">Experimente agora</a>
     </div>
   </header>
   <main id="main">
@@ -63,11 +74,17 @@
     
   </header>
   <div class="detail-layout">
-    <article class="prose article-copy"><p><strong>Estado: DECIDIDO como formato; roteiro EM CONSTRUÇÃO.</strong> Obrigado a quem ajudou a transformar um protocolo de máquina em algo utilizável por pessoas. Este exercício foi pedido pelo titular na série 9, respostas 1–8. Ele é para universitários de qualquer área, com um projeto real de cada aluno, em português ou inglês. A ferramenta <code>hbn</code> de verificação ainda não existe. O teste completo com uma pessoa real ainda não foi feito (decisão 0011, item 3).</p>
+    <article class="prose article-copy">
+      
+      
+
+
+
+      <p><strong>Estado: DECIDIDO como formato; roteiro EM CONSTRUÇÃO.</strong> Obrigado a quem ajudou a transformar um protocolo de máquina em algo utilizável por pessoas. Este exercício foi pedido pelo titular na série 9, respostas 1–8. Ele é para universitários de qualquer área, com um projeto real de cada aluno, em português ou inglês. A ferramenta <code>hbn</code> de verificação ainda não existe. O teste completo com uma pessoa real ainda não foi feito (decisão 0011, item 3).</p>
 <h2 id="sete-partes">Sete partes</h2>
 <ol>
 <li><strong>Estude a v4.</strong> Leia a porta de entrada, os estados e o Entreviste-me r17. Separe regra aprovada de visão.</li>
-<li><strong>Prepare a entrada e configure a conversa.</strong> No lançamento, há instalador para Mac Apple Silicon e Linux ARM: obtenha o binário correspondente no Release, confira o arquivo e rode <code>usehbn instalar</code> e <code>usehbn verificar</code>. Em Windows e Linux x86_64, use o <code>.zip</code> manualmente até a primeira Quarta: confira assinatura e hash e siga o roteiro. Veja o <a href="/usehbn-validacao/instalar/">passo a passo de instalação</a>. Diga o nome e a família da IA, idioma, objetivo e pasta autorizada. No navegador ou celular sem disco, guarde a conversa manualmente. Não entregue dados de terceiros sem autorização.</li>
+<li><strong>Prepare a entrada e configure a conversa.</strong> O Release ainda não foi publicado. Quando estiver disponível e conferido, o caminho com disco terá instalador para Mac Apple Silicon e Linux ARM; Windows e Linux x86_64 seguirão o <code>.zip</code> manualmente até seus binários saírem. Veja <a href="/usehbn-validacao/comece/">como começar</a> e o <a href="/usehbn-validacao/instalar/">passo a passo de instalação</a>. Diga a família da IA, idioma, objetivo e pasta autorizada. No navegador ou celular sem disco, guarde a conversa manualmente. Não entregue dados de terceiros sem autorização.</li>
 <li><strong>Faça a entrevista.</strong> Use a variante adequada abaixo. Fale livremente antes das séries. No final, guarde as decisões e o pedido completo de construção.</li>
 <li><strong>Construa a primeira versão.</strong> Entregue o pedido completo a uma IA agente construtora, ou à mesma IA com esforço maior, e salve o resultado na pasta escolhida.</li>
 <li><strong>Peça avaliação.</strong> Outra IA, com esforço alto e de família diferente da construtora, avalia o material integral e registra achados e limites.</li>
@@ -125,7 +142,8 @@ Data em que eu próprio enviei à coordenadora:
 </code></pre>
 <p><strong>Envio:</strong> o aluno preenche, lê e envia. Fonte: série 9, resposta 8. Licença da v4: AGPLv3.</p>
 <p><strong>Fonte primária:</strong> <code>versao_4_0_0/08-historia/entrevistas/serie-009.md</code>; roteiro: <code>versao_4_0_0/06-exercicio-dos-alunos/EXERCICIO.md</code>.</p>
-</article>
+
+    </article>
     
     <aside class="side-panel"><h2>Nesta página</h2><ul><li><a href="#sete-partes">Sete partes</a></li><li><a href="#entrada-com-instalador-e-registro-em-disco-variante-em-construcao">Entrada com instalador e registro em disco — variante EM CONSTRUÇÃO</a></li><li><a href="#entrada-no-navegador-ou-celular-variante-em-construcao">Entrada no navegador ou celular — variante EM CONSTRUÇÃO</a></li><li><a href="#configuracao-minima">Configuração mínima</a></li><li><a href="#prompt-1-construcao">Prompt 1 — construção</a></li><li><a href="#prompt-2-avaliacao">Prompt 2 — avaliação</a></li><li><a href="#prompt-3-avaliacao-adversarial">Prompt 3 — avaliação adversarial</a></li><li><a href="#prompt-para-a-v2">Prompt para a v2</a></li><li><a href="#modelo-de-autoavaliacao-do-aluno">Modelo de autoavaliação do aluno</a></li></ul></aside>
     
@@ -135,11 +153,24 @@ Data em que eu próprio enviei à coordenadora:
 </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div><a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/app/svg/app-quadrado-simbolo-cantos.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>A decisão humana no centro do trabalho com IAs.</p></div>
-      <div><h2>Explore</h2><ul><li><a href="/usehbn-validacao/principios/">Princípios</a></li><li><a href="/usehbn-validacao/modulos/">Módulos</a></li><li><a href="/usehbn-validacao/conceitos/">Conceitos</a></li><li><a href="/usehbn-validacao/guards/">Segurança</a></li></ul></div>
-      <div><h2>Participe</h2><ul><li><a href="/usehbn-validacao/exercicio/">Exercício</a></li><li><a href="/usehbn-validacao/instalar/">Instalar</a></li><li><a href="/usehbn-validacao/contribuir/">Contribuir</a></li><li><a href="/usehbn-validacao/marca/">Marca</a></li><li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li></ul></div>
+      <div class="footer-intro"><a class="brand" href="/usehbn-validacao/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/usehbn-validacao/marca/png/simbolo-sem-fundo-64.png" srcset="/usehbn-validacao/marca/png/simbolo-sem-fundo-64.png 64w, /usehbn-validacao/marca/png/simbolo-sem-fundo-96.png 96w, /usehbn-validacao/marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/usehbn-validacao/conceitos/">Glossário</a></li>
+        <li><a href="/usehbn-validacao/principios/">Princípios</a></li>
+        <li><a href="/usehbn-validacao/estado/">Lista completa do estado</a></li>
+        <li><a href="/usehbn-validacao/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/usehbn-validacao/exercicio/">Para estudantes</a></li>
+        <li><a href="/usehbn-validacao/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/usehbn-validacao/contribuir/">Contribuir</a></li>
+        <li><a href="/usehbn-validacao/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/usehbn-validacao/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn-validacao" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/usehbn-validacao/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
     </div>
-    <div class="wrap footer-bottom"><span>useHBN v4.0.0 · <a href="/usehbn-validacao/licenca/">AGPL-3.0-only</a></span><span>Humano no centro.</span></div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/usehbn-validacao/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
   </footer>
 </body>
 </html>
