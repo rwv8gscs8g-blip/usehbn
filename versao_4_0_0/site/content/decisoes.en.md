@@ -43,7 +43,7 @@ The site shows decisions already made by the author and a **provisional proposal
 **Question:** which short entry meets r17 §12.2?  
 **Provisional proposal applied on the site:** the “Try it now” button goes to [/en/comece/](/en/comece/). The entry variant in [/en/exercicio/](/en/exercicio/) is marked **UNDER CONSTRUCTION**; the definitive text remains open.  
 **Source:** [Interview me r17, §§2 and 12](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) and the [public exercise](/en/exercicio/).  
-**Author's decision: pending.**
+**Author's decision: pending only for the definitive entry text.** The exercise format was **DECIDED in [decision 0014](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md)**: interview, build, two reviews, adjustment, self-assessment and submission by the student.
 
 ### D7 · Which direct statements may appear?
 

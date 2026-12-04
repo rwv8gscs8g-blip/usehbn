@@ -22,3 +22,7 @@ Trechos da mensagem do titular de 27/11 (íntegra no Acréscimo 7 do briefing de
 - "Fasa a frase"hero"   Intenção se guards é só .Md." — [leitura da orquestradora: "Intenção sem guards é só .md."; grafia a confirmar pelo titular]
 - "Coloque no item 01 Problema  que  "O usehbn surge da certeza que CLAREZA é a nova linguagem de construção do mundo moderno. ".  .  Coloque "sem a ferramenta e as travas.... " em uma outra linha abaixo para nao confundir com a mensagem anterior."
 - "coloque no  da imagem acima "quem Constrói não revisa. Um  mínimo de duas IAs de famílias diferente lêem..."
+
+## Complemento 3 — grafia confirmada (04/12/2026 15:19)
+Pergunta: a faixa de destaque está escrita "Intenção sem guards é só .md." (o "se" da mensagem foi lido como "sem"). Está certo?
+Resposta do titular: "A Sim, está certa (Recomendado)".

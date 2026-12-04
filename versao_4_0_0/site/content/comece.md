@@ -1,26 +1,21 @@
 +++
 title = "Experimente agora"
-description = "Entre no modo consultivo no navegador ou celular, ou prepare o caminho com disco."
+description = "Comece pelo Entreviste-me no navegador ou celular."
 template = "page.html"
 +++
 
-O **Entreviste-me r17** já vale como regra escrita: começa pela sua fala livre, depois faz perguntas para esclarecer o pedido. O texto curto definitivo para colar ainda não existe. A [variante disponível no exercício](/exercicio/#entrada-no-navegador-ou-celular-variante-em-construcao) está marcada **EM CONSTRUÇÃO** e não substitui o r17 integral. Fontes: [nota de estado](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md), [r17, §§2 e 12](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) e [exercício](/exercicio/).
+O **Entreviste-me r17** já vale como regra escrita: começa pela sua fala livre e segue com perguntas para esclarecer o pedido. O texto curto definitivo para colar ainda não existe. A [entrada do exercício](/exercicio/#texto-de-entrada) está marcada **EM CONSTRUÇÃO** e não substitui o [r17 integral](https://raw.githubusercontent.com/rwv8gscs8g-blip/usehbn/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md).
 
-## No navegador ou no celular · modo consultivo
+## No navegador ou celular
 
-1. Abra o [Entreviste-me r17 integral](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) e entregue o texto à IA que você usa. Se ela não conseguir ler tudo, peça que declare esse limite.
-2. Use a [variante de entrada do exercício](/exercicio/#entrada-no-navegador-ou-celular-variante-em-construcao), identificada como **EM CONSTRUÇÃO**. Conte o que quer fazer e para quem, com suas palavras. Depois vêm blocos de até 4 perguntas, com cinco saídas (A a E).
-3. Guarde o bloco de registro da conversa. Para a revisão, você cola o pedido em duas outras IAs, de outras empresas. Conserve as versões e os dois pareceres. Se o conteúdo não couber, siga a regra de partes do r17 §7b.
-4. Leia o resultado e decida. Sem o programa, o ato sem volta é sempre feito por você.
-
-Este caminho não grava nada no seu aparelho por si só, nem verifica mecanicamente a identidade das IAs. A palavra **usehbn** sozinha não carrega o protocolo numa IA comum. Fontes: [r17, §§2, 4, 7b, 9 e 10](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) e [entrada pública da v4](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/00-LEIA-PRIMEIRO.md).
-
-## Com disco
-
-O [guia de instalação e conferência](/instalar/) explica o pacote, as assinaturas e os dois caminhos previstos: instalador ou arquivo compactado conferido à mão. **O Release v4.0.0 ainda não foi publicado neste recorte.** O instalador usehbn e o núcleo em Rust estão **EM CONSTRUÇÃO**; são diferentes da futura ferramenta de verificação hbn. Use o guia para planejar e conferir, sem tratar os binários como disponíveis agora. Fontes: [estado do Rust](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/06-arvores/estavel/ESTADO.md) e [nota de estado](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md).
+1. Baixe o arquivo bruto do r17 e anexe-o à conversa. Se a IA não conseguir ler tudo, pare e troque de IA.
+2. Cole a [entrada provisória](/exercicio/#texto-de-entrada). Conte, com suas palavras, o que quer fazer e para quem.
+3. Guarde o registro da conversa. A palavra **usehbn** sozinha não carrega o protocolo numa IA comum.
 
 ## Para estudantes
 
-O [exercício dos alunos](/exercicio/) reúne a variante de entrada, os prompts de construção e revisão e um modelo de autoavaliação. Seu formato foi decidido; o roteiro permanece **EM CONSTRUÇÃO**, e o teste completo com uma pessoa real ainda não foi feito. Fonte: [série 9](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/entrevistas/serie-009.md) e [nota de estado](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md).
+O [exercício dos alunos](/exercicio/) leva seu projeto de fim de semestre da fala inicial à versão final: entrevista, construção, **duas revisões de outras famílias**, ajuste, autoavaliação antes e depois e envio feito por você. O formato está **DECIDIDO pela decisão 0014**; o texto de entrada segue **EM CONSTRUÇÃO**. Fontes: [decisão 0014](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md), [série 12](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/entrevistas/serie-012.md) e [r17](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md).
 
-[Veja como funciona](/como-funciona/) · [Confira os limites](/prova/) · [Explore os 22 temas](/temas/)
+<h2 id="com-disco">Com disco</h2>
+
+Quem quiser usar uma pasta no computador pode ver [Instalar](/instalar/). O exercício dos alunos não depende de instalação.

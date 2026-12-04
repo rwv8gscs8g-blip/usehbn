@@ -43,7 +43,7 @@ O site mostra as decisões já tomadas pelo titular e uma **proposta provisória
 **Pergunta:** qual entrada curta cumpre o r17 §12.2?  
 **Proposta provisória aplicada no site:** o botão “Experimente agora” leva a [/comece/](/comece/). A variante de entrada em [/exercicio/](/exercicio/) está marcada **EM CONSTRUÇÃO**; o texto definitivo continua pendente.  
 **Fonte:** [Entreviste-me r17, §§2 e 12](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) e [exercício público](/exercicio/).  
-**Decisão do autor: pendente.**
+**Decisão do autor: pendente somente para o texto definitivo de entrada.** O formato do exercício foi **DECIDIDO na [decisão 0014](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md)**: entrevista, construção, duas revisões, ajuste, autoavaliação e envio pelo aluno.
 
 ### D7 · Que falas literais podem entrar?
 
