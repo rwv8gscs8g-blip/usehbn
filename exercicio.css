@@ -1,0 +1,23 @@
+/* Exercise-only reading aids; colors come from the site theme. */
+.article-copy h2[id^="etapa-"],
+.article-copy h2[id^="step-"] {
+  border: 1px solid var(--line);
+  border-left: .45rem solid var(--accent);
+  border-radius: .8rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.article-copy h2[id^="antes-da-etapa"],
+.article-copy h2[id^="before-step"] {
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+}
+.article-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.article-copy table { width: 100%; }
+.article-copy blockquote { border: 2px solid var(--accent); border-radius: .8rem; }
+.article-copy a { display: inline; }
+.article-copy a.button { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; }
+.article-copy pre code { user-select: text; }
