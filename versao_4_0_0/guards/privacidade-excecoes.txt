@@ -1,16 +1,199 @@
 [
-  {"kind":"sha256","path":"versao_4_0_0/06-arvores/estavel/usehbn-nucleo/src/reviews.rs","sha256":"ecef81e1b6aa40b433f3210a5a952816c162f4a67e1b62933e42752c5335a3b2"},
-  {"kind":"public-key","path":"versao_4_0_0/06-arvores/estavel/usehbn/assets/titular.pub"},
-  {"kind":"sha256","path":"versao_4_0_0/06-arvores/estavel/scripts/construir.py","sha256":"d2e8b1762c3ccb18ada4fd67251d324563bd013632227f9e6931e3120b0f047c"},
-  {"kind":"sha256","path":"versao_4_0_0/04-radar/fichas/typer.md","sha256":"c3ba0b105653e4bcf1f61df66e3cc329a18d439d359a61bfe1e91986b4bd4a09"},
-  {"kind":"public-key","path":".hbn/operators/titular.pub"},
-  {"kind":"public-key","path":".hbn/operators/allowed_signers"},
-  {"kind":"public-key","path":"versao_4_0_0/.hbn/operators/titular.pub"},
-  {"kind":"owner","path":"CODEOWNERS","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/site/config.toml","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/Cargo.toml","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/src/lib.rs","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/06-arvores/estavel/usehbn/src/main.rs","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/guards/privacidade-excecoes.txt","value":"rwv8gscs8g-blip"},
-  {"kind":"owner","path":"versao_4_0_0/guards/verify.py","value":"rwv8gscs8g-blip"}
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/06-arvores/estavel/usehbn-nucleo/src/reviews.rs",
+    "sha256": "ecef81e1b6aa40b433f3210a5a952816c162f4a67e1b62933e42752c5335a3b2"
+  },
+  {
+    "kind": "public-key",
+    "path": "versao_4_0_0/06-arvores/estavel/usehbn/assets/titular.pub"
+  },
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/06-arvores/estavel/scripts/construir.py",
+    "sha256": "d2e8b1762c3ccb18ada4fd67251d324563bd013632227f9e6931e3120b0f047c"
+  },
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/04-radar/fichas/typer.md",
+    "sha256": "c3ba0b105653e4bcf1f61df66e3cc329a18d439d359a61bfe1e91986b4bd4a09"
+  },
+  {
+    "kind": "public-key",
+    "path": ".hbn/operators/titular.pub"
+  },
+  {
+    "kind": "public-key",
+    "path": ".hbn/operators/allowed_signers"
+  },
+  {
+    "kind": "public-key",
+    "path": "versao_4_0_0/.hbn/operators/titular.pub"
+  },
+  {
+    "kind": "owner",
+    "path": "CODEOWNERS",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/config.toml",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/06-arvores/estavel/usehbn/Cargo.toml",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/06-arvores/estavel/usehbn/src/lib.rs",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/06-arvores/estavel/usehbn/src/main.rs",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/guards/privacidade-excecoes.txt",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/guards/verify.py",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "README.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "VALIDACAO.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/01-estado/ESTADO.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/06-arvores/estavel/docs/VERIFICACAO.en.md",
+    "sha256": "c546ac0dda713222b7429038faab59554763cc84186c03817262bca412101153"
+  },
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/06-arvores/estavel/docs/VERIFICACAO.md",
+    "sha256": "112edf3c795c4a414dfce6d5465f4b02b348c5be0922ac36bba77140f88cc2a4"
+  },
+  {
+    "kind": "sha256",
+    "path": "versao_4_0_0/06-arvores/estavel/scripts/test_construir.py",
+    "sha256": "6b04006c06a34f9218b81752ef8c74d1e4eb3e7159d00a4722b1b2f05ed8475a"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/EXERCICIO.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/EXERCICIO.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/08-historia/decisoes/0015-exuvia-da-v4-no-repositorio-usehbn.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/comece.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/comece.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/como-funciona.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/como-funciona.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/decisoes.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/decisoes.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/exercicio.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/exercicio.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/guards.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/guards.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/modulos/chat-como-abstracao-humana.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/modulos/chat-como-abstracao-humana.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/prova.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/prova.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/seguranca.en.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "owner",
+    "path": "versao_4_0_0/site/content/seguranca.md",
+    "value": "rwv8gscs8g-blip"
+  },
+  {
+    "kind": "git-message-public-email",
+    "commit": "92fb335b19ec707f718d6ec67728eb7def8ce954",
+    "message_sha256": "d24523648bef620c892d721bd24043cf4b9277583a53912d8d2b488303e1667c",
+    "email_sha256": "cd29c5ac348a026a3ec5286890908fffb5bf6ab77f20672171be323a70c95026"
+  }
 ]

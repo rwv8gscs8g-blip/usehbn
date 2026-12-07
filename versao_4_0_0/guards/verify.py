@@ -28,7 +28,7 @@ PIN = "SHA256:M7I0BUdYFErvGQjp+tL016D9j89pFQ5wS0qgbi/D6KQ"
 OWNER = "rwv8gscs8g-blip"
 LITERAL = "O protocolo nasce para o público na V4. Começamos daqui."
 ROOT_FILES = {".gitignore", ".hbn/active-version", "AGENTS.md", "README.md",
-              "README.en.md", "LICENSE", "NOTICE", "CITATION.cff", "CODEOWNERS"}
+              "README.en.md", "LICENSE", "NOTICE", "CITATION.cff", "CODEOWNERS", "VALIDACAO.md"}
 EXCLUDED = {MANIFEST, EXUVIA, EXUVIA + ".sig"}
 
 
@@ -358,14 +358,59 @@ def privacy_patterns():
     ]
 
 
+HISTORICAL_COMMIT = "92fb335b19ec707f718d6ec67728eb7def8ce954"
+HISTORICAL_MESSAGE_SHA256 = "d24523648bef620c892d721bd24043cf4b9277583a53912d8d2b488303e1667c"
+HISTORICAL_EMAIL_SHA256 = "cd29c5ac348a026a3ec5286890908fffb5bf6ab77f20672171be323a70c95026"
+
+
+def historical_rule():
+    return {"kind": "git-message-public-email", "commit": HISTORICAL_COMMIT,
+            "message_sha256": HISTORICAL_MESSAGE_SHA256,
+            "email_sha256": HISTORICAL_EMAIL_SHA256}
+
+
+def historical_policy_rule(rules):
+    require(isinstance(rules, list), "lista de exceções deve ser lista")
+    selected = []
+    for rule in rules:
+        require(isinstance(rule, dict), "exceção deve ser objeto")
+        if rule.get("kind") == "git-message-public-email":
+            require(rule == historical_rule(), "exceção histórica fora do caso fixado")
+            selected.append(rule)
+    require(len(selected) <= 1, "exceção histórica repetida")
+    return dict(selected[0]) if selected else None
+
+
+def historical_message_generic(kind, oid, message, rule):
+    if rule is None:
+        return message
+    require(isinstance(rule, dict) and rule == historical_rule(),
+            "exceção histórica fora do caso fixado")
+    if (kind != "commit" or oid != rule["commit"] or
+            sha(message.encode("utf-8")) != rule["message_sha256"]):
+        return message
+    matches = list(re.finditer(
+        r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}",
+        message))
+    require(len(matches) == 1 and
+            sha(matches[0].group().encode("utf-8")) == rule["email_sha256"],
+            "endereço histórico não corresponde ao caso fixado")
+    match = matches[0]
+    return message[:match.start()] + message[match.end():]
+
+
+
 def privacy_context(trusted, repo_root, extra_print_trees=()):
     try:
         rules = json.loads(content(trusted, POLICY))
     except (ValueError, UnicodeError):
         raise Block("lista fixa de exceções inválida")
     require(isinstance(rules, list), "lista de exceções deve ser lista")
+    historical_policy_rule(rules)
     by_path = {}
     for rule in rules:
+        if rule.get("kind") == "git-message-public-email":
+            continue
         require(isinstance(rule, dict) and rule.get("kind") in {"sha256", "owner", "public-key"}, "tipo de exceção inválido")
         safe_path(rule.get("path", ""))
         by_path.setdefault(rule["path"], []).append(rule)
@@ -475,7 +520,10 @@ def git_metadata(repo, oid, kind, trusted, repo_root, *, raw=None, extra_print_t
             git_identity(value, expected, label)
         else:
             privacy_scan(label, value, patterns, known_prints, local_terms)
-    privacy_scan(kind + " " + oid + " mensagem", message, patterns, known_prints, local_terms)
+    rule = historical_policy_rule(json.loads(content(trusted, POLICY)))
+    generic = historical_message_generic(kind, oid, message, rule)
+    privacy_scan(kind + " " + oid + " mensagem", message, patterns, known_prints, local_terms,
+                 generic_text=generic)
 
 
 def git_tags(repo, trusted, extra_print_trees=()):
