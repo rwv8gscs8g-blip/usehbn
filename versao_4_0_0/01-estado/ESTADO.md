@@ -1,6 +1,20 @@
 # Estado inicial da v4
 
-**EM CONSTRUÇÃO — sem âncora.** Este é um registro editorial, não um estado gerado pela ferramenta `hbn`. O [livro novo](livro-razao.jsonl) começa vazio; não importa a corrente privada do dossiê e não afirma integridade autenticada. Fonte: Entreviste-me r17 §§8–8.1; plano v3 §4.
+**EM CONSTRUÇÃO — sem âncora.** Este é um registro editorial, não um estado gerado pela ferramenta `hbn`. O [livro novo](livro-razao.jsonl) começou em 07/12/2026 com o nascimento; não importa a corrente privada do dossiê e não afirma integridade autenticada. Fonte: Entreviste-me r17 §§8–8.1; plano v3 §4.
+
+
+## Atualização de 07/12/2026: a v4 nasceu no lugar certo
+
+| Área | Estado | Fonte |
+|---|---|---|
+| Versão ativa | **PRONTO:** este repositório (`rwv8gscs8g-blip/usehbn`), com `.hbn/active-version` = `versao_4_0_0` | [Transição, nascimento](../TRANSICAO.md) |
+| Site | **PUBLICADO** em https://usehbn.org com a faixa "Versão em validação". O exercício traz o aviso "Exercício em revisão". | Decisão 0015 |
+| Histórico v0.3–v3 | **PRESERVADO** em `rwv8gscs8g-blip/usehbn-historico`. Privado e arquivado: pendente. | Decisão 0015 |
+| Livro-razão | **INICIADO** em 07/12/2026, com o registro do nascimento | [livro](livro-razao.jsonl) |
+| Entreviste-me em linguagem humana; exercício em uma interação | **PEDIDOS** pelo titular em 07/12, a fazer por entrevista | [Série 13](../08-historia/entrevistas/serie-013.md) |
+| Assinatura, manifesto, Shield, Release | Pendentes | [Transição](../TRANSICAO.md) |
+
+## Estado de origem (antes de 07/12)
 
 | Área | Estado comprovado nesta entrega | Fonte |
 |---|---|---|

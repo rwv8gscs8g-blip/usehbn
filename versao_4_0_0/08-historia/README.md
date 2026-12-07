@@ -26,6 +26,7 @@ As cópias preservam as falas do titular que podem ser públicas, incluindo graf
 - [0012-serie-10-lancamento-da-v4](decisoes/0012-serie-10-lancamento-da-v4.md).
 - [0013-menu-cabecalho-e-simbolo-sem-fundo](decisoes/0013-menu-cabecalho-e-simbolo-sem-fundo.md).
 - [0014-exercicio-dos-alunos-com-o-entreviste-me](decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md).
+- [0015-exuvia-da-v4-no-repositorio-usehbn](decisoes/0015-exuvia-da-v4-no-repositorio-usehbn.md): a v4 nasce como versão ativa em `usehbn`.
 
 ## Séries
 
@@ -41,6 +42,7 @@ As cópias preservam as falas do titular que podem ser públicas, incluindo graf
 - [serie-010](entrevistas/serie-010.md), com nomes, contas e endereços privados retirados.
 - [serie-011](entrevistas/serie-011.md), site que vende o useHBN.
 - [serie-012](entrevistas/serie-012.md), exercício dos alunos com o Entreviste-me.
+- [serie-013](entrevistas/serie-013.md), a exúvia da v4 no lugar certo.
 
 ## Verificação antes de publicar
 

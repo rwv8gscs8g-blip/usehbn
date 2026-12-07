@@ -1,6 +1,37 @@
 # Da fundação à quarta exúvia
 
-**HISTÓRICO** para v0.3, v2 e v3. **DECIDIDO / EM CONSTRUÇÃO** para a transição pública da v4. Este texto descreve o plano, não afirma que os atos no GitHub aconteceram.
+**HISTÓRICO** para v0.3, v2 e v3. **DECIDIDO / EM CONSTRUÇÃO** para a transição pública da v4. A seção "Nascimento em 07/12/2026" registra os atos feitos; as demais descrevem o plano e não afirmam que os outros atos no GitHub aconteceram.
+
+
+## Nascimento em 07/12/2026: a exúvia feita no lugar certo
+
+**O que o titular pediu (07/12/2026, literal):**
+> "A primeira coisa é lançarmos a versão no local certo para que possa nascer certo e sair dos erros."
+> "As IAS só podem escrever onde é autorizado. Existe um conjunto de módulos, existe protocolo de livro razão tudo. ATEN:CAO IA você evolua o protocolo e submeta-se a ele."
+> "Realize a exúvia e mande-me a nova versão em usehbn.org com todas as atualizações e controle do github."
+
+**O que é a exúvia, pelo conceito do protocolo:** a versão nova nasce numa pasta própria que contém tudo. O ponteiro `.hbn/active-version` indica qual pasta vale. A casca anterior nunca é apagada: vira história. O objetivo é **captar tudo de bom das versões anteriores e melhorar a si mesma, com o humano no controle**.
+
+**O erro que esta entrada corrige:** de novembro até 07/12, a v4 foi construída **dentro** da pasta da v3 (`versao_3_0_0/docs/`), em oficinas espalhadas, e nunca nasceu como versão ativa. Era o mesmo erro que a v3 tinha registrado: escrever fora da versão ativa e deixar uma exúvia pendurada.
+
+**O que foi feito, com o "aprovado" do titular para cada ato público:**
+
+| Ato | Resultado |
+|---|---|
+| Cópia antes de mover | O repositório anterior foi copiado inteiro, verificado e guardado no Glacier. |
+| usehbn.org | Passou a servir o site da v4, com a faixa "Versão em validação" em todas as páginas. |
+| Repositório anterior | Renomeado para `usehbn-historico`, **intacto**: v0.3, v2 e v3 preservadas como história. |
+| Repositório da v4 | O repositório da validação passou a se chamar `usehbn`. Este é o repositório ativo, e `.hbn/active-version` aponta para `versao_4_0_0`. |
+| Links do site | O site e o código passaram a ser lidos no mesmo lugar: os links do site apontam para este repositório. |
+
+**O que ainda falta para o lançamento v4.0.0:** a seção "Sequência consolidada de transporte e publicação", abaixo, continua valendo para os passos não feitos:
+- a assinatura do titular nesta autorização;
+- o manifesto;
+- as regras de proteção do `main` e o HBN Shield ligado;
+- o pacote, os binários e o Release;
+- tornar o histórico privado e arquivado, depois de avisar o projeto que o usa.
+
+As frases abaixo que dizem "repositório novo" passam a significar este repositório.
 
 ## O que cada exúvia trouxe
 
