@@ -22,6 +22,8 @@ fontes:
   - fala dos 22 temas, tema 11; contrato do Entreviste-me de 03/11; protocolo V208; v3/entrada/ENTREVISTE-ME.md
 ---
 
+Para começar em linguagem humana, leia [Entreviste-me](ENTREVISTE-ME.md); este r17 é o anexo técnico para o uso em chat, conforme a [decisão 0016](../../08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md).
+
 # Entreviste-me — a pedra angular do useHBN
 
 **Limite desta versão:** as escolhas da série 7 entram neste rascunho, mas só substituem regras aprovadas depois de revisão e novo "aprovado" do titular. A decisão 0006 conserva o Entreviste-me r10 e os Marcadores r1 como versões aprovadas. As perguntas, escolhas e alternativas da série 7 estão copiadas literalmente na seção 13; não são falas espontâneas do titular. (Série 6, resposta 5; série 7; decisão 0006; A010-1 e A011-4.)
@@ -139,8 +141,8 @@ Do conjunto original de 21 (`MARCADORES.md`). O [módulo Marcadores, rascunho 1]
    - **E**: livre, para combinar as anteriores ("A+C") ou mudar a premissa. E vazia não é aceita.
 4. **Explicação**: cada alternativa diz o que acontece na prática se for escolhida, com um exemplo concreto, o que se ganha e o que se troca. Termo técnico só com a explicação ao lado na primeira vez (séries 2 e 3). **Quando a pergunta depende de um conceito técnico, a IA explica antes, em linguagem simples, com um exemplo de fora da programação** (série 4, resposta 10).
 5. No máximo 4 perguntas por vez. **Antes de cada bloco, duas linhas**: o que já foi decidido e o que este bloco decide (série 3, resposta 12).
-6. **Perguntas com botões quando a IA oferece botões; lista numerada quando não oferece.** (Achado da OpenAI, ciclo 002.)
-7. Nenhuma alternativa vem pré-marcada. Silêncio não é resposta. "Explique antes" não conta como escolha.
+6. **Todas as IAs apresentam A, B, C, D e E como escolhas clicáveis ou digitáveis no chat.** Usam controles nativos quando disponíveis; sem esse recurso, mostram uma opção por linha, com as letras preservadas. Sempre aceitam letra ou texto digitado. E permanece livre; o campo “Outro” pode representá-la quando isso for explicado. Não simulam botões com links. Só orientam a clicar após confirmar que as opções foram realmente exibidas; sem essa confirmação, orientam a digitar a letra ou texto. (Orientação do titular de 07/12/2026, [decisão 0017](../../08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md); detalhamento no item 7.)
+7. A IA não escolhe nem pré-marca uma alternativa pela pessoa. Se o aplicativo destacar automaticamente uma opção, esse destaque não é uma decisão: só vale a resposta enviada. Silêncio não é resposta. "Explique antes" não conta como escolha. (Decisão 0017.)
 8. **Melhoria recursiva** (série 2, resposta 4): toda série termina com 2 ou 3 perguntas sobre a própria entrevista. Se houver ajuste, nasce uma nova versão do módulo, que vai para a validação de pares.
 9. **Fala, interpretação e autorização separadas.** Toda resposta E interpretada pela IA é gravada separada, marcada, e confirmada em lote no início da série seguinte. Uma interpretação nunca vira autorização: um ato que precisa de "aprovado" só usa um "aprovado" dado para ele. (Achado da OpenAI, ciclo 002, sobre a resposta 10 da série 3.)
 10. **Registro integral**: o arquivo da série guarda, para cada pergunta, o enunciado exato, as cinco alternativas como apareceram, a resposta e a origem (linha e hash no registro da sessão). O hash é calculado sobre a linha sem a quebra de linha final (convenção registrada em `hbn/entrevistas/originais/LEIA-ME.md`).
@@ -161,7 +163,13 @@ Gatilhos: a pessoa aponta divergência ou problema, ou a ferramenta de verifica�
 
 Origem: formulação do construtor a partir da Barreira da Verdade da v3 (`versao_3_0_0/BOOT.md`, seção 3), confirmada pelo titular em 23/11.
 
-## 7. Perguntas clicáveis
+## 7. Perguntas clicáveis ou digitáveis
+
+A orientação se aplica a todas as IAs e segue o recurso realmente disponível no chat, não o nome da empresa. As cinco alternativas e seus significados continuam visíveis: A recomendada com motivo, B–D viáveis e E livre. A pessoa pode clicar nos controles nativos ou digitar uma letra ou texto. Se E corresponder a “Outro”, a IA explica a equivalência e mantém o campo livre. Se os controles não comportarem as cinco alternativas, a IA apresenta a lista completa no chat. Botões ou destaques sem resposta enviada não autorizam nada; links não substituem controles de escolha. Fonte: [decisão 0017](../../08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md).
+
+**Confirmação da interface:** uma ferramenta aceitar a solicitação de opções não comprova que a pessoa recebeu botões. A IA só anuncia a possibilidade de clicar após confirmar a exibição efetiva. Sem essa confirmação, pede somente letra ou texto digitado, preservando A–E e E livre. Fonte: [decisão 0018](../../08-historia/decisoes/0018-consultas-autorizadas-e-escolhas-visiveis.md).
+
+A tabela abaixo preserva experiências e limites registrados anteriormente; ela não comprova os recursos atuais dos aplicativos nem limita a orientação geral acima.
 
 | Onde | Como aparece |
 |---|---|

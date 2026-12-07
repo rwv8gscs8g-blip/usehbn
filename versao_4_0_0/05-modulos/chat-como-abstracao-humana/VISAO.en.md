@@ -10,6 +10,8 @@ The person explains what they want, clarifies choices, and corrects the AI throu
 
 Enable human oversight without requiring people to navigate JSON or hidden folders. Decisions, risks, checks, and open issues need to appear in conversation before approval. The AI presents; the person decides. Sources: [Interview me r17, §§3 and 9](../../02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md); [series 9, answer 1](../../08-historia/entrevistas/serie-009.md); conceptual provenance: origin map item 1.05, listed in [structure sources](../../01-estado/FONTES.md).
 
+**Choices in chat:** the author’s [decision 0017](../../08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md) asks every AI to present A–E as clickable options when supported and to accept typed letters or text. E stays open-ended; only a submitted answer counts. See [Interview Me in plain language](../../02-regras/protocolo/ENTREVISTE-ME.en.md) for the instruction.
+
 ## What actually exists
 
 The approved text requires free speech before question series, choices A–E, and separate labels for chat, disk without the tool, and the tool. It defines a disk record format. This workshop has no proof that any chat recognizes the expression or preserves records by itself; r17 tells the person to keep the block when there is no disk. Sources: [Interview me r17, §§2–4 and 8](../../02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md); [How to use r11, path without installation](../../02-regras/protocolo/COMO-SE-USA-O-USEHBN-r11.md).

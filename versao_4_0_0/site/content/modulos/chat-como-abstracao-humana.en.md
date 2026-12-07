@@ -11,6 +11,8 @@ rail_next = "Testing with newcomers must show that conversation explains scope, 
 
 **Status of this page: VISION.** Chat as the student's interface is **DECIDED** in {{< repositorio config caminho="versao_4_0_0/08-historia/entrevistas/serie-009.md" texto="series 9, answer 1" />}}. {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Interview me r17" />}} is **READY as text**; an integrated experience in any AI remains **UNDER CONSTRUCTION**. Limit source: {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md" texto="note on approved texts" />}}.
 
+**Choices in chat:** the author’s [decision 0017](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md) asks every AI to present A–E as clickable options when supported and to accept typed letters or text. E stays open-ended; only a submitted answer counts. See [Interview Me in plain language](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ENTREVISTE-ME.en.md) for the instruction.
+
 ## What exists today
 
 The person explains what they want, clarifies choices, and corrects the AI through conversation. Chat should show status and limits plainly; when a disk exists, files keep continuity. In a browser or on a phone, the REGISTRO block in the conversation is the copy that the person must keep. Sources: {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Interview me r17, §§2–3 and 8" />}}; {{< repositorio config caminho="versao_4_0_0/08-historia/entrevistas/serie-009.md" texto="series 9, answer 1" />}}.

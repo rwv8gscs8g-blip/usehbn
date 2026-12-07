@@ -10,6 +10,8 @@ A pessoa conta o que quer, esclarece decisões e corrige a IA pela conversa. O c
 
 Permitir supervisão humana sem exigir que a pessoa navegue por JSON ou pastas ocultas. As decisões, riscos, o que foi conferido e o que ficou pendente precisam aparecer no diálogo antes de uma aprovação. A IA apresenta; a decisão continua da pessoa. Fontes: [Entreviste-me r17, §§3 e 9](../../02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md); [série 9, resposta 1](../../08-historia/entrevistas/serie-009.md); proveniência conceitual: mapa v4, item 1.05, em [fontes da estrutura](../../01-estado/FONTES.md).
 
+**Escolhas no chat:** a [decisão 0017](../../08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md) do titular orienta todas as IAs a apresentar A–E clicáveis quando houver suporte e a aceitar letras ou texto digitado. E permanece livre; só a resposta enviada vale como escolha. A instrução está no [Entreviste-me em linguagem humana](../../02-regras/protocolo/ENTREVISTE-ME.md).
+
 ## O que existe de fato
 
 O texto aprovado determina fala livre antes das séries, alternativas A a E e rótulos distintos para conversa, disco sem ferramenta e ferramenta. Há um formato de registro em disco no r17. Não há prova, nesta oficina, de que qualquer chat reconheça a expressão ou preserve o registro por si; o próprio r17 manda a pessoa guardar o bloco quando não há disco. Fontes: [Entreviste-me r17, §§2–4 e 8](../../02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md); [Como se usa r11, caminho sem instalar](../../02-regras/protocolo/COMO-SE-USA-O-USEHBN-r11.md).

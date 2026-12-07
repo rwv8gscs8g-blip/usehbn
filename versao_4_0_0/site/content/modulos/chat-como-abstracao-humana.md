@@ -11,6 +11,8 @@ rail_next = "Falta provar, com pessoas novas, que o diálogo mostra escopo, evid
 
 **Estado desta página: VISÃO.** O chat como interface do aluno está **DECIDIDO** na {{< repositorio config caminho="versao_4_0_0/08-historia/entrevistas/serie-009.md" texto="série 9, resposta 1" />}}. O {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17" />}} está **PRONTO como texto**; a experiência integrada em qualquer IA ainda está **EM CONSTRUÇÃO**. Fonte do limite: {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md" texto="nota dos aprovados" />}}.
 
+**Escolhas no chat:** a [decisão 0017](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0017-escolhas-no-chat-e-publicacao-condicionada.md) do titular orienta todas as IAs a apresentar A–E clicáveis quando houver suporte e a aceitar letras ou texto digitado. E permanece livre; só a resposta enviada vale como escolha. A instrução está no [Entreviste-me em linguagem humana](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ENTREVISTE-ME.md).
+
 ## O que existe hoje
 
 A pessoa conta o que quer, esclarece decisões e corrige a IA pela conversa. O chat deve mostrar estado e limites de modo compreensível; quando existe disco, os arquivos guardam a continuidade. No navegador ou celular, o bloco REGISTRO da conversa é a cópia que a própria pessoa precisa guardar. Fontes: {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17, §§2–3 e 8" />}}; {{< repositorio config caminho="versao_4_0_0/08-historia/entrevistas/serie-009.md" texto="série 9, resposta 1" />}}.

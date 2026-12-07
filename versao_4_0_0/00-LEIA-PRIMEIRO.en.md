@@ -2,7 +2,7 @@
 
 [Português](00-LEIA-PRIMEIRO.md) · [What exists](MAPA.en.md) · [Contribute](CONTRIBUA.en.md)
 
-useHBN helps people clarify what they want to do, record decisions and work with AIs. The interview starts with your own words; two reviewers from other AI families examine the work; the final decision remains human. It applies to research, study, planning and software. Source: [Entreviste-me r17, §§1, 4 and 9](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md).
+useHBN helps people clarify what they want to do, record decisions and work with AIs. The interview starts with your own words; the final decision remains human. It applies to research, study, planning and software. Read [Interview Me in plain language](02-regras/protocolo/ENTREVISTE-ME.en.md); [r17](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) keeps the technical detail.
 
 This v4 is the public foundation. The owner described its purpose in these exact Portuguese words:
 
@@ -22,16 +22,16 @@ Literal excerpt from [series 9, answer 15](08-historia/entrevistas/serie-009.md)
 
 Sources: [decision 0009](08-historia/decisoes/0009-aprovado-do-titular-ciclo-014.md), [decision 0011](08-historia/decisoes/0011-lancamento-23-11-escopo-e-repositorio-novo.md), [map](MAPA.en.md) and [status note](02-regras/protocolo/NOTA-DE-ESTADO.md).
 
-What is ready today is **Entreviste-me as a written rule**. The `hbn` verification tool, its biometrics, plugins and local AI integration do not exist yet. The minimal `usehbn` installer has a different scope: obtaining the package; it does not provide those guarantees. The complete test with a real person **has not been done** and is the first task of the first Wednesday. Section 12 of r17 still applies to the release with the tool, planned for v5. Source: decision 0011 §§2–3 and plan v3 §§2, 5.
+The [short text to paste](02-regras/protocolo/USEHBN-COLE-ISTO.en.md) and plain-language explanation are written. The `hbn` verification tool, its biometrics, plugins and local AI integration do not exist yet. The minimal `usehbn` installer has a different scope: obtaining the package; it does not provide those guarantees. The complete test with a real person **has not been done** and is the first task of the first Wednesday. Section 12 of r17 still applies to the release with the tool, planned for v5. Source: decisions 0011 and [0016](08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md) and plan v3 §§2, 5.
 
 ## Start with “usehbn”
 
-1. Open [Entreviste-me](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) in your AI and state which AI it is and where it may save work. In a browser or on a phone, keep the conversation record. The [student exercise](06-exercicio-dos-alunos/EXERCICIO.en.md) and short pasteable text are present in the tree, marked UNDER CONSTRUCTION.
-2. Once the AI has the text, write **“usehbn: I want to make… for…”** and freely describe your intent. The word alone does not install or load anything in an AI that has not received the protocol.
-3. Answer the interview series: A is an explained recommendation; B, C and D are viable alternatives; E is free text. You can request an explanation, change the premise or stop. No answer is presumed.
-4. Keep the record and have the full work reviewed by two AIs from families different from each other and from the builder. Read their reviews and the corrected version. Without `hbn`, the result states it was reviewed **without the tool**, with no mechanical approval seal.
+1. Paste the entire [“usehbn” text](02-regras/protocolo/USEHBN-COLE-ISTO.en.md) into a chat. The word alone does not load the protocol in an AI that has not received the text. In a browser or on a phone, save the RECORD shown in the chat.
+2. Describe freely what you want to do. Answer the questions: A is an explained recommendation; B, C and D are viable alternatives; E is open. You may click the chat’s options when available or type a letter or text; E is open-ended. You may request an explanation, change the premise or stop. No answer is presumed.
+3. When you finish or say **“end”**, check the basic outline: your request in one sentence, decisions, open points, next step and another AI to review.
+4. In the [45-minute student exercise](06-exercicio-dos-alunos/EXERCICIO.en.md), one review by an AI from another company is required; a second is optional. To adopt work through the full process, two AI families different from each other and from the builder review the complete version. Without `hbn`, there is no mechanical approval seal.
 
-Sources: r17 §§2, 4, 7b and 9; [series 9, answers 1, 6–9](08-historia/entrevistas/serie-009.md). Students send their own self-assessment and work; the AI does not send it on their behalf (answer 8).
+Sources: r17 §§2, 4, 7b and 9; [decision 0016](08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md); [series 9, answers 1, 6–9](08-historia/entrevistas/serie-009.md). Students send their own self-assessment and work; the AI does not send it on their behalf (answer 8).
 
 ## Contribute and follow Wednesdays
 

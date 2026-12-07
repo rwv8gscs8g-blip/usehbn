@@ -1,178 +1,99 @@
-# Student exercise — from initial project to submitted version
+# Student exercise — your project in 45 minutes
 
-**Estimated time:** 6 to 10 hours over 2 or 3 days. This is an estimate. For students in any field with an end-of-term project. The entry text is **UNDER CONSTRUCTION** and may change in future classes.
+[Português](EXERCICIO.md) · [Interview Me in plain language](../02-regras/protocolo/ENTREVISTE-ME.en.md) · [Text to paste: usehbn](../02-regras/protocolo/USEHBN-COLE-ISTO.en.md)
 
-## Role map
+**Target time: 45 minutes.** This exercise works for an end-of-term project in any field. You do the interview and receive the plan in **one main conversation**. Then you ask for **one required review** from an AI made by another company; a second review is optional. This short review helps find problems, but it is not the full review by two AI families required for adopting the protocol.
 
-Use models from **three different companies**. A family is the company that trained the model, not the app name. You may use free accounts.[1]
+You can start with **free ChatGPT**. Gemini, Claude, or Copilot also work for the main conversation. If you use ChatGPT (OpenAI), ask Gemini (Google) or Claude (Anthropic) to review. If you use another chat, check that the reviewer AI comes from a different company. If the company that trained the model is unclear, choose another reviewer.
 
-| Role | Company (family) | Conversation |
-|---|---|---|
-| Interview | [reviewer 1 company] | New conversation; the RECORD stays here. |
-| Builder | [builder company], different from the interview company | New conversation; receives the FINAL REQUEST, decisions and initial project. |
-| Reviewer 1 | [reviewer 1 company], the interview company | Another new conversation, **without pasting the interview, RECORD or planning context**. Declare the tradeoff: the family that interviewed also reviews, but does not build.[2] |
-| Reviewer 2 | [reviewer 2 company], a third company | New conversation; receives the same full package as reviewer 1. |
+## 1. Before the chat: your initial rating (5 minutes)
 
-| App | Company (model family) |
-|---|---|
-| ChatGPT | OpenAI |
-| Gemini | Google |
-| Claude | Anthropic |
-| Meta AI | Meta |
-| DeepSeek | DeepSeek |
-| Grok | xAI |
-| Copilot (Microsoft), Perplexity and Poe | Depends on the model selected. Check which company trained it; if you do not know, do not use it to review. |
+Copy the single-file template below to your computer. **Fill in the initial rating now**, giving each point a score from 1 to 5 and one sentence of evidence. Keep this initial rating unchanged. Scale: **1 = vague; 3 = reasonable; 5 = clear and backed by evidence**. For quality of the deliverable, rate the plan you already had; if you had no plan yet, record that as your evidence.
 
-## Before Step 1
+Before typing in the chat, remove other people's names and personal details. **Do not send passwords, documents, or health data.** Describe the project in your own words, without confidential information. Check what you paste into the second AI as well.
 
-**Fill in the “start” column of the self-assessment now** and keep it unchanged. Set aside your initial statement, project description and initial version, if you have one. If there was no initial version, write “there was none” in part 1 of the submission file.[3]
+## 2. One conversation: from idea to plan (20 minutes)
 
-**Do not paste real cases.** Describe situations in general terms. Before **typing your free statement**, pasting or attaching material, remove third parties’ names, documents and contact details; addresses; case or patient record numbers; bed numbers; exact dates and ages; locations; company names; health information; amounts; and identifying photos. For code, remove .env files, keys, tokens, real user or location data, and names in git history; send only the needed files. Remove the author, comments, tracked changes and other file metadata. Check every attachment before sending it to an AI. Where patients or people receiving assistance are involved, ask your supervisor about approval from the placement, a committee or professional confidentiality requirements.[4]
+1. Open a new chat. Copy **all the text** from [usehbn to paste](../02-regras/protocolo/USEHBN-COLE-ISTO.en.md) and send it as your first message. The word `usehbn` alone does not load the rule in an ordinary chat.
+2. When the AI asks for your own words, describe your end-of-term project: the problem, who it is for, and what you have already thought through. If you want, describe your initial plan without sending documents. Answer the questions: click A to E when the chat offers options, or type the letter or your own words for E; you may ask for an explanation. The AI does not decide for you.
+3. When the idea is clear, say **“end”**. Copy the **RECORD**, the **BASIC OUTLINE**, and the **short final version of the plan**. If the plan is missing, ask for it in the same chat: “Using my decisions, write the final plan with its goal, audience, scope, steps, and how I will know it is done.” Check whether the AI invented any decisions.
 
-On free accounts, conversation content may be used for training, depending on service settings. Check those settings before sharing. You decide what to send. Keep your material somewhere you control; the chat does not save a file on your device by itself.
-
-Download the [raw Interview me r17 file](https://raw.githubusercontent.com/rwv8gscs8g-blip/usehbn/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md): open the link, choose “Save page as…” or “Download linked file”, and save it with the .md extension. The file has **613 lines, about 69 KB, and exists only in Portuguese**. **Attach the file** to the interview conversation; do not paste its text. In a browser, r17 §§1–7b.5 and 9 apply in the “sem instalar” (“without installing”) column. Sections 8, 10, 11 and 12 do not apply. If the AI cannot read all of r17, **stop and switch AIs**; do not accept the ✅ notice or start the interview.[5]
-
-## Step 1 — Interview
-
-Start a new interview conversation and attach r17. Then paste the entry text. Your free statement comes before the questions. Immediately after your statement, the AI offers a short diagnosis of your initial project, if any, to guide the questions; you choose whether to paste it, attach it or decline. The diagnosis does not rewrite your project. Answer the series without letting the AI choose for you. Keep the **final RECORD**, decisions and **FINAL REQUEST**; you need not copy the entire chat.[6]
-
-## Step 2 — Build
-
-In a new conversation with [builder company], send the FINAL REQUEST, decisions and initial project, if any. Ask for **version 1**. For code, the AI proposes changes; **you apply and test them**. Check the sources for technical facts before using them.[7]
-
-## Step 3 — Two reviews
-
-Open a new conversation for each reviewer. Send both the same FINAL REQUEST, decisions and **complete version 1**. Do **not** send reviewer 1 the interview, RECORD or planning context. This reviewer is from the interview family but has not received that context: this is the declared tradeoff. Neither reviewer may be from the builder’s family. Keep both reports. Without the hbn tool, there is no mechanical approval seal.[2]
-
-If the package does not fit, send “part 1 of N”, “part 2 of N” and so on without cutting sentences. Identify name, version, number and size; end each part with “fim da parte k de N” (“end of part k of N”). **For code, use one file per part and give its filename.** Keep a separate copy of the first and last sentence of each part, without sending it to reviewers; for code, keep the first and last line of each file. A reviewer gives a report only after the last part and begins by repeating these excerpts and each closing line. Compare the repetition with your copy. If a part is missing, the repetition is wrong or the AI cannot retain everything, the report is invalid. This does not prove that the material between the excerpts was read.[8]
-
-**Hashes** are codes calculated from files to compare versions. In this exercise, reports state “HASHES: não conferidos por ferramenta” (“not checked by a tool”); nobody invents a code.
-
-## Step 4 — Adjust and close
-
-Read both reports. If version 1 received two “ok” reports on the same package, with no high or medium findings and no open security failure, it can be the submitted version; put low findings on the outstanding-items list. If changes are needed, ask the builder for **version 2**. If the reports disagree, the builder asks you before making a change; you decide. Run **at most one more round**, with both reviewers, on complete version 2. Two “ok” reports on the same version, with no high or medium findings and no open security failure, close the review; low findings remain listed and do not block “ok”. If a high or medium finding remains after that round, **stop**.[9]
-
-The **submitted version** is the latest version with two reports, or version 2 labelled **“adjusted, not reviewed”**, together with outstanding items. Link each report to the version it examined. Do not call a later change reviewed. Only with those two “ok” reports on the same version, with no high or medium findings and no open security failure, record: “revisado sem a ferramenta hbn (não verificado — só nesta conversa)” (“reviewed without the hbn tool; unverified, in this chat only”).[9]
-
-## Self-assessment — start and end
-
-Fill in **start** **before Step 1** and keep it unchanged. Fill in **end** after the work. For each point, give a score from 1 to 5 and one sentence of evidence. Scale: **1 = vague; 3 = reasonable; 5 = clear and supported by evidence**. For “Quality of the deliverable” at the start, assess the initial version or write “there was none”.[3]
-
-| Point | Start: score 1–5 + evidence | End: score 1–5 + evidence |
-|---|---|---|
-| Clarity of the problem |  |  |
-| Audience |  |  |
-| Scope |  |  |
-| Decisions |  |  |
-| Quality of the deliverable |  |  |
-| Confidence to present |  |  |
-
-**What changed:** one paragraph comparing start and end.
-
-**My score:** give yourself an overall score and explain it.
-
-## Submit
-
-**You submit one file, in any format you choose**. Only these four parts are required, in this order:
-
-1. Initial statement and initial version; if there was no initial version, write “there was none”.
-2. Final interview RECORD.
-3. Submitted version, with the two corresponding reports and the outstanding items; identify the three companies and the version each report examined.
-4. Self-assessment with the preserved start, end, paragraph and justified score.
-
-**Recommended authorship line:** “My work: ___; AI-produced work: ___”.[10]
-
-**Subject:** “[useHBN] Projeto final — Nome — Turma”. Filled example: “[useHBN] Projeto final — Aluno 01 — TURMA-01”. Send it to the coordinator’s address, copying the professor, according to the coordination office’s instructions; it also supplies the deadline and class. The AI does not send it for you.
-
-## Prompts to copy
-
-### Entry text
+### Text to paste as your first message
 
 ~~~text
-UNDER CONSTRUCTION — exercise entry text derived from Interview me r17.
+usehbn
 
-I want to do the Interview me exercise. I attached the r17 file. Follow these steps in order:
+Interview me. First, listen to my own words: ask what I want to do and who it is for. Only then suggest solutions.
 
-1. Read the entire attached r17 and tell me whether you could. If you did not read it all, do not show ✅; state the limit and stop. I will switch AIs. If you read it all, repeat the first and last lines of r17 so I can compare them with the file. In this browser, r17 §§1–7b.5 and 9 apply in the “sem instalar” (“without installing”) column. Sections 8, 10, 11 and 12 do not apply. The RECORD stays in this chat, not on my device.
+Ask up to 4 questions at a time. For each, give A “(Recommended)” with one line explaining why; B, C, and D as viable options; E as an open answer. Explain unfamiliar terms. Do not choose or assume answers for me; I may change my mind.
 
-2. Only after reading it all, show exactly this notice: “✅ HBN ACTIVE (unverified — this chat only) — useHBN is active in this chat. It helps organize and check, but does not save anything on your device: keep the RECORD block I will show. The final checks are yours.”
+Show A, B, C, D, and E as clickable chat options when available; otherwise, put one option on each line. Also accept a typed letter or text. E is open-ended; if there is an “Other” field, explain that it represents E. Do not use links to imitate buttons. An option highlighted by the app only counts when I submit my choice. Only tell me to click after confirming that the options actually appeared for me. A tool accepting the request does not prove that the options were displayed. Without confirmation, only ask me to type a letter or text.
 
-3. Begin every reply with “✅ HBN ACTIVE (unverified — this chat only) · Interview me · series N, questions X–Y of Z”. Follow all notices and markers in r17 §§3.2–3.3: permitted markers carry “(unverified — this chat only)”; never emit 🤝, 🟢, 🔵 or the nine markers without defined conditions. Do not claim automatic verification. On exit, show “useHBN ended (unverified — this chat only). It was an aid for organizing and checking; the final checks are yours. Copy the RECORD block below: it is the only copy.”
+Keep a short RECORD: my words, confirmed choices, your interpretations kept separate, and open points. Show it if I ask or say “pause”. Interview answers do not authorize actions, sending, or publishing.
 
-4. Before my free statement, remind me to anonymize third parties’ personal data and confidential information even in what I type. Ask: “In your own words, what do you want to do, and for whom?” Keep my words exactly; if my statement is empty, ask again.
+When we finish, or if I say “end”, give me the BASIC OUTLINE: my request in one sentence; decisions; open points; next step; another AI from a different company to review it. For a project, add a short final plan faithful to my choices.
 
-5. Immediately after my free statement, offer a short diagnosis of my initial project, if any, only to guide the questions. Do not rewrite it. Repeat the anonymization reminder before I attach or paste it. Let me choose to paste, attach or decline. Do not assume authorization. In this exercise, this offer takes the place of the r17 §2 participation question: I continue with a new interview and peer review.
+In every reply, say: “Safety: do not send passwords, documents, or health data; remove other people's names and personal details.” If any appear, do not repeat them; ask for a version without them.
 
-6. Conduct one series of up to 50 questions, ending with 2 or 3 about the interview itself, with no more than four per block. Before each block, use two lines to say what is decided and what this block will decide. Each question offers A recommended and explained, B, C and D viable, and E free, with effect, example, benefit and tradeoff. Do not preselect; silence and “explain first” are not choices. Separate my words, your interpretation and my authorization; confirm pending interpretations with me before closing.
-
-7. Propose closing when the goal, audience, scope, format and acceptance criteria are clear. Only I close it by writing “encerrar” (“close”). If I write “pausa” (“pause”), show the RECORD for me to keep; to resume, I will open a new conversation, attach r17, paste this entry text and the RECORD. Show the RECORD at the end of the series and at closing. It contains my exact initial statement; for each question, the question, options A–E as shown and my answer; and, separately, your interpretations of my E answers. Do not invent a hash or line number you did not calculate.
-
-8. At closing, give numbered decisions, open questions and a FINAL REQUEST with: goal; audience; scope and out of scope; deliverable format; acceptance criteria; numbered decisions; open questions with the instruction “the builder asks, does not decide”; starting material. Show the RECORD and the exit notice too.
+At the start and end, say that without the tool you can make mistakes and cannot certify a review. I decide, check, and save the RECORD.
 ~~~
 
-### Build prompt
+## 3. Review by another AI (5 minutes)
+
+Open a chat with an AI from **another company** and paste only the outline and plan, without private information. Use this request:
 
 ~~~text
-You are the builder AI, from [builder company], different from the interview and both reviewers. Read everything below and build version 1 from the initial project, if any, without discarding material or inventing decisions. If a question is open, ask me; do not decide for me. Cite sources for technical facts and mark what you could not check. For code, propose files and changes; I apply and test them. Say what you received, did and did not verify. Return complete version 1 for me to keep. Send nothing on my behalf.
+Read the outline and plan below as an independent reviewer. You are from a different company than the AI that made the plan. In no more than 8 lines, say: (1) what is clear; (2) what is missing or contradicts my decisions; (3) which facts you could not check; (4) the most important change you recommend. Do not rewrite my plan or decide for me. If you did not receive the whole plan, say so. This is a chat review, without verification by the useHBN tool.
 
-=== PASTE THE FINAL REQUEST HERE ===
-=== PASTE THE DECISIONS HERE ===
-=== PASTE THE INITIAL PROJECT HERE (or write “there was none”) ===
+OUTLINE AND PLAN:
+[paste the text here without private information]
 ~~~
 
-### Reviewer 1 prompt
+Paste the review into your single file and name the company that produced it. You may request an **optional second review** from a third company. If the reviewer finds an important error, adjust the plan in the main conversation and label the new version **“adjusted after review, not yet reassessed”**. Do not call the plan certified or reviewed under the full protocol process.
+
+## 4. Your final rating and submission (15 minutes)
+
+Fill in the final rating for the **same six points**, each with a score from 1 to 5 and one sentence of evidence. Write one paragraph on what changed and give yourself an overall grade with a reason. Check the file and **send one file yourself**, in the format you choose, to the coordinator, copying the professor, at the addresses provided by the course staff. Use this subject exactly: **“[useHBN] Projeto final — Nome — Turma”**. The course staff will provide the addresses, deadline, and class name. The AI sends nothing for you.
+
+## Single-file template to copy
 
 ~~~text
-You are reviewer 1, from [reviewer 1 company], the interview company, but in a new conversation without the interview, RECORD, planning context or persistent memory. This is the declared tradeoff. The builder is [builder company] and the other reviewer is [reviewer 2 company]. Read the complete package; if anything is missing or you cannot retain it all, say so and do not issue a valid report. If it arrives in parts, after the last part repeat each part’s first and last sentence (for code, each file’s first and last line) and “fim da parte k de N” (“end of part k of N”). Check fit with the request, decisions and technical facts against sources. Do not edit the version. Open with exactly “VEREDITO: ok|devolver”. Classify every finding as high, medium or low; if it concerns security, say “security”. “ok” requires no high or medium findings. State what you checked and your limits. Write exactly “HASHES: não conferidos por ferramenta”. Close with exactly “parecer sem a ferramenta hbn (não verificado — só nesta conversa)” (“report without the hbn tool; unverified, in this chat only”).
+[useHBN] Projeto final — Nome — Turma
 
-=== PASTE THE FINAL REQUEST HERE ===
-=== PASTE THE DECISIONS HERE ===
-=== PASTE COMPLETE VERSION 1 HERE (or numbered parts) ===
+1. START
+My initial description: ...
+My initial plan: ... (or “there was none”)
+
+INITIAL SELF-ASSESSMENT — complete before the chat; do not change later
+Problem clarity — score 1–5: ... | evidence: ...
+Audience — score 1–5: ... | evidence: ...
+Scope — score 1–5: ... | evidence: ...
+Decisions — score 1–5: ... | evidence: ...
+Deliverable quality — score 1–5: ... | evidence: ...
+Confidence to present — score 1–5: ... | evidence: ...
+
+2. RESULT OF THE MAIN CONVERSATION
+AI company: ...
+RECORD: ...
+BASIC OUTLINE: ...
+FINAL VERSION OF THE PLAN: ...
+
+3. REVIEW BY ANOTHER COMPANY
+Reviewer AI company: ...
+Full review: ...
+Second review (optional; company): ...
+Open points or adjustments after the review: ...
+
+4. FINAL SELF-ASSESSMENT
+Problem clarity — score 1–5: ... | evidence: ...
+Audience — score 1–5: ... | evidence: ...
+Scope — score 1–5: ... | evidence: ...
+Decisions — score 1–5: ... | evidence: ...
+Deliverable quality — score 1–5: ... | evidence: ...
+Confidence to present — score 1–5: ... | evidence: ...
+What changed (one paragraph): ...
+My overall grade and reason: ...
+What is mine / what the AI produced: ...
 ~~~
 
-### Reviewer 2 prompt
-
-~~~text
-You are reviewer 2, from [reviewer 2 company], different from the builder [builder company] and reviewer 1 [reviewer 1 company]. This is a new conversation. Read the same complete package; if anything is missing or you cannot retain it all, say so and do not issue a valid report. If it arrives in parts, after the last part repeat each part’s first and last sentence (for code, each file’s first and last line) and “fim da parte k de N” (“end of part k of N”). Look for omissions, challenge assumptions and check technical facts against sources. Do not edit the version. Open with exactly “VEREDITO: ok|devolver”. Classify every finding as high, medium or low; if it concerns security, say “security”. “ok” requires no high or medium findings. State what you checked and your limits. Write exactly “HASHES: não conferidos por ferramenta”. Close with exactly “parecer sem a ferramenta hbn (não verificado — só nesta conversa)” (“report without the hbn tool; unverified, in this chat only”).
-
-=== PASTE THE FINAL REQUEST HERE ===
-=== PASTE THE DECISIONS HERE ===
-=== PASTE COMPLETE VERSION 1 HERE (or numbered parts) ===
-~~~
-
-### Adjustment prompt
-
-~~~text
-You are the builder AI from [builder company]. Read complete version 1 and both full reports. Address every finding and produce complete version 2 without erasing my decisions. If the reports disagree, ask me before changing anything; do not consolidate alone. Show changes and outstanding items. I will send version 2 to at most one more round with the same two families. Do not call a changed version reviewed without two reports on that version.
-
-=== PASTE COMPLETE VERSION 1 HERE ===
-=== PASTE REVIEWER 1 REPORT HERE ===
-=== PASTE REVIEWER 2 REPORT HERE ===
-~~~
-
-For the additional round, reuse the reviewer prompts, replacing “VERSION 1” with “VERSION 2” in the markers and sending complete version 2.
-
-## Editorial notes
-
-[1] Free accounts are a practical option, not a condition of decision 0014; the training caution helps students choose what to share.
-
-[2] Decision 0014, item 6, applies the role tradeoff described in r17 §9.1 to this exercise. Reviewer 1’s new conversation does not receive the interview.
-
-[3] Decision 0014, items 9 and 10, fixes the start before the interview and allows any format; “there was none” records an absent initial version without inventing one.
-
-[4] The field-specific list puts the privacy requirement in decision 0014, item 3, into practice. Check placement, committee or professional confidentiality requirements where applicable.
-
-[5] Attaching r17 and stopping if the AI cannot read all of it come from item 8. Compare the first and last lines repeated by the AI with the file; this does not prove it read the middle. The browser guide applies the specified r17 sections without pretending to install or verify with the tool.
-
-[6] In this exercise, the short diagnosis offer replaces the r17 §2 participation question; the free statement still comes first.
-
-[7] “Version 1” names the builder’s output. For code, the student applies and tests changes.
-
-[8] The short parts rule adapts r17 §7b.4 for manual sending and code; repeating the ends does not prove the middle was read.
-
-[9] Decision 0014, item 7, limits work to one new round. R17 §9.3 requires two “ok” reports on the same content for the without-tool review label.
-
-[10] The authorship line is recommended, not required; decision 0014, item 9, requires only the four parts.
-
-Sources: [decision 0014](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md), [series 12](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/entrevistas/serie-012.md) and [Interview me r17](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md).
+Sources for these choices: [series 14](../08-historia/entrevistas/serie-014.md) and [decision 0016](../08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md). The self-assessment, single file, and student submission came from [decision 0014](../08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md).

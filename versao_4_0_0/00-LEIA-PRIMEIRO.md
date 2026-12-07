@@ -2,7 +2,7 @@
 
 [English](00-LEIA-PRIMEIRO.en.md) · [O que existe](MAPA.md) · [Como contribuir](CONTRIBUA.md)
 
-O useHBN ajuda uma pessoa a esclarecer o que quer fazer, registrar suas decisões e trabalhar com IAs. A entrevista começa com suas palavras; a construção vai para duas revisoras de outras famílias; a decisão final continua humana. Serve para pesquisa, estudo, planejamento e software. Fonte: [Entreviste-me r17, §§1, 4 e 9](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md).
+O useHBN ajuda uma pessoa a esclarecer o que quer fazer, registrar suas decisões e trabalhar com IAs. A entrevista começa com suas palavras; a decisão final continua humana. Serve para pesquisa, estudo, planejamento e software. Leia [o Entreviste-me em linguagem humana](02-regras/protocolo/ENTREVISTE-ME.md); o [r17](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) conserva o detalhe técnico.
 
 Esta v4 é a pedra fundadora pública. O titular definiu seu propósito assim:
 
@@ -22,16 +22,16 @@ Trecho literal da [série 9, resposta 15](08-historia/entrevistas/serie-009.md).
 
 Fontes: [decisão 0009](08-historia/decisoes/0009-aprovado-do-titular-ciclo-014.md), [decisão 0011](08-historia/decisoes/0011-lancamento-23-11-escopo-e-repositorio-novo.md), [mapa](MAPA.md) e [nota de estado](02-regras/protocolo/NOTA-DE-ESTADO.md).
 
-O que está pronto hoje é o **Entreviste-me como regra escrita**. A ferramenta de verificação `hbn`, sua biometria, os plugins e a integração com IAs locais ainda não existem. O instalador mínimo `usehbn` tem outro alcance: obter o pacote; não entrega essas garantias. O teste completo com uma pessoa real **não foi feito** e é a primeira tarefa da primeira Quarta. A §12 do r17 continua valendo para o lançamento com ferramenta, previsto para a v5. Fonte: decisão 0011 §§2–3 e plano v3 §§2, 5.
+O [texto curto para colar](02-regras/protocolo/USEHBN-COLE-ISTO.md) e a explicação em linguagem humana estão escritos. A ferramenta de verificação `hbn`, sua biometria, os plugins e a integração com IAs locais ainda não existem. O instalador mínimo `usehbn` tem outro alcance: obter o pacote; não entrega essas garantias. O teste completo com uma pessoa real **não foi feito** e é a primeira tarefa da primeira Quarta. A §12 do r17 continua valendo para o lançamento com ferramenta, previsto para a v5. Fonte: decisões 0011 e [0016](08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md) e plano v3 §§2, 5.
 
 ## Comece com “usehbn”
 
-1. Abra [o Entreviste-me](02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md) na IA que você usa e informe qual é a IA e onde ela pode guardar o trabalho. No navegador ou celular, guarde o registro da conversa. O [exercício dos alunos](06-exercicio-dos-alunos/EXERCICIO.md) e o texto curto para colar já estão na árvore, marcados EM CONSTRUÇÃO.
-2. Depois que a IA tiver o texto, escreva: **“usehbn: quero fazer… para…”** e conte livremente sua intenção. A palavra sozinha, numa IA que não recebeu o protocolo, não instala nem carrega nada.
-3. Responda às séries: A é uma recomendação explicada; B, C e D são alternativas viáveis; E é livre. Você pode pedir explicação, mudar a premissa ou parar. Nenhuma resposta é presumida.
-4. Conserve o registro e peça a revisão do conteúdo integral por duas IAs de famílias diferentes entre si e da construtora. Leia os pareceres e a versão corrigida. Sem `hbn`, o resultado declara que foi revisado **sem a ferramenta**, sem selo mecânico de aprovação.
+1. Copie o [texto “usehbn”](02-regras/protocolo/USEHBN-COLE-ISTO.md) inteiro em um chat. A palavra sozinha, numa IA que não recebeu o texto, não carrega o protocolo. No navegador ou celular, guarde o REGISTRO mostrado na conversa.
+2. Conte livremente o que quer fazer. Responda às perguntas: A é uma recomendação explicada; B, C e D são alternativas viáveis; E é livre. Você pode clicar nas opções que o chat oferecer ou digitar a letra ou texto; E é livre. Pode pedir explicação, mudar a premissa ou parar. Nenhuma resposta é presumida.
+3. Ao terminar ou dizer **“encerrar”**, confira o roteiro básico: pedido em uma frase, decisões, pontos em aberto, próximo passo e outra IA para revisar.
+4. No [exercício dos alunos, de 45 minutos](06-exercicio-dos-alunos/EXERCICIO.md), um parecer de IA de outra empresa é obrigatório e o segundo é opcional. Para adotar conteúdo pelo rito completo, duas famílias diferentes entre si e da construtora revisam a versão integral. Sem `hbn`, não há selo mecânico de aprovação.
 
-Fontes: r17 §§2, 4, 7b e 9; [série 9, respostas 1, 6–9](08-historia/entrevistas/serie-009.md). O aluno envia pessoalmente sua autoavaliação e sua entrega; a IA não envia em seu nome (resposta 8).
+Fontes: r17 §§2, 4, 7b e 9; [decisão 0016](08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md); [série 9, respostas 1, 6–9](08-historia/entrevistas/serie-009.md). O aluno envia pessoalmente sua autoavaliação e sua entrega; a IA não envia em seu nome (resposta 8).
 
 ## Contribua e acompanhe as quartas
 
