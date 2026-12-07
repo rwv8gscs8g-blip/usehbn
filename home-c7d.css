@@ -43,6 +43,9 @@
 }
 .home-spotlight .benefit-card .status.ready { color: #07546b; background: #d9eef9; border-color: #75c9d6; }
 
+.home-copy { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--paper-deep); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.home-copy code { color: inherit; font-size: .87rem; line-height: 1.5; user-select: text; }
+
 .home-record blockquote {
   margin: 1.5rem 0;
   padding: 1.25rem 1.45rem;
