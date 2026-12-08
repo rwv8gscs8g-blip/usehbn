@@ -30,6 +30,17 @@ LITERAL = "O protocolo nasce para o público na V4. Começamos daqui."
 ROOT_FILES = {".gitignore", ".hbn/active-version", "AGENTS.md", "README.md",
               "README.en.md", "LICENSE", "NOTICE", "CITATION.cff", "CODEOWNERS", "VALIDACAO.md"}
 EXCLUDED = {MANIFEST, EXUVIA, EXUVIA + ".sig"}
+EMAIL_PATTERN = re.compile(
+    r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}")
+PUBLIC_EMAIL_PATHS = frozenset(
+    PREFIX + path for path in (
+        "06-exercicio-dos-alunos/EXERCICIO.md",
+        "06-exercicio-dos-alunos/EXERCICIO.en.md",
+        "06-exercicio-dos-alunos/COLE-NO-CODEX.md",
+        "06-exercicio-dos-alunos/COLE-NO-CODEX.en.md",
+        "site/content/exercicio.md",
+        "site/content/exercicio.en.md",
+    ))
 
 
 class Block(Exception):
@@ -275,15 +286,27 @@ def whole_term_prints(value):
     return {fingerprint_window(candidate) for candidate in ("".join(parts), "-".join(parts))}
 
 
-def identifying_prints(value):
-    _, parts = privacy_parts(value)
+def contained_in_spans(start, end, spans):
+    return any(left <= start and end <= right for left, right in spans)
+
+
+def normalized_identifying_prints(normalized, ignored_spans=()):
+    tokens = list(re.finditer(r"[a-z0-9]+", normalized))
     result = set()
-    for start in range(len(parts)):
-        for width in range(1, min(3, len(parts) - start) + 1):
-            window = parts[start:start + width]
+    for start in range(len(tokens)):
+        for width in range(1, min(3, len(tokens) - start) + 1):
+            selected = tokens[start:start + width]
+            if contained_in_spans(selected[0].start(), selected[-1].end(), ignored_spans):
+                continue
+            window = [token.group() for token in selected]
             for candidate in ("".join(window), "-".join(window)):
                 result.add(fingerprint_window(candidate))
     return result
+
+
+def identifying_prints(value):
+    normalized, _ = privacy_parts(value)
+    return normalized_identifying_prints(normalized)
 
 
 def configured_local_terms(repo_root, name):
@@ -343,11 +366,31 @@ def local_term_found(term, normalized, joined):
     return term_normalized in normalized or "".join(term_parts) in joined
 
 
+def occurrence_outside_spans(needle, haystack, ignored_spans, positions=None):
+    """Examina todas as ocorrências, inclusive sobrepostas e após uma isenta."""
+    require(bool(needle), "termo local sem conteúdo normalizado")
+    start = haystack.find(needle)
+    while start >= 0:
+        end = start + len(needle)
+        left = start if positions is None else positions[start]
+        right = end if positions is None else positions[end - 1] + 1
+        if not contained_in_spans(left, right, ignored_spans):
+            return True
+        start = haystack.find(needle, start + 1)
+    return False
+
+
+def local_term_found_outside(term, normalized, joined, positions, ignored_spans):
+    term_normalized, term_parts = privacy_parts(term)
+    return (occurrence_outside_spans(term_normalized, normalized, ignored_spans) or
+            occurrence_outside_spans("".join(term_parts), joined, ignored_spans, positions))
+
+
 def privacy_patterns():
     # O mesmo conjunto é usado em arquivos, mensagens e metadados Git.
     return [
         ("caminho pessoal", re.compile(r"/" + r"Users/|/home/[A-Za-z0-9_.-]+/|[A-Za-z]:\\(?:Users|Documents and Settings)\\", re.I)),
-        ("e-mail", re.compile(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}")),
+        ("e-mail", EMAIL_PATTERN),
         ("chave privada", re.compile(r"-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----")),
         ("token", re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{16,}|AKIA[A-Z0-9]{16})")),
         ("credencial atribuída", re.compile(r"(?i)\b(?:api[_-]?key|access[_-]?token|secret|password|senha)\s*[:=]\s*[\"']?[A-Za-z0-9_+/=-]{12,}")),
@@ -400,18 +443,97 @@ def historical_message_generic(kind, oid, message, rule):
 
 
 
+def public_email_policy(rules):
+    """Valida exceções por caminho e digest, inclusive para arquivos ausentes."""
+    require(isinstance(rules, list), "lista de exceções deve ser lista")
+    selected = {}
+    for rule in rules:
+        require(isinstance(rule, dict), "exceção deve ser objeto")
+        if rule.get("kind") != "public-email":
+            continue
+        require(set(rule) == {"kind", "path", "email_sha256"},
+                "exceção de e-mail público malformada")
+        path, digest = rule["path"], rule["email_sha256"]
+        require(isinstance(path, str) and path in PUBLIC_EMAIL_PATHS,
+                "caminho de e-mail público fora da lista exata")
+        require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None,
+                "digest de e-mail público inválido")
+        require(path not in selected, "exceção de e-mail público repetida")
+        selected[path] = digest
+    return selected
+
+
+def public_email_boundary(char):
+    """Átomos e caracteres Unicode identificáveis não delimitam um endereço."""
+    category = unicodedata.category(char)
+    return (char in ".!#$%&'*+/=?^_`{|}~@-" or
+            category[0] in {"L", "N", "M"} or category in {"Cf", "Cn", "Co"} or
+            re.search(r"[A-Za-z0-9]", unicodedata.normalize("NFKD", char)) is not None)
+
+
+def public_email_spans(path, text, rules):
+    """Intervalos raw exatos autorizados pelas regras da base confiável."""
+    digest = public_email_policy(rules).get(path)
+    if digest is None:
+        return []
+    spans = []
+    for match in EMAIL_PATTERN.finditer(text):
+        if (sha(match.group().encode("utf-8")) != digest or
+                (match.start() and public_email_boundary(text[match.start() - 1])) or
+                (match.end() < len(text) and public_email_boundary(text[match.end()]))):
+            continue
+        spans.append((match.start(), match.end()))
+    return spans
+
+
+def mask_public_email(path, text, rules):
+    """Retorna (texto mascarado para regex, ocorrências); exige regras confiáveis.
+
+    Impressões e termos locais devem examinar o texto original, passando os
+    intervalos de public_email_spans a privacy_scan, nunca o texto mascarado.
+    """
+    spans = public_email_spans(path, text, rules)
+    result, start = [], 0
+    for left, right in spans:
+        result.extend((text[start:left], " " * (right - left)))
+        start = right
+    result.append(text[start:])
+    return "".join(result), len(spans)
+
+
+def normalized_public_email_spans(text, spans):
+    result, previous = [], 0
+    for left, right in spans:
+        require(type(left) is int and type(right) is int and
+                previous <= left < right <= len(text) and
+                EMAIL_PATTERN.fullmatch(text[left:right]) is not None,
+                "intervalo de e-mail público inválido")
+        normalized_left = len(privacy_parts(text[:left])[0])
+        # O regex de e-mail aceita somente ASCII: NFKD e lower preservam tamanho.
+        result.append((normalized_left, normalized_left + right - left))
+        previous = right
+    return result
+
+
 def privacy_context(trusted, repo_root, extra_print_trees=()):
     try:
-        rules = json.loads(content(trusted, POLICY))
+        def unique(pairs):
+            obj = {}
+            for key, value in pairs:
+                require(key not in obj, "chave repetida na lista de exceções")
+                obj[key] = value
+            return obj
+        rules = json.loads(content(trusted, POLICY), object_pairs_hook=unique)
     except (ValueError, UnicodeError):
         raise Block("lista fixa de exceções inválida")
     require(isinstance(rules, list), "lista de exceções deve ser lista")
     historical_policy_rule(rules)
+    public_email_policy(rules)
     by_path = {}
     for rule in rules:
         if rule.get("kind") == "git-message-public-email":
             continue
-        require(isinstance(rule, dict) and rule.get("kind") in {"sha256", "owner", "public-key"}, "tipo de exceção inválido")
+        require(isinstance(rule, dict) and rule.get("kind") in {"sha256", "owner", "public-key", "public-email"}, "tipo de exceção inválido")
         safe_path(rule.get("path", ""))
         by_path.setdefault(rule["path"], []).append(rule)
     known_prints = published_prints(trusted)
@@ -422,18 +544,25 @@ def privacy_context(trusted, repo_root, extra_print_trees=()):
     return by_path, known_prints, local_terms, pub, privacy_patterns()
 
 
-def privacy_scan(label, text, patterns, known_prints, local_terms, *, generic_text=None):
+def privacy_scan(label, text, patterns, known_prints, local_terms, *, generic_text=None,
+                 public_email_spans=()):
     generic_text = text if generic_text is None else generic_text
     for reason, pattern in patterns:
         require(not pattern.search(label) and not pattern.search(generic_text),
                 "privacidade: " + reason + " em " + label)
-    require(not (identifying_prints(label) | identifying_prints(text)) & known_prints,
-            "privacidade: identificador privado em " + label)
     label_norm, label_parts = privacy_parts(label)
     text_norm, text_parts = privacy_parts(text)
+    ignored = normalized_public_email_spans(text, public_email_spans)
+    require(not (normalized_identifying_prints(label_norm) |
+                 normalized_identifying_prints(text_norm, ignored)) & known_prints,
+            "privacidade: identificador privado em " + label)
     label_joined, text_joined = "".join(label_parts), "".join(text_parts)
+    positions = [index for index, char in enumerate(text_norm)
+                 if "a" <= char <= "z" or "0" <= char <= "9"] if ignored else []
     require(not any(local_term_found(term, label_norm, label_joined) or
-                    local_term_found(term, text_norm, text_joined) for term in local_terms),
+                    (local_term_found_outside(term, text_norm, text_joined, positions, ignored)
+                     if ignored else local_term_found(term, text_norm, text_joined))
+                    for term in local_terms),
             "privacidade: identificador local em " + label)
 
 
@@ -453,6 +582,8 @@ def privacy(tree, trusted, repo_root, previous=()):
         if path == IDENTITY:
             private_text = private_text.replace(name, "IDENTIDADE_PUBLICA").replace(email, "IDENTIDADE_PUBLICA")
             generic_text = private_text
+        spans = public_email_spans(path, private_text, by_path.get(path, []))
+        generic_text, _ = mask_public_email(path, generic_text, by_path.get(path, []))
         for rule in by_path.get(path, []):
             if rule["kind"] == "sha256":
                 require(set(rule) == {"kind", "path", "sha256"}, "exceção sha256 malformada")
@@ -462,12 +593,16 @@ def privacy(tree, trusted, repo_root, previous=()):
                 require(set(rule) == {"kind", "path", "value"} and rule["value"] == OWNER,
                         "exceção de conta fora do valor fixado")
                 generic_text = generic_text.replace(OWNER, "DONO_PUBLICO")
+            elif rule["kind"] == "public-email":
+                # Regex usa máscara; impressões e termos usam o original e spans.
+                continue
             else:
                 require(set(rule) == {"kind", "path"}, "exceção de chave malformada")
                 expected = (b"titular " if path == SIGNERS else b"") + pub + b"\n"
                 require(raw == expected, "arquivo de chave pública não é a cópia exata sem comentário: " + path)
                 generic_text = ""
-        privacy_scan(path, private_text, patterns, known_prints, local_terms, generic_text=generic_text)
+        privacy_scan(path, private_text, patterns, known_prints, local_terms,
+                     generic_text=generic_text, public_email_spans=spans)
 
 
 def git_object_fields(raw, kind):

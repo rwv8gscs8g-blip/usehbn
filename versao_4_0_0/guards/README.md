@@ -104,7 +104,8 @@ depende também da conferência humana da impressão publicada no LinkedIn
 
 As exceções estão em [privacidade-excecoes.txt](privacidade-excecoes.txt),
 protegido pela mesma assinatura. São por caminho exato: chave pública sem
-comentário, conta pública onde indispensável e três arquivos de hash fixado.
+comentário, conta pública onde indispensável, seis arquivos de hash fixado e
+endereço público de entrega por digest nos seis caminhos definidos abaixo.
 Neles, `sha256` suspende **só os padrões genéricos**: impressões e termos da
 lista local continuam valendo. `LICENSE` passa sem exceção. Não existe exclusão
 de uma pasta inteira. A política do candidato não
@@ -124,9 +125,66 @@ estas (caminhos relativos à raiz pública):
 | `versao_4_0_0/06-arvores/estavel/usehbn/assets/titular.pub` | `public-key` | O instalador precisa da cópia da chave pública; o guard exige os bytes exatos da chave fixada, sem comentário. |
 | `versao_4_0_0/06-arvores/estavel/scripts/construir.py` | `sha256` | Padrões genéricos de caminho usados pela construção do binário produzem falso positivo; só os bytes conferidos da referência suspendem esses padrões. |
 | `versao_4_0_0/04-radar/fichas/typer.md` | `sha256` | O decorador de comando do Typer parece um e-mail; só os bytes conferidos da ficha suspendem esse padrão. |
+| `versao_4_0_0/06-arvores/estavel/docs/VERIFICACAO.md` | `sha256` | Relato de teste sintético com padrão genérico; somente os bytes fixados suspendem esses padrões. |
+| `versao_4_0_0/06-arvores/estavel/docs/VERIFICACAO.en.md` | `sha256` | Tradução do relato de teste sintético, com a mesma restrição aos bytes fixados. |
+| `versao_4_0_0/06-arvores/estavel/scripts/test_construir.py` | `sha256` | Fixture de construção sintética com padrões genéricos; somente os bytes fixados suspendem esses padrões. |
 
-Os três hashes estão na política. Qualquer byte diferente perde a exceção
+Os seis hashes estão na política. Qualquer byte diferente perde a exceção
 `sha256`; a chave fora do caminho acima também perde a exceção `public-key`.
+
+## Endereço público de entrega por caminho e digest
+
+O tipo `public-email` tem exatamente três campos: `kind`, `path` e
+`email_sha256`. O digest é SHA-256 dos bytes UTF-8 do endereço completo, sem
+normalização de caixa. A política não precisa conter o endereço legível.
+Somente seis caminhos do exercício são admitidos: `EXERCICIO.md`,
+`EXERCICIO.en.md`, `COLE-NO-CODEX.md` e `COLE-NO-CODEX.en.md`, sob
+`06-exercicio-dos-alunos/`, e `exercicio.md` e `exercicio.en.md`, sob
+`site/content/`, todos dentro da versão quente. Diretórios, padrões glob,
+caminhos diferentes, campos extras, chaves JSON repetidas, digest inválido e
+mais de uma regra desse tipo para o mesmo caminho são recusados, mesmo se o
+arquivo alvo estiver ausente.
+
+A busca extrai o endereço pelo regex de e-mail existente e compara o digest
+do match integral. Só os padrões genéricos recebem o trecho exato substituído
+por espaços. Impressões privadas e termos locais examinam o texto original:
+apenas a janela ou ocorrência inteiramente contida no intervalo do endereço
+autorizado é ignorada. Uma janela que começa ou termina fora desse intervalo
+continua sendo examinada, inclusive nas buscas por pedaços concatenados e em
+ocorrências posteriores à primeira. O nome do arquivo e os rótulos são
+examinados integralmente. Letras, números, marcas, formatos, caracteres não
+atribuídos ou de uso privado Unicode, símbolos cuja forma NFKD contém letras
+ou dígitos ASCII, átomos ASCII de e-mail e `@` imediatamente antes ou depois
+impedem a máscara. Delimitadores como espaço, quebra de linha, `<`, `>` e
+`mailto:` são aceitos. Ponto final colado, apóstrofo, crase, asteriscos de
+Markdown e parâmetros `?subject=` colados são recusados de forma conservadora;
+separe o endereço desses caracteres. Outros endereços,
+segredos e ocorrências isoladas de termos privados continuam sujeitos a
+todas as buscas. Não há exceção para o arquivo inteiro, para metadados Git
+ou para mensagens de commit.
+
+A adoção exige duas etapas: **C1** integra o código e a política assinados,
+contendo apenas o digest, sem o endereço legível; **C2** usa essa política já
+adotada para publicar o endereço nos caminhos exatos. A política candidata
+não autoriza o próprio conteúdo; a busca continua usando a base confiável.
+`public_email_spans(path, text, rules)` retorna intervalos raw autorizados.
+`mask_public_email(path, text, rules)` retorna o texto mascarado para regex e
+a contagem de matches. Na conferência de artefatos, o chamador deve fornecer
+as regras da base confiável, manter o texto e o rótulo originais e chamar
+`privacy_scan` com `generic_text` mascarado e `public_email_spans` calculados
+sobre o texto original. Passar somente o texto mascarado perderia as janelas
+cruzadas e não corresponde ao contrato de privacidade.
+
+`--privacy-only` examina a política da própria árvore, inclusive este tipo de
+exceção. É uma prévia de privacidade, não autorização nem prova de adoção da
+política candidata. A liberação obrigatória continua usando a base confiável.
+
+`tests/test_public_email.py` usa chaves e repositórios sintéticos, sem rede,
+para conferir os caminhos, os limites de máscara, os segredos remanescentes
+e a adoção C1/C2. Um vetor real pode ser fornecido somente na execução local
+por `HBN_PUBLIC_EMAIL_TEST`; o teste confere seu digest contra as seis regras
+e não imprime o valor. O vetor não é necessário para os testes sintéticos
+autocontidos.
 
 ## Identidade pública dos registros
 
@@ -306,8 +364,11 @@ os blobs Git e a política vem da base confiável.
 
 ## Testes e limites
 
-A suíte cria repositórios e chaves **sintéticos** em `guards/.test-tmp/` e
-limpa ao terminar. Troca a impressão da chave fixada apenas numa cópia
+A suíte cria repositórios e chaves **sintéticos** em `guards/.test-tmp/` nos
+testes que usam esse diretório; o runner reserva também um temporário próprio
+sob `_local/` e o fornece por `TMPDIR` às demais fixtures e verificações.
+Cada teste limpa seus próprios temporários ao terminar, sem remover dados
+desconhecidos. Troca a impressão da chave fixada apenas numa cópia
 descartável do código, nunca na implementação entregue. A verificação SSHSIG
 usa um diretório temporário do sistema, fora de `guards/` e do checkout
 candidato, e o remove. Não usa chave do titular, rede nem conta GitHub.

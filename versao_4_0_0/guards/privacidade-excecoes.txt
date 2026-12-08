@@ -195,5 +195,35 @@
     "commit": "92fb335b19ec707f718d6ec67728eb7def8ce954",
     "message_sha256": "d24523648bef620c892d721bd24043cf4b9277583a53912d8d2b488303e1667c",
     "email_sha256": "cd29c5ac348a026a3ec5286890908fffb5bf6ab77f20672171be323a70c95026"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/EXERCICIO.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/EXERCICIO.en.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/COLE-NO-CODEX.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/06-exercicio-dos-alunos/COLE-NO-CODEX.en.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/site/content/exercicio.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
+  },
+  {
+    "kind": "public-email",
+    "path": "versao_4_0_0/site/content/exercicio.en.md",
+    "email_sha256": "9eba9bcfccdba403bc1c43cb73c93a1bc4e92f44c1b4f46593c5cc6c5a92bf93"
   }
 ]

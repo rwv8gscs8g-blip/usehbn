@@ -190,8 +190,12 @@ class Fixture:
             rel = Path(path).relative_to(P + "guards")
             origin = self.runtime / rel
             if path == self.tool.RUNNER:
-                origin = SOURCE / "tests/run-guard-tests.sh"
-            write(self.repo, path, origin.read_bytes(), 0o755 if path == self.tool.RUNNER else 0o644)
+                # A fixture histórica deriva o candidato do seu BASE sintético;
+                # o runner atual pode evoluir sem mudar o contrato da transição.
+                data = self.tool.expected_runner(self.base_tree[self.tool.RUNNER][1])
+            else:
+                data = origin.read_bytes()
+            write(self.repo, path, data, 0o755 if path == self.tool.RUNNER else 0o644)
         write(self.repo, P + "guards/verify.py", self.tool.expected_normal_verifier(original))
         write(self.repo, POLICY, self.tool.expected_policy(self.base_tree, self.guard))
         write(self.repo, IDENTITY, json.dumps({"schema": "usehbn-identidade-publica-v1",
