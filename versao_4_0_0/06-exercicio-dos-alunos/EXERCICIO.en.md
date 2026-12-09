@@ -1,51 +1,22 @@
-# Student exercise — paste once into Codex
+# Student exercise — refining your thinking
 
 [Português](EXERCICIO.md) · [Interview Me in plain language](../02-regras/protocolo/ENTREVISTE-ME.en.md) (for this activity, follow the block below) · [Complete exercise text](COLE-NO-CODEX.en.md)
 
-This exercise is the useHBN protocol in use: Interview Me refines and organizes thinking about the chosen subject. Self-assessment and submission to the coordinator belong at the end, after validation.
+This exercise is about **refining your thinking**. With the **Interview Me** module, you talk with AI to clarify and organize an idea, topic, or project. It can be coursework or any subject you want to explore. You choose the subject and stay in control.
 
-**Target time: 45 minutes.** Paste once into **Codex (OpenAI)**, choose an idea, topic, or project, and answer the interview: **one question at a time; clickable A–E alternatives are a requirement of the exercise**. This is an exercise in refining thinking; a final course project is one example. Self-assessment, with scores from **1 to 10** and reasons, happens only at the end, after review of the final version and your confirmation. It is your assessment of the result, not the professor's grade.
+The conversation starts in your own words. Then the AI should ask **one question at a time**, wait for your answer, and adapt the next questions to what you say. The exercise requires **clickable A–E alternatives in the chat**: A offers a recommendation with a reason; B, C, and D offer other viable paths; E lets you combine, correct, or change direction.
 
-Use a Codex interface with interactive controls. If you do not see the alternatives or clicking does not send the answer, say so in the same chat; your report keeps the question pending and lets the AI report the failure. This workflow does not add buttons to apps without that feature. Note which interface you used and report the failure to the professor. For a display failure, you can ask for the question again; if that interface lacks controls, use another compatible Codex interface already available or pause. Pausing provides an INCOMPLETE file. Compatibility with each interface remains under validation.
+**Set aside about 45 minutes.**
 
-## Three steps
+## How to do it
 
-1. **Paste once.** Open Codex through the option available in your account and send the whole block below. The exercise does not require installing useHBN or using a terminal; if Codex access needs setup, installation, or a repository, follow the coordinator's guidance.
-2. **Answer the series.** Say what you want to explore, freely. Codex should start Series 1 with one concrete question and A–E alternatives, wait for your answer, and adapt the next question to what you say. A is the recommendation with a reason; B–D are viable paths; E lets you combine or reformulate freely. You can ask for an example, correct interpretations, or change your mind. Confirm the synthesis when it faithfully represents your thinking. Documents or a folder are optional support, offered only when useful to the subject and subject to the app's actual features and permissions.
-3. **Review, assess, and send.** When the document is ready, take only the generated review block to **[Claude Opus (Anthropic)](https://claude.ai/) or [Gemini (Google)](https://gemini.google.com/)**. Bring each review back to the same chat, report the official service used and the model when visible, and confirm adjustments. If the document changes, Codex prepares another block for Claude Opus (Anthropic) or Gemini (Google), using the same reviewer or the other. Only after the final version has a review and your confirmation do you give your final self-assessment from **1 to 10**, with reasons. Codex will prepare the single file; you check it and send it to the coordinator, with the copy recipient shown in the final instructions. The coordinator's institutional email will be requested only at the end if missing.
+1. **Start the conversation.** Copy the whole block below and paste it once into **Codex (OpenAI)**. Say freely what you want to explore. The exercise does not require installing useHBN or using a terminal.
+2. **Refine your ideas.** Answer at your own pace. Ask for examples, clarify doubts, and correct interpretations. Confirm the synthesis only when it represents your thinking; the AI should then prepare the document. A folder and attachments are optional support.
+3. **Review and finish.** Take the generated review block to **[Claude Opus (Anthropic)](https://claude.ai/) or [Gemini (Google)](https://gemini.google.com/)**. Bring the review back to the same chat and report the service used and the model, when visible. Confirm adjustments; if the document changes, the new version needs review. **Only after review of the final version and your confirmation**, give your self-assessment from **1 to 10**, with reasons. Check the single file and send it yourself to the coordinator, with the copy recipient shown in the final instructions. The coordinator's institutional contact will be requested only at the end, if missing.
 
-One review by another family is required; a second from a third family is optional. Model access depends on the account and available limits; free access is not promised. This short exercise is not the full two-family review for adopting protocol changes and does not certify the content.
+One review by another family is required; the second is optional. Access depends on your account and each service's limits; free access is not promised. This exercise is not the full protocol adoption process and does not certify the content.
 
-Schedule referenced in the message: Thursday, **December 10, 2026**, and Friday, **December 11, 2026**, from **8 a.m. to 6 p.m., Brasília time**. Individual appointments must be arranged in advance.
-
-The following is an English translation of the professor’s message.
-
-> ### Message from the Professor and Invitation to Use the useHBN Protocol
->
-> Hello, everyone!
->
-> This material was prepared to improve the projects you developed throughout the course, explore the ideas we discussed in class in greater depth, and broaden the possibilities for applying this knowledge. I believe we still have enormous potential to grow and many opportunities to explore.
->
-> Inspired by your reflections, contributions, and questions during our classes, I transformed the **useHBN** protocol, originally structured in a language for communication between machines, into a tool that is accessible and useful to students and society in general.
->
-> Thank you for the encouragement, challenges, and contributions you have made to this development process. This work will continue to evolve!
->
-> **My invitation is for you to spend approximately 45 minutes interacting with this tool.** The aim is to capture a picture of your current stage of development, identifying strengths and opportunities to improve the processes of creating, analyzing, and validating content using artificial intelligence.
->
-> I will be available this Thursday and Friday, from 8 a.m. to 6 p.m., for individual appointments arranged in advance, to:
->
-> - Support the development and improvement of course activities;
-> - Discuss ideas and new possibilities for your projects;
-> - Explore the potential of artificial intelligence in creating and validating knowledge;
-> - Advance the application of the useHBN protocol in practical situations in personal, academic, and professional life.
->
-> Beyond using artificial intelligence, the challenge is to develop our ability to think, question, build, validate, and turn ideas into concrete results, preserving the leading role of human intelligence.
->
-> Thank you for challenging me to transform this knowledge into something that can be shared with the world.
->
-> If you are interested, please contact me on WhatsApp at **(61) 98132-1000** so we can arrange our conversation.
->
-> A big hug to you all!
+**If something does not work:** say so in the same chat when the alternatives do not appear or clicking does not send your choice; the question should remain pending. This workflow does not add buttons to apps without that feature. You can ask for the question again or pause and save the conversation record to return later; pausing should produce an INCOMPLETE file. Note which interface you used to report the failure to the professor. Compatibility across interfaces remains under validation.
 
 ## Copy the whole block below into Codex
 
@@ -85,5 +56,7 @@ You may make mistakes and cannot certify a review without the useHBN tool. Apart
 ~~~
 
 Rule for this exercise: [decision 0024](../08-historia/decisoes/0024-exercicio-pergunta-unica-e-cliques.md), dated 2026-12-08. When conducting this activity, the block above takes precedence over conflicting earlier instructions on interview conduct and self-assessment: one question at a time, clickable alternatives, and no initial assessment, including the one provided for in item 4 of [decision 0016](../08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md), referring to [decision 0014](../08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md). Follow free expression, subject-specific series, confirmed synthesis, review of the final version, and only then final self-assessment from 1 to 10. Notices are short and relevant; suggestions for improving the interview remain optional after submission. Data protection, authorization for external actions, review of the final version, and personal submission by the student remain valid. This update is restricted to the exercise; it does not alter the [general usehbn text](../02-regras/protocolo/USEHBN-COLE-ISTO.en.md) or other protected files.
+
+The presentation was simplified and the professor's message removed following [decision 0025](../08-historia/decisoes/0025-abertura-fluida-sem-recado.md), dated 2026-12-09.
 
 Using Codex: [access and plans](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) and [projects and folders](https://learn.chatgpt.com/docs/projects). Availability and permissions depend on the account and environment.

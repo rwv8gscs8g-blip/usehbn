@@ -1,53 +1,26 @@
 +++
 title = "Exercício dos alunos"
-description = "Uma pergunta por vez, alternativas A–E clicáveis e autoavaliação de 1 a 10 somente após a validação final."
+description = "Uma conversa para lapidar o pensamento, uma pergunta por vez."
 template = "page.html"
 [extra]
 state = "DECIDIDO"
 +++
 
-Este exercício é o próprio protocolo useHBN em uso: o módulo Entreviste-me lapida e organiza o pensamento sobre o assunto escolhido. A autoavaliação e o envio à coordenação ficam na etapa final, depois da validação.
+Este exercício é uma **lapidação do pensamento**. Com o módulo **Entreviste-me**, você conversa com a IA para esclarecer e organizar uma ideia, um tema ou um projeto. Pode ser um trabalho de curso ou qualquer assunto que queira explorar. Você escolhe o assunto e mantém o controle.
 
-**Tempo-alvo: 45 minutos.** Cole uma vez no **Codex (OpenAI)**, escolha uma ideia, tema ou projeto e responda à entrevista: **uma pergunta por vez; alternativas A–E clicáveis são requisito do exercício**. Este é um exercício de lapidação do pensamento; projeto de fim de curso é um exemplo. A autoavaliação, com notas de **1 a 10** e justificativas, acontece somente no final, depois de parecer da versão final e sua confirmação. Ela é sua avaliação do resultado, não a nota do professor.
+A conversa começa com sua fala livre. Depois, a IA deve fazer **uma pergunta por vez**, esperar sua resposta e adaptar as próximas perguntas ao que você disser. O exercício requer alternativas **A–E clicáveis no chat**: A traz uma recomendação com motivo; B, C e D oferecem outros caminhos viáveis; E permite combinar, corrigir ou mudar a direção.
 
-Use uma interface do Codex com controles interativos. Se você não vir as alternativas ou o clique não enviar a resposta, escreva isso no mesmo chat; seu aviso mantém a pergunta pendente e permite à IA informar a falha. Este roteiro não acrescenta botões a aplicativos sem esse recurso. Anote qual interface usou e relate a falha ao professor. Em falha de exibição, você pode pedir a reapresentação; se faltarem controles nessa interface, use outra interface do Codex compatível já disponível ou pause. A pausa entrega um arquivo INCOMPLETO. A compatibilidade com cada interface continua em validação.
+**Reserve cerca de 45 minutos.**
 
-## Três passos
+## Como fazer
 
-1. **Cole uma vez.** Abra o Codex pela opção disponível na sua conta e envie todo o bloco abaixo. O exercício não exige instalar useHBN nem usar terminal; se o acesso ao Codex precisar de configuração, instalação ou repositório, siga a orientação da coordenação.
-2. **Responda às séries.** Conte livremente o que quer explorar. O Codex deve começar a Série 1 com uma pergunta concreta e alternativas A–E, aguardará sua resposta e adaptará a próxima pergunta ao que você disser. A é a recomendação com motivo; B–D são caminhos viáveis; E permite combinar ou reformular livremente. Você pode pedir um exemplo, corrigir interpretações ou mudar de ideia. Confirme a síntese quando ela representar fielmente seu pensamento. Documentos ou pasta são apoio opcional, oferecido somente quando ajudar o assunto, conforme os recursos e permissões do aplicativo.
-3. **Revise, avalie e envie.** Quando o documento estiver pronto, leve apenas o bloco de revisão gerado ao **[Claude Opus (Anthropic)](https://claude.ai/) ou [Gemini (Google)](https://gemini.google.com/)**. Traga cada parecer ao mesmo chat, informe o serviço oficial que usou e o modelo quando visível, e confirme os ajustes. Se o documento mudar, o Codex prepara outro bloco para Claude Opus (Anthropic) ou Gemini (Google), na mesma revisora ou na outra. Só depois de parecer da versão final e sua confirmação faça a autoavaliação final de **1 a 10**, com justificativas. O Codex preparará o arquivo único; você confere e envia à coordenadora, com a cópia indicada nas instruções finais. O e-mail institucional da coordenadora será pedido apenas no final, se faltar.
+1. **Comece a conversa.** Copie todo o bloco abaixo e cole uma única vez no **Codex (OpenAI)**. Conte livremente o que quer explorar. O exercício não exige instalar useHBN nem usar terminal.
+2. **Lapide suas ideias.** Responda no seu ritmo. Peça exemplos, esclareça dúvidas e corrija interpretações. Confirme a síntese somente quando ela representar seu pensamento; depois disso, a IA deve preparar o documento. Pasta e anexos são apoio opcional.
+3. **Revise e conclua.** Leve o bloco de revisão gerado ao **[Claude Opus (Anthropic)](https://claude.ai/) ou [Gemini (Google)](https://gemini.google.com/)**. Traga o parecer ao mesmo chat e informe o serviço usado e o modelo, quando visível. Confirme os ajustes; se o documento mudar, a nova versão precisa de revisão. **Só após o parecer da versão final e sua confirmação**, faça sua autoavaliação de **1 a 10**, com justificativas. Confira o arquivo único e envie você mesmo à coordenação, com a cópia indicada nas instruções finais. O contato institucional da coordenação será pedido apenas no final, se faltar.
 
-Um parecer de outra família é obrigatório; o segundo, de uma terceira família, é opcional. O acesso aos modelos depende da conta e dos limites disponíveis; não se promete gratuidade. Este exercício curto não equivale à revisão integral por duas famílias para adotar mudanças no protocolo e não certifica o conteúdo.
+Um parecer de outra família é obrigatório; o segundo é opcional. O acesso depende da conta e dos limites de cada serviço; não se promete gratuidade. Este exercício não equivale ao rito completo de adoção do protocolo e não certifica o conteúdo.
 
-Agenda mencionada no recado: quinta-feira, **10 de dezembro de 2026**, e sexta-feira, **11 de dezembro de 2026**, das **8h às 18h, no horário de Brasília**. Os atendimentos são individuais e precisam de agendamento prévio.
-
-> ### Recado do Professor e Convite ao uso do protocolo useHBN
->
-> Olá, pessoal!
->
-> Este material foi preparado com o objetivo de aprimorar os projetos que vocês desenvolveram ao longo do curso, aprofundar as ideias que discutimos em sala de aula e ampliar as possibilidades de aplicação desses conhecimentos. Acredito que ainda temos um enorme potencial de evolução e muitas oportunidades a explorar.
->
-> Inspirado pelas reflexões, contribuições e questionamentos de vocês durante as aulas, transformei o protocolo **useHBN**, originalmente estruturado em uma linguagem voltada à comunicação entre máquinas, em uma ferramenta acessível e útil para os alunos e para a sociedade em geral.
->
-> Agradeço pelo estímulo, pelas provocações e pela contribuição de vocês nesse processo de desenvolvimento. Essa construção continuará evoluindo!
->
-> **Meu convite é para que vocês dediquem aproximadamente 45 minutos a uma interação com essa ferramenta.** A proposta é obter uma fotografia do seu momento atual de desenvolvimento, identificando potencialidades e oportunidades de evolução nos processos de construção, análise e validação de conteúdos com o uso da inteligência artificial.
->
-> Estarei à disposição nesta quinta e sexta-feira, das 8h às 18h, para atendimentos individuais previamente agendados, com o objetivo de:
->
-> - Auxiliar no desenvolvimento e aprimoramento das atividades do curso;
-> - Discutir ideias e novas possibilidades para os projetos;
-> - Explorar o potencial da inteligência artificial na construção e validação de conhecimentos;
-> - Avançar na aplicação do protocolo useHBN em situações concretas da vida pessoal, acadêmica e profissional.
->
-> Mais do que utilizar a inteligência artificial, o desafio é desenvolver nossa capacidade de pensar, questionar, construir, validar e transformar ideias em resultados concretos, preservando o protagonismo da inteligência humana.
->
-> Muito obrigado por me desafiarem a transformar esse conhecimento em algo que possa ser compartilhado com o mundo.
->
-> Os interessados poderão entrar em contato comigo pelo WhatsApp **(61) 98132-1000**, para agendarmos nossa conversa.
->
-> Um grande abraço a todos!
+**Se algo não funcionar:** avise no mesmo chat quando as alternativas não aparecerem ou o clique não enviar sua escolha; a pergunta deve permanecer pendente. Este roteiro não acrescenta botões a aplicativos sem esse recurso. Você pode pedir a reapresentação ou pausar e guardar o registro da conversa para retomar; a pausa deve gerar um arquivo INCOMPLETO. Anote a interface usada para relatar a falha ao professor. A compatibilidade das interfaces continua em validação.
 
 ## Copie todo o bloco abaixo para o Codex
 
@@ -87,5 +60,7 @@ Você pode errar e, sem a ferramenta useHBN, não certifica revisão. Fora da ex
 ~~~
 
 Regra deste exercício: [decisão 0024](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0024-exercicio-pergunta-unica-e-cliques.md), de 08/12/2026. Para conduzir esta atividade, o bloco acima prevalece sobre orientações anteriores conflitantes de condução e autoavaliação: uma pergunta por vez, alternativas clicáveis e nenhuma avaliação inicial, inclusive a prevista no item 4 da [decisão 0016](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0016-uso-humano-e-exercicio-curto.md), por referência à [decisão 0014](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0014-exercicio-dos-alunos-com-o-entreviste-me.md). Siga fala livre, séries sobre o assunto, síntese confirmada, revisão da versão final e só então autoavaliação final de 1 a 10. Avisos são curtos e pertinentes; sugestões de melhoria da entrevista ficam opcionais após a entrega. Proteção de dados, autorização para atos externos, revisão da versão final e envio pessoal pelo aluno continuam válidos. Esta atualização é restrita ao exercício; o [texto usehbn geral](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/USEHBN-COLE-ISTO.md) e os demais arquivos protegidos não são alterados por ela.
+
+A apresentação foi simplificada e o recado do professor retirado conforme a [decisão 0025](https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0025-abertura-fluida-sem-recado.md), de 09/12/2026.
 
 Uso do Codex: [acesso e planos](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) e [projetos e pastas](https://learn.chatgpt.com/docs/projects). A disponibilidade e as permissões dependem da conta e do ambiente.
