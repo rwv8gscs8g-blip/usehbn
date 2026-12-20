@@ -1,42 +1,68 @@
 +++
-title = "Entreviste-me"
+title = "Interview me"
 template = "page.html"
 weight = 11
 [extra]
 state = "READY"
-rail_done = "Approved r17 describes chat entry and records."
-rail_now = "Test entry with a real person."
-rail_next = "Automate records, reviewer calls and local checks."
+rail_done = "Portuguese text approved by the author. Automation is in development."
+rail_now = "Use the interview to validate the principles and modules."
+rail_next = "Check how decisions are recorded and interviews resumed."
 +++
 
-**READY as approved text; this page is a VISION.** Decision 0009 approved Interview me r17 within its stated limits. The v4 foundation release is distinct from a launch with the verifying tool; decision 0011 §§2–3 records that distinction.
+**Clarity is the programming language of the modern world.**
 
-## What exists today
+You describe what you want to accomplish. The AI helps you identify what you still need to decide, compares possible approaches and uses each answer to shape the next question.
 
-R17 describes entry through chat, question series, deeper explanations, records, peer review and marker limits (§§1–4, 7b, 9). “How useHBN is used” r11 is also approved text, although its old “what exists” table predates that approval. The verifying `hbn` tool does not exist, so tool-dependent guarantees are inactive. The complete test with a real person has not happened; it is a task for the first Wednesday. R17 §12 remains the criterion for a launch **with** the tool. There is no May original for this module. Sources: decision 0009; decision 0011 §3; v4 map A2.2.01 and A2.2.20.
+## How to start in the chat
 
-## How it connects to other modules
+When the AI has access to the protocol, type **usehbn**. If you already know where to begin, include the topic and the module in the same message.
 
-[Markers](/en/modulos/marcadores/) show status within r17 §3 limits. [Cross Audit](/en/modulos/auditoria-cruzada/) develops its two-family review. [AI Coordination](/en/modulos/coordenacao-entre-ias/) handles the baton, files and resumptions in §7b. [Security](/en/modulos/seguranca/) points to technical checks. [Weighting](/en/modulos/ponderacao/) records model and effort choice without changing interview content. Sources: r17 §§3, 7b, 9; decision 0010.
+> Use the usehbn protocol to help me develop my website. I know what it needs to do, but I’m not familiar with security, cryptography or databases.
 
-## Where it is going
+The AI starts with what you’ve already explained. It organizes the conversation into **series of up to 50 questions**, each focused on a topic that calls for a specific decision. Before asking a question, it explains how your answer will affect the solution.
 
-The goal is an entry usable on desktop or phone, with pasteable text when there is no installation, followed by automated recording, reviewer calls and local checks. An isolated mode with local AIs from three families is planned and does not exist. Every series asks how to improve the interview; changed text becomes a new version reviewed by two other families and approved by the holder. Wednesday cycles present the evolution. Sources: r17 §§2, 4.8, 7b, 9; decision 0004; series 9 answers 1, 4, 12.
+**An exhaustive interview clarifies everything that matters to a decision so you can put your plans into practice or the AI can start building safely and without errors.** If two questions are enough, the series ends after two.
 
-## Evolution line
+## One question, five options
 
-1. **Done:** Approved r17 describes chat entry and records.
-2. **Next Wednesday:** Test entry with a real person.
-3. **Later (VISION):** Automate records, reviewer calls and local checks.
+You get one question at a time, with five clickable options in the chat.
 
-## Where it is in the code
+- **Option A** is the best feasible technical solution in the AI’s assessment. The AI explains why it recommends it.
+- **Options B, C and D** offer three other viable approaches. Each gives you a different perspective. The AI explains the benefits and limitations of each so you can make an informed decision.
+- **Option E** lets you introduce a new idea, combine solutions or reframe the question. Your own words become part of the answer.
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/VISAO.md" texto="Module vision" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Interview Me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Rust core — IN CONSTRUCTION" />}}. A vision path does not certify a ready executable tool.
+You can choose an option, ask for an explanation, change your mind or stop the interview. With your permission, the AI can start building with the information you’ve already provided and leave open questions for later rounds. You can also explore those questions further before work begins.
 
-Technical validation is done by peer reviewers; the core only organizes and displays traceability. Its commands are **IN CONSTRUCTION**; it does not prove AI identity or replace the future `hbn` tool and r11 guarantees.
+**Your intent is what matters most.** The AI focuses on understanding what you want to achieve, recommending the best feasible solution and offering alternatives for you to consider.
 
-## How to contribute
+If the AI notices that you’re unfamiliar with a topic, it offers **“Explain this topic in more detail.”** Choosing this opens a new set of questions to clarify the options. Your original decision stays open.
 
-Propose clearer questions, a real use example, accessible chat answers or tests of a limit; cite the affected passage, source and observed result. Sources: r17 §9; series 9 answer 15; `CONTRIBUA.en.md`.
+## I want to build a website
 
-*License: AGPLv3 for this public text; historical sources retain their own license.*
+*Luis Mauricio Junqueira Zanin, author of useHBN, in remarks edited and translated for this introduction.*
+
+> Imagine someone who wants to build a website. As the conversation turns to security, cryptography and databases, the AI realizes these topics are unfamiliar to them. That’s when the interview goes deeper. The AI asks follow-up questions, clears up doubts and helps the person weigh the factors that affect which solution best meets their needs.
+>
+> In software development, for example, what should the person know about quantum cryptography? Which database best suits the project? Would a *serverless* architecture make sense?
+
+The AI also tries to **anticipate future problems so you can make informed, safe decisions today**. Imagine a client ends a contract tomorrow. What should happen to their employees’ access to documents on your website?
+
+## “Tell me more about these options”
+
+### An example involving security and cryptography
+
+**“If I revoke access now, will a link I sent this morning still work?”**
+
+Imagine you sent a link at 9 a.m. that’s valid for 24 hours. At 11 a.m., the recipient loses permission to view the document. If the site checks only the link’s expiration time, that person still has **22 hours of access**. If access must end immediately, the system needs to check current permissions every time someone requests the document. Revoking access to the site won’t erase copies already downloaded.
+
+Cryptography addresses a different part of the problem. **TLS 1.3** protects communication between the browser and the website. The site decides whether the person can still open the contract.
+
+**“What about quantum cryptography?”** Quantum key distribution requires specialized equipment. Post-quantum cryptography can run on conventional computers. One example is **ML-KEM**, which NIST standardized for establishing a shared secret. If the contracts must remain confidential for ten years, ask the provider what protections it offers today and how it plans to update them over that period.
+
+## How useHBN guides the interview
+
+To be completed
+
+## What works today
+
+To be completed

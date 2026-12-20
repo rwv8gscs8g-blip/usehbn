@@ -4,41 +4,65 @@ template = "page.html"
 weight = 11
 [extra]
 state = "PRONTO"
-rail_done = "r17 aprovado como texto; entrada e registro descritos."
-rail_now = "Testar com uma pessoa real a entrada pelo chat."
-rail_next = "Automatizar registro, revisoras e conferências locais."
+rail_done = "Texto aprovado pelo autor. Automação em construção."
+rail_now = "Usar a entrevista para validar os princípios e módulos."
+rail_next = "Conferir o registro e a retomada das decisões."
 +++
 
-**Estado do módulo: PRONTO como texto aprovado. Estado deste arquivo: VISÃO.** O texto que vale é {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17" />}}, aprovado pelo titular na decisão 0009, seção “O que passa a valer como regra”, apesar do cabeçalho antigo do próprio r17. Esta visão não altera suas regras. A {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md" texto="nota de estado" />}} explica a diferença entre publicar a pedra fundadora e lançar a ferramenta. Fonte do recorte: decisão 0011, itens 2 e 3; série 9, resposta 12.
+**Clareza é a linguagem de programação do mundo moderno.**
 
-## O que existe hoje
+Você explica o que quer realizar. A IA ajuda a descobrir o que ainda precisa ser decidido, compara caminhos possíveis e usa cada resposta sua para formular a próxima pergunta.
 
-O r17 descreve a entrada pelo chat, séries de perguntas, aprofundamento, registro, revisão de pares e limites dos marcadores; veja suas seções 1–4, 7b e 9. O {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/COMO-SE-USA-O-USEHBN-r11.md" texto="Como se usa r11" />}} também é texto aprovado, pela decisão 0009; sua tabela “O que existe hoje” retrata o momento anterior a essa decisão. A ferramenta `hbn` de verificação ainda não existe; por isso as garantias que dependem dela não estão em vigor. Fontes: {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md" texto="especificação r11" />}}, seção “Estado”; r17, seções 2, 3.1 e 12; decisão 0009, limites; mapa da v4, seção A2, item 2.05.
+## Como começar no chat
 
-O teste completo com uma pessoa real não foi feito e é tarefa da primeira Quarta. A seção 12 do r17 permanece como critério para o lançamento **com** ferramenta. Fonte: decisão 0011, item 3; plano v3 da exúvia, seção 2. **Sem original de maio** para este módulo: mapa da v4, tabela A2, itens 2.01 e 2.20. A entrada da v3 é fonte posterior, não um original de maio.
+Com o protocolo disponível para a IA, diga **usehbn**. Se já souber por onde começar, inclua o assunto e o módulo na mesma mensagem.
 
-## Como se liga aos outros módulos
+> Utilize o protocolo usehbn para o desenvolvimento do meu site. Sei o que ele precisa fazer, mas não domino segurança, criptografia nem banco de dados.
 
-Os [Marcadores](/modulos/marcadores/) mostram o estado com os limites do r17, seção 3. A [Auditoria Cruzada](/modulos/auditoria-cruzada/) desenvolve a revisão de duas outras famílias descrita no r17, seção 9. A [Coordenação entre IAs](/modulos/coordenacao-entre-ias/) acompanha bastão, arquivos e retomadas do r17, seção 7b. A [Segurança](/modulos/seguranca/) aponta para as verificações técnicas. A [Ponderação](/modulos/ponderacao/) trata da escolha registrada de modelo e esforço; ela não muda o conteúdo da entrevista. Fontes: r17, seções 3, 7b e 9; decisão 0010, seções “Tabela” e “Ficha”.
+A IA parte do que você já explicou. Organiza a conversa em **séries de até 50 perguntas**, cada uma sobre um tema que exige uma decisão objetiva. Antes de perguntar, explica o que a resposta vai mudar na solução.
 
-## Para onde vai
+**Entrevistar exaustivamente é esclarecer tudo o que influencia a decisão, para que você possa partir para a prática ou para que a IA possa começar a construção com segurança e sem erros.** Se duas perguntas bastarem, a série termina em duas.
 
-A visão é uma entrada utilizável em computador ou celular, com texto para colar quando não houver instalação, e depois automação do registro, das chamadas às revisoras e das conferências locais. O modo isolado com IAs locais de três famílias é previsto e ainda não existe. Estas são metas, não garantias atuais. Fontes: r17, seções 2 e 7b; decisão 0004, “Confirmação” e “Precisão”; série 9, respostas 1, 4 e 12.
+## Uma pergunta, cinco alternativas
 
-## Linha de evolução
+Você recebe uma pergunta por vez, com cinco alternativas clicáveis no próprio chat.
 
-1. **Feito:** r17 aprovado como texto; entrada e registro descritos.
-2. **Próxima Quarta:** Testar com uma pessoa real a entrada pelo chat.
-3. **Depois (VISÃO):** Automatizar registro, revisoras e conferências locais.
+- A alternativa **“A”** traz a melhor solução técnica viável na avaliação da IA e o motivo da recomendação.
+- **As alternativas “B”, “C” e “D”** apresentam três outros caminhos viáveis para abordar o problema. Cada um traz uma perspectiva diferente e amplia sua visão das possibilidades. A IA explica o ganho e o limite de cada caminho para que você possa tomar uma decisão informada.
+- A alternativa **“E”** permite incluir uma ideia nova, combinar soluções ou reconstruir a pergunta. Suas próprias palavras fazem parte da resposta.
 
-## Onde está no código
+Você pode escolher, pedir explicações, mudar de ideia ou interromper a entrevista. Com sua autorização, a IA pode começar a construir com as informações parciais que você já forneceu e deixar as questões em aberto para as próximas séries de perguntas. Você também pode preferir aprofundar a entrevista antes de iniciar a construção.
 
-{{< repositorio config caminho="versao_4_0_0/05-modulos/entreviste-me/VISAO.md" texto="Visão do módulo" />}} · {{< repositorio config caminho="versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md" texto="Entreviste-me r17" />}} · {{< repositorio config caminho="versao_4_0_0/06-arvores/estavel/usehbn-nucleo/Cargo.toml" texto="Núcleo Rust — EM CONSTRUÇÃO" />}}. Os caminhos de visão não atestam uma ferramenta executável pronta.
+**A sua intenção é o que realmente importa.** A IA terá sempre como foco captar essa intenção, apresentar a melhor solução viável para o que você quer alcançar e oferecer outras alternativas para você decidir.
 
-A validação técnica é feita pelas revisoras de pares; o núcleo só organiza e mostra a rastreabilidade. Seus comandos são **EM CONSTRUÇÃO**; ele não prova identidade das IAs nem substitui a futura ferramenta `hbn` e as garantias do r11.
+Se perceber que falta domínio do tema, a IA oferece **“Apresentar mais explicações sobre o tema”**. Essa ação abre novas perguntas para esclarecer as alternativas. A decisão original continua em aberto.
 
-## Como contribuir
+## Quero desenvolver um site
 
-Cada série recolhe sugestões de melhoria da própria entrevista; uma mudança vira nova versão, passa por duas famílias revisoras diferentes da construtora e só substitui o aprovado com novo “aprovado” do titular. A evolução pública seguinte é apresentada nas Quartas. Uma pessoa pode propor perguntas mais claras, um exemplo de uso real, formas acessíveis de responder no chat ou testes que mostrem um limite; a proposta precisa trazer o trecho afetado, a fonte e o resultado observado. Fontes: r17, seção 4, item 8, e seção 9; série 6, respostas 2, 5 e 8; série 9, respostas 12 e 15.
+*Luis Mauricio Junqueira Zanin, autor do useHBN, em depoimento revisto para esta apresentação.*
 
-*Licença: AGPLv3 para este texto público; fontes históricas conservam sua licença própria.*
+> Imagine que uma pessoa queira construir um site. Ao conversar sobre segurança, criptografia e bancos de dados, a IA percebe que ela não domina esses assuntos. É aí que a entrevista se aprofunda. A IA faz novas perguntas, esclarece as dúvidas e ajuda a pessoa a analisar as variáveis que influenciam a escolha da melhor solução para o seu problema.
+>
+> No desenvolvimento de software, por exemplo, o que a pessoa precisa saber sobre criptografia quântica? Qual banco de dados atende melhor ao projeto? Vale a pena adotar uma arquitetura *serverless*?
+
+A IA também procura **antecipar problemas futuros para que você possa tomar decisões informadas e seguras no presente**. Imagine que um cliente encerre um contrato amanhã. O que deve acontecer com o acesso dos funcionários dele aos documentos que estão no seu site?
+
+## “Explique-me mais sobre essas alternativas”
+
+### Exemplo de segurança e criptografia
+
+**“Se eu cancelar um acesso agora, um link enviado hoje cedo ainda vai funcionar?”**
+
+Imagine um link válido por 24 horas, enviado às 9h. Às 11h, a pessoa perde a autorização. Se o site verificar apenas o prazo do link, ainda restarão **22 horas de acesso**. Se o bloqueio precisar ser imediato, o sistema terá de conferir a permissão atual a cada nova solicitação do documento. Revogar o acesso ao site não apaga as cópias já baixadas.
+
+A criptografia resolve uma parte diferente do problema. O **TLS 1.3** protege a comunicação entre o navegador e o site. Cabe ao site decidir se aquela pessoa ainda pode abrir o contrato.
+
+**“E a criptografia quântica?”** A distribuição quântica de chaves exige equipamentos especializados. Já a criptografia pós-quântica pode funcionar em computadores convencionais. Um exemplo é o **ML-KEM**, padronizado pelo NIST para estabelecer uma chave secreta compartilhada. Se os contratos precisarem permanecer sigilosos por dez anos, vale perguntar ao fornecedor quais proteções já oferece e como pretende atualizá-las ao longo desse período.
+
+## Como o useHBN orienta a entrevista
+
+A preencher
+
+## O que funciona hoje
+
+A preencher
