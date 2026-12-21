@@ -1,0 +1,1962 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Estudo do REA (Reverse Engineer Anything) · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Estudo do REA (Reverse Engineer Anything)</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="relatório-de-estudo-do-rea--reverse-engineer-anything">Relatório
+de estudo do REA — Reverse Engineer Anything</h1>
+<p><strong>useHBN · Fagocitose · Etapa 2 — Estudo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Identificação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data do estudo</td>
+<td>21/12/2026</td>
+</tr>
+<tr>
+<td>Repositório</td>
+<td><a
+href="https://github.com/morluto/rea">github.com/morluto/rea</a></td>
+</tr>
+<tr>
+<td>Commit local confirmado</td>
+<td><code>56cf98c81370bc535fc9e2fe7d311f35b54743cf</code></td>
+</tr>
+<tr>
+<td>Versão declarada pelo código</td>
+<td><code>7.1.0</code></td>
+</tr>
+<tr>
+<td>Licença principal</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Papel exercido</td>
+<td>Auditor e estudioso</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>Inspeção estática, somente leitura</td>
+</tr>
+<tr>
+<td>Recomendação</td>
+<td><strong>Seguir para ensaio isolado e limitado</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Conclusão principal.</strong> O REA merece ser estudado pelo
+useHBN especialmente pela maneira como organiza evidências, registra
+dúvidas e compara comportamentos. Sua utilidade direta para a migração
+de Excel/VBA para Rust é parcial. Existem recursos interessantes de
+observação de telas, mas não encontrei suporte especializado para Excel
+ou VBA.</p>
+</blockquote>
+<p>O REA também oferece ao agente poderes consideráveis sobre o
+computador. Por esse motivo, não recomendo sua instalação no ambiente
+principal do titular nesta etapa.</p>
+<p>Todas as referências de arquivo e linha abaixo correspondem ao clone
+local examinado.</p>
+<hr />
+<h1 id="1-o-que-é-e-como-funciona">1. O que é e como funciona</h1>
+<p>O REA é uma ferramenta que reúne diversos recursos de engenharia
+reversa e permite que uma pessoa ou um agente de inteligência artificial
+os utilize por uma interface comum.</p>
+<p>Ele pode examinar arquivos, programas compilados, aplicações web,
+processos em execução e determinados comportamentos visíveis na
+tela.</p>
+<h2 id="11-arquitetura">1.1. Arquitetura</h2>
+<p>O funcionamento pode ser representado assim.</p>
+<pre class="text"><code>Pessoa ou agente de inteligência artificial
+                    │
+          ┌─────────┴─────────┐
+          │                   │
+     Linha de comando     Servidor MCP
+          │                   │
+          └─────────┬─────────┘
+                    │
+             Aplicação REA
+                    │
+       ┌────────────┼────────────┐
+       │            │            │
+   Leitores      Pontes      Componentes
+   internos      externos      nativos
+       │            │            │
+   Arquivos     Ghidra       Windows
+   Estruturas   Hopper       macOS
+   Metadados    IDA          Processos
+                    │
+             Evidências
+             Comparações
+             Pendências</code></pre>
+<h3 id="servidor-mcp">Servidor MCP</h3>
+<p>MCP é o protocolo que permite às inteligências artificiais chamar
+ferramentas externas.</p>
+<p>O REA registra operações disponíveis, recebe pedidos do agente,
+encaminha esses pedidos ao componente apropriado e devolve resultados
+estruturados.</p>
+<p>Possui duas formas de comunicação.</p>
+<ul>
+<li><strong>Stdio</strong>, pela comunicação direta entre processos
+locais.</li>
+<li><strong>HTTP</strong>, opcionalmente, pela rede.</li>
+</ul>
+<p>A mesma aplicação também pode ser utilizada diretamente pelo
+terminal, sem conectar uma IA.</p>
+<p><strong>Evidências:</strong> <code>scripts/rea.mjs:44-64</code>,
+<code>src/main.ts:53-76</code>,
+<code>src/server/createServer.ts:17-65</code>,
+<code>src/main/mcpHttpArguments.ts:15-32</code>.</p>
+<h3 id="pontes">Pontes</h3>
+<p>As pontes fazem a comunicação entre o REA e programas
+especializados.</p>
+<p>Por exemplo, uma parte do REA escrita em TypeScript pode solicitar
+uma análise ao Ghidra por meio de uma ponte escrita em Java.</p>
+<table>
+<thead>
+<tr>
+<th>Ponte</th>
+<th>Tecnologia</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hopper</td>
+<td>Python</td>
+<td>Comunicação com o analisador de programas</td>
+</tr>
+<tr>
+<td>Ghidra</td>
+<td>Java</td>
+<td>Análise de binários e recuperação de informações</td>
+</tr>
+<tr>
+<td>IDA</td>
+<td>MCP e Python</td>
+<td>Consultas a um ambiente de análise existente</td>
+</tr>
+<tr>
+<td>Cutter</td>
+<td>Python</td>
+<td>Integração com o analisador</td>
+</tr>
+<tr>
+<td>LLDB</td>
+<td>Python</td>
+<td>Observação de execução</td>
+</tr>
+<tr>
+<td>Interface do macOS</td>
+<td>Swift</td>
+<td>Observação de janelas e elementos visuais</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidências:</strong> <code>package.json:52-78</code>,
+<code>src/composition/binary.ts:60-92</code>,
+<code>bridge/hopper_bridge.py:1660-1672</code>,
+<code>bridge/ghidra/ReaGhidraBridge.java:359-389</code>.</p>
+<p>As pontes gerenciadas do Hopper e do Ghidra possuem mecanismos
+próprios de autenticação de sessão. Isso é uma proteção útil, embora
+limitada ao respectivo canal de comunicação.</p>
+<h3 id="componentes-nativos">Componentes nativos</h3>
+<p>O projeto possui código que conversa diretamente com o sistema
+operacional.</p>
+<p>No macOS, utiliza Swift e interfaces de acessibilidade e captura de
+tela. O código prevê inclusive a compilação de um auxiliar local usando
+as ferramentas de desenvolvimento da Apple.</p>
+<p>No Windows, existe um componente C++ carregado pelo Node.js, com
+funções relacionadas a arquivos, processos e interface gráfica.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/native/NativeUiHelperRuntime.ts:39-83</code></li>
+<li><code>bridge/native/ReaNativeUI.swift:48-103</code></li>
+<li><code>native/windows/src/authority.hpp:233-253</code></li>
+<li><code>native/windows/src/addon.cc:160-205</code></li>
+<li><code>package.json:98-102</code></li>
+</ul>
+<h2 id="12-ferramentas-externas">1.2. Ferramentas externas</h2>
+<p>Entre as integrações identificadas estão as seguintes.</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghidra</td>
+<td>Análise e descompilação de programas</td>
+</tr>
+<tr>
+<td>Hopper</td>
+<td>Análise de programas compilados</td>
+</tr>
+<tr>
+<td>IDA e Hex-Rays</td>
+<td>Análise e descompilação</td>
+</tr>
+<tr>
+<td>Kuna</td>
+<td>Análise de binários</td>
+</tr>
+<tr>
+<td>Rizin e Cutter</td>
+<td>Inspeção de programas</td>
+</tr>
+<tr>
+<td>GDB e LLDB</td>
+<td>Depuração e acompanhamento da execução</td>
+</tr>
+<tr>
+<td>Frida</td>
+<td>Instrumentação de processos</td>
+</tr>
+<tr>
+<td>Playwright</td>
+<td>Observação e interação com aplicações web</td>
+</tr>
+<tr>
+<td>JADX e Apktool</td>
+<td>Análise de aplicativos Android</td>
+</tr>
+<tr>
+<td>ILSpy</td>
+<td>Análise de programas .NET</td>
+</tr>
+<tr>
+<td>TShark e mitmproxy</td>
+<td>Análise de comunicações de rede</td>
+</tr>
+<tr>
+<td>Binwalk e unblob</td>
+<td>Inspeção e extração de arquivos e firmware</td>
+</tr>
+<tr>
+<td>YARA</td>
+<td>Identificação de padrões em arquivos</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidências:</strong>
+<code>src/application/SetupRegistrationEnvironment.ts:13-65</code>,
+<code>src/composition/binary.ts:63-92</code>,
+<code>THIRD_PARTY_NOTICES.md:47-107</code>.</p>
+<p>A presença de uma integração não significa que o respectivo programa
+esteja instalado ou incluído no pacote.</p>
+<h2 id="13-o-recurso-mais-interessante-para-o-usehbn">1.3. O recurso
+mais interessante para o useHBN</h2>
+<p>O REA trabalha com três conceitos que considero especialmente
+úteis.</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado para o useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Evidence</code></td>
+<td>Algo efetivamente observado e registrado</td>
+</tr>
+<tr>
+<td><code>Unknown</code></td>
+<td>Algo que ainda não pôde ser explicado ou confirmado</td>
+</tr>
+<tr>
+<td><code>Verification</code></td>
+<td>Comparação de afirmações previamente definidas com as evidências
+disponíveis</td>
+</tr>
+</tbody>
+</table>
+<p>O sistema prevê exportação de evidências, identificação dos
+registros, comparação entre investigações e acompanhamento das dúvidas
+que permanecem abertas.</p>
+<p><strong>Evidências:</strong>
+<code>src/contracts/sessionToolContracts.ts:132-144,190-246</code>.</p>
+<p>Essa parte merece atenção mesmo que o useHBN decida futuramente não
+utilizar o programa.</p>
+<hr />
+<h1 id="2-origem-e-confiança">2. Origem e confiança</h1>
+<h2 id="21-autoria-e-procedência">2.1. Autoria e procedência</h2>
+<p>O repositório local aponta para
+<code>https://github.com/morluto/rea.git</code>.</p>
+<p>O arquivo <code>LICENSE</code> declara o copyright de 2026 em nome de
+<code>morluto</code>.</p>
+<p>O manifesto identifica o pacote como <code>rea-agents</code>, versão
+<code>7.1.0</code>.</p>
+<p><strong>Evidências:</strong> <code>.git/config</code>,
+<code>.git/refs/heads/main</code>, <code>package.json:1-14</code>,
+<code>LICENSE:1-3</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endereço de origem do clone</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Commit informado pelo titular</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Data do commit</td>
+<td>Confirmada</td>
+</tr>
+<tr>
+<td>Diferenças em arquivos rastreados em relação ao commit</td>
+<td>Nenhuma encontrada na consulta realizada</td>
+</tr>
+<tr>
+<td>Identidade civil ou empresarial do responsável</td>
+<td>Não verificado</td>
+</tr>
+<tr>
+<td>Assinatura e autenticidade do commit</td>
+<td>Não verificado</td>
+</tr>
+<tr>
+<td>Correspondência entre o clone e o pacote publicado no npm</td>
+<td>Não verificado</td>
+</tr>
+<tr>
+<td>Reputação independente dos mantenedores</td>
+<td>Não verificado</td>
+</tr>
+<tr>
+<td>Histórico completo do projeto</td>
+<td>Não verificado. O clone é superficial</td>
+</tr>
+</tbody>
+</table>
+<p>A identidade declarada pelo próprio projeto é uma informação de
+procedência. Ainda falta estabelecer a confiança independente necessária
+para adoção.</p>
+<h2 id="22-licença-principal">2.2. Licença principal</h2>
+<p>A licença MIT permite, em linhas gerais, utilizar, estudar,
+modificar, incorporar e distribuir o código abrangido por ela.</p>
+<p>Exige a preservação do aviso de copyright e da licença nas cópias ou
+partes substanciais do software.</p>
+<p>Também exclui garantias oferecidas pelos autores.</p>
+<p><strong>Evidência:</strong> <code>LICENSE:5-21</code>.</p>
+<p>Para a Fagocitose, isso favorece o estudo e uma eventual reutilização
+autorizada de componentes próprios do REA, preservadas autoria e
+condições aplicáveis.</p>
+<h2 id="23-licenças-de-terceiros">2.3. Licenças de terceiros</h2>
+<p>O projeto apresenta uma preocupação documentada com a identificação
+das dependências e suas respectivas licenças.</p>
+<p>Encontrei os seguintes materiais.</p>
+<ul>
+<li><code>THIRD_PARTY_NOTICES.md</code></li>
+<li><code>licenses/README.md</code></li>
+<li><code>licenses/npm-dependencies.txt</code></li>
+<li><code>licenses/npm-runtime-notices.txt</code></li>
+<li><code>licenses/upstream-sources.json</code></li>
+<li>Textos individuais de licenças e avisos de terceiros.</li>
+</ul>
+<p>Entre os componentes identificados estão os seguintes.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Licença ou condição registrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código próprio do REA</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Ghidra</td>
+<td>Apache 2.0, com avisos e componentes adicionais</td>
+</tr>
+<tr>
+<td>Frida</td>
+<td>LGPL 2.0 com exceção WxWindows 3.1</td>
+</tr>
+<tr>
+<td>GDB</td>
+<td>GPL 3.0 ou posterior</td>
+</tr>
+<tr>
+<td>LLVM/LLDB</td>
+<td>Apache 2.0 com exceções LLVM</td>
+</tr>
+<tr>
+<td>ILSpy</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>MinGW-w64</td>
+<td>Condições próprias dos componentes</td>
+</tr>
+<tr>
+<td>Bibliotecas de execução GCC</td>
+<td>GPL com exceção específica</td>
+</tr>
+<tr>
+<td>Hopper</td>
+<td>Proprietária</td>
+</tr>
+<tr>
+<td>IDA e Hex-Rays</td>
+<td>Proprietária</td>
+</tr>
+<tr>
+<td>JEB</td>
+<td>Proprietária</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidências:</strong>
+<code>THIRD_PARTY_NOTICES.md:3-24,40-45,47-110</code>,
+<code>licenses/README.md:11-22</code>.</p>
+<h3 id="ressalva-importante">Ressalva importante</h3>
+<p>O próprio REA reconhece lacunas nos avisos originais de algumas
+dependências.</p>
+<p>Entre elas estão:</p>
+<ul>
+<li><code>clean-git-ref@2.0.1</code></li>
+<li><code>minimisted@2.0.1</code></li>
+<li><code>@napi-rs/lzma@1.5.3</code></li>
+<li><code>frida@17.31.1</code></li>
+</ul>
+<p>O projeto procura complementar a documentação com textos preservados
+e declarações das licenças, reconhecendo que determinadas atribuições
+permanecem incompletas.</p>
+<p><strong>Evidências:</strong>
+<code>THIRD_PARTY_NOTICES.md:31-45</code>,
+<code>licenses/README.md:50-60</code>.</p>
+<p><strong>Avaliação:</strong> a transparência sobre essas lacunas é um
+sinal positivo de manutenção. Uma eventual incorporação de código pelo
+useHBN exigirá análise individual dos componentes escolhidos.</p>
+<h2 id="24-dependências-e-cadeia-de-suprimentos">2.4. Dependências e
+cadeia de suprimentos</h2>
+<p>O inventário declara:</p>
+<table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th style="text-align: right;">Quantidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entradas de pacotes registradas</td>
+<td style="text-align: right;">952</td>
+</tr>
+<tr>
+<td>Entradas destinadas à execução, inclusive opcionais e
+transitivas</td>
+<td style="text-align: right;">195</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência:</strong>
+<code>licenses/npm-dependencies.txt:1-6</code>.</p>
+<p>A quantidade de 952 entradas também foi encontrada na leitura do
+arquivo de travamento de dependências.</p>
+<p>Entre as dependências relevantes estão o SDK MCP, Playwright,
+bibliotecas de terminal, processamento de arquivos compactados, leitura
+de XML, comunicação WebSocket e o Frida opcional.</p>
+<p><strong>Evidência:</strong>
+<code>package.json:399-441,497-502</code>.</p>
+<p>O projeto também utiliza cinco submódulos Git, referenciados por
+revisões específicas.</p>
+<p><strong>Evidência:</strong> <code>.gitmodules:1-15</code>.</p>
+<p>O conteúdo integral dessas dependências externas não foi
+auditado.</p>
+<h3 id="sinais-favoráveis">Sinais favoráveis</h3>
+<ul>
+<li>Dependências diretas com versões determinadas.</li>
+<li>Arquivo <code>package-lock.json</code> com registros de
+integridade.</li>
+<li>Inventário de licenças.</li>
+<li>Publicação automatizada com etapas de qualificação do pacote.</li>
+<li>Verificações declaradas de identidade de alguns programas
+externos.</li>
+<li>Documentação explícita das limitações de segurança.</li>
+</ul>
+<p><strong>Evidências:</strong>
+<code>package-lock.json:8144-8155</code>,
+<code>.github/workflows/release.yml:387-411</code>,
+<code>SECURITY.md:40-76</code>.</p>
+<h3 id="sinais-de-risco">Sinais de risco</h3>
+<ul>
+<li>Grande quantidade de dependências.</li>
+<li>Componentes nativos e executáveis de terceiros.</li>
+<li>Dependências que possuem scripts de instalação.</li>
+<li>Possibilidade de obtenção de versões diferentes daquela
+estudada.</li>
+<li>Integração com programas externos sujeitos às próprias
+atualizações.</li>
+<li>Dependência de componentes com documentação de atribuição
+incompleta.</li>
+</ul>
+<p>O Frida merece atenção especial. Está declarado como opcional, possui
+script de instalação e aparece expressamente autorizado na configuração
+<code>allowScripts</code> do projeto.</p>
+<p><strong>Evidências:</strong> <code>package.json:497-502</code>,
+<code>package-lock.json:8144-8155</code>.</p>
+<p>O conteúdo efetivo do instalador dessa dependência e os binários que
+ela poderia obter permanecem <strong>não verificados</strong>.</p>
+<h3 id="avaliação-de-confiança">Avaliação de confiança</h3>
+<p>A organização documental é favorável. A cadeia completa de
+fornecimento ainda não está verificada.</p>
+<p>Não encontrei fundamento suficiente para classificar o REA como
+software malicioso. A inspeção realizada também não permite certificar
+sua segurança.</p>
+<hr />
+<h1 id="3-segurança-da-instalação-e-do-uso">3. Segurança da instalação e
+do uso</h1>
+<p>Esta é a parte que mais exige cuidado antes da terceira etapa da
+Fagocitose.</p>
+<h2 id="31-o-que-faz-o-installsh">3.1. O que faz o
+<code>install.sh</code></h2>
+<p>A sequência observada no código é a seguinte.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Comportamento</th>
+<th>Arquivo e linhas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Identifica sistema operacional e arquitetura</td>
+<td><code>install.sh:26-37,95-98</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Verifica Node.js e disponibilidade do npm</td>
+<td><code>install.sh:97-110</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aceita versão determinada ou consulta a publicação mais recente no
+GitHub</td>
+<td><code>install.sh:112-120</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Valida a identificação da versão</td>
+<td><code>install.sh:118-124</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Prepara instalação global pelo npm</td>
+<td><code>install.sh:126-136</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Apresenta o plano de instalação</td>
+<td><code>install.sh:138-150</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Executa a instalação do pacote</td>
+<td><code>install.sh:152-154</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Executa o programa instalado para conferir sua versão</td>
+<td><code>install.sh:155-157</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Verifica como o comando será localizado no computador</td>
+<td><code>install.sh:159-167</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Inicia a configuração interativa quando existe terminal
+disponível</td>
+<td><code>install.sh:168-174</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="constatação-importante">Constatação importante</h3>
+<p><strong>O instalador não instala diretamente o código do clone que
+acabamos de estudar.</strong></p>
+<p>Por padrão, ele consulta a publicação mais recente no GitHub e
+solicita ao npm o pacote correspondente.</p>
+<p>Mesmo que o clone seja considerado aceitável, ainda seria necessário
+verificar a procedência e a correspondência do pacote efetivamente
+instalado.</p>
+<p>O instalador aceita versão determinada e possui opções de simulação e
+de supressão da configuração posterior. Contudo, a simulação pode
+consultar a rede antes de chegar ao ponto em que encerra o
+processamento.</p>
+<p><strong>Evidência:</strong> <code>install.sh:112-150</code>.</p>
+<h3 id="verificação-de-integridade">Verificação de integridade</h3>
+<p>O instalador utiliza HTTPS, valida o formato da versão e compara a
+versão declarada pelo executável instalado.</p>
+<p>Não encontrei no próprio <code>install.sh</code> uma verificação
+independente que associe criptograficamente o pacote instalado ao commit
+local estudado.</p>
+<p>Também não encontrei a opção <code>--ignore-scripts</code> na
+instalação inicial desse arquivo. A rotina separada de atualização a
+utiliza.</p>
+<p><strong>Evidências:</strong> <code>install.sh:126-157</code>,
+<code>src/application/Update.ts:96-115</code>.</p>
+<h2 id="32-arquivos-e-configurações-que-podem-ser-alterados">3.2.
+Arquivos e configurações que podem ser alterados</h2>
+<p>A instalação global utiliza o prefixo global do npm no macOS. No
+Linux, o script escolhe o diretório <code>~/.local</code>.</p>
+<p><strong>Evidência:</strong> <code>install.sh:126-136</code>.</p>
+<p>O próprio instalador apenas informa quando existe necessidade de
+ajustar o caminho de localização dos programas. Não encontrei escrita
+direta nos arquivos <code>.zshrc</code> ou <code>.bashrc</code> desse
+script.</p>
+<p>A etapa posterior de configuração possui alcance maior.</p>
+<h3 id="configuração-de-outras-inteligências-artificiais">Configuração
+de outras inteligências artificiais</h3>
+<p>O REA possui um catálogo extenso de clientes que consegue detectar e
+configurar.</p>
+<table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Arquivo ou destino previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>.claude.json</code></td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td><code>claude_desktop_config.json</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>~/.codex/config.toml</code>, ou diretório personalizado</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>~/.cursor/mcp.json</code></td>
+</tr>
+<tr>
+<td>CodeBuddy</td>
+<td><code>~/.codebuddy/mcp.json</code></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>settings.json</code></td>
+</tr>
+<tr>
+<td>Windsurf</td>
+<td><code>mcp_config.json</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>opencode.json</code> ou <code>opencode.jsonc</code></td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>.gemini/config/mcp_config.json</code></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>mcp-config.json</code></td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td><code>mcp.json</code></td>
+</tr>
+<tr>
+<td>LM Studio</td>
+<td><code>mcp.json</code></td>
+</tr>
+<tr>
+<td>Grok Build</td>
+<td><code>config.toml</code></td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td><code>config.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>A lista é exemplificativa. Existem outros clientes previstos.</p>
+<p><strong>Evidências:</strong>
+<code>src/application/SupportedClients.ts:286-315,594-824,829-1067,1072-1237</code>.</p>
+<p>O caminho exato varia conforme o sistema operacional e as
+configurações existentes.</p>
+<h3 id="o-rea-altera-tudo-automaticamente">O REA altera tudo
+automaticamente?</h3>
+<p>O fluxo estudado prevê a descoberta das configurações, a seleção das
+integrações e a apresentação de um plano.</p>
+<p>Há confirmação interativa, opções de aprovação antecipada e opção
+específica para configurar todos os clientes detectados.</p>
+<p>A seleção padrão também considera registros anteriores pertencentes
+ao REA.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/application/SetupPlan.ts:117-133</code></li>
+<li><code>src/application/Setup.ts:254-281,382-443</code></li>
+<li><code>src/cli/setupCommands.ts:65-127,370-403</code></li>
+</ul>
+<p>Portanto, a capacidade de alterar numerosas IAs está confirmada. A
+alteração indiscriminada de todas elas em uma instalação comum não foi
+constatada.</p>
+<h3 id="instalação-de-instruções-para-os-agentes">Instalação de
+instruções para os agentes</h3>
+<p>Além do servidor MCP, o REA pode instalar uma skill chamada
+<code>reverse-engineer-anything</code>.</p>
+<p>O conjunto inclui um <code>SKILL.md</code> e arquivos auxiliares
+sobre engenharia reversa, observação, evidências e outros assuntos.</p>
+<p>O destino pode ser específico de um cliente ou compartilhado em
+<code>~/.agents/skills</code>.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/identity.ts:7-12</code></li>
+<li><code>src/application/SetupSkill.ts:32-43,224-243</code></li>
+<li><code>src/application/SupportedClients.ts:1682-1714</code></li>
+</ul>
+<p>Isso merece atenção especial no useHBN, porque a instalação também
+pode acrescentar instruções ao ambiente utilizado pelos agentes em
+trabalhos posteriores.</p>
+<h3 id="cópias-de-segurança">Cópias de segurança</h3>
+<p>O código prevê cópias de recuperação com o sufixo
+<code>.rea.backup</code>, verificação após a escrita e tratamento de
+falhas.</p>
+<p><strong>Evidências:</strong>
+<code>src/application/SetupClientConfiguration.ts:475-539</code>,
+<code>src/application/SetupSkill.ts:634-668</code>.</p>
+<p>É uma proteção favorável, cuja eficácia prática permanece <strong>não
+verificada</strong>.</p>
+<p>Essas cópias também podem conservar informações privadas presentes
+nas configurações originais.</p>
+<h2 id="33-instalação-de-programas-auxiliares">3.3. Instalação de
+programas auxiliares</h2>
+<h3 id="hopper-no-macos">Hopper no macOS</h3>
+<p>A configuração pode oferecer a instalação do Hopper.</p>
+<p>O código prevê:</p>
+<ol type="1">
+<li>Consulta ao serviço oficial de distribuição do Hopper.</li>
+<li>Download do instalador.</li>
+<li>Conferência de integridade.</li>
+<li>Montagem da imagem de disco.</li>
+<li>Verificação da assinatura e do fornecedor.</li>
+<li>Cópia do aplicativo.</li>
+<li>Possível abertura do programa após a instalação.</li>
+</ol>
+<p>O destino previsto para o usuário é
+<code>~/Applications/Hopper Disassembler.app</code>.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/application/HopperReleaseFeed.ts:18-22</code></li>
+<li><code>src/application/MacHopper.ts:175-235,267-290,458-559</code></li>
+<li><code>src/hopperPaths/MacHopperPaths.ts:6-21</code></li>
+</ul>
+<h3 id="hopper-no-linux">Hopper no Linux</h3>
+<p>O código prevê verificação de assinatura do pacote e utilização do
+gerenciador de programas do sistema.</p>
+<p>Pode solicitar privilégios administrativos por meio de
+<code>pkexec</code> e acionar <code>apt-get</code>, <code>dnf</code> ou
+<code>pacman</code>, inclusive para instalar dependências
+adicionais.</p>
+<p><strong>Evidências:</strong>
+<code>src/application/LinuxHopper.ts:428-475,744-751,805-821</code>,
+<code>src/application/LinuxHopperPublisher.ts:163-219</code>.</p>
+<h3 id="outros-componentes">Outros componentes</h3>
+<p>Existe também uma opção relacionada à preparação de ambientes de
+construção de aplicações desktop, que pode instalar o
+<code>agentenv-framework</code> pelo gerenciador <code>uv</code>.</p>
+<p><strong>Evidência:</strong>
+<code>src/desktop/DesktopBuildSetupHost.ts:177-186</code>.</p>
+<p>Ghidra, Java e IDA são apresentados pelo projeto como componentes
+administrados pelo próprio usuário.</p>
+<p><strong>Evidência:</strong> <code>SECURITY.md:71-76</code>.</p>
+<h2 id="34-scripts-do-próprio-projeto">3.4. Scripts do próprio
+projeto</h2>
+<p>É necessário distinguir a instalação de um pacote publicado das
+operações realizadas dentro de uma cópia do código-fonte.</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Comportamento identificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/prepare.mjs:7-37</code></td>
+<td>Pode aplicar uma alteração à dependência de publicação e instalar os
+controles Git do Husky quando encontra o ambiente de
+desenvolvimento</td>
+</tr>
+<tr>
+<td><code>scripts/prepack.mjs:24-49</code></td>
+<td>Pode iniciar a construção do projeto e conferir metadados antes do
+empacotamento</td>
+</tr>
+<tr>
+<td><code>scripts/check-dependency-install.mjs:10-38</code></td>
+<td>Compara declarações de dependências com o arquivo de travamento</td>
+</tr>
+<tr>
+<td><code>scripts/ci/install-required-node.sh:4-56</code></td>
+<td>Obtém e verifica uma versão de Node.js para o ambiente automatizado
+de integração</td>
+</tr>
+<tr>
+<td><code>scripts/plugin-mcp-launcher.mjs:6-46</code></td>
+<td>Confere a versão e a existência do programa compilado antes de abrir
+o servidor MCP</td>
+</tr>
+</tbody>
+</table>
+<p>O manifesto também registra os procedimentos <code>prepare</code> e
+<code>prepack</code>.</p>
+<p><strong>Evidência:</strong> <code>package.json:334-335</code>.</p>
+<p>Para o useHBN, interessa especialmente evitar que ferramentas de
+terceiros instalem controles Git ou modifiquem o ambiente de
+desenvolvimento do projeto principal.</p>
+<h2 id="35-rede-atualização-e-telemetria">3.5. Rede, atualização e
+telemetria</h2>
+<p>Encontrei uma consulta automática de atualização na interface de
+linha de comando.</p>
+<p>Ela pode:</p>
+<ul>
+<li>Consultar o registro de pacotes npm.</li>
+<li>Criar um processo separado em segundo plano.</li>
+<li>Guardar informações sobre a última consulta e a versão
+disponível.</li>
+<li>Repetir a consulta após aproximadamente 24 horas de validade do
+registro local.</li>
+</ul>
+<p>O diretório utilizado pode ser <code>~/.cache/incur/updates/</code>,
+com variações conforme as configurações do ambiente.</p>
+<p>Existem condições para desativar essa consulta.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/cli/runCliCommand.ts:132-145</code></li>
+<li><code>src/cli/updateNotice.ts:32-62,119-125,182-209,229-290,321-355</code></li>
+</ul>
+<h3 id="resultado-da-análise">Resultado da análise</h3>
+<table>
+<thead>
+<tr>
+<th>Questão</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consulta automática de atualização</td>
+<td>Confirmada em determinadas utilizações da linha de comando</td>
+</tr>
+<tr>
+<td>Comunicação com o GitHub na instalação</td>
+<td>Confirmada quando a versão não é determinada</td>
+</tr>
+<tr>
+<td>Comunicação com o registro npm</td>
+<td>Confirmada</td>
+</tr>
+<tr>
+<td>Download opcional de programas auxiliares</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Telemetria comportamental própria do REA</td>
+<td>Não identificada nos caminhos examinados</td>
+</tr>
+<tr>
+<td>Envio automático dos arquivos analisados ao mantenedor</td>
+<td>Não identificado nos caminhos examinados</td>
+</tr>
+<tr>
+<td>Garantia de ausência de qualquer telemetria</td>
+<td>Não verificado</td>
+</tr>
+<tr>
+<td>Ausência de comunicação das dependências e ferramentas externas</td>
+<td>Não verificado</td>
+</tr>
+</tbody>
+</table>
+<p>A verificação de atualização encontrada consulta metadados do pacote.
+Não encontrei nesse trecho o envio do conteúdo dos programas
+analisados.</p>
+<p>A comprovação do comportamento efetivo de rede dependerá de um ensaio
+monitorado.</p>
+<h2 id="36-que-poderes-o-servidor-entrega-ao-agente">3.6. Que poderes o
+servidor entrega ao agente?</h2>
+<p>Este é o principal risco operacional.</p>
+<p>O próprio arquivo <code>SECURITY.md</code> informa que o REA funciona
+com as permissões do processo que o iniciou e que o cliente MCP deve
+administrar as aprovações concedidas pelo usuário.</p>
+<p><strong>Evidência:</strong> <code>SECURITY.md:7-31</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Capacidade</th>
+<th>Alcance confirmado no código</th>
+<th>Referência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ler arquivos e diretórios</td>
+<td>Pode examinar caminhos locais informados</td>
+<td><code>src/contracts/artifactToolContracts.ts:36-47</code></td>
+</tr>
+<tr>
+<td>Gravar arquivos</td>
+<td>Pode exportar evidências e substituir arquivos mediante opção
+própria</td>
+<td><code>src/contracts/sessionToolContracts.ts:132-143</code></td>
+</tr>
+<tr>
+<td>Executar programas</td>
+<td>Pode iniciar um comando escolhido pelo solicitante, com as
+permissões do usuário</td>
+<td><code>src/contracts/sessionToolContracts.ts:147-157</code></td>
+</tr>
+<tr>
+<td>Criar processos</td>
+<td>A implementação efetivamente inicia o executável solicitado</td>
+<td><code>src/process/capture/ProcessHarness.ts:393-401</code></td>
+</tr>
+<tr>
+<td>Utilizar a rede</td>
+<td>Pode efetuar requisições e conduzir sessões de navegador</td>
+<td><code>src/browser/PlaywrightScenarioRequest.ts:239-247</code></td>
+</tr>
+<tr>
+<td>Observar processos</td>
+<td>Pode iniciar ou acompanhar processos por instrumentação</td>
+<td><code>src/contracts/fridaToolContracts.ts:154-175</code></td>
+</tr>
+<tr>
+<td>Observar telas</td>
+<td>Pode obter a estrutura acessível e a imagem de uma janela</td>
+<td><code>src/contracts/native/nativeToolContracts.ts:98-108</code></td>
+</tr>
+<tr>
+<td>Interagir com programas</td>
+<td>Pode clicar, alterar valores e executar ações sobre elementos
+selecionados</td>
+<td><code>src/contracts/native/nativeToolContracts.ts:110-124</code></td>
+</tr>
+<tr>
+<td>Utilizar analisadores externos</td>
+<td>Determinadas operações podem produzir modificações no disco e outros
+efeitos externos</td>
+<td><code>src/contracts/reverseEngineeringToolContracts.ts:45-62</code></td>
+</tr>
+</tbody>
+</table>
+<p>A exposição das ferramentas pode ser limitada por famílias. Sem uma
+seleção previamente guardada, a configuração prevê a divulgação de todo
+o catálogo abrangido.</p>
+<p><strong>Evidência:</strong>
+<code>src/cli/setupCommands.ts:97-113</code>.</p>
+<h3 id="permissões-do-macos">Permissões do macOS</h3>
+<p>A observação da interface gráfica pode depender de permissões de:</p>
+<ul>
+<li>Gravação de Tela.</li>
+<li>Acessibilidade.</li>
+</ul>
+<p>O código testa essas permissões e prevê a interrupção da operação
+quando elas não estão disponíveis.</p>
+<p><strong>Evidência:</strong>
+<code>bridge/native/ReaNativeUI.swift:80-103</code>.</p>
+<p>O mesmo componente possui operações capazes de pressionar controles e
+alterar valores de elementos.</p>
+<p><strong>Evidência:</strong>
+<code>bridge/native/ReaNativeUI.swift:126-128</code>.</p>
+<h3 id="servidor-http">Servidor HTTP</h3>
+<p>O uso opcional de HTTP merece cautela adicional.</p>
+<p>Segundo a política do projeto, esse transporte opera sem TLS e sem
+autenticação de cliente, compartilhando determinados estados de análise
+entre sessões.</p>
+<p><strong>Evidências:</strong> <code>SECURITY.md:34-38</code>,
+<code>src/main/mcpHttpArguments.ts:15-32</code>,
+<code>src/server/http/serveStreamableHttp.ts:15-18,458-476</code>.</p>
+<p>Para o ensaio do useHBN, recomendo manter esse transporte
+desativado.</p>
+<h2 id="37-avaliação-consolidada-de-risco">3.7. Avaliação consolidada de
+risco</h2>
+<p>Classificação preliminar para o ambiente do titular, baseada nas
+capacidades encontradas.</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Risco estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leitura dos arquivos-fonte sem execução</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Instalação global no computador principal</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Configuração das IAs principais</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Instalação de skills compartilhadas</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Permissão de captura e controle de interface</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Execução de programas escolhidos pelo agente</td>
+<td>Muito alto</td>
+</tr>
+<tr>
+<td>Exposição do servidor MCP por HTTP</td>
+<td>Muito alto</td>
+</tr>
+<tr>
+<td>Utilização limitada em máquina virtual descartável</td>
+<td>Controlável, mediante comprovação</td>
+</tr>
+</tbody>
+</table>
+<p>Essas classificações representam uma avaliação de impacto potencial.
+Não constituem constatação de incidente ou de intenção maliciosa dos
+autores.</p>
+<hr />
+<h1 id="4-limites-de-uso-e-ética">4. Limites de uso e ética</h1>
+<h2 id="41-o-que-estabelece-o-disclaimermd">4.1. O que estabelece o
+<code>DISCLAIMER.md</code></h2>
+<p>O projeto apresenta como usos legítimos a interoperabilidade,
+preservação de software, educação, pesquisa autorizada e exame de
+sistemas próprios.</p>
+<p>Declare-se também que o projeto não oferece suporte às seguintes
+práticas.</p>
+<ul>
+<li>Contornar DRM e mecanismos de proteção técnica.</li>
+<li>Contornar verificações de licença.</li>
+<li>Contornar sistemas de proteção contra trapaças.</li>
+<li>Desenvolver cheats para jogos.</li>
+<li>Interferir indevidamente em serviços online.</li>
+<li>Contornar controles de acesso sem autorização.</li>
+<li>Copiar programas proprietários ou reproduzir código e recursos
+protegidos.</li>
+<li>Burlar políticas e medidas de segurança de provedores de IA.</li>
+<li>Compartilhar ou revender indevidamente contas e acessos de API.</li>
+<li>Roubar credenciais ou realizar coleta ilegal de dados.</li>
+</ul>
+<p><strong>Evidência:</strong> <code>DISCLAIMER.md:5-43</code>.</p>
+<p>O documento também afirma que uma autorização para examinar
+determinado arquivo não implica automaticamente autorização para
+executar o programa, interceptar comunicações ou interagir com outros
+sistemas.</p>
+<p><strong>Evidência:</strong> <code>DISCLAIMER.md:45-59</code>.</p>
+<p>Há uma distinção jurídica importante. O próprio documento esclarece
+que essas declarações de responsabilidade e suporte não alteram a
+licença MIT nem concedem direitos sobre programas de terceiros.</p>
+<p><strong>Evidência:</strong> <code>DISCLAIMER.md:115-121</code>.</p>
+<h2 id="42-o-que-estabelece-o-securitymd">4.2. O que estabelece o
+<code>SECURITY.md</code></h2>
+<p>O documento descreve os limites da proteção oferecida pelo
+projeto.</p>
+<p>Destaco cinco pontos.</p>
+<ol type="1">
+<li>O agente e o computador que hospedam o programa possuem
+responsabilidade sobre as permissões.</li>
+<li>Arquivos, páginas e resultados analisados podem conter conteúdo
+malicioso.</li>
+<li>Uma análise estática pode precisar executar um programa
+auxiliar.</li>
+<li>As evidências podem conter dados privados, caminhos, endereços e
+conteúdo de memória.</li>
+<li>Uma análise bem-sucedida pode produzir interpretações incompletas ou
+incorretas.</li>
+</ol>
+<p><strong>Evidência:</strong>
+<code>SECURITY.md:13-31,40-46,78-101</code>.</p>
+<p>Também existe uma declaração expressa de que o conteúdo encontrado
+durante uma investigação deve permanecer tratado como dado. Um texto
+encontrado dentro do objeto analisado não recebe autoridade para
+orientar novas ações do agente.</p>
+<p>Esse princípio coincide com a orientação adotada neste estudo.</p>
+<h2 id="43-risco-de-uso-duplo">4.3. Risco de uso duplo</h2>
+<p>As capacidades de compreender um programa também podem ser utilizadas
+para interferir indevidamente em seu funcionamento.</p>
+<p>Para o useHBN, proponho delimitar o módulo Engenharia reversa às
+seguintes finalidades.</p>
+<ul>
+<li>Preservar sistemas próprios.</li>
+<li>Documentar comportamentos autorizados.</li>
+<li>Recuperar conhecimento das regras de negócio.</li>
+<li>Verificar migrações.</li>
+<li>Comparar versões.</li>
+<li>Construir testes de caracterização.</li>
+<li>Registrar divergências e incertezas.</li>
+</ul>
+<p>Qualquer exame de programa de terceiro deve respeitar a autorização
+efetivamente existente, as licenças e os limites definidos para aquele
+trabalho.</p>
+<p>A avaliação jurídica de situações concretas permanece <strong>não
+verificada</strong> neste estudo técnico.</p>
+<hr />
+<h1 id="5-utilidade-para-a-engenharia-reversa-do-usehbn">5. Utilidade
+para a Engenharia reversa do useHBN</h1>
+<h2 id="51-correspondência-com-o-método-proposto">5.1. Correspondência
+com o método proposto</h2>
+<p>O método apresentado pelo titular pode ser organizado da seguinte
+forma.</p>
+<pre class="text"><code>Sistema antigo preservado
+          │
+          ▼
+Observação do comportamento real
+          │
+          ▼
+Registro de evidências e dúvidas
+          │
+          ▼
+Fichas de comportamento
+          │
+          ▼
+Testes de caracterização
+          │
+          ▼
+Implementação da versão nova
+          │
+          ▼
+Comparação com o sistema antigo
+          │
+          ▼
+Equivalência aprovada pela pessoa
+          │
+          ▼
+Melhorias posteriores</code></pre>
+<p>O REA possui recursos compatíveis com partes importantes dessa
+sequência.</p>
+<table>
+<thead>
+<tr>
+<th>Necessidade do useHBN</th>
+<th>Contribuição potencial do REA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventariar arquivos</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Registrar evidências</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Identificar dúvidas pendentes</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Observar janelas de aplicativos</td>
+<td>Média a alta, dependendo da compatibilidade</td>
+</tr>
+<tr>
+<td>Registrar ações de interface</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Comparar resultados de processos</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Comparar aplicações web</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Compreender regras específicas de Excel</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Compreender diretamente VBA</td>
+<td>Baixa ou não demonstrada</td>
+</tr>
+<tr>
+<td>Gerar fichas no formato do useHBN</td>
+<td>Exige adaptação</td>
+</tr>
+<tr>
+<td>Produzir automaticamente testes Rust confiáveis</td>
+<td>Não demonstrada</td>
+</tr>
+<tr>
+<td>Comprovar equivalência integral entre dois sistemas</td>
+<td>Não demonstrada</td>
+</tr>
+</tbody>
+</table>
+<p>As classificações representam potencial identificado no código. O
+desempenho real ainda precisa ser medido.</p>
+<h2 id="52-primeiro-caso--credenciamento-c92-para-v208">5.2. Primeiro
+caso — Credenciamento C9.2 para V208</h2>
+<h3 id="o-sistema-antigo-em-excelvba">O sistema antigo em Excel/VBA</h3>
+<p>Procurei nos diretórios <code>src</code>, <code>bridge</code> e na
+documentação referências específicas a Excel, VBA, XLSM, XLSX, XLSB,
+<code>vbaProject</code> e ferramentas especializadas de análise de
+macros.</p>
+<p>Não encontrei um provedor próprio destinado a esse conjunto de
+tecnologias.</p>
+<p>O projeto possui referências a Visual Basic 6 e controles OCX,
+inclusive entre os materiais da skill instalada.</p>
+<p><strong>Evidência:</strong>
+<code>src/application/SetupSkill.ts:32-42</code>.</p>
+<p>Visual Basic 6 e VBA integrado ao Excel possuem diferenças
+relevantes. A presença de suporte a um deles não comprova atendimento ao
+outro.</p>
+<h3 id="o-que-o-rea-poderia-ajudar-a-observar">O que o REA poderia
+ajudar a observar</h3>
+<p>Em uma cópia autorizada e contendo exclusivamente dados sintéticos,
+potencialmente seria possível observar:</p>
+<ul>
+<li>Telas exibidas.</li>
+<li>Títulos de janelas.</li>
+<li>Campos visíveis.</li>
+<li>Botões acessíveis.</li>
+<li>Mensagens de validação.</li>
+<li>Mudanças de tela.</li>
+<li>Resultado visual de uma sequência de ações.</li>
+</ul>
+<p>O mecanismo correspondente está implementado para macOS e
+Windows.</p>
+<p><strong>Evidências:</strong>
+<code>src/native/NativeUiProvider.ts:139-162</code>,
+<code>src/contracts/native/nativeToolContracts.ts:98-124</code>.</p>
+<p>A compatibilidade específica com as telas e os formulários da C9.2
+permanece <strong>não verificada</strong>.</p>
+<h3 id="o-que-o-rea-não-demonstrou-saber-fazer">O que o REA não
+demonstrou saber fazer</h3>
+<p>Não encontrei recursos especializados para:</p>
+<ul>
+<li>Interpretar módulos VBA dos arquivos <code>.bas</code>,
+<code>.cls</code> e <code>.frm</code>.</li>
+<li>Reconstruir automaticamente eventos dos formulários.</li>
+<li>Identificar relações entre células, fórmulas e intervalos nomeados
+do Excel.</li>
+<li>Compreender regras de negócio distribuídas entre planilhas e
+macros.</li>
+<li>Interpretar a estrutura interna de um <code>UserForm</code> como
+modelo funcional completo.</li>
+<li>Converter uma aplicação VBA em Rust preservando automaticamente seu
+comportamento.</li>
+</ul>
+<p>Para essas atividades, a leitura autorizada dos módulos originais, a
+inspeção das planilhas e a observação controlada do funcionamento
+continuam fundamentais.</p>
+<p><strong>Não examinei os arquivos da C9.2 nesta tarefa.</strong> A
+avaliação é sobre a compatibilidade potencial do REA com a tecnologia
+informada.</p>
+<h2 id="53-segundo-lado--aplicativo-próprio-taurirust-v208">5.3. Segundo
+lado — Aplicativo próprio Tauri/Rust V208</h2>
+<p>Aqui existe uma possibilidade interessante.</p>
+<p>O REA possui recursos para observar interfaces nativas de programas
+compilados e também para examinar aplicações web.</p>
+<p>Um aplicativo Tauri pode oferecer elementos visuais acessíveis ao
+sistema operacional. A qualidade dessa exposição dependerá do aplicativo
+e do ambiente.</p>
+<p>Não encontrei uma integração específica para Tauri ou WebView2 nos
+caminhos pesquisados.</p>
+<h3 id="o-suporte-específico-a-rust">O suporte específico a Rust</h3>
+<p>O REA possui uma operação chamada
+<code>inspect_rust_binary</code>.</p>
+<p>Ela examina metadados de dependências incorporados ao programa
+compilado, quando disponíveis.</p>
+<p>O próprio código informa que esse leitor não recupera funções, tipos
+ou comportamento em execução.</p>
+<p><strong>Evidências:</strong></p>
+<ul>
+<li><code>src/contracts/rust/rustToolContracts.ts:12-21</code></li>
+<li><code>src/rust/RustBinaryProvider.ts:234-252</code></li>
+</ul>
+<p>Portanto, essa função tem utilidade para inventário e identificação
+de componentes. Sua contribuição para compreender as regras do
+Credenciamento seria limitada.</p>
+<p>Quando o código-fonte Rust pertence ao titular e está disponível, sua
+leitura e seus testes oferecem uma fonte direta para compreender a
+implementação.</p>
+<h3 id="limitação-importante-da-comparação-visual">Limitação importante
+da comparação visual</h3>
+<p>Encontrei uma distinção que deve ser preservada na decisão.</p>
+<p>O REA consegue capturar janelas nativas. Entretanto, o mecanismo de
+verificação automática de reconstrução que examinei associa:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de verificação</th>
+<th>Operação utilizada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comportamento</td>
+<td><code>compare_process_captures</code></td>
+</tr>
+<tr>
+<td>Estrutura de funções</td>
+<td><code>compare_functions</code></td>
+</tr>
+<tr>
+<td>Estrutura de arquivos</td>
+<td><code>compare_artifacts</code></td>
+</tr>
+<tr>
+<td>Visual</td>
+<td><code>compare_web_screenshots</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência:</strong>
+<code>src/domain/reconstructionVerification.ts:81-86</code>.</p>
+<p>A seleção das capturas utilizadas nessa verificação também procura
+especificamente registros web.</p>
+<p><strong>Evidência:</strong>
+<code>src/domain/reconstructionVerification.ts:335-345</code>.</p>
+<p>Assim, a capacidade de comparar automaticamente uma janela do Excel
+com uma janela Tauri, pelo mecanismo de verificação visual existente,
+permanece <strong>não verificada</strong>.</p>
+<h2 id="54-como-aproveitar-o-rea-no-credenciamento">5.4. Como aproveitar
+o REA no Credenciamento</h2>
+<p>Minha proposta é utilizá-lo, se aprovado no ensaio, como instrumento
+auxiliar de observação.</p>
+<p>A autoridade sobre o comportamento antigo permanece com as evidências
+produzidas pelo sistema C9.2 e validadas pela pessoa responsável.</p>
+<h3 id="exemplo-de-ficha-de-caracterização">Exemplo de ficha de
+caracterização</h3>
+<p>O exemplo abaixo é hipotético. Nenhuma regra real da C9.2 é
+afirmada.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Registro proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador</td>
+<td>CRE-CAR-001</td>
+</tr>
+<tr>
+<td>Sistema de referência</td>
+<td>Credenciamento C9.2</td>
+</tr>
+<tr>
+<td>Operação</td>
+<td>Tentativa de salvar um cadastro incompleto</td>
+</tr>
+<tr>
+<td>Estado inicial</td>
+<td>Cadastro novo</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>Pessoa e identificadores sintéticos</td>
+</tr>
+<tr>
+<td>Ação</td>
+<td>Solicitar gravação</td>
+</tr>
+<tr>
+<td>Mensagem apresentada</td>
+<td>A observar e transcrever literalmente</td>
+</tr>
+<tr>
+<td>Campo que recebe o foco</td>
+<td>A observar</td>
+</tr>
+<tr>
+<td>Alteração nos dados</td>
+<td>A verificar</td>
+</tr>
+<tr>
+<td>Alteração nos arquivos</td>
+<td>A verificar</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Captura identificada e registro da operação</td>
+</tr>
+<tr>
+<td>Regra interpretada</td>
+<td>Pendente de confirmação</td>
+</tr>
+<tr>
+<td>Teste correspondente na V208</td>
+<td>A construir</td>
+</tr>
+<tr>
+<td>Resultado da comparação</td>
+<td>Pendente</td>
+</tr>
+<tr>
+<td>Aprovação humana</td>
+<td>Pendente</td>
+</tr>
+</tbody>
+</table>
+<p>A ficha permite separar quatro coisas que facilmente se confundem
+durante uma migração.</p>
+<ul>
+<li>O que a pessoa acredita que o sistema faz.</li>
+<li>O que o código aparenta fazer.</li>
+<li>O que o sistema efetivamente fez.</li>
+<li>O que a nova versão conseguiu reproduzir.</li>
+</ul>
+<p>O terceiro item deve sustentar o teste de caracterização.</p>
+<h2 id="55-o-que-eu-absorveria-intelectualmente-do-rea">5.5. O que eu
+absorveria intelectualmente do REA</h2>
+<p>Mesmo sem instalar o produto, considero que a etapa de estudo já
+trouxe resultados úteis.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento estudado</th>
+<th>Aplicação sugerida no useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidências identificadas</td>
+<td>Cada comportamento observado recebe uma identificação</td>
+</tr>
+<tr>
+<td>Registro de dúvidas</td>
+<td>Nenhuma interpretação incerta é apresentada como regra
+confirmada</td>
+</tr>
+<tr>
+<td>Histórico de revisões</td>
+<td>Uma dúvida resolvida conserva o caminho da resolução</td>
+</tr>
+<tr>
+<td>Comparação de registros</td>
+<td>Duas versões podem ser examinadas com os mesmos critérios</td>
+</tr>
+<tr>
+<td>Identificação do objeto analisado</td>
+<td>Cada evidência fica associada à versão correta</td>
+</tr>
+<tr>
+<td>Limitação das conclusões</td>
+<td>O resultado declara exatamente o que foi verificado</td>
+</tr>
+<tr>
+<td>Separação entre análise e execução</td>
+<td>A autorização para ler permanece distinta da autorização para
+agir</td>
+</tr>
+<tr>
+<td>Preservação dos originais</td>
+<td>Observações e experimentos ocorrem sobre cópias controladas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="um-ensinamento-particularmente-valioso">Um ensinamento
+particularmente valioso</h3>
+<p>O contrato de <code>verify_reconstruction</code> declara que a
+aprovação de uma verificação vale para o conjunto de afirmações
+examinadas. A equivalência global do programa permanece uma questão mais
+ampla.</p>
+<p><strong>Evidência:</strong>
+<code>src/contracts/sessionToolContracts.ts:214-217</code>.</p>
+<p>Esse cuidado combina diretamente com o método do useHBN.</p>
+<p>Se foram verificados 120 comportamentos, o relatório deve permitir
+conhecer quais foram esses 120, quais passaram, quais falharam e quais
+ainda permanecem desconhecidos.</p>
+<hr />
+<h1 id="6-proposta-de-ensaio-isolado--etapa-3">6. Proposta de ensaio
+isolado — Etapa 3</h1>
+<p>Esta seção contém uma proposta para decisão humana futura. Nenhum
+ensaio foi iniciado.</p>
+<h2 id="61-objetivo">6.1. Objetivo</h2>
+<p>Responder a uma pergunta concreta.</p>
+<p><strong>O REA consegue produzir evidências úteis, repetíveis e
+seguras para os testes de caracterização do useHBN, com vantagem
+mensurável sobre a observação manual?</strong></p>
+<h2 id="62-ambiente-recomendado">6.2. Ambiente recomendado</h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Proposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computador</td>
+<td>Máquina virtual descartável</td>
+</tr>
+<tr>
+<td>Sistema operacional</td>
+<td>Windows x64 para o caso Excel/VBA, conforme compatibilidade e
+licenciamento disponíveis</td>
+</tr>
+<tr>
+<td>Alternativa complementar</td>
+<td>macOS isolado para examinar o aplicativo próprio nessa
+plataforma</td>
+</tr>
+<tr>
+<td>Conta</td>
+<td>Usuário local exclusivo, sem privilégios administrativos
+permanentes</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td>Bloqueada durante a observação</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>Totalmente sintéticos</td>
+</tr>
+<tr>
+<td>Credenciais</td>
+<td>Nenhuma credencial real</td>
+</tr>
+<tr>
+<td>IAs principais</td>
+<td>Ausentes da máquina virtual</td>
+</tr>
+<tr>
+<td>Diretórios compartilhados</td>
+<td>Desativados</td>
+</tr>
+<tr>
+<td>Área de transferência compartilhada</td>
+<td>Desativada</td>
+</tr>
+<tr>
+<td>Armazenamento</td>
+<td>Disco virtual independente</td>
+</tr>
+<tr>
+<td>Recuperação</td>
+<td>Imagem anterior à instalação</td>
+</tr>
+<tr>
+<td>Cliente REA</td>
+<td>Inicialmente apenas a linha de comando</td>
+</tr>
+<tr>
+<td>Servidor MCP</td>
+<td>Somente em uma fase posterior, se necessário</td>
+</tr>
+<tr>
+<td>Transporte HTTP</td>
+<td>Desativado</td>
+</tr>
+</tbody>
+</table>
+<p>A escolha de Windows x64 decorre do componente nativo identificado e
+da intenção de reproduzir o funcionamento do legado Excel/VBA. A
+compatibilidade efetiva do ambiente e das licenças disponíveis ainda
+precisa ser confirmada.</p>
+<h2 id="63-preparação">6.3. Preparação</h2>
+<p>Antes de permitir qualquer execução futura, proponho:</p>
+<ol type="1">
+<li>Preservar a identificação exata da versão examinada.</li>
+<li>Verificar a correspondência entre o pacote distribuído e o código
+estudado.</li>
+<li>Identificar as dependências que efetivamente serão instaladas.</li>
+<li>Registrar o estado inicial da máquina virtual.</li>
+<li>Preparar monitoramento de processos, arquivos e comunicações.</li>
+<li>Utilizar somente os componentes necessários à observação.</li>
+<li>Separar a obtenção dos componentes da fase de utilização sem
+rede.</li>
+<li>Evitar instalação de Hopper, Frida e outros componentes dispensáveis
+ao objetivo inicial.</li>
+<li>Manter ausentes os diretórios de configuração reais do titular.</li>
+<li>Definir antecipadamente como restaurar o ambiente.</li>
+</ol>
+<p>O ensaio inicial pode dispensar completamente a conexão com uma
+inteligência artificial. O código confirma a existência de comandos
+próprios para observação de interface pela linha de comando.</p>
+<p><strong>Evidência:</strong>
+<code>src/cli/utilityCommands.ts:61-101</code>.</p>
+<h2 id="64-sequência-dos-ensaios">6.4. Sequência dos ensaios</h2>
+<h3 id="ensaio-a--instalação-e-comportamento-ambiental">Ensaio A —
+Instalação e comportamento ambiental</h3>
+<p>Objeto de estudo: o próprio REA.</p>
+<p>Medir:</p>
+<ul>
+<li>Arquivos criados e modificados.</li>
+<li>Diretórios utilizados.</li>
+<li>Processos iniciados.</li>
+<li>Tentativas de comunicação externa.</li>
+<li>Solicitações de permissões.</li>
+<li>Configurações de agentes eventualmente procuradas ou alteradas.</li>
+<li>Resíduos deixados após o encerramento.</li>
+<li>Capacidade de restauração integral da máquina virtual.</li>
+</ul>
+<h3 id="ensaio-b--aplicativo-sintético-conhecido">Ensaio B — Aplicativo
+sintético conhecido</h3>
+<p>Construir previamente um pequeno aplicativo de teste autorizado, com
+regras conhecidas e resultado esperado documentado.</p>
+<p>Exemplos de comportamentos:</p>
+<ul>
+<li>Abrir uma janela.</li>
+<li>Exibir determinado texto.</li>
+<li>Apresentar uma validação.</li>
+<li>Aceitar e rejeitar valores.</li>
+<li>Exibir uma confirmação.</li>
+<li>Cancelar uma operação.</li>
+<li>Gravar um registro sintético.</li>
+<li>Recuperar esse registro.</li>
+</ul>
+<p>Comparar o que o REA consegue observar com aquilo que já sabemos que
+o aplicativo faz.</p>
+<h3 id="ensaio-c--planilha-sintética-excelvba">Ensaio C — Planilha
+sintética Excel/VBA</h3>
+<p>Utilizar uma planilha criada exclusivamente para o ensaio, com
+autorização e regras previamente conhecidas.</p>
+<p>Avaliar a capacidade de registrar:</p>
+<ul>
+<li>Elementos dos formulários.</li>
+<li>Campos e valores.</li>
+<li>Mensagens de erro.</li>
+<li>Mudanças de foco.</li>
+<li>Abertura de novas janelas.</li>
+<li>Resultados visíveis de gravação.</li>
+<li>Diferenças entre o resultado visual e os dados efetivamente
+gravados.</li>
+</ul>
+<p>A documentação das alterações internas da planilha deverá ter uma
+fonte independente de conferência.</p>
+<h3 id="ensaio-d--aplicativo-sintético-taurirust">Ensaio D — Aplicativo
+sintético Tauri/Rust</h3>
+<p>Reproduzir os comportamentos do ensaio anterior em um aplicativo
+próprio de teste.</p>
+<p>Introduzir deliberadamente diferenças funcionais conhecidas, como uma
+mensagem diferente ou um valor gravado incorretamente.</p>
+<p>Medir se as evidências produzidas permitem identificar essas
+divergências.</p>
+<h3 id="ensaio-e--credenciamento">Ensaio E — Credenciamento</h3>
+<p>Somente depois da aprovação das fases anteriores, considerar uma
+cópia autorizada e higienizada da C9.2 e uma versão de laboratório da
+V208.</p>
+<p>O primeiro trabalho seria pequeno, limitado a um único fluxo
+funcional escolhido pelo titular.</p>
+<h2 id="65-indicadores-de-avaliação">6.5. Indicadores de avaliação</h2>
+<p>Os números abaixo são critérios propostos para a futura decisão.</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Critério inicial de sucesso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alterações em configurações das IAs principais</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Comunicações externas durante a observação isolada</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Acesso a dados reais</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Modificações não autorizadas no objeto observado</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Rastreabilidade das evidências utilizadas</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Identificação de diferenças críticas introduzidas
+deliberadamente</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Declarações falsas de equivalência</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>Repetibilidade dos resultados funcionais</td>
+<td>Três repetições consistentes por cenário</td>
+</tr>
+<tr>
+<td>Cobertura dos elementos visuais previamente selecionados</td>
+<td>Pelo menos 90%</td>
+</tr>
+<tr>
+<td>Redução do tempo de documentação</td>
+<td>Pelo menos 30% em relação à referência manual</td>
+</tr>
+<tr>
+<td>Capacidade de restauração do ambiente</td>
+<td>Integral</td>
+</tr>
+</tbody>
+</table>
+<p>A economia de tempo deve incluir instalação, correções, revisão
+humana e organização das evidências.</p>
+<p>Uma operação rápida que posteriormente exija longa conferência pode
+ter pouca vantagem prática.</p>
+<h2 id="66-critérios-de-interrupção-ou-recusa">6.6. Critérios de
+interrupção ou recusa</h2>
+<p>Recomendo interromper o ensaio imediatamente se ocorrer qualquer uma
+destas situações.</p>
+<ul>
+<li>Comunicação externa não prevista.</li>
+<li>Tentativa de acesso a dados ou diretórios fora do escopo.</li>
+<li>Necessidade injustificada de privilégios elevados.</li>
+<li>Modificação de configurações de IA sem autorização.</li>
+<li>Alteração do sistema de referência durante uma operação de
+observação.</li>
+<li>Instalação inesperada de componentes.</li>
+<li>Impossibilidade de identificar a origem do pacote efetivamente
+utilizado.</li>
+<li>Retenção inadequada de informações privadas.</li>
+<li>Incapacidade de restaurar o ambiente.</li>
+<li>Apresentação de uma equivalência falsa diante de uma diferença
+crítica conhecida.</li>
+</ul>
+<p>Também considero motivo para recusar a adoção prática a ausência de
+benefício mensurável em relação aos meios próprios do useHBN.</p>
+<hr />
+<h1 id="7-recomendação">7. Recomendação</h1>
+<h2 id="seguir-para-o-ensaio-isolado-com-alcance-limitado">Seguir para o
+ensaio isolado, com alcance limitado</h2>
+<p>Minha recomendação distingue três decisões.</p>
+<table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Parecer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absorver os conceitos de evidência, dúvida e verificação</td>
+<td><strong>Favorável</strong></td>
+</tr>
+<tr>
+<td>Realizar a etapa 3 em ambiente descartável</td>
+<td><strong>Favorável, com os limites propostos</strong></td>
+</tr>
+<tr>
+<td>Instalar no computador principal e integrar às IAs do titular</td>
+<td><strong>Desfavorável nesta etapa</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="motivos-para-seguir">Motivos para seguir</h3>
+<ul>
+<li>O projeto apresenta uma arquitetura organizada para tratamento de
+evidências.</li>
+<li>Existe correspondência relevante com o método de preservação de
+comportamento proposto pelo useHBN.</li>
+<li>Há recursos concretos de observação de interfaces.</li>
+<li>O programa pode ser utilizado sem integração imediata com
+agentes.</li>
+<li>A documentação reconhece limitações e riscos.</li>
+<li>A licença principal permite estudar e eventualmente adaptar
+componentes próprios, respeitadas as demais condições.</li>
+</ul>
+<h3 id="motivos-para-limitar">Motivos para limitar</h3>
+<ul>
+<li>A cadeia de dependências é extensa.</li>
+<li>O programa possui poderes de execução, escrita, interação e
+comunicação.</li>
+<li>A instalação pode alcançar configurações de várias inteligências
+artificiais.</li>
+<li>O suporte especializado a Excel/VBA não foi demonstrado.</li>
+<li>A compatibilidade com Tauri permanece incerta.</li>
+<li>A equivalência funcional entre C9.2 e V208 exigirá trabalho próprio
+de caracterização.</li>
+<li>A segurança prática permanece sem comprovação experimental.</li>
+</ul>
+<h2 id="parecer-final-da-fagocitose">Parecer final da Fagocitose</h2>
+<p>Considero que o maior valor do REA para o useHBN, neste momento, está
+na sua disciplina de registro e comparação de evidências.</p>
+<p>Para a Engenharia reversa, proponho preservar como princípio:</p>
+<blockquote>
+<p><strong>Cada comportamento que a versão nova deverá reproduzir
+precisa ter uma evidência de origem, uma condição de verificação e uma
+indicação clara do que ainda permanece desconhecido.</strong></p>
+</blockquote>
+<p>O REA pode ajudar a produzir parte dessas evidências. O método, as
+fichas, os critérios de aceitação e a decisão de equivalência devem
+continuar pertencendo ao useHBN e ao titular.</p>
+<hr />
+<h2 id="registro-de-encerramento-da-etapa-2">Registro de encerramento da
+etapa 2</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versão ativa e BOOT</td>
+<td>Confirmados no disco</td>
+</tr>
+<tr>
+<td>Commit do REA</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Estudo estático</td>
+<td>Realizado</td>
+</tr>
+<tr>
+<td>Código do repositório executado</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>Dependências instaladas</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Scripts executados</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>Testes executados</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>Configurações de IA alteradas</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Arquivos gravados ou modificados pelo estudo</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>Publicação ou envio externo</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>Etapa 3</td>
+<td>Proposta, sem execução</td>
+</tr>
+<tr>
+<td>Segurança em funcionamento real</td>
+<td>Não verificado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado da etapa 2 — Estudo concluído. Candidato a ensaio
+controlado, sem autorização implícita para instalação ou
+incorporação.</strong></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1045 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Estudo do REA (Reverse Engineer Anything) · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Estudo do REA (Reverse Engineer Anything)</h1><p><em>Gemini (Google) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1
+id="estudo-adversarial--rea-reverse-engineer-anything--etapa-2-da-fagocitose">Estudo
+Adversarial — REA (<em>Reverse Engineer Anything</em>) · Etapa 2 da
+Fagocitose</h1>
+<ul>
+<li><strong>Alvo auditado:</strong> <code>morluto/rea</code>
+(<code>rea-agents</code> v7.1.0), commit
+<code>56cf98c81370bc535fc9e2fe7d311f35b54743cf</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.git/logs/HEAD#L1">HEAD</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L1-L5">package.json</a>).</li>
+<li><strong>Modo desta auditoria:</strong> somente leitura estática de
+arquivos do repositório local. Nenhum comando de terminal, script,
+instalador, build ou teste foi executado. Todos os documentos do
+repositório foram tratados como dados não confiáveis de terceiros.</li>
+</ul>
+<hr />
+<h2 id="1-o-que-é-e-como-funciona">1. O que é e como funciona</h2>
+<p>O <strong>REA</strong> (<em>Reverse Engineer Anything</em>) é um
+pacote Node.js/TypeScript (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L1-L48">package.json</a>)
+que expõe o mesmo motor de análise por dois canais:</p>
+<ol type="1">
+<li><strong>CLI de comando único</strong> (<code>rea</code> /
+<code>rea-agents</code>), despachada por <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/rea.mjs#L29-L90">rea.mjs</a>
+e <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cliOneShot.ts#L53-L202">cliOneShot.ts</a>;</li>
+<li><strong>Servidor MCP</strong> (<code>io.github.morluto/rea</code>),
+iniciado com <code>rea mcp</code>, pensado para que agentes de IA
+inspecionem programas compilados, pacotes, sites, tráfego gravado e
+processos em execução (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/main.ts#L97-L165">main.ts</a>).</li>
+</ol>
+<p>Todas as respostas relevantes são empacotadas em registros JSON
+chamados <strong>Evidence</strong>, identificados por hash SHA-256,
+separando o resultado normalizado (<code>normalized_result</code>),
+limitações (<code>limitations</code>) e lacunas abertas
+(<code>residual_unknowns</code>), para distinguir o que foi observado de
+fato do que é inferência ou não pôde ser lido (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/reference/mcp-contracts.md#L18-L41">mcp-contracts.md</a>).</p>
+<h3 id="arquitetura-interna">Arquitetura interna</h3>
+<p>O código em <code>src/</code> é dividido em <strong>10 camadas
+estritas</strong> verificadas estaticamente (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/lib/module-layers.mjs#L1-L108">module-layers.mjs</a>):
+<code>kernel</code> → <code>domain</code> → <code>contracts</code> →
+<code>foundation</code> → <code>ports</code> → <code>providerCore</code>
+→ <code>providers</code> (49 módulos de formatos/motores) →
+<code>application</code> → <code>composition</code> →
+<code>adapters</code> (CLI e MCP).</p>
+<ul>
+<li><p><strong>Servidor MCP e transportes:</strong></p>
+<ul>
+<li><strong>Padrão (<code>stdio</code>):</strong> usa um modo diferido
+(<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/main/deferredRuntime.ts#L34-L45">deferredRuntime.ts</a>,
+linhas 130–272) que carrega primeiro um catálogo JSON pré-gravado
+(validado por SHA-256) e só instancia os provedores pesados na primeira
+chamada real, ou o modo imediato (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/main/eagerRuntime.ts#L25-L189">eagerRuntime.ts</a>).</li>
+<li><strong>Opcional (<code>rea mcp --http</code>):</strong> sobe um
+servidor HTTP puro em <code>/mcp</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/http/serveStreamableHttp.ts#L49">serveStreamableHttp.ts</a>,
+linhas 553–654), <strong>sem TLS e sem autenticação de usuário</strong>,
+compartilhando sessão ativa e provedores.</li>
+<li><strong>Catálogo de ferramentas:</strong> dividido em <strong>21
+famílias</strong> (<code>direct</code>, <code>enhanced</code>,
+<code>native</code>, <code>artifact</code>, <code>managed</code>,
+<code>firmware</code>, <code>uefi</code>, <code>android</code>,
+<code>pcap</code>, <code>flutter</code>, <code>frida</code>,
+<code>apktool</code>, <code>jvm</code>, <code>jeb</code>,
+<code>adb</code>, <code>browser</code>, <code>electron</code>,
+<code>javascript-runtime</code>, <code>application</code>,
+<code>session</code> — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/contracts/toolFamilyIds.ts#L1-L23">toolFamilyIds.ts</a>).
+O catálogo completo tem ~496 KB de schemas (~120 mil tokens se enviado
+inteiro ao LLM; ~290 KB / ~68 mil tokens no perfil compacto — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/client-configuration.md#L483-L493">client-configuration.md</a>).</li>
+</ul></li>
+<li><p><strong>Pontes (<em>bridges</em>) injetadas em ferramentas
+externas</strong> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L49-L106">package.json</a>):</p>
+<ul>
+<li><strong>Hopper:</strong> <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/hopper_bridge.py#L1-L16">hopper_bridge.py</a>
+roda dentro da thread Python do Hopper; autentica comandos por HMAC com
+token aleatório de sessão (<code>REA_TOKEN</code>) sobre Unix socket
+privado (<code>REA_SOCKET</code>). No Linux, o REA sobe um display X11
+virtual privado (<code>Xvfb</code>) e automatiza o botão de modo demo
+via <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L84">hopper-demo-x11.py</a>.</li>
+<li><strong>Ghidra:</strong> <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/ghidra/ReaGhidraBridge.java#L1-L160">ReaGhidraBridge.java</a>
+(e 12 classes Java auxiliares em <code>bridge/ghidra/</code>) roda em
+modo <em>headless</em> em projeto temporário efêmero (ou cópia
+privada/checkpoint <code>.gzf</code>), falando com o Node via Unix
+domain socket (macOS/Linux) ou TCP loopback autenticado (Windows).</li>
+<li><strong>IDA Pro, Cutter e JADX:</strong> <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L50">hexrays_queries.py</a>
++ cliente MCP para <code>ida-pro-mcp</code>; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L51">rea_bridge.py</a>
+para Cutter; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L71">ReaJadxBridge.java</a>
++ <code>jadx-headless-mcp</code>.</li>
+<li><strong>Instrumentação e captura:</strong> <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/electron-active-hook.cjs#L55-L70">electron-active-hook.cjs</a>
+(intercepta <code>ipcMain</code> dentro de apps Electron),
+<code>bridge/native/rea_lldb_tracer.py</code> (LLDB no macOS),
+<code>bridge/pwntools/*</code>, <code>bridge/pwndbg/*</code>,
+<code>bridge/mitmproxy/capture.py</code> e
+<code>bridge/agentenv/*</code> (controle de containers Linux
+desktop).</li>
+</ul></li>
+<li><p><strong>Partes nativas:</strong></p>
+<ul>
+<li><strong>Windows x64 (<code>rea-windows-x64.node</code>):</strong>
+addon binário Node-API 8 compilado com MinGW-w64 fora do Git e incluído
+no pacote npm (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L92-L93">package.json</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/native/windows/README.md#L1-L30">native/windows/README.md</a>).
+Aplica Job Objects (morte garantida de subprocessos), DACLs NTFS
+restritas ao usuário + <code>SYSTEM</code> e automação de UI/amostragem
+de processos. O loader valida versão, arquitetura PE e SHA-256 contra
+<code>manifest.json</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/verify-windows-native-artifact.mjs#L48-L62">verify-windows-native-artifact.mjs</a>).</li>
+<li><strong>macOS (helpers Swift compilados sob demanda):</strong> <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/process/ProcessRunTokenReader.swift#L276-L320">ProcessRunTokenReader.swift</a>
+lê <code>sysctl</code> (<code>KERN_PROCARGS2</code>) e flags
+<code>csops</code> para confirmar posse de processos filhos; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/native/ReaNativeUI.swift#L48-L190">ReaNativeUI.swift</a>
+usa <code>AXUIElement</code> (Acessibilidade) e
+<code>ScreenCaptureKit</code> para inspecionar/clicar em janelas e tirar
+screenshots. Quando não há binário pré-empacotado, o REA chama
+<code>/usr/bin/xcrun swiftc</code> na máquina do usuário e guarda o
+executável em cache (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/process/DarwinHelperCache.ts#L48-L49">DarwinHelperCache.ts</a>,
+linhas 130–157; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/native/NativeUiHelperRuntime.ts#L43-L83">NativeUiHelperRuntime.ts</a>).</li>
+<li><strong>Dependências npm com código nativo:</strong>
+<code>@lydell/node-pty</code> (terminal PTY), <code>@napi-rs/lzma</code>
+(compressão) e <code>frida</code> opcional (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L402-L407">package.json</a>,
+linha 498).</li>
+</ul></li>
+<li><p><strong>Leitores próprios vs. ferramentas externas
+chamadas:</strong></p>
+<ul>
+<li><em>Embutidos em TypeScript/Node (sem instalar motor externo):</em>
+cabeçalhos PE/ELF/Mach-O/DWARF, metadados Go e Rust
+(<code>cargo-auditable</code>), assemblies .NET (CIL, recursos
+<code>.resources</code>, WPF BAML, Protobuf), classes JVM
+<code>.class</code>, arquivos ZIP/TAR/AR/ASAR/DMG/PKG/APK, executáveis
+PyInstaller/Bun/Deno, bancos SQLite (Node 24+/26+), firmware UEFI,
+modelos GGUF/safetensors/pickle (caminhada estática sem
+<code>unpickle</code>) e JavaScript/AST via <code>@babel/parser</code>
+(<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/reference/supported-targets.md#L93-L180">supported-targets.md</a>).</li>
+<li><em>Ferramentas externas acionadas se instaladas pelo usuário (ou
+pelo setup, no caso do Hopper):</em> Hopper, Ghidra (&gt;=12.2 + JDK
+25), IDA Pro, Kuna, Cutter, Rizin, GNU <code>objdump</code>, GDB (+
+<code>pwndbg</code>), LLDB, Frida, <code>pwntools</code>/Unicorn, JADX,
+JEB, Vineflower, Apktool, <code>adb</code>, Binwalk, Unblob, Wakaru,
+WABT, YARA/YARA-X, Wireshark
+(<code>tshark</code>/<code>capinfos</code>), <code>mitmproxy</code>,
+<code>sigrok-cli</code>, navegadores Chromium/Electron (via
+<code>playwright-core</code>/CDP) e Docker/<code>agent-env</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L69-L120">THIRD_PARTY_NOTICES.md</a>).</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="2-origem-e-confiança">2. Origem e confiança</h2>
+<ul>
+<li><p><strong>Dono e governança:</strong> repositório sob conta
+individual <code>morluto</code> (<code>Copyright (c) 2026 morluto</code>
+em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/LICENSE#L1-L3">LICENSE</a>;
+e-mail <code>morluto@outlook.com</code> em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/SECURITY.md#L122">SECURITY.md</a>;
+site <code>rea.tools</code>). Em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/CONTRIBUTING.md#L156-L159">CONTRIBUTING.md</a>,
+cinco contas aparecem como mantenedores/autores isentos de declaração
+manual de prontidão em PR (<code>@morluto</code>,
+<code>@kaoru0822-kitauji</code>, <code>@N0zoM1z0</code>,
+<code>@gensokyo-dev</code>, <code>@vincentkoc</code>). A identidade
+civil ou vínculo institucional de <code>morluto</code> <strong>não é
+verificado</strong> no código (pseudônimo).</p></li>
+<li><p><strong>Licença própria:</strong> MIT (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/LICENSE#L1-L21">LICENSE</a>).</p></li>
+<li><p><strong>Licenças de terceiros (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L1-L144">THIRD_PARTY_NOTICES.md</a>
+e <code>licenses/</code>):</strong></p>
+<ul>
+<li>A documentação de licenças é acima da média: <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/npm-dependencies.txt#L1-L6">npm-dependencies.txt</a>
+inventaria todas as <strong>952 entradas</strong> do
+<code>package-lock.json</code> (<strong>195 pacotes de
+runtime</strong>), com URLs e hashes <code>sha512</code>, e
+<code>npm-runtime-notices.txt</code> guarda os textos originais
+verificados por script (<code>npm run licenses:check</code> — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/README.md#L79-L82">licenses/README.md</a>).</li>
+<li><strong>Código/dados derivados embutidos:</strong> tabelas de
+ordinais do <code>pefile</code> (MIT), IDs <code>microsoft/uf2</code>
+(MIT), tipos BAML de <code>dotnet/wpf</code> (MIT), parser NativeAOT
+derivado de <code>Washi1337/ghidra-nativeaot</code> e
+<code>dotnet/runtime</code> (MIT), <code>evmole</code> (MIT), código de
+CLI derivado de <code>incur@0.6.1</code> (MIT) e decoder BCJ
+<code>Bra86.c</code> do EDK II (domínio público) (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L16-L27">THIRD_PARTY_NOTICES.md</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/README.md#L38-L41">licenses/README.md</a>).</li>
+<li><strong>Atenção — GPLv3 com exceção no addon Windows:</strong> o
+binário <code>rea-windows-x64.node</code> embute estaticamente
+bibliotecas do MinGW-w64/GCC sob <strong>GPL-3.0 com GCC Runtime Library
+Exception 3.1</strong> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L22">THIRD_PARTY_NOTICES.md</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/README.md#L19-L20">licenses/README.md</a>).</li>
+<li><strong>Lacunas upstream declaradas:</strong>
+<code>clean-git-ref@2.0.1</code> (Apache-2.0),
+<code>minimisted@2.0.1</code> (MIT), <code>@napi-rs/lzma@1.5.3</code>
+(MIT) e o opcional <code>frida@17.31.1</code>
+(<code>LGPL-2.0 WITH WxWindows-exception-3.1</code>) não trazem
+documento completo de copyright nos arquivos publicados (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L29-L47">THIRD_PARTY_NOTICES.md</a>).</li>
+<li><strong>Submódulos Git:</strong> 5 submódulos em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.gitmodules#L1-L15">.gitmodules</a>
+(<code>jadx-headless-mcp</code>, <code>binwalk</code>,
+<code>unblob</code>, <code>ghidra-nativeaot</code>,
+<code>wakaru</code>), usados como referência/inspeção e não distribuídos
+no tarball npm.</li>
+<li><strong>Motores proprietários:</strong> Hopper, IDA Pro/Hex-Rays e
+JEB exigem licença própria do usuário; o EULA do JEB restringe até a
+divulgação a terceiros de código descompilado e relatórios (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/THIRD_PARTY_NOTICES.md#L105-L120">THIRD_PARTY_NOTICES.md</a>).</li>
+</ul></li>
+<li><p><strong>Sinais de cadeia de suprimentos (<em>supply
+chain</em>):</strong></p>
+<ul>
+<li><strong>Controles positivos encontrados no código:</strong>
+<ul>
+<li>Dependências fixadas em versões exatas (sem <code>^</code> ou
+<code>~</code>) em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L397-L502">package.json</a>
+e envio de <code>npm-shrinkwrap.json</code> dentro do pacote publicado
+(linha 114).</li>
+<li>Workflow de release (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.github/workflows/release.yml#L78-L90">release.yml</a>,
+linhas 393–463) fixa todas as GitHub Actions por SHA completo de 40
+dígitos, usa <code>persist-credentials: false</code>, publica no npm via
+<strong>OIDC (<code>id-token: write</code>)</strong> com
+<code>npm publish ... --ignore-scripts</code>, e em seguida reconstrói o
+pacote num runner limpo para comparar os bytes publicados
+(<code>verify-npm</code>).</li>
+</ul></li>
+<li><strong>Sinais de risco relevantes:</strong>
+<ol type="1">
+<li><strong>Execução liberada de script de instalação do Frida:</strong>
+<code>"allowScripts": { "frida@17.31.1": true }</code> e
+<code>"optionalDependencies": { "frida": "17.31.1" }</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L497-L502">package.json</a>).
+Qualquer <code>npm install</code> ou <code>npx</code> padrão (sem
+<code>--ignore-scripts</code> / <code>--omit=optional</code>) executa o
+script de instalação do <code>frida</code> (que usa
+<code>prebuild-install</code> — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/installation.md#L58-L60">installation.md</a>)
+e baixa binários nativos de terceiros durante a instalação.</li>
+<li><strong>Incentivo constante a
+<code>npx -y rea-agents@latest</code>:</strong> o <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/README.md#L58">README.md</a>
+(e linha 159) e a skill empacotada (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.agents/skills/reverse-engineer-anything/SKILL.md#L73">SKILL.md</a>,
+linha 87) instruem o usuário e o próprio agente a rodar
+<code>@latest</code> com <code>-y</code>, puxando código novo da
+internet sem auditoria prévia sob controle de uma única conta
+(<code>morluto</code>).</li>
+<li><strong>Compilador de release Windows não fixado:</strong> o próprio
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/README.md#L72-L75">licenses/README.md</a>
+registra que o compilador MinGW-w64 usado no CI Linux para gerar
+<code>rea-windows-x64.node</code> não tem versão pinada. Além disso, <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/build-windows-native.mjs#L67-L84">build-windows-native.mjs</a>
+baixa <code>SHASUMS256.txt</code> e headers de
+<code>https://nodejs.org/dist/v22.19.0/</code> confiando no HTTPS na
+hora do build (sem hash fixo no repositório).</li>
+<li><strong>Integridade do pacote publicado no npm:</strong> se o
+tarball atualmente publicado no registro npm corresponde byte a byte a
+este commit <strong>não foi verificado</strong> (auditoria offline sem
+consultar a rede).</li>
+</ol></li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="3-segurança-da-instalação-e-do-uso">3. Segurança da instalação e
+do uso</h2>
+<h3
+id="31-o-que-installsh-e-os-fluxos-de-instalaçãoatualização-fazem">3.1.
+O que <code>install.sh</code> e os fluxos de instalação/atualização
+fazem</h3>
+<ul>
+<li><strong><code>install.sh</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/install.sh#L1-L180">install.sh</a>):</strong>
+<ul>
+<li><strong>Rede:</strong> se <code>--version</code> (ou
+<code>REA_VERSION</code>) não for informado, chama <code>curl</code> em
+<code>https://api.github.com/repos/morluto/rea/releases/latest</code>
+(linhas 115–119) e passa o JSON por <code>node -e</code> (linha 118). Em
+seguida roda <code>npm install --global</code> contra o registro npm
+configurado (linha 154).</li>
+<li><strong>Escrita no disco e scripts:</strong> instala globalmente
+<code>rea-agents@&lt;versão&gt;</code> em <code>$HOME/.local</code> no
+Linux (linhas 129–132) ou no <code>npm prefix --global</code> no macOS
+(ex.: <code>/opt/homebrew</code> ou <code>/usr/local</code>, linhas
+134–136), <strong>sem <code>--ignore-scripts</code> e sem
+<code>--omit=optional</code></strong> (linha 154).</li>
+<li><strong>Reabertura forçada de terminal
+(<code>/dev/tty</code>):</strong> mesmo quando executado via pipe, se os
+descritores 1 e 2 forem TTY e
+<code>--no-setup</code>/<code>--no-prompt</code> não tiver sido passado,
+abre <code>/dev/tty</code> diretamente
+(<code>exec 3&lt;&gt;/dev/tty</code>, linhas 171–175) e dispara
+<code>"$install_bin" setup</code> interativo.</li>
+</ul></li>
+<li><strong>Scripts de ciclo de vida em
+<code>package.json</code>:</strong> não há <code>postinstall</code> no
+pacote raiz, apenas <code>prepare</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/prepare.mjs#L24-L37">prepare.mjs</a>,
+que instala hooks do Husky e aplica patch em <code>release-please</code>
+apenas quando <code>src/</code> e <code>node_modules/</code> de dev
+existem) e <code>prepack</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/scripts/prepack.mjs#L39-L72">prepack.mjs</a>).</li>
+<li><strong>Alteração de configurações de outras IAs
+(<code>rea setup</code> / <code>rea mcp add</code>):</strong>
+<ul>
+<li>O comando <code>rea setup</code> varre a máquina à procura de
+<strong>44 clientes de IA</strong> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L596-L1376">SupportedClients.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/installation.md#L835-L884">installation.md</a>)
+e pré-seleciona todos os detectados no menu interativo (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/Setup.ts#L280-L335">Setup.ts</a>).
+Embora mostre o plano e exija confirmação humana antes de gravar (ou
+<code>--yes</code> em modo não interativo, linhas 406–441), ao ser
+aprovado ele <strong>edita os arquivos globais das IAs principais do
+usuário</strong>:
+<ul>
+<li><strong>Claude Code:</strong> <code>~/.claude.json</code> e skill em
+<code>~/.claude/skills/reverse-engineer-anything</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L597-L608">SupportedClients.ts</a>);</li>
+<li><strong>Claude Desktop:</strong>
+<code>~/Library/Application Support/Claude/claude_desktop_config.json</code>
+no macOS (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L294-L306">SupportedClients.ts</a>);</li>
+<li><strong>Codex:</strong> <code>~/.codex/config.toml</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L622-L654">SupportedClients.ts</a>);</li>
+<li><strong>Antigravity:</strong>
+<code>~/.gemini/config/mcp_config.json</code> e skill em
+<code>~/.gemini/config/skills</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L774-L802">SupportedClients.ts</a>);</li>
+<li><strong>Gemini CLI:</strong> <code>~/.gemini/settings.json</code> e
+skill em <code>~/.agents/skills</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L688-L735">SupportedClients.ts</a>);</li>
+<li><strong>Outros:</strong> Cursor (<code>~/.cursor/mcp.json</code>,
+linhas 655–663), Windsurf/Devin
+(<code>~/.config/devin/mcp_config.json</code>, linhas 736–758), GitHub
+Copilot (<code>~/.copilot/mcp-config.json</code>, linhas 803–827), VS
+Code (<code>mcp.json</code>, linhas 888–908), OpenCode, Zed, Cline,
+Kimi, Qwen, LM Studio, etc., mais <code>~/.agents/skills</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L1682-L1740">SupportedClients.ts</a>).</li>
+</ul></li>
+<li>Além de registrar o servidor MCP e copiar a <code>SKILL.md</code>
+(que fica ativa em <strong>todos os projetos</strong> abertos naquelas
+IAs — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/installation.md#L283-L296">installation.md</a>),
+o setup <strong>aumenta timeouts globais da entrada MCP</strong> (ex.:
+eleva <code>timeoutSeconds</code> no Antigravity de 180s para 450s e
+<code>tool_timeout_sec</code> no Codex de 300s para 450s — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L624-L641">SupportedClients.ts</a>,
+linhas 776–785; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/client-configuration.md#L127-L143">client-configuration.md</a>)
+e cria cópias <code>.rea.backup</code> (<code>chmod 0600</code>) ao lado
+dos arquivos (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/UserConfigurationStore.ts#L191-L263">UserConfigurationStore.ts</a>).</li>
+</ul></li>
+<li><strong>Armadilha de autodescoberta na raiz do clone:</strong> o
+próprio repositório traz <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/mcp.json#L1-L12">mcp.json</a>
+com
+<code>"command": "npx", "args": ["-y", "rea-agents@7.1.0", "mcp"]</code>,
+além de manifestos em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.claude-plugin/plugin.json#L18-L27">.claude-plugin/plugin.json</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.codex-plugin/mcp.json#L1-L13">.codex-plugin/mcp.json</a>
+e <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.cursor-plugin/plugin.json#L1-L20">.cursor-plugin/plugin.json</a>.
+Abrir a pasta <code>rea/</code> diretamente num editor/agente que confie
+em <code>mcp.json</code> do projeto pode baixar e executar o REA via
+<code>npx -y</code> sem rodar <code>install.sh</code>.</li>
+<li><strong>Download do Hopper e elevação de privilégio
+(<code>pkexec</code>):</strong>
+<ul>
+<li>Se o usuário aceitar instalar o Hopper (<code>install_hopper</code>
+/ <code>--install-hopper</code>), o REA acessa
+<code>https://www.hopperapp.com/include/files-api.php?request=releases&amp;public=true</code>,
+<code>hopper-public-key.asc</code> e <code>/downloader/public/</code>
+(<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/HopperReleaseFeed.ts#L17-L22">HopperReleaseFeed.ts</a>).</li>
+<li><strong>No macOS:</strong> verifica o tamanho e hash
+<strong>SHA-1</strong> informado pelo feed (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/HopperReleaseFeed.ts#L33-L39">HopperReleaseFeed.ts</a>),
+monta o <code>.dmg</code> com <code>/usr/bin/hdiutil</code>, exige
+assinatura Apple Developer ID válida via <code>/usr/bin/codesign</code>,
+copia para <code>~/Applications/Hopper Disassembler.app</code> e executa
+o aplicativo com <code>/usr/bin/open</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/MacHopper.ts#L49-L58">MacHopper.ts</a>,
+linhas 98–106).</li>
+<li><strong>No Linux:</strong> verifica assinatura PGP destacada
+(<code>7C2D73BAFAF5B9A710A69DA1A26DF815099B1BCD</code>) e SHA-256 do
+executável (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/HopperReleaseFeed.ts#L105-L106">HopperReleaseFeed.ts</a>,
+linhas 151–163), mas <strong>solicita privilégio de root via
+<code>pkexec</code></strong> para rodar <code>apt-get install -y</code>,
+<code>dnf install -y</code> ou <code>pacman -S/-U --noconfirm</code>
+instalando pacotes no sistema (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/LinuxHopper.ts#L749-L819">LinuxHopper.ts</a>).</li>
+<li>Com <code>--desktop-build --install-agentenv</code>, executa
+<code>uv tool install agentenv-framework==...</code> baixando pacotes de
+<code>pypi.org</code> / <code>files.pythonhosted.org</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/desktop/DesktopBuildSetupHost.ts#L171-L193">DesktopBuildSetupHost.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SetupDesktopBuild.ts#L156-L166">SetupDesktopBuild.ts</a>).</li>
+</ul></li>
+<li><strong>Telemetria, chamadas silenciosas de rede e resíduos em
+disco:</strong>
+<ul>
+<li><strong>Sem SDK de telemetria no runtime:</strong> o logger
+<code>pino</code> escreve apenas no <code>stderr</code> local (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/logger.ts#L4-L13">logger.ts</a>);
+os pacotes <code>@algolia/client-analytics</code> listados em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/licenses/npm-dependencies.txt#L40-L45">npm-dependencies.txt</a>
+são apenas de <code>development</code> (busca do site de
+documentação).</li>
+<li><strong>ACHADO ADVERSARIAL — Conexão silenciosa em segundo plano na
+CLI (<code>--incur-update-check</code>):</strong> sempre que qualquer
+comando da CLI <code>rea</code> roda num terminal interativo sem saída
+estruturada (<code>--json</code>), <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/runCliCommand.ts#L138-L143">runCliCommand.ts</a>
+e <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/discovery.ts#L378-L380">discovery.ts</a>
+chamam <code>availableUpdate()</code>. Se o cache
+<code>~/.cache/incur/updates/rea-agents.json</code> não existir ou tiver
+mais de 24h, o REA <strong>cria esse arquivo e dispara um processo Node
+filho destacado em segundo plano</strong>
+(<code>spawn(process.execPath, [..., "--incur-update-check"], { detached: true, stdio: "ignore" })</code>)
+que faz <code>fetch</code> silencioso para
+<code>https://registry.npmjs.org/rea-agents</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/updateNotice.ts#L31-L55">updateNotice.ts</a>,
+linhas 209–214, 238–290 e 331–356). Só é suprimido se
+<code>NO_UPDATE_NOTIFIER</code>,
+<code>npm_config_update_notifier=false</code> ou <code>CI</code> estiver
+definido (linhas 122–129).</li>
+<li><strong>Gravação automática de cache e desinstalação
+incompleta:</strong> a CLI grava automaticamente resultados em
+<code>~/Library/Caches/rea/evidence</code> (macOS) ou
+<code>~/.cache/rea/evidence</code> (Linux), salvo com
+<code>--no-retain</code> ou
+<code>REA_CLI_RETAINED_EVIDENCE_BYTES=0</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/runCliCommand.ts#L75-L94">runCliCommand.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/cliEvidenceRetention.ts#L33-L36">cliEvidenceRetention.ts</a>).
+O comando <code>rea uninstall --purge-data</code> remove apenas
+<code>~/.rea/{cache,state}</code>, <code>kuna</code>,
+<code>process-helper</code> e <code>hopper-releases</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/UninstallDataAndSkills.ts#L29-L115">UninstallDataAndSkills.ts</a>),
+<strong>deixando para trás</strong> <code>~/.config/rea/rea.json</code>
+(<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/UserConfigurationLocation.ts#L32-L46">UserConfigurationLocation.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/installation.md#L502-L505">installation.md</a>),
+<code>~/.cache/incur/updates/</code> e o cache
+<code>evidence/</code>.</li>
+</ul></li>
+</ul>
+<h3 id="32-que-acessos-o-servidor-mcp-dá-ao-agente-de-ia">3.2. Que
+acessos o servidor MCP dá ao agente de IA</h3>
+<p>O servidor MCP roda <strong>sem sandbox</strong>, com todos os
+poderes da conta do usuário no sistema operacional (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/SECURITY.md#L9-L12">SECURITY.md</a>).
+Sem restringir <code>REA_MCP_TOOL_FAMILIES</code>, todas as 21 famílias
+ficam disponíveis (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/createServer.ts#L418-L654">createServer.ts</a>,
+linhas 700–705):</p>
+<ol type="1">
+<li><strong>Execução de binários arbitrários e interação de
+terminal:</strong>
+<ul>
+<li><code>capture_process_scenario</code> executa <strong>qualquer
+binário/comando</strong> informado pelo agente (<code>executable</code>,
+<code>arguments</code>, <code>working_directory</code>,
+<code>environment</code>) dentro de um PTY real, enviando entradas de
+teclado e sinais (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/serviceToolBindings.ts#L597-L603">serviceToolBindings.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/domain/process/processScenario.ts#L180-L227">processScenario.ts</a>).</li>
+<li><code>start_gdb_session</code> / <code>gdb_console</code>,
+<code>start_rizin_debug_session</code> /
+<code>rizin_debug_command</code> / <code>execute_rizin_command</code>,
+<code>cutter_command</code> e <code>observe_native_calls</code> (LLDB no
+macOS) iniciam executáveis sob depuradores e enviam comandos (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/debuggerToolBindings.ts#L59-L202">debuggerToolBindings.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/contracts/native/nativeToolContracts.ts#L126-L139">nativeToolContracts.ts</a>).</li>
+<li><code>start_frida_session</code> / <code>load_frida_script</code> /
+<code>instrument_with_frida</code> anexam ou lançam processos e
+<strong>injetam JavaScript arbitrário</strong> na memória deles (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/debuggerToolBindings.ts#L204-L268">debuggerToolBindings.ts</a>).</li>
+<li><code>observe_native_ui</code> e
+<code>capture_native_ui_scenario</code> capturam screenshots de janelas
+e executam cliques, rolagem e digitação via APIs de Acessibilidade
+(exigindo permissões TCC de <em>Accessibility</em> e <em>Screen
+Recording</em> no macOS — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/native/ReaNativeUI.swift#L76-L83">ReaNativeUI.swift</a>,
+linhas 126–133; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/contracts/native/nativeToolContracts.ts#L96-L123">nativeToolContracts.ts</a>).</li>
+<li><code>adb</code> (<code>install_adb_package</code>,
+<code>uninstall_adb_package</code>, <code>push_adb_file</code>,
+<code>pull_adb_file</code>, <code>start_adb_app</code>,
+<code>capture_adb_screen</code> — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/serviceToolBindings.ts#L334-L361">serviceToolBindings.ts</a>)
+controla celulares/emuladores Android plugados;
+<code>start_build_computer</code> / <code>act_on_build_computer</code>
+controlam containers desktop via Docker/<code>agent-env</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/desktopBuildToolBindings.ts#L76-L139">desktopBuildToolBindings.ts</a>).</li>
+</ul></li>
+<li><strong>Acesso ao disco (leitura ampla e criação de
+arquivos):</strong>
+<ul>
+<li><strong>Leitura:</strong> o agente pode apontar
+<code>open_binary</code>, <code>inspect_artifact</code>,
+<code>inspect_desktop_application</code>,
+<code>inspect_file_strings</code>, <code>read_bytes</code> ou
+<code>inspect_sqlite_database</code> para <strong>qualquer caminho
+absoluto legível pelo usuário</strong> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/contracts/artifactToolContracts.ts#L37-L44">artifactToolContracts.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/sqlite/SqliteDatabaseProvider.ts#L64-L69">SqliteDatabaseProvider.ts</a>).
+Isso permite ler tabelas de qualquer SQLite local (como perfis de
+navegadores ou apps locais) e extrair strings/bytes de arquivos fora do
+workspace; em binários Deno/pacotes, <code>inspect_artifact</code> retém
+valores de <code>.env</code> e certificados dentro da Evidence (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.agents/skills/reverse-engineer-anything/SKILL.md#L131-L134">SKILL.md</a>).
+No macOS, <code>inspect_artifact</code> monta <code>.dmg</code> em modo
+somente leitura (linha 133 de <code>artifactToolContracts.ts</code>) e
+fluxos nativos compilam código Swift via <code>xcrun swiftc</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/native/NativeUiHelperRuntime.ts#L59-L83">NativeUiHelperRuntime.ts</a>).</li>
+<li><strong>Escrita:</strong> embora recuse sobrescrever arquivos
+existentes por padrão, o agente pode gravar novos arquivos/pastas em
+qualquer diretório onde o usuário tenha permissão usando
+<code>extract_artifact</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/contracts/artifactToolContracts.ts#L56-L61">artifactToolContracts.ts</a>,
+linhas 138–150), <code>extract_firmware</code>,
+<code>decompile_jvm_artifact</code>,
+<code>recover_javascript_sources</code>,
+<code>export_web_scripts</code>, <code>export_evidence_bundle</code> e
+<code>close_binary(snapshot_path)</code>.</li>
+</ul></li>
+<li><strong>Acesso à rede:</strong>
+<ul>
+<li>As famílias <code>browser</code>, <code>electron</code> e
+<code>javascript-runtime</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/browserToolBindings.ts#L85-L277">browserToolBindings.ts</a>)
+abrem ou conectam-se a navegadores Chromium/CDP e V8 Inspector, navegam
+em URLs externas ou <code>localhost</code>, executam cliques/scripts em
+páginas e capturam tráfego/screenshots.</li>
+<li><code>list_frida_devices</code> aceita endpoint remoto
+(<code>input.remote</code> em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/debuggerToolBindings.ts#L204-L209">debuggerToolBindings.ts</a>),
+e os provedores JEB/IDA conectam-se a servidores MCP via URL.</li>
+<li>Se alguém iniciar <code>rea mcp --http</code>, qualquer processo
+local (ou remoto, se <code>--host</code> não-loopback e
+<code>--allowed-hosts</code> forem passados) pode invocar todas essas
+ferramentas sem autenticação (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/http/serveStreamableHttp.ts#L604-L619">serveStreamableHttp.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/SECURITY.md#L33-L38">SECURITY.md</a>).</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="4-limites-de-uso-e-ética">4. Limites de uso e ética</h2>
+<h3 id="o-que-disclaimermd-e-securitymd-proíbem-e-alertam">O que
+<code>DISCLAIMER.md</code> e <code>SECURITY.md</code> proíbem e
+alertam</h3>
+<ul>
+<li><strong>Usos proibidos pelo projeto (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/DISCLAIMER.md#L10-L35">DISCLAIMER.md</a>,
+reforçado em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/CONTRIBUTING.md#L201-L210">CONTRIBUTING.md</a>):</strong>
+<ul>
+<li>Burlar DRM, verificações de licença, sistemas anti-cheat ou medidas
+técnicas de proteção;</li>
+<li>Desenvolver cheats de jogos ou adulterar serviços online;</li>
+<li>Contornar autenticação, proteção anti-bot ou controles de acesso em
+sistemas sem autorização;</li>
+<li><strong>Copiar software proprietário ou reproduzir seu código e
+ativos protegidos</strong> — com aviso expresso de que obter saída
+parecida com código-fonte ou relatório de análise <strong>não concede
+direitos</strong> sobre o programa original nem sobre a saída gerada (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/DISCLAIMER.md#L17">DISCLAIMER.md</a>,
+linhas 69–72);</li>
+<li>Evadir políticas de uso/segurança de provedores de IA ou
+revender/compartilhar contas e chaves de API de IA;</li>
+<li>Usar cópias pirateadas/crackeadas ou violar licenças de IDA Pro,
+Hopper ou JEB (linhas 80–86).</li>
+<li>Nota jurídica: o documento esclarece que essas diretrizes definem
+limites de suporte e responsabilidade do usuário, sem emendar
+formalmente a licença MIT (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/DISCLAIMER.md#L115-L120">DISCLAIMER.md</a>).</li>
+</ul></li>
+<li><strong>Fronteiras e proibições de <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/SECURITY.md#L9-L127">SECURITY.md</a>:</strong>
+<ul>
+<li>Alerta que binários, páginas, capturas e strings analisadas são
+<strong>dados hostis</strong>: podem conter <em>prompt injection</em>
+tentando comandar o agente (linhas 19–23) ou explorar falhas nos motores
+de análise que rodam sem isolamento com a conta do usuário (linhas
+41–44, 73–76).</li>
+<li>Alerta que caches, checkpoints e bundles de Evidence retêm memória,
+caminhos, URLs e dados privados do alvo, <strong>não podendo ser
+publicados</strong>, e que o próprio host do agente (ou recursos como o
+descompilador em nuvem do IDA Free) envia dados para fora da máquina
+(linhas 86–92).</li>
+<li>Proíbe abrir issues públicas contendo vulnerabilidades, exploits,
+credenciais, binários privados, bancos Hopper/Ghidra ou tokens de socket
+(linhas 117–127).</li>
+</ul></li>
+</ul>
+<h3 id="riscos-de-uso-duplo-dual-use">Riscos de uso duplo
+(<em>dual-use</em>)</h3>
+<ol type="1">
+<li><strong>Contaminação de direitos autorais (<em>clean-room</em>
+quebrada):</strong> a vitrine comercial do REA ("See a feature you
+like... build a version for your project", com estudos de caso sobre
+Notion desktop, Aegis e jogos — <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/README.md#L9-L10">README.md</a>,
+linhas 82–118) induz um fluxo onde o mesmo agente descompila software de
+terceiros e escreve código novo na sequência. O próprio <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/getting-started/installation.md#L289-L296">installation.md</a>
+admite que uma separação <em>clean-room</em> real exige <strong>outra
+conta de SO ou container sem acesso ao REA, ao alvo e às saídas de
+análise</strong>.</li>
+<li><strong>Vazamento de dados sensíveis para provedores de IA:</strong>
+ao inspecionar um sistema legado com dados reais ou segredos embutidos,
+as ferramentas enviam strings, registros SQLite, tráfego HTTP e trechos
+de memória direto para a janela de contexto do modelo na nuvem.</li>
+<li><strong>Vetor de <em>prompt injection</em> com ferramentas de
+execução:</strong> como o servidor MCP combina leitura de alvos não
+confiáveis com ferramentas capazes de executar processos
+(<code>capture_process_scenario</code>, <code>frida</code>,
+<code>gdb</code>, <code>browser</code>), um alvo malicioso que consiga
+enganar o agente encontra ferramentas de execução prontas no mesmo
+servidor caso as famílias não estejam bloqueadas.</li>
+</ol>
+<hr />
+<h2 id="5-utilidade-para-o-módulo-engenharia-reversa-do-usehbn">5.
+Utilidade para o módulo Engenharia reversa do useHBN</h2>
+<p><strong>Método proposto no useHBN:</strong> capturar o comportamento
+real do sistema antigo (telas, dados, mensagens, regras) → transformar
+em fichas e testes de caracterização com dados sintéticos → fazer a
+versão nova nascer idêntica em comportamento e só melhorar depois.
+<strong>Primeiro caso concreto:</strong>
+<strong>Credenciamento</strong>, migrando de <strong>Excel/VBA
+(C9.2)</strong> para <strong>Rust/Tauri (V208)</strong>.</p>
+<h3 id="51-planilha-excel-com-vba-c92--não-ajuda">5.1. Planilha Excel
+com VBA (C9.2) — <strong>Não ajuda</strong></h3>
+<p>Confirmado diretamente nos catálogos de formatos do código (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/domain/targetFormats.ts#L6-L99">targetFormats.ts</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/domain/zipPackageFormat.ts#L28-L55">zipPackageFormat.ts</a>,
+linhas 306–340; <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/reference/supported-targets.md#L93-L180">supported-targets.md</a>):</p>
+<ul>
+<li><strong>Zero suporte a Office, OLE2/CFB e VBA:</strong> o REA não
+reconhece <code>.xls</code>, <code>.xlsx</code>, <code>.xlsm</code> nem
+<code>.xlsb</code> como formatos próprios. Ele <strong>não lê</strong>
+contêineres OLE2 (<code>xl/vbaProject.bin</code> ou <code>.xls</code>),
+<strong>não descomprime nem extrai</strong> código-fonte de
+módulos/classes VBA (<code>MS-OVBA</code>), <strong>não
+decodifica</strong> formulários <code>UserForm</code>
+(<code>.frm</code>/<code>.frx</code>), <strong>não lê nem
+avalia</strong> fórmulas de células, intervalos nomeados, validações de
+célula, formatação condicional ou mensagens de erro de planilha.</li>
+<li><strong>O único efeito possível num
+<code>.xlsm</code>/<code>.xlsx</code> sem senha:</strong> por começar
+com assinatura ZIP (<code>PK\x03\x04</code>),
+<code>inspect_artifact</code> / <code>extract_artifact</code> enxerga o
+arquivo apenas como um <code>.zip</code> comum e extrai os XMLs brutos
+(<code>sheet1.xml</code>, <code>sharedStrings.xml</code>) e o binário
+fechado <code>vbaProject.bin</code> — tarefa trivial que ferramentas
+padrão pequenas e determinísticas (<code>unzip</code> +
+<code>olevba</code>/<code>olefile</code> + <code>openpyxl</code>/script
+local) resolvem com completo domínio de VBA e fórmulas.</li>
+<li><strong>Observação de tela no Excel:</strong>
+<code>observe_native_ui</code> / <code>capture_native_ui_scenario</code>
+exigem abrir o executável binário do aplicativo
+(<code>Microsoft Excel.app</code> / <code>EXCEL.EXE</code>, até 256 MiB
+— <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/bridge/native/ReaNativeUI.swift#L62-L67">ReaNativeUI.swift</a>)
+como alvo e devolvem apenas árvore genérica de acessibilidade + PNG da
+janela, sem enxergar regras de negócio, macros nem fórmulas, além de não
+automatizarem baterias de testes sintéticos na planilha.</li>
+</ul>
+<h3
+id="52-aplicativo-rust--tauri-próprio-v208--ajuda-muito-pouco-e-é-a-ferramenta-errada-quando-já-temos-o-código-fonte">5.2.
+Aplicativo Rust / Tauri próprio (V208) — <strong>Ajuda muito pouco e é a
+ferramenta errada quando já temos o código-fonte</strong></h3>
+<ul>
+<li><strong>A própria skill do REA desaconselha esse uso:</strong> logo
+na abertura, <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.agents/skills/reverse-engineer-anything/SKILL.md#L12-L16">SKILL.md</a>
+instrui pular o REA quando o repositório de código-fonte está disponível
+(<em>"Skip REA for ordinary source-repository architecture
+analysis"</em>). Na V208, temos o código-fonte Rust/Tauri completo,
+testes nativos (<code>cargo test</code>) e schemas.</li>
+<li><strong>Sem suporte específico a Tauri:</strong>
+<code>inspect_desktop_application</code> reconhece convenções de
+Electron (<code>app.asar</code>), .NET, Unity, Godot, GameMaker e
+Unreal, mas <strong>não possui detector para
+Tauri/WRY/WebView2</strong>, tratando o app apenas como executável
+<code>Native</code> genérico (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/docs/desktop-applications.md#L118-L128">desktop-applications.md</a>,
+<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/domain/nativeConvention.ts#L1-L134">nativeConvention.ts</a>).</li>
+<li><strong>Suporte a Rust é apenas de inventário de
+dependências:</strong> <code>inspect_rust_binary</code> lê somente a
+seção <code>.dep-v0</code> (se o binário tiver sido compilado com
+<code>cargo-auditable</code>) e hashes <code>/rustc/</code>, declarando
+expressamente no código: <em>"Functions, types, and runtime behavior are
+not recovered"</em> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/rust/RustBinaryProvider.ts#L230-L233">RustBinaryProvider.ts</a>).
+Descompilar um binário Rust próprio via Ghidra/Hopper gera pseudocódigo
+C ruidoso e inferior à leitura direta do fonte.</li>
+<li><strong>Únicas utilidades pontuais possíveis num app
+Tauri/Rust:</strong>
+<ol type="1">
+<li>Verificação pós-empacotamento do instalador/bundle gerado
+(<code>audit_release_exposure</code>, <code>inspect_signature</code>,
+<code>inspect_binary_hardening</code>, <code>inspect_plist</code> no
+<code>.app</code> macOS);</li>
+<li>Inspeção pontual de banco SQLite sintético
+(<code>inspect_sqlite_database</code>) ou captura visual/acessibilidade
+de janela (<code>observe_native_ui</code>);</li>
+<li>Se ambos os sistemas (antigo e novo) fossem programas de terminal
+(CLI), <code>capture_process_scenario</code> +
+<code>compare_process_captures</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/sessionToolBindings.ts#L194-L198">sessionToolBindings.ts</a>)
+comparariam saídas de PTY e efeitos em arquivos — o que
+<strong>não</strong> é o caso de Excel/VBA → Tauri.</li>
+</ol></li>
+</ul>
+<h3
+id="53-em-quê-o-rea-realmente-ajuda-para-o-método-do-usehbn-e-casos-futuros">5.3.
+Em quê o REA realmente ajuda (para o método do useHBN e casos
+futuros)</h3>
+<ol type="1">
+<li><strong>Inspiração conceitual direta para as fichas do useHBN (sem
+precisar instalar o REA):</strong>
+<ul>
+<li>A separação rigorosa em cada evidência entre <strong>observado /
+derivado / inferido / desconhecido (<code>unknown</code>)</strong> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/AGENTS.md#L5">AGENTS.md</a>);</li>
+<li>O conceito de <strong>registro de lacunas
+(<code>residual_unknowns</code>)</strong> e de <strong>livro de
+obrigações de reconstrução</strong>
+(<code>build_reconstruction_obligation_ledger</code> /
+<code>evaluate_reconstruction_coverage</code> em <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/sessionToolBindings.ts#L423-L448">sessionToolBindings.ts</a>),
+exigindo que cada comportamento observado no sistema antigo tenha prova
+correspondente antes de declarar paridade;</li>
+<li>A amarração de cada ficha ao <strong>SHA-256 exato</strong> do
+artefato legado analisado.</li>
+</ul></li>
+<li><strong>Casos futuros de caixa-preta real (sem fonte):</strong> se
+um próximo caso do módulo Engenharia Reversa envolver um sistema próprio
+antigo cujo código-fonte foi perdido — por exemplo, um <code>.exe</code>
+Windows nativo ou .NET/WPF (onde o REA decodifica CIL, recursos e telas
+BAML!), um desktop Electron (<code>app.asar</code>), um
+<code>.jar</code>/<code>.apk</code> ou uma CLI antiga — o REA passa a
+ter aderência técnica direta.</li>
+</ol>
+<hr />
+<h2
+id="6-proposta-de-ensaio-isolado-etapa-3--caso-se-decida-ensaiar-agora-ou-no-futuro">6.
+Proposta de ensaio isolado (Etapa 3 — caso se decida ensaiar agora ou no
+futuro)</h2>
+<p>Se o titular optar por realizar um ensaio prático (agora, para
+validar a ferramenta, ou futuramente diante de um alvo
+binário/.NET/Electron sem código-fonte), ele deve ocorrer sob estas
+regras estritas:</p>
+<h3 id="onde-e-como-isolar">Onde e como isolar</h3>
+<ul>
+<li><strong>Ambiente:</strong> máquina virtual descartável (ex.: VM
+Linux x86_64 ou macOS em UTM/Virtualization.framework) com
+<em>snapshot</em> tirado antes da instalação para descarte completo ao
+final.</li>
+<li><strong>Isolamento do host e das IAs do titular:</strong>
+<ul>
+<li><strong>Zero pastas compartilhadas</strong> com o Mac do titular,
+zero chaves SSH, zero credenciais de nuvem e <strong>zero dados
+reais</strong> (usar exclusivamente artefatos sintéticos criados para o
+teste).</li>
+<li><strong>Proibido rodar <code>install.sh</code> e proibido rodar
+<code>rea setup</code>:</strong> nenhuma IA principal do titular (Claude
+Code, Codex, Antigravity, Gemini CLI, Cursor) deve ser configurada ou
+ter a skill global instalada.</li>
+<li><strong>Compilação controlada a partir do clone auditado:</strong>
+dentro da VM, instalar dependências com
+<code>npm ci --ignore-scripts --omit=optional</code> (bloqueando o
+script nativo do <code>frida</code> e qualquer <code>postinstall</code>)
+e compilar localmente (<code>npm run build:cached</code>). Após o build,
+<strong>desligar a placa de rede da VM</strong> antes de abrir qualquer
+alvo.</li>
+<li><strong>Variáveis obrigatórias na execução:</strong>
+<code>NO_UPDATE_NOTIFIER=1</code>,
+<code>npm_config_update_notifier=false</code> e
+<code>REA_CLI_RETAINED_EVIDENCE_BYTES=0</code>, usando sempre
+<code>--no-retain --json</code> na CLI
+(<code>node scripts/rea.mjs &lt;comando&gt; --no-retain --json</code>).
+Se o protocolo MCP for testado dentro da VM, usar cliente local
+descartável e restringir a superfície com
+<code>REA_MCP_TOOL_FAMILIES=artifact,managed,session</code> (excluindo
+<code>frida</code>, <code>adb</code>, <code>browser</code>,
+<code>electron</code>, <code>javascript-runtime</code> e
+debuggers).</li>
+</ul></li>
+</ul>
+<h3 id="o-que-medir">O que medir</h3>
+<ol type="1">
+<li><strong>Confinamento e higiene:</strong> tráfego de rede tentado com
+rede cortada/monitorada (esperado: zero pacotes), arquivos
+criados/tocados fora do diretório de saída (esperado: zero) e processos
+remanescentes após o término (esperado: zero).</li>
+<li><strong>Aderência aos alvos do useHBN (com fixtures 100%
+sintéticas):</strong>
+<ul>
+<li><em>Teste A (limite real no Caso 1):</em> passar uma planilha
+<code>.xlsm</code> sintética (com 1 fórmula, 1 validação e 1 macro VBA
+simples) em <code>inspect-artifact</code> para comprovar em log o que
+ele enxerga (apenas entradas ZIP) e o que fica cego
+(<code>vbaProject.bin</code>).</li>
+<li><em>Teste B (comparação comportamental de CLI):</em> duas pequenas
+CLIs sintéticas (v1 e v2 com uma diferença intencional de regra) medidas
+com <code>capture-process-scenario</code> e
+<code>compare-process-captures</code>.</li>
+<li><em>Teste C (caixa-preta compilada, se houver Ghidra na VM):</em>
+recuperar uma regra aritmética sintética compilada em binário sem
+símbolos, medindo tempo, pico de RAM, tamanho do JSON
+<code>Evidence</code> (custo em tokens) e clareza das limitações
+reportadas.</li>
+</ul></li>
+</ol>
+<h3 id="critérios-de-sucesso">Critérios de sucesso</h3>
+<ul>
+<li>Zero conexões de rede durante as análises, zero alterações em
+<code>$HOME</code> fora do diretório de teste e zero processos
+órfãos.</li>
+<li>Recuperação exata (sem inventar fatos como <code>"observed"</code>)
+das regras sintéticas nos formatos suportados (Testes B/C), com
+identificação honesta das lacunas (<code>limitations</code> /
+<code>residual_unknowns</code>).</li>
+<li>Esforço e ruído menores do que chamar diretamente as ferramentas de
+base (<code>ghidra analyzeHeadless</code>, scripts Python simples).</li>
+</ul>
+<h3 id="critérios-de-recusa">Critérios de recusa</h3>
+<ul>
+<li>Qualquer tentativa de conexão externa durante execução offline com
+<code>NO_UPDATE_NOTIFIER=1</code>.</li>
+<li>Qualquer escrita/leitura fora dos caminhos explicitamente passados,
+exigência de <code>pkexec</code>/<code>sudo</code> para análise
+estática, ou processos filhos deixados vivos após erro/timeout.</li>
+<li>"Falsa completude" (declarar cobertura completa omitindo trechos
+relevantes do artefato) ou volume de JSON/tokens desproporcional ao fato
+extraído.</li>
+</ul>
+<hr />
+<h2 id="7-recomendação">7. Recomendação</h2>
+<p><strong>Recomendação: SÓ OBSERVAR</strong> <em>(não instalar na
+máquina do titular, não avançar para a Etapa 3 de ensaio prático agora
+no caso Credenciamento, aproveitar apenas as boas ideias conceituais do
+modelo de evidências por leitura estática, e guardar a proposta de
+ensaio em VM apenas se surgir no futuro um sistema legado caixa-preta
+sem código-fonte).</em></p>
+<h3 id="motivos">Motivos</h3>
+<ol type="1">
+<li><strong>Não resolve o Caso 1 (Credenciamento: Excel/VBA C9.2 →
+Rust/Tauri V208):</strong> o REA não lê VBA
+(<code>vbaProject.bin</code>/OLE2), não lê UserForms e não interpreta
+fórmulas ou validações do Excel (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/domain/targetFormats.ts#L6-L99">targetFormats.ts</a>).
+Na ponta nova (Rust/Tauri V208), já possuímos o código-fonte completo —
+cenário em que a própria documentação do REA diz para
+<strong>não</strong> usar a ferramenta (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/.agents/skills/reverse-engineer-anything/SKILL.md#L12-L16">SKILL.md</a>).
+Para extrair regras, telas e fórmulas da C9.2 rumo a fichas e testes
+sintéticos, um extrator pequeno, auditável e específico para Excel/VBA
+(<code>olevba</code>/<code>olefile</code> + leitor
+XML/<code>openpyxl</code>) ataca 100% do problema real com muito menos
+dependências (Princípios P9 e P11 do BOOT.md).</li>
+<li><strong>Risco e superfície desproporcionais para o ambiente do
+titular (P10 a P12):</strong>
+<ul>
+<li>São 195 pacotes de runtime, binários nativos pré-compilados, script
+de instalação liberado para <code>frida</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/package.json#L500-L502">package.json</a>)
+e checagem silenciosa de atualização em processo destacado para
+<code>registry.npmjs.org</code> (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/cli/updateNotice.ts#L238-L266">updateNotice.ts</a>);</li>
+<li>O <code>rea setup</code> altera arquivos globais e timeouts das IAs
+principais do titular (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/application/SupportedClients.ts#L596-L802">SupportedClients.ts</a>);</li>
+<li>O servidor MCP padrão, sem isolamento, entrega ao agente execução
+arbitrária de binários em PTY, injeção Frida, debuggers, leitura de
+qualquer SQLite do disco e automação de navegador/UI (<a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/src/server/createServer.ts#L418-L654">createServer.ts</a>).</li>
+</ul></li>
+<li><strong>Proteção do método <em>clean-room</em> do useHBN (P1 a P4,
+P7):</strong> o método do useHBN reconstrói sistemas a partir de
+<strong>fichas de comportamento e testes de caracterização com dados
+sintéticos</strong>, e não plugando um descompilador direto na IA
+construtora (o que arrisca contaminação de código em alvos de terceiros
+e excesso de acoplamento à ferramenta).</li>
+<li><strong>Ganho imediato a custo zero já obtido neste estudo:</strong>
+a engenharia interna do REA tem padrões conceituais muito bons que
+podemos absorver diretamente no desenho das fichas do módulo Engenharia
+Reversa do useHBN <strong>sem depender do software</strong>:
+<ul>
+<li>Classificar cada item da ficha como <em>observado</em>,
+<em>derivado</em>, <em>inferido</em> ou <em>desconhecido
+(<code>unknown</code>)</em>;</li>
+<li>Fixar o SHA-256 do artefato original analisado em cada ficha;</li>
+<li>Manter uma lista explícita de lacunas abertas e obrigações de
+paridade antes de autorizar melhorias na versão nova.</li>
+</ul></li>
+</ol>
+<blockquote>
+<p><strong>Cuidado operacional imediato com o clone local:</strong>
+mantenha o clone isolado dentro da subpasta
+<code>Provisorio/Ensaio-REA/rea</code> e <strong>não abra
+<code>rea/</code> diretamente como pasta-raiz num editor/agente</strong>
+que carregue automaticamente <a
+href="https://github.com/morluto/rea/blob/56cf98c81370bc535fc9e2fe7d311f35b54743cf/mcp.json#L1-L12">mcp.json</a>
+ou manifestos <code>.claude-plugin</code> / <code>.codex-plugin</code> /
+<code>.cursor-plugin</code>, pois o <code>mcp.json</code> da raiz está
+configurado para disparar <code>npx -y rea-agents@7.1.0 mcp</code>.</p>
+</blockquote>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>
