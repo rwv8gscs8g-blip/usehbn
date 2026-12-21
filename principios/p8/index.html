@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="P8, O protocolo importa mais que a ferramenta: nas sete etapas de documentação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P8 · O protocolo importa mais que a ferramenta">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/principios/p8/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P8 · O protocolo importa mais que a ferramenta">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>P8 · O protocolo importa mais que a ferramenta · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/principios/">Princípios</a><span aria-hidden="true">/</span><span aria-current="page">P8</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 20/12/2026. Melhorias incrementais seguem.</span>
+    <h1>P8 · O protocolo importa mais que a ferramenta</h1>
+    <p class="lead">Convenções e esquemas do protocolo permanecem; ferramentas podem mudar. Em caso de divergência, vale o protocolo.</p>
+  </header>
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o P8. A primeira versão foi aprovada; as melhorias serão registradas aqui. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. O titular é a pessoa responsável que decide. A fábrica Rust do Credenciamento é o projeto real onde os mecanismos estão sendo testados.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>As convenções escritas e os formatos formais são a camada permanente; as ferramentas que os implementam são substituíveis. Quando ferramenta e protocolo divergem, vale o protocolo.</strong></p></blockquote>
+    <p>Dela derivam três regras:</p>
+    <ul><li>nenhuma ferramenta é a única forma de aplicar o protocolo;</li><li>os formatos são texto aberto, legíveis por qualquer programa;</li><li>se a ferramenta diverge do protocolo, corrige-se a ferramenta.</li></ul>
+    <p><strong>Como verificar:</strong> o protocolo continua funcionando se a ferramenta atual for trocada?</p>
+
+    <h2>2. Rastreabilidade</h2>
+    <p><strong>Etapa pendente.</strong> As versões anteriores do protocolo estão sendo inventariadas. O destino de cada trecho será registrado aqui nas próximas revisões.</p>
+
+    <h2>3. Texto proposto</h2>
+    <p>O protocolo é feito de regras e formatos abertos. Ferramentas, IAs e programas vêm e vão; o protocolo fica.</p><p>A decisão de avançar não depende da IA nem do programa em que ela roda. Ela depende de uma conferência objetiva, que qualquer ferramenta consegue refazer. É o papel do validador com digital: travas objetivas, que não dependem de as IAs decidirem.</p><p>Relação com o P12: os módulos do protocolo são escritos em Rust, a linguagem padrão. O P8 garante que, mesmo assim, os registros (recibos, livro de decisões, fichas) ficam em formato aberto. Se um dia a linguagem mudar, nada do que foi registrado se perde.</p>
+
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table">
+      <caption>Mecanismos técnicos e regras escritas</caption>
+      <thead><tr><th scope="col">Situação</th><th scope="col">O que se aplica</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mecanismo técnico já demonstrado (fábrica Rust do Credenciamento)</th><td>Os recibos e o livro de decisões são texto aberto. Um programa independente, escrito em outra linguagem, confere as assinaturas sem depender do programa que as criou.</td></tr>
+        <tr><th scope="row">Ainda é só regra escrita</th><td>O validador para quem adere ainda não existe; hoje a conferência roda só na fábrica.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Demonstração</h2>
+    <ul>
+      <li><strong>A IA age:</strong> trocar a IA que implementa por outra, mantendo os mesmos formatos e conferências.</li>
+      <li><strong>A IA para:</strong> recusar uma aprovação que só uma ferramenta específica consegue conferir.</li>
+    </ul>
+
+    <h2>6. Entreviste-me</h2>
+    <p>A pergunta desta etapa já foi respondida pelo titular:</p>
+    <ol><li><p>Quem deve conseguir conferir uma aprovação?</p><p><strong>Decidido pelo titular em 20/12/2026:</strong> A — Qualquer pessoa, com um programa independente e os formatos abertos.</p></li></ol>
+
+    <h2>7. Evidências</h2>
+    <ul>
+      <li><strong>Real:</strong> conferência independente dos recibos, em outra linguagem.</li>
+      <li><strong>Ainda não demonstrado:</strong> validador público para quem adere.</li>
+      <li><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas é uma etapa pendente.</li>
+    </ul>
+
+    <h2>Fila de desenvolvimento ligada ao P8</h2><p>O que este texto exige que seja construído. Cada item entra na fila do protocolo e só é marcado como feito com prova.</p><ol><li>Validador público para quem adere, que confere aprovações e recibos sem depender da ferramenta que os criou.</li><li>Descrição aberta e publicada de cada formato: recibo, livro de decisões e ficha.</li><li>Teste de troca de ferramenta: a conferência refeita por um segundo programa independente.</li></ol><p><a href="/fila/#p8">Veja a fila completa e candidate-se a ajudar →</a></p>
+    <div class="principles-outro">
+      <a href="/principios/">Voltar aos princípios <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>
