@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -64,7 +62,7 @@
   <main id="main">
 <article class="container">
 <p><a href="/estudos/">← Estudos</a></p><h1>Auditoria dos princípios P1–P14</h1><p><em>Gemini (Google) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h2 id="1-veredito-geral">1. VEREDITO GERAL</h2>
-<p>PRONTO COM AJUSTES — O núcleo conceitual P1–P13 protege efetivamente
+<p>especificado COM AJUSTES — O núcleo conceitual P1–P13 protege efetivamente
 a soberania humana e a numeração inviolável, mas exige sanar
 contradições internas/cruzadas, fechar decisões abertas no P5, corrigir
 omissões e trocas na fila e publicar formatos e provas mínimas fora da
@@ -87,7 +85,7 @@ Glacier/Deep Freeze da Etapa 2 para a Etapa 3, reservar a Etapa 2 ao
 histórico textual do P1, corrigir <em>"uma código único"</em> para
 <em>"um código único (hash criptográfico)"</em> e harmonizar na Etapa
 6/7 se falha parcial bloqueia tudo ou apenas a subárea.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 IA apagar arquivos fora das áreas seladas depende de pedir "sim", e selo
 somente-leitura de texto não existe. <em>Trava simples:</em> rodar a IA
 sob usuário/sandbox com mount somente-leitura nos originais (escrita só
@@ -112,7 +110,7 @@ trivial"</em> (Etapa 1) e <em>"quando se aplica"</em> para Verus (Etapa
 mudança <em>"não trivial"</em> (qualquer diff que afete binário, schema,
 dependência ou regra) e enumerar objetivamente em quais classes de regra
 a prova Verus é obrigatória ou dispensável.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 conferência da corrente por IAs/orquestrador, redução de escopo sem
 critérios escritos e gabarito de entrega no validador. <em>Trava
 simples:</em> verificador CLI determinístico no build de release que
@@ -141,7 +139,7 @@ cobrir evolução e homologação, corrigir a inversão
 <code>P3-3</code>/<code>P3-4</code>, incluir na Fila o item da trava
 contra edição de testes pela IA e unificar a especificação do modo
 Assistir numa referência única com P4.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 IA ainda edita testes na cópia de trabalho e o isolamento do gabarito
 cego é operacional. <em>Trava simples:</em> bloquear escrita em
 <code>tests/</code> e <code>gabaritos/</code> por hash no manifesto
@@ -168,7 +166,7 @@ mínimos/segurança; sobrepõe-se a P2 (Ficha), P3 (modo Assistir) e P13
 testes mínimos e controles de segurança (P10) jamais entram na exceção
 de adiamento da Etapa 6, e fundir o documento de explicação da automação
 como seção obrigatória da Ficha do P2.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 não há trava de explicação prévia nem vínculo automático bloqueando
 teste falho. <em>Trava simples:</em> exigir no parser de release campos
 não vazios (<code>o_que_faz</code>, <code>quando_age</code>,
@@ -196,7 +194,7 @@ questões da Etapa 6, esclarecer se emendas extraordinárias fora da
 revisão anual são válidas e especificar como a confirmação <em>"vale
 para um único ato"</em> (vínculo criptográfico a nonce monotônico + hash
 exato dos arquivos).</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 validador público para aderentes e trava contra edição de testes pela
 IA. <em>Trava simples:</em> CLI verificador aberto
 (<code>hbn-sign</code>/<code>hbn-check</code>) que só invoca a chave
@@ -222,7 +220,7 @@ reversibilidade de esquemas/dados operacionais e explicar como a
 reversão em produção respeita a numeração inviolável (lançando nova
 versão <code>N+2</code> que restaura o código/estado exato de
 <code>N</code>, sem reutilizar nem apagar <code>N+1</code>).</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 teste de volta por versão e restauração de configurações fora do código
 ainda dependem de cuidado manual. <em>Trava simples:</em> job
 obrigatório de CI (<code>rollback-test</code>) que instala
@@ -249,7 +247,7 @@ disso, fragmenta o mesmo cadastro de dependências com P9
 módulo de absorção/engenharia reversa de sistemas legados e (2) a
 rastreabilidade padrão de dependências e propostas de IA, consolidando
 um esquema único de Ficha de Origem compartilhado com P9 e P11.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 recusa de dependência por falta de ficha de origem
 (motivo/autor/licença) e registro de autoria/rodada de ideias de IA são
 manuais. <em>Trava simples:</em> linter no build offline que falha se
@@ -276,7 +274,7 @@ canônicos adotados (ex.: JSON canônico RFC 8785, TOML, SHA-256, ML-DSA)
 e esclarecer que a exigência de Rust (P12) rege a implementação oficial
 de referência, enquanto <code>P8-3</code> exige deliberadamente um
 verificador mínimo noutra linguagem.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 formatos abertos ainda não estão formalmente publicados e o validador
 público não existe. <em>Trava simples:</em> publicar schemas formais +
 vetores de teste oficiais (válidos/inválidos) no repositório e exigir em
@@ -300,7 +298,7 @@ sobrepõe-se fortemente a P7, P8 e P11.</li>
 redação do rito de emenda num único ponto normativo (P5) referenciado
 por P9 e integrar o critério de saída diretamente como campo obrigatório
 da Ficha de Origem do P7.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 frase de critério de saída por dependência e bloqueio técnico do rito de
 emenda. <em>Trava simples:</em> exigir campo não vazio
 <code>criterio_saida</code> em <code>origens.toml</code> validado contra
@@ -329,7 +327,7 @@ críticos delimitados, sendo <strong>nulo e bloqueado</strong> para
 testes mínimos (<code>P10-3</code>), integridade criptográfica e
 numeração inviolável; restringir o bloqueio da palavra
 <em>"validado"</em> a estados formais e artefatos de entrega.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 proibir alegação de <em>"validado"</em> sem prova, lista de testes
 mínimos e registro assinado de risco. <em>Trava simples:</em> tornar o
 status <code>validado</code> um campo computado exclusivamente pelo
@@ -355,7 +353,7 @@ subjetiva <em>"supera com folga"</em> por métricas auditáveis
 obrigatórias no pedido (nº de crates transitivos adicionados, presença
 de <code>unsafe</code>, <code>build.rs</code> ou
 <code>proc-macro</code>, e tamanho/superfície adicionada).</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 avaliação do ganho vs. custo transitivo é puramente manual, sem cálculo
 automático da árvore. <em>Trava simples:</em> comando no build que
 extrai o grafo real de <code>Cargo.lock</code>, gera o delta exato de
@@ -383,7 +381,7 @@ explicitamente o verificador secundário independente de
 <code>P8-3</code> e fixar quarentena mínima de maturidade (anos de
 produção e auditoria formal) antes de qualquer candidata substituir
 Rust.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 100% dos módulos do protocolo compilados com prova de validação anexa
 conferível sem ler código. <em>Trava simples:</em> CI do repositório
 oficial recusar novos módulos executáveis fora de workspace Rust com
@@ -410,7 +408,7 @@ requisito condicional (a fluência depende de tradução fiel auditada),
 consolidar os requisitos de explicação com P4 e substituir em
 <code>P13-3</code> o julgamento aberto por IA por verificação
 determinística ancorada nos testes.</li>
-<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Especificado:</em>
 tradução simples dos módulos, revisão cruzada por outro fabricante e
 teste de compreensão antes da decisão. <em>Trava simples:</em> bloquear
 o prompt biométrico em <code>hbn-sign</code> se faltar resumo
@@ -1090,7 +1088,6 @@ existentes que o titular relatou não compreender.</li>
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

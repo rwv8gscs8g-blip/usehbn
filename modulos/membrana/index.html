@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/kit-minimo/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/kit-minimo/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Membrana</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Membrana</h1>
     <p class="lead">Evitar que o protocolo invada um projeto ou exponha seus dados, permitindo adoção aos poucos.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Membrana. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Na v3, membrana era o pacote do protocolo dentro de um projeto; na v4 virou a barreira de escrita, como texto (Requisito G), sem barreira funcionando. Hoje valem a regra de nada do useHBN fora da sua pasta, o canal único da fábrica para o useHBN e a regra de não mexer agora no .hbn do Credenciamento. Em 21/12/2026 o titular decidiu: arquitetura comum.</p>
     <h2>3. Texto proposto</h2><p>Decisão do titular (21/12/2026): a Membrana não é um módulo separado; é a arquitetura comum — a fronteira formada pela pasta hbn/ e pelo guardião.</p><p>Quatro níveis de adoção: (1) Conversa — “usehbn” e o Entreviste-me no chat; garantia: só conversa, sem registro em disco. (2) Registro — a pasta hbn/ com o livro e as entregas; garantia: registro em disco, sem trava. (3) Guardião — papéis, bastão e pastas aplicados pelo sistema; garantia: trava mecânica de escrita. (4) Digital — atos críticos com a digital; garantia: controle humano forte.</p><p>Como vira código: o guardião recusa escrita fora das pastas do papel; o instalador declara o nível do projeto. Prova: testes negativos — escrita fora do plano e ato protegido por caminho externo precisam ser recusados.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>A regra de nada do useHBN fora da sua pasta; o canal único da fábrica para o useHBN; as pastas exatas nas ordens do Codex.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>A barreira aplicada pelo guardião, a declaração de nível pelo instalador e os testes negativos ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>A regra de nada do useHBN fora da sua pasta; o canal único da fábrica para o useHBN; as pastas exatas nas ordens do Codex.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>A barreira aplicada pelo guardião, a declaração de nível pelo instalador e os testes negativos estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> declarar o nível do projeto e escrever só nas pastas do papel.</li><li><strong>A IA para:</strong> escrever fora de hbn/ ou das pastas do papel, ou prometer garantia que o nível não dá.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>A Membrana é um módulo próprio ou a arquitetura comum?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Arquitetura comum: a fronteira é hbn/ mais o guardião, com quatro níveis de adoção e a garantia de cada um declarada.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> a regra de nada do useHBN fora da sua pasta; o canal único da fábrica para o useHBN.</li><li><strong>Ainda não demonstrado:</strong> a barreira aplicada pelo guardião, a declaração de nível e os testes negativos.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> a regra de nada do useHBN fora da sua pasta; o canal único da fábrica para o useHBN.</li><li><strong>Na esteira:</strong> a barreira aplicada pelo guardião, a declaração de nível e os testes negativos.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>MB-1</strong> ○ proposto — Os quatro níveis de adoção, com a garantia de cada um.</li><li><strong>MB-2</strong> ○ proposto — Declaração de nível pelo instalador.</li><li><strong>MB-3</strong> ○ proposto — Barreira de escrita aplicada pelo guardião.</li><li><strong>MB-4</strong> ○ proposto — Testes negativos: escrita fora do plano e ato protegido por caminho externo.</li></ol>
+    <ol><li><strong>MB-1</strong> ○ na esteira — Os quatro níveis de adoção, com a garantia de cada um.</li><li><strong>MB-2</strong> ○ na esteira — Declaração de nível pelo instalador.</li><li><strong>MB-3</strong> ○ na esteira — Barreira de escrita aplicada pelo guardião.</li><li><strong>MB-4</strong> ○ na esteira — Testes negativos: escrita fora do plano e ato protegido por caminho externo.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

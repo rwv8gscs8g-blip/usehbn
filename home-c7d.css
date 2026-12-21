@@ -115,3 +115,22 @@
   .home-module-grid { grid-template-columns: minmax(0, 1fr); }
   .home-theme { min-height: 4.4rem; }
 }
+
+
+
+
+/* esteira */
+.esteira{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
+.esteira__etapa{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.esteira__n{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--line-strong);font-weight:700;color:var(--muted)}
+.esteira__estado{font-size:.92rem;color:var(--muted)}
+.esteira__etapa--feito .esteira__n{background:var(--blue);border-color:var(--blue);color:var(--surface)}
+.esteira__etapa--agora{border-color:var(--accent);border-width:2px}
+.esteira__etapa--agora .esteira__n{border-color:var(--accent);color:var(--accent)}
+.esteira__hoje{margin-top:1.5rem;padding:1.25rem 1.5rem;border-left:4px solid var(--accent);background:var(--blue-soft);border-radius:0 var(--radius) var(--radius) 0}
+.esteira__hoje h3{margin:0 0 .4rem}
+.esteira__etapa,.esteira__etapa strong{color:#0b1f3b}.esteira__etapa{background:#fff;border-color:#b9cadd}.esteira__estado{color:#52657b}
+.esteira__hoje{background:#e7eff7;border-left-color:#0b6681}.esteira__hoje h3,.esteira__hoje p{color:#0b1f3b}.esteira__hoje a{color:#0b6681}
+.esteira__etapa--feito .esteira__n{background:#0f4c81;border-color:#0f4c81;color:#fff}.esteira__etapa--agora{border-color:#0b6681}.esteira__etapa--agora .esteira__n{border-color:#0b6681;color:#0b6681}
+@media (max-width:56rem){.esteira{grid-template-columns:1fr}}
+/* fim esteira */

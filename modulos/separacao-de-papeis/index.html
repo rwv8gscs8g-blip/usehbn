@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/separacao-de-papeis/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/separacao-de-papeis/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Separação de papéis</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Separação de papéis</h1>
     <p class="lead">Impedir que quem faz seja quem aprova: cada participante tem uma função, e a pessoa decide nos pontos de risco.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Separação de papéis. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Nas versões anteriores este módulo era o tema 05 (construtora e duas revisoras de famílias diferentes). O destino de cada trecho antigo será inventariado.</p>
     <h2>3. Texto proposto</h2><p>Os papéis da fábrica hoje: o titular decide, aprova com a digital e muda regras; o orquestrador (Opus) organiza as frentes, registra no livro, monta as auditorias e prepara a hora da digital, sem escrever código dentro da trava de numeração e sem aprovar; o construtor (Codex) escreve código numa cópia separada, dentro da ordem de trabalho, sem fazer commit, sem auditar a própria entrega e sem queimar número; o auditor 1 (Astra, OpenAI) lê e dá parecer, sem alterar arquivos; o auditor 2, adversarial (Gemini, Google), lê, dá parecer e julga a clareza, sem alterar arquivos; o construtor de alvos (iMac) compila os outros sistemas e roda baterias, sem reservar número.</p><p>Por que dois fabricantes: IAs do mesmo fabricante tendem a errar do mesmo jeito. Fabricantes diferentes enxergam erros diferentes. Quando os auditores discordam, vale o veredito mais rigoroso, e a pessoa decide.</p><p>Papéis que nunca se acumulam (decisão do titular): construtor e auditor nunca na mesma IA; orquestrador e construtor só fora das áreas travadas; atos reservados só da pessoa.</p><p>Para quem usa o protocolo: os papéis ficam num arquivo aberto em hbn/etc/, que as IAs reconhecem ao abrir o projeto. A Passagem de bastão entrega o papel e as pastas autorizadas junto com o bastão. O canal (linha de comando, chat ou aplicativo de cada IA) está em estudo, assim como um agente guardião, habilitado na instalação, que lê o disco e confere se o trabalho respeita o protocolo, indicando a leitura mínima que nenhuma IA pode pular.</p><p>Como vira código: um módulo Rust de papéis lê a lista em hbn/etc/. Três pontos de validação: antes de começar (o ambiente da IA aplica de fato as permissões do papel; se não aplicar, a tarefa não começa), antes de aceitar a entrega (construtor diferente dos auditores, fabricantes diferentes, nada escrito fora das pastas do papel) e nos atos reservados (sem a digital da pessoa, o ato é recusado).</p><p>Guardião (estudos Codex e Gemini, 21/12/2026): o validador que libera o bastão e as entregas tem de ser um programa pequeno e previsível, sem IA, porque uma IA guardiã pode ser enganada por instruções escondidas nas entregas e nas conversas. Uma IA pode ajudar a resumir e apontar divergências, mas não decide. Camadas: configuração reconhecida pelas IAs (hbn/etc/ e AGENTS.md) → leitura mínima obrigatória montada e enviada pelo próprio programa, com recibo → bloqueio mecânico do sistema operacional e do serviço → guardião que confere e grava no livro → biometria da pessoa nos atos reservados (Touch ID, Windows Hello ou chave de segurança).</p><p>Canal mínimo: uma linha de comando do useHBN que funciona com qualquer IA; os aplicativos e a linha de comando de cada IA entram por adaptadores; um chat comum funciona pelo caminho manual de importação. Pedir à IA que diga &quot;li&quot; não prova leitura; a prova é o registro do programa que montou e enviou o pacote, junto com o bloqueio que não depende da resposta da IA.</p><p>Ponto de melhoria — provas matemáticas: como o validador é pequeno e previsível, suas regras (construtor diferente dos auditores, fabricantes diferentes, escrita só nas pastas do papel) podem ser provadas por máquina. Hoje: Verus. Candidata: Rattle/AnTT, pelas conferências mais rápidas observadas no ensaio de 21/12/2026, após auditoria de segurança (P12).</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>Na fábrica, os auditores rodam em modo somente leitura e não conseguem alterar arquivos; o construtor trabalha numa cópia separada e não faz commit; o registro de números e as áreas seladas têm trava do sistema que só a pessoa remove; o iMac não tem acesso ao registro de números.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>A prova de identidade de cada IA (hoje vale o nome que a ferramenta declara), a trava de escrita por pasta do papel e o validador de entrega ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>Na fábrica, os auditores rodam em modo somente leitura e não conseguem alterar arquivos; o construtor trabalha numa cópia separada e não faz commit; o registro de números e as áreas seladas têm trava do sistema que só a pessoa remove; o iMac não tem acesso ao registro de números.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>A prova de identidade de cada IA (hoje vale o nome que a ferramenta declara), a trava de escrita por pasta do papel e o validador de entrega estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> construir a correção numa cópia separada e entregá-la para duas auditorias de fabricantes diferentes.</li><li><strong>A IA para:</strong> aprovar a própria entrega ou fazer um ato reservado; o orquestrador não queima número.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>Que papéis nunca podem ser acumulados pela mesma IA, nem sob pressão de prazo?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Construtor e auditor nunca; orquestrador e construtor só fora das áreas travadas; atos reservados só da pessoa, com a digital.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> as auditorias em modo somente leitura (Astra e Gemini) dos princípios e das pastas; o construtor sem acesso a commit; a trava do registro de números.</li><li><strong>Ainda não demonstrado:</strong> prova de identidade de cada IA, trava de escrita por pasta e validador de entrega.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> as auditorias em modo somente leitura (Astra e Gemini) dos princípios e das pastas; o construtor sem acesso a commit; a trava do registro de números.</li><li><strong>Na esteira:</strong> prova de identidade de cada IA, trava de escrita por pasta e validador de entrega.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>SP-1</strong> ○ proposto — Lista de papéis em formato aberto em hbn/etc/, com o que cada um lê, escreve e executa, reconhecida pelas IAs.</li><li><strong>SP-2</strong> ○ proposto — Trava técnica por papel: usuário ou ambiente separado, pastas só de leitura.</li><li><strong>SP-3</strong> ○ proposto — Validador de entrega: construtor diferente dos auditores, fabricantes diferentes, escrita só nas pastas permitidas.</li><li><strong>SP-4</strong> ○ proposto — Recibo de identidade: qual modelo produziu cada parecer.</li><li><strong>SP-5</strong> ○ proposto — Testes negativos: autoaprovação, escrita fora da pasta e ato reservado sem digital precisam ser recusados.</li><li><strong>SP-6</strong> ○ proposto — Canal para quem usa o protocolo (linha de comando, chat ou aplicativo) e agente guardião com leitura mínima obrigatória (em estudo).</li><li><strong>SP-7</strong> ○ proposto — Guardião determinístico (sem IA) que confere papel, etapa, recibos e versão antes de liberar, e só ele grava no livro.</li><li><strong>SP-8</strong> ○ proposto — Leitura mínima obrigatória por papel, montada e enviada pelo programa, com recibo e bloqueio até o recibo.</li><li><strong>SP-9</strong> ○ proposto — Prova matemática das regras do validador: Verus hoje; Rattle/AnTT candidata (P12).</li><li><strong>SP-10</strong> ○ proposto — Perguntas ao titular (dos estudos): instalação com usuário separado no sistema ou sem; padrão da assinatura biométrica; aceitar as linhas de comando oficiais das IAs por login além das chaves de API.</li></ol>
+    <ol><li><strong>SP-1</strong> ○ na esteira — Lista de papéis em formato aberto em hbn/etc/, com o que cada um lê, escreve e executa, reconhecida pelas IAs.</li><li><strong>SP-2</strong> ○ na esteira — Trava técnica por papel: usuário ou ambiente separado, pastas só de leitura.</li><li><strong>SP-3</strong> ○ na esteira — Validador de entrega: construtor diferente dos auditores, fabricantes diferentes, escrita só nas pastas permitidas.</li><li><strong>SP-4</strong> ○ na esteira — Recibo de identidade: qual modelo produziu cada parecer.</li><li><strong>SP-5</strong> ○ na esteira — Testes negativos: autoaprovação, escrita fora da pasta e ato reservado sem digital precisam ser recusados.</li><li><strong>SP-6</strong> ○ na esteira — Canal para quem usa o protocolo (linha de comando, chat ou aplicativo) e agente guardião com leitura mínima obrigatória (em estudo).</li><li><strong>SP-7</strong> ○ na esteira — Guardião determinístico (sem IA) que confere papel, etapa, recibos e versão antes de liberar, e só ele grava no livro.</li><li><strong>SP-8</strong> ○ na esteira — Leitura mínima obrigatória por papel, montada e enviada pelo programa, com recibo e bloqueio até o recibo.</li><li><strong>SP-9</strong> ○ na esteira — Prova matemática das regras do validador: Verus hoje; Rattle/AnTT candidata (P12).</li><li><strong>SP-10</strong> ○ na esteira — Perguntas ao titular (dos estudos): instalação com usuário separado no sistema ou sem; padrão da assinatura biométrica; aceitar as linhas de comando oficiais das IAs por login além das chaves de API.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

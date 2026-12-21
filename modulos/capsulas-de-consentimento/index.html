@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/capsulas-de-consentimento/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/capsulas-de-consentimento/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Cápsulas de consentimento</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Cápsulas de consentimento</h1>
     <p class="lead">Dar limite e origem a tudo o que sai de um lugar para outro: só sai o que foi autorizado, sem dados que não deviam sair e com a licença certa.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Cápsulas de consentimento. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>O original de maio propunha uma unidade com conteúdo, evidência, redação, consentimento, licença e códigos de conferência, em quatro estágios; nunca virou formato nem código. Fica no arquivo privado, porque tem exemplos de outro projeto.</p>
     <h2>3. Texto proposto</h2><p>Exemplo real de 21/12/2026: a publicação dos 17 estudos foi, na prática, uma cápsula — o consentimento do titular (&quot;Coloque os estudos como disponíveis também no site&quot;); a conferência de caminhos do computador, e-mail, senhas e chaves; o que ficou de fora (as instruções enviadas às IAs e uma pesquisa de compra); a licença do site; o aviso &quot;estudo de apoio, não regra&quot;. O mesmo para a ferramenta rattle-mac: código lido inteiro, registros de execução deixados de fora, licença Apache 2.0.</p><p>As quatro etapas: montar (o que vai sair e de onde vem); limpar (retirar dados pessoais, caminhos e segredos, com a lista do que foi retirado); autorizar (o sim ou a digital, conforme o Readback e hearback); entregar (registrar no livro com o código de conferência).</p><p>Decisão do titular: tudo o que sai da origem leva cápsula — do projeto para o público, de um projeto para outro, ou com dados de terceiros.</p><p>Liga-se a Aprendizado sem vazamento (aprender sem expor dados), Fagocitose (preservar a origem do que é absorvido) e Auditoria cruzada (conferir a limpeza).</p><p>Como vira código: um módulo Rust monta a cápsula com manifesto; um verificador procura dados proibidos (CPF e CNPJ reais, e-mails, caminhos do computador, chaves, senhas); sem cápsula autorizada, a publicação é recusada. Prova: testes negativos — cápsula com CNPJ real, com caminho do computador e cápsula revogada usada de novo precisam ser recusadas.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>Na fábrica: a regra de dados fictícios nos testes; a proibição de publicar os registros brutos das IAs; a conferência manual antes de cada publicação.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>O verificador automático de dados proibidos, o formato da cápsula e a revogação ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>Na fábrica: a regra de dados fictícios nos testes; a proibição de publicar os registros brutos das IAs; a conferência manual antes de cada publicação.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>O verificador automático de dados proibidos, o formato da cápsula e a revogação estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> montar a cápsula, mostrar o que retirou e pedir o sim.</li><li><strong>A IA para:</strong> publicar um arquivo que não leu inteiro, ou publicar cópia de livro.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>O que precisa de cápsula?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Tudo o que sai da origem: do projeto para o público, de um projeto para outro, ou com dados de terceiros, com limpeza, licença e o sim da pessoa.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> a publicação conferida dos 17 estudos e da rattle-mac em 21/12/2026; a regra de dados fictícios na fábrica.</li><li><strong>Ainda não demonstrado:</strong> o formato da cápsula, o verificador automático e a revogação.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> a publicação conferida dos 17 estudos e da rattle-mac em 21/12/2026; a regra de dados fictícios na fábrica.</li><li><strong>Na esteira:</strong> o formato da cápsula, o verificador automático e a revogação.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>CC-1</strong> ○ proposto — Formato aberto da cápsula: manifesto, origem, o que foi retirado, licença, consentimento, código de conferência.</li><li><strong>CC-2</strong> ○ proposto — Verificador de dados proibidos: CPF e CNPJ reais, e-mails, caminhos, chaves, senhas.</li><li><strong>CC-3</strong> ○ proposto — Publicação recusada sem cápsula autorizada.</li><li><strong>CC-4</strong> ○ proposto — Revogação registrada no livro.</li><li><strong>CC-5</strong> ○ proposto — Testes negativos.</li></ol>
+    <ol><li><strong>CC-1</strong> ○ na esteira — Formato aberto da cápsula: manifesto, origem, o que foi retirado, licença, consentimento, código de conferência.</li><li><strong>CC-2</strong> ○ na esteira — Verificador de dados proibidos: CPF e CNPJ reais, e-mails, caminhos, chaves, senhas.</li><li><strong>CC-3</strong> ○ na esteira — Publicação recusada sem cápsula autorizada.</li><li><strong>CC-4</strong> ○ na esteira — Revogação registrada no livro.</li><li><strong>CC-5</strong> ○ na esteira — Testes negativos.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

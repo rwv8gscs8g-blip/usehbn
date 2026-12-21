@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/expressao-usehbn/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/expressao-usehbn/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Expressão “usehbn”</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Expressão “usehbn”</h1>
     <p class="lead">Tornar simples o primeiro contato: a pessoa escreve “usehbn” e começa, sem conhecer linha de comando, pastas ocultas ou papéis internos.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Expressão “usehbn”. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Na v4, a entrada por uma palavra foi decidida como experiência desejada; o reconhecimento automático, o texto para colar e o teste com pessoa real não foram demonstrados. Em 21/12/2026 o titular decidiu: dois caminhos.</p>
     <h2>3. Texto proposto</h2><p>Dois caminhos (decisão do titular, 21/12/2026). (1) Instalado: a IA encontra hbn/ no projeto, lê hbn/README.md e a leitura mínima do papel, e o guardião entrega o bastão; funciona com qualquer IA que rode pela linha de comando do useHBN (Claude, Codex, Gemini e outras). (2) Sem instalação: num chat de navegador ou celular, a pessoa cola o texto curto do Entreviste-me; a IA declara “só conversa”, conduz a entrevista e entrega o bloco de registro.</p><p>Como vira código: o instalador cria hbn/ com o LEIA-ME de cada pasta e registra os papéis em hbn/etc/; a linha de comando do useHBN responde à palavra abrindo o fluxo do guardião. Prova: uma pessoa real, que nunca usou o protocolo, começa sozinha nos dois caminhos.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>O Entreviste-me publicado; a confirmação da versão ativa exigida das IAs no projeto useHBN; a declaração de modo já feita pelas IAs desta fábrica.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>O reconhecimento automático da palavra, o texto curto para colar, o bloco de registro e o instalador ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>O Entreviste-me publicado; a confirmação da versão ativa exigida das IAs no projeto useHBN; a declaração de modo já feita pelas IAs desta fábrica.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>O reconhecimento automático da palavra, o texto curto para colar, o bloco de registro e o instalador estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> declarar o modo na primeira resposta e seguir o caminho correspondente.</li><li><strong>A IA para:</strong> fingir que há registro em disco quando só há conversa.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>O que a palavra “usehbn” faz?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Abre dois caminhos: instalado, o fluxo do guardião (papel, bastão e registro); sem instalação, a IA declara “só conversa” e conduz o Entreviste-me pelo texto colado. A IA sempre declara o modo.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> o Entreviste-me publicado; a confirmação da versão ativa exigida das IAs.</li><li><strong>Ainda não demonstrado:</strong> o reconhecimento automático, o texto curto para colar, o bloco de registro, o instalador e o teste com pessoa real.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> o Entreviste-me publicado; a confirmação da versão ativa exigida das IAs.</li><li><strong>Na esteira:</strong> o reconhecimento automático, o texto curto para colar, o bloco de registro, o instalador e o teste com pessoa real.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>EU-1</strong> ○ proposto — Declaração de modo obrigatória na primeira resposta.</li><li><strong>EU-2</strong> ○ proposto — Fluxo instalado: hbn/ reconhecido, leitura mínima e bastão.</li><li><strong>EU-3</strong> ○ proposto — Texto curto para colar e bloco de registro.</li><li><strong>EU-4</strong> ○ proposto — Instalador cria hbn/ com os LEIA-ME e os papéis.</li><li><strong>EU-5</strong> ○ proposto — Teste com pessoa real nos dois caminhos.</li></ol>
+    <ol><li><strong>EU-1</strong> ○ na esteira — Declaração de modo obrigatória na primeira resposta.</li><li><strong>EU-2</strong> ○ na esteira — Fluxo instalado: hbn/ reconhecido, leitura mínima e bastão.</li><li><strong>EU-3</strong> ○ na esteira — Texto curto para colar e bloco de registro.</li><li><strong>EU-4</strong> ○ na esteira — Instalador cria hbn/ com os LEIA-ME e os papéis.</li><li><strong>EU-5</strong> ○ na esteira — Teste com pessoa real nos dois caminhos.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

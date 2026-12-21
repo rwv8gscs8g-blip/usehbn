@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/radar/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/radar/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Radar</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Radar</h1>
     <p class="lead">Aproveitar novidades sem modismo, registrando por que cada coisa entrou ou saiu e preservando os princípios.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Radar. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>O texto de maio tinha seis estados e 56 fichas antigas (o índice dizia 55; 16 têm texto com erro). É histórico, não regra. Em 21/12/2026 o titular decidiu tratá-las como numa exúvia: inventário com recomendação por ficha e decisão dele ficha por ficha.</p>
     <h2>3. Texto proposto</h2><p>Casos desta fase que já passaram pelo Radar na prática: o Rattle, o livro Designing Data-Intensive Applications, os bancos rápidos (SQLite, LMDB e redb) e o Lima, a máquina virtual usada no Mac. O Radar novo começa com eles.</p><p>Primeiro registro novo depois da decisão: o REA (Reverse Engineer Anything, github.com/morluto/rea, licença MIT), na etapa 2 como estudo concluído por duas famílias (Astra e Gemini, 21/12/2026); decisão do titular: só observar. Suas ideias de organização de evidências entraram no método da Engenharia reversa.</p><p>As 56 fichas antigas (decisão do titular, 21/12/2026): a IA monta o inventário com uma recomendação para cada ficha — volta ao Radar ou fica selada como histórico — e o titular decide ficha por ficha. Ficha sem decisão não volta e não é apagada.</p><p>Onde ficam as fichas: hbn/specs/radar/, uma ficha por candidato, em formato aberto que qualquer IA lê. As sugestões feitas na área de sugestões de estudo do site viram fichas novas na etapa 1.</p><p>Como vira código: o guardião recusa iniciar estudo ou ensaio sem ficha no Radar, e a revisão semanal lista as fichas paradas há mais de um ciclo. Prova: testes negativos.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>Os estudos e ensaios desta fase, cada um com fonte, licença e relatório; a área de sugestões de estudo do site.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>O formato da ficha, o inventário das fichas antigas, a revisão semanal e as recusas do guardião ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>Os estudos e ensaios desta fase, cada um com fonte, licença e relatório; a área de sugestões de estudo do site.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>O formato da ficha, o inventário das fichas antigas, a revisão semanal e as recusas do guardião estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> registrar o candidato com fonte e licença e preparar o inventário com recomendação por ficha.</li><li><strong>A IA para:</strong> estudar ou ensaiar algo sem ficha no Radar, ou trazer ficha antiga sem a decisão da pessoa.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>O que fazer com as 56 fichas antigas?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Como numa exúvia: inventário com recomendação por ficha e decisão da pessoa ficha por ficha; o resto fica selado como histórico; o Radar novo começa com os casos desta fase.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> os casos desta fase com relatórios; a área de sugestões do site; as 56 fichas antigas preservadas.</li><li><strong>Ainda não demonstrado:</strong> o formato da ficha, o inventário das fichas antigas, a revisão semanal e as recusas do guardião.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> os casos desta fase com relatórios; a área de sugestões do site; as 56 fichas antigas preservadas.</li><li><strong>Na esteira:</strong> o formato da ficha, o inventário das fichas antigas, a revisão semanal e as recusas do guardião.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>RD-1</strong> ○ proposto — Formato da ficha do Radar.</li><li><strong>RD-2</strong> ○ proposto — Casos desta fase registrados: Rattle, DDIA, bancos rápidos e Lima.</li><li><strong>RD-3</strong> ○ proposto — Inventário das 56 fichas antigas com decisão por ficha.</li><li><strong>RD-4</strong> ○ proposto — Sugestões do site viram fichas.</li><li><strong>RD-5</strong> ○ proposto — Revisão no ciclo semanal.</li><li><strong>RD-6</strong> ○ proposto — Guardião recusa estudo sem ficha.</li></ol>
+    <ol><li><strong>RD-1</strong> ○ na esteira — Formato da ficha do Radar.</li><li><strong>RD-2</strong> ○ na esteira — Casos desta fase registrados: Rattle, DDIA, bancos rápidos e Lima.</li><li><strong>RD-3</strong> ○ na esteira — Inventário das 56 fichas antigas com decisão por ficha.</li><li><strong>RD-4</strong> ○ na esteira — Sugestões do site viram fichas.</li><li><strong>RD-5</strong> ○ na esteira — Revisão no ciclo semanal.</li><li><strong>RD-6</strong> ○ na esteira — Guardião recusa estudo sem ficha.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/auditoria-cruzada/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/auditoria-cruzada/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Auditoria cruzada</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Auditoria cruzada</h1>
     <p class="lead">Usar olhares diferentes para quebrar pontos cegos, sem transformar número de pareceres em verdade automática.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Auditoria cruzada. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>O original de maio usava um filtro de 80% de convergência; é histórico. A regra vigente veio depois: &quot;sem alto nem médio&quot;. O resto do texto antigo será inventariado.</p>
     <h2>3. Texto proposto</h2><p>Como funciona hoje: o orquestrador monta o pacote (objeto, contexto, regras, perguntas); a Astra (OpenAI) roda em modo somente leitura e dá o veredito — pronto, pronto com ajustes ou não pronto; o Gemini (Google) roda sem ferramentas, só com o pacote, como auditor adversarial; o orquestrador junta os dois, adota o mais rigoroso e leva as divergências à pessoa; os pareceres ficam guardados e publicados na página de Estudos.</p><p>Exemplos reais de 21/12/2026: a auditoria dos 14 princípios (as duas: pronto com ajustes) e a da proposta de pastas, em que a Astra disse não pronto e o Gemini pronto com ajustes; prevaleceu não pronto, e por isso nasceu a segunda versão da proposta.</p><p>Decisão do titular: a auditoria cruzada é obrigatória em princípios e regras, módulos, liberação de cópia e mudanças de segurança e de arquitetura; é opcional em textos simples e ajustes de forma.</p><p>Graus dos achados: alto bloqueia; médio precisa ser corrigido antes de dizer aprovado; baixo vai para a fila.</p><p>Como vira código: um módulo Rust monta o pacote com o código de conferência e registra quem auditou e o fabricante; o validador recusa um aprovado se as auditoras forem do mesmo fabricante, se uma delas construiu a entrega, se os pareceres forem sobre pacotes diferentes ou se houver achado alto ou médio em aberto. Prova: um teste negativo para cada caso.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>O modo somente leitura da Astra; o Gemini sem ferramentas; os pareceres guardados e publicados em /estudos/.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>A prova de qual modelo produziu cada parecer e a conferência automática de que os dois pareceres são sobre o mesmo pacote ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>O modo somente leitura da Astra; o Gemini sem ferramentas; os pareceres guardados e publicados em /estudos/.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>A prova de qual modelo produziu cada parecer e a conferência automática de que os dois pareceres são sobre o mesmo pacote estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> mandar o mesmo pacote às duas auditoras e adotar o veredito mais rigoroso.</li><li><strong>A IA para:</strong> chamar de aprovado algo que teve não pronto de uma delas.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>Quando a auditoria cruzada é obrigatória?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Em princípios e regras, módulos, liberação de cópia e mudanças de segurança e de arquitetura; opcional em textos simples e ajustes de forma.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> as auditorias Astra e Gemini dos princípios e das pastas, publicadas em /estudos/; o veredito mais rigoroso aplicado, que fez nascer a segunda versão das pastas.</li><li><strong>Ainda não demonstrado:</strong> a prova de identidade das auditoras e o validador automático.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> as auditorias Astra e Gemini dos princípios e das pastas, publicadas em /estudos/; o veredito mais rigoroso aplicado, que fez nascer a segunda versão das pastas.</li><li><strong>Na esteira:</strong> a prova de identidade das auditoras e o validador automático.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>AC-1</strong> ○ proposto — Formato do pacote de auditoria: objeto, código de conferência, contexto, regras, perguntas.</li><li><strong>AC-2</strong> ○ proposto — Formato do parecer: veredito, achados por grau, fabricante.</li><li><strong>AC-3</strong> ○ proposto — Validador do aprovado: fabricantes diferentes, nenhuma auditora que construiu, mesmo pacote, nenhum achado alto ou médio em aberto.</li><li><strong>AC-4</strong> ○ proposto — Recibo de identidade de cada auditora.</li><li><strong>AC-5</strong> ○ proposto — Testes negativos.</li><li><strong>AC-6</strong> ○ proposto — Pareceres publicados automaticamente em /estudos/.</li></ol>
+    <ol><li><strong>AC-1</strong> ○ na esteira — Formato do pacote de auditoria: objeto, código de conferência, contexto, regras, perguntas.</li><li><strong>AC-2</strong> ○ na esteira — Formato do parecer: veredito, achados por grau, fabricante.</li><li><strong>AC-3</strong> ○ na esteira — Validador do aprovado: fabricantes diferentes, nenhuma auditora que construiu, mesmo pacote, nenhum achado alto ou médio em aberto.</li><li><strong>AC-4</strong> ○ na esteira — Recibo de identidade de cada auditora.</li><li><strong>AC-5</strong> ○ na esteira — Testes negativos.</li><li><strong>AC-6</strong> ○ na esteira — Pareceres publicados automaticamente em /estudos/.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

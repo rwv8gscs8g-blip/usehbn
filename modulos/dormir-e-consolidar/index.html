@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/dormir-e-consolidar/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/dormir-e-consolidar/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">“Dormir” e consolidar</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · “Dormir” e consolidar</h1>
     <p class="lead">Reduzir a perda de contexto e enxergar padrões que escapam ao trabalho do dia a dia.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo “Dormir” e consolidar. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Na v4 era hipótese de pesquisa, sem rotina construída. Nesta fase já acontece na prática: os resumos de retomada quando a conversa fica longa, os textos de retomada entre sessões, a memória de trabalho das IAs com regras e lições, e o registro de próximas rodadas. Em 21/12/2026 o titular decidiu: no fechamento do ciclo.</p>
     <h2>3. Texto proposto</h2><p>Decisão do titular (21/12/2026): a consolidação acontece no fechamento de cada ciclo semanal e, de forma leve, no ciclo diário da estabilização.</p><p>O que a IA faz: lê o livro e as entregas do ciclo e escreve a consolidação — lições aprendidas, lacunas, intenções adiadas, regras que parecem faltar (como perguntas, nunca como regra) e o que fica para as próximas rodadas.</p><p>Onde fica: a consolidação em hbn/ledger/&lt;ciclo&gt;/; as lições aceitas pela pessoa em hbn/rules/ ou nas fichas do módulo; as recusadas ficam guardadas, com o motivo.</p><p>Ligação com a Exúvia: na troca de série, as consolidações formam a história que atravessa, junto com o inventário.</p><p>Como vira código: o guardião abre a pausa e recusa fechá-la sem as fontes; o painel mostra as perguntas novas para a pessoa decidir. Prova: testes negativos.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>Os resumos e textos de retomada; a memória de trabalho das IAs; o registro de próximas rodadas.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>O formato da consolidação, a recusa sem fontes e a ligação com o fechamento do ciclo ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>Os resumos e textos de retomada; a memória de trabalho das IAs; o registro de próximas rodadas.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>O formato da consolidação, a recusa sem fontes e a ligação com o fechamento do ciclo estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> consolidar lições, lacunas e intenções com fonte, e transformar regras que faltam em perguntas.</li><li><strong>A IA para:</strong> transformar uma lição em regra sem a decisão da pessoa, ou consolidar sem citar a fonte.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>Quando acontece a consolidação?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> No fechamento de cada ciclo (semanal; leve no diário da estabilização), como proposta com fontes; nada vira regra sem decisão.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> os resumos e textos de retomada; a memória de trabalho; o registro de próximas rodadas.</li><li><strong>Ainda não demonstrado:</strong> o formato da consolidação, a recusa sem fontes e a ligação com o fechamento do ciclo.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> os resumos e textos de retomada; a memória de trabalho; o registro de próximas rodadas.</li><li><strong>Na esteira:</strong> o formato da consolidação, a recusa sem fontes e a ligação com o fechamento do ciclo.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>DC-1</strong> ○ proposto — Formato da consolidação: lições, lacunas, intenções e perguntas, com fonte.</li><li><strong>DC-2</strong> ○ proposto — Consolidação no fechamento do ciclo.</li><li><strong>DC-3</strong> ○ proposto — Lições aceitas vão para rules/ ou fichas; recusadas guardadas com motivo.</li><li><strong>DC-4</strong> ○ proposto — Ligação com o inventário da Exúvia.</li><li><strong>DC-5</strong> ○ proposto — Guardião recusa consolidação sem fonte.</li><li><strong>DC-6</strong> ○ proposto — Custo visível.</li></ol>
+    <ol><li><strong>DC-1</strong> ○ na esteira — Formato da consolidação: lições, lacunas, intenções e perguntas, com fonte.</li><li><strong>DC-2</strong> ○ na esteira — Consolidação no fechamento do ciclo.</li><li><strong>DC-3</strong> ○ na esteira — Lições aceitas vão para rules/ ou fichas; recusadas guardadas com motivo.</li><li><strong>DC-4</strong> ○ na esteira — Ligação com o inventário da Exúvia.</li><li><strong>DC-5</strong> ○ na esteira — Guardião recusa consolidação sem fonte.</li><li><strong>DC-6</strong> ○ na esteira — Custo visível.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

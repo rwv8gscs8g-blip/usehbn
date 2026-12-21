@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/passagem-de-bastao/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/passagem-de-bastao/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,27 +65,26 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Passagem de bastão</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Passagem de bastão</h1>
     <p class="lead">Evitar que duas IAs mexam ao mesmo tempo no mesmo lugar e permitir retomada fiel quando uma IA é trocada ou cai.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Passagem de bastão. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
     <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
     <h2>1. Intenção humana</h2>
     <blockquote><p><strong>Só uma IA por vez segura o bastão de cada área. Quem recebe o bastão recebe junto o estado, o escopo, as pendências, o papel e as pastas onde pode escrever; fora disso, ela não tem condição mecânica de alterar. A passagem conversa com o livro-razão: tudo fica registrado.</strong></p></blockquote>
-    <p>Dela derivam 4 regras:</p><ul><li>um portador por vez em cada área;</li><li>o bastão leva o papel, as pastas autorizadas, a leitura mínima obrigatória, o estado e as pendências;</li><li>cada passagem ganha um número de geração crescente; o portador antigo perde a escrita no mesmo instante e o que ele tentar gravar depois é recusado;</li><li>a passagem é registrada no livro, e a pessoa vê quem tem cada bastão.</li></ul>
+    <p>Dela derivam 5 regras:</p><ul><li>um portador por vez em cada área;</li><li>o bastão leva o papel, as pastas autorizadas, a leitura mínima obrigatória, o estado e as pendências;</li><li>cada passagem ganha um número de geração crescente; o portador antigo perde a escrita no mesmo instante e o que ele tentar gravar depois é recusado;</li><li>a passagem é registrada no livro, e a pessoa vê quem tem cada bastão.</li><li>mensagens entre IAs passam pelo disco, com confirmação de entrega; recado parado vira aviso para a pessoa.</li></ul>
     <p><strong>Como verificar:</strong> a qualquer momento, dá para dizer quem tem cada bastão, desde quando, com quais pastas, e provar que ninguém mais escreveu ali?</p>
     <h2>2. Rastreabilidade</h2><p>A versão 3 tinha um código de bastão e uma trava em roteiro (históricos). A versão 4 aprovou a regra de um portador por vez, com textos de passagem numerados. Faltava a trava mecânica. A antiga regra dos 50% de memória foi retirada pelo titular em 21/12/2026: as IAs atuais já gerenciam bem a memória e o resumo.</p>
-    <h2>3. Texto proposto</h2><p>Como funciona hoje na fábrica: o orquestrador grava o texto de retomada e a próxima sessão começa por ele; o Codex recebe a ordem de trabalho com a pasta exata onde pode escrever — e parou sozinho duas vezes quando faltava a confirmação da versão ativa, a leitura obrigatória funcionando; as auditoras recebem só leitura.</p><p>Decisão do titular (21/12/2026): quem entrega o bastão é o guardião, um programa sem IA. (1) A IA pede o bastão; (2) o guardião monta a leitura mínima do papel (princípios, regras, pendências) e a entrega com recibo; (3) aplica no sistema as pastas do papel — as do papel para escrita, o resto só leitura ou fechado; (4) grava a passagem no livro com o número de geração; (5) o portador anterior perde a escrita. A pessoa vê tudo e pode intervir; atos críticos seguem pedindo a digital.</p><p>Na estrutura de pastas decidida: a IA escreve em hbn/tmp/&lt;execução&gt;/ e entrega em hbn/spool/; quem tem cada bastão fica em hbn/run/; cada passagem fica registrada em hbn/ledger/.</p><p>Como vira código: um módulo Rust do bastão, com a trava, o número de geração, a leitura mínima e a aplicação das pastas, para qualquer IA pela linha de comando do useHBN. Prova: testes negativos — duas IAs pedindo o mesmo bastão ao mesmo tempo (só uma recebe), o portador antigo gravando depois da passagem, escrita fora das pastas do papel e início de tarefa sem o recibo da leitura mínima precisam ser recusados.</p>
+    <h2>3. Texto proposto</h2><p>Como funciona hoje na fábrica: o orquestrador grava o texto de retomada e a próxima sessão começa por ele; o Codex recebe a ordem de trabalho com a pasta exata onde pode escrever — e parou sozinho duas vezes quando faltava a confirmação da versão ativa, a leitura obrigatória funcionando; as auditoras recebem só leitura.</p><p>Decisão do titular (21/12/2026): quem entrega o bastão é o guardião, um programa sem IA. (1) A IA pede o bastão; (2) o guardião monta a leitura mínima do papel (princípios, regras, pendências) e a entrega com recibo; (3) aplica no sistema as pastas do papel — as do papel para escrita, o resto só leitura ou fechado; (4) grava a passagem no livro com o número de geração; (5) o portador anterior perde a escrita. A pessoa vê tudo e pode intervir; atos críticos seguem pedindo a digital.</p><p>Na estrutura de pastas decidida: a IA escreve em hbn/tmp/&lt;execução&gt;/ e entrega em hbn/spool/; quem tem cada bastão fica em hbn/run/; cada passagem fica registrada em hbn/ledger/.</p><p>Coordenação entre IAs (fundida aqui por decisão do titular, 21/12/2026): toda mensagem entre IAs vira um arquivo em hbn/spool/, com remetente, destinatário, assunto, prazo e situação (enviada, entregue, lida, respondida). Se não for entregue no prazo, o painel avisa a pessoa. Caso real: em 21/12/2026 um pedido ao chat do iMac ficou parado porque aquele chat estava desligado desde 3/12; a ferramenta mostrou “não confirmado” e o recado só chegou quando o titular o levou.</p><p>Como vira código: um módulo Rust do bastão, com a trava, o número de geração, a leitura mínima e a aplicação das pastas, para qualquer IA pela linha de comando do useHBN. Prova: testes negativos — duas IAs pedindo o mesmo bastão ao mesmo tempo (só uma recebe), o portador antigo gravando depois da passagem, escrita fora das pastas do papel e início de tarefa sem o recibo da leitura mínima precisam ser recusados.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>A pasta exata nas ordens do Codex; o modo somente leitura das auditoras; a parada do Codex sem confirmação da versão ativa; os textos de retomada gravados.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>A trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>A pasta exata nas ordens do Codex; o modo somente leitura das auditoras; a parada do Codex sem confirmação da versão ativa; os textos de retomada gravados.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>A trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> gravar a retomada e entregar o bastão com o estado e as pendências.</li><li><strong>A IA para:</strong> continuar escrevendo depois de passar o bastão, ou começar sem a leitura mínima.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>Quem entrega o bastão?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> O guardião, um programa sem IA: confere a leitura mínima, aplica as pastas do papel, dá o número de geração e grava no livro; a pessoa vê tudo e pode intervir. Sem a regra dos 50%.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> os textos de retomada da fábrica; as ordens do Codex com a pasta exata; as duas paradas do Codex por falta da confirmação da versão.</li><li><strong>Ainda não demonstrado:</strong> a trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> os textos de retomada da fábrica; as ordens do Codex com a pasta exata; as duas paradas do Codex por falta da confirmação da versão.</li><li><strong>Na esteira:</strong> a trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>PB-1</strong> ○ proposto — Bastão em formato aberto: papel, pastas, leitura mínima, estado e pendências.</li><li><strong>PB-2</strong> ○ proposto — Trava com número de geração; o portador antigo perde a escrita.</li><li><strong>PB-3</strong> ○ proposto — Leitura mínima montada e entregue pelo guardião, com recibo.</li><li><strong>PB-4</strong> ○ proposto — Pastas do papel aplicadas pelo sistema operacional.</li><li><strong>PB-5</strong> ○ proposto — Passagem registrada no livro e painel com quem tem cada bastão.</li><li><strong>PB-6</strong> ○ proposto — Testes negativos.</li></ol>
+    <ol><li><strong>PB-1</strong> ○ na esteira — Bastão em formato aberto: papel, pastas, leitura mínima, estado e pendências.</li><li><strong>PB-2</strong> ○ na esteira — Trava com número de geração; o portador antigo perde a escrita.</li><li><strong>PB-3</strong> ○ na esteira — Leitura mínima montada e entregue pelo guardião, com recibo.</li><li><strong>PB-4</strong> ○ na esteira — Pastas do papel aplicadas pelo sistema operacional.</li><li><strong>PB-5</strong> ○ na esteira — Passagem registrada no livro e painel com quem tem cada bastão.</li><li><strong>PB-6</strong> ○ na esteira — Mensagens entre IAs em hbn/spool/ com confirmação de entrega e aviso de recado parado.</li><li><strong>PB-7</strong> ○ na esteira — Testes negativos.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/exuvia/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/exuvia/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Exúvia</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Exúvia</h1>
     <p class="lead">Permitir um salto de arquitetura, de pastas ou de tecnologia sem perder princípios, intenção humana, origem, testes e caminho de volta.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Exúvia. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Na versão 3 havia um rito de exúvia; na versão 4 ficou decidido o repositório novo, com o histórico privado arquivado, a licença AGPL e os ramos de quarta-feira. A exúvia do Credenciamento de 18/12/2026 está selada no Glacier.</p>
     <h2>3. Texto proposto</h2><p>Como acontece no fim de cada série: (1) a IA prepara o inventário de tudo o que existe, com uma recomendação para cada item; (2) a pessoa decide, item por item, o que atravessa (decisão do titular de 21/12/2026); (3) selo com o manifesto do que é histórico, sem rascunhos; (4) cópia para dois destinos externos (o Glacier e um segundo); (5) restauração de teste a partir do Glacier, conferida item por item; (6) documento de criação da série nova, com a data da exúvia, a lista do que atravessou e a origem de cada item; (7) a digital da pessoa no selo; (8) só então a pasta antiga sai da área viva.</p><p>O inventário é apresentado como no Entreviste-me: cada item com a recomendação da IA (atravessa ou vai para o Glacier) e o motivo; a pessoa confirma, troca ou deixa para depois. Um item sem decisão não atravessa e não é apagado: fica selado e recuperável.</p><p>Na estrutura de pastas decidida: o selo e o índice do Glacier ficam em hbn/archive/; o livro continua em hbn/ledger/ com um ciclo novo; o último selo fica guardado com a pessoa.</p><p>A exúvia do useHBN: o site revisto vai dar origem a uma nova exúvia, nascida dos princípios e módulos decididos; o titular decidirá item por item o que da versão anterior é aproveitado.</p><p>Como vira código: um módulo Rust monta o inventário e o manifesto, registra a decisão de cada item, confere os dois destinos, roda a restauração de teste e gera o documento de criação. O validador recusa apagar a pasta antiga sem restauração conferida e sem a digital, e recusa um item atravessado sem decisão registrada. Prova: testes negativos.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>A exúvia do Credenciamento de 18/12/2026 no Glacier, com manifesto; a regra da pasta viva única (LIVRO 999); a trava do registro de números, que nunca recomeça.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>O inventário com decisão item por item, a restauração de teste automática, o segundo destino externo e o documento de criação gerado ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>A exúvia do Credenciamento de 18/12/2026 no Glacier, com manifesto; a regra da pasta viva única (LIVRO 999); a trava do registro de números, que nunca recomeça.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>O inventário com decisão item por item, a restauração de teste automática, o segundo destino externo e o documento de criação gerado estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> preparar o inventário com uma recomendação por item e propor o selo.</li><li><strong>A IA para:</strong> levar um item para a série nova sem decisão da pessoa, ou apagar a pasta antiga antes da restauração conferida e da digital.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>O que atravessa a exúvia?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> A pessoa decide item por item, a partir do inventário com a recomendação da IA; o que não atravessa vai selado ao Glacier; o livro e o registro de números continuam.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> a exúvia do Credenciamento de 18/12/2026, selada no Glacier; a pasta viva única da série 13.</li><li><strong>Ainda não demonstrado:</strong> o inventário com decisão por item, a restauração testada automaticamente, o segundo destino e o documento de criação gerado.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> a exúvia do Credenciamento de 18/12/2026, selada no Glacier; a pasta viva única da série 13.</li><li><strong>Na esteira:</strong> o inventário com decisão por item, a restauração testada automaticamente, o segundo destino e o documento de criação gerado.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>EX-1</strong> ○ proposto — Inventário com recomendação por item e decisão da pessoa registrada no livro.</li><li><strong>EX-2</strong> ○ proposto — Formato do manifesto do selo, só com o que é histórico.</li><li><strong>EX-3</strong> ○ proposto — Documento de criação com o que atravessou e a origem de cada item.</li><li><strong>EX-4</strong> ○ proposto — Dois destinos externos.</li><li><strong>EX-5</strong> ○ proposto — Restauração testada antes de apagar.</li><li><strong>EX-6</strong> ○ proposto — Digital no selo.</li><li><strong>EX-7</strong> ○ proposto — Testes negativos: apagar sem restauração, item atravessado sem decisão, selo com rascunho.</li><li><strong>EX-8</strong> ○ proposto — Exúvia do useHBN a partir dos princípios e módulos decididos.</li></ol>
+    <ol><li><strong>EX-1</strong> ○ na esteira — Inventário com recomendação por item e decisão da pessoa registrada no livro.</li><li><strong>EX-2</strong> ○ na esteira — Formato do manifesto do selo, só com o que é histórico.</li><li><strong>EX-3</strong> ○ na esteira — Documento de criação com o que atravessou e a origem de cada item.</li><li><strong>EX-4</strong> ○ na esteira — Dois destinos externos.</li><li><strong>EX-5</strong> ○ na esteira — Restauração testada antes de apagar.</li><li><strong>EX-6</strong> ○ na esteira — Digital no selo.</li><li><strong>EX-7</strong> ○ na esteira — Testes negativos: apagar sem restauração, item atravessado sem decisão, selo com rascunho.</li><li><strong>EX-8</strong> ○ na esteira — Exúvia do useHBN a partir dos princípios e módulos decididos.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>

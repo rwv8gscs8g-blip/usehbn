@@ -41,7 +41,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/engenharia-reversa/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -52,7 +51,6 @@
 <a href="/temas/">22 temas</a>
 <a href="/seguranca/">Segurança</a>
 <a href="/prova/">Prova</a>
-<a href="/decisoes/">Decisões</a>
 <a class="nav-cta" href="/comece/">Experimente agora</a>
 
   <a class="nav-lang" href="/en/modulos/engenharia-reversa/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -67,13 +65,12 @@
     <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Engenharia reversa</span>
   </nav>
   <header class="page-intro">
-    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <span class="status decided">Especificado</span><span class="theme-header-scope">Especificação aprovada em 21/12/2026 · construção em Rust na esteira · ainda não instalável.</span>
     <h1>Módulo · Engenharia reversa</h1>
     <p class="lead">Permitir manter e reescrever um sistema com segurança mesmo sem documentação ou autores originais: primeiro se prova o que ele faz de verdade, depois se muda.</p>
   </header>
   <article class="principles-content">
     <div class="principles-context">
-      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Engenharia reversa. Textos anteriores que divergirem desta página são histórico.</p>
       <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
     </div>
     <h2>O método: sete etapas de documentação</h2>
@@ -85,9 +82,9 @@
     <h2>2. Rastreabilidade</h2><p>Na v4 havia só uma ficha histórica sobre testes de caracterização. Nesta fase, o Credenciamento passa do Excel (C9.2) ao Rust (V208), que nasce idêntico em telas, dados e mensagens; as fichas da V13 e as baterias de testes já fazem esse papel. Em 21/12/2026 o titular decidiu o método de seis passos com marcas, depois do estudo do REA.</p>
     <h2>3. Texto proposto</h2><p>Seis passos (decisão do titular, 21/12/2026), com o Credenciamento como primeiro caso: (1) inventário de telas, dados, mensagens e regras do sistema antigo; (2) uma ficha por funcionalidade, com marcas e lacunas; (3) testes de caracterização com dados sintéticos; (4) a versão nova passa nos mesmos testes; (5) auditoria cruzada da igualdade; (6) só então melhorias, cada uma pelo ciclo e com decisão da pessoa.</p><p>As marcas vieram do estudo do REA (Reverse Engineer Anything): cada item é observado (visto no sistema antigo), derivado (calculado a partir do observado), inferido (hipótese) ou desconhecido (ainda sem explicação). Cada ficha leva o código de conferência (SHA-256) do original analisado e a lista de lacunas abertas.</p><p>O REA ficou no Radar na etapa 2, como estudo concluído, para só observar (Astra e Gemini, 21/12/2026): não lê VBA, formulários nem fórmulas do Excel; traz muitos pacotes e dá ao agente amplo poder sobre o computador. Não é instalado; um ensaio isolado só acontece se surgir um sistema antigo sem código-fonte.</p><p>Onde ficam: fichas em hbn/specs/; testes e recibos em hbn/deliveries/&lt;ciclo&gt;/; o comportamento antigo capturado em hbn/archive/ ou no Glacier. Quando a regra é crítica, como o rodízio, a ficha pode virar especificação provada (Rattle, Verus).</p><p>Como vira código: o guardião recusa liberar versão nova sem os testes de caracterização verdes e sem lacunas resolvidas, e recusa melhoria antes da igualdade provada. Prova: testes negativos.</p>
     <h2>4. Proteção efetiva</h2>
-    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
-      <tr><td>Mecanismo técnico já demonstrado</td><td>As fichas da V13 e as baterias de testes; a regra de dados sintéticos; a V208 nascida idêntica à C9.2.</td></tr>
-      <tr><td>Ainda é só regra escrita</td><td>As marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião ainda são regra escrita.</td></tr>
+    <table class="principles-table"><thead><tr><th>Situação</th><th>O que entra</th></tr></thead><tbody>
+      <tr><td>Funciona hoje</td><td>As fichas da V13 e as baterias de testes; a regra de dados sintéticos; a V208 nascida idêntica à C9.2.</td></tr>
+      <tr><td>Em desenvolvimento</td><td>As marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião estão na esteira de desenvolvimento.</td></tr>
     </tbody></table>
     <h2>5. Demonstração</h2>
     <ul><li><strong>A IA age:</strong> capturar o comportamento, marcar cada item e escrever a ficha e o teste.</li><li><strong>A IA para:</strong> melhorar a versão nova antes de provar a igualdade, ou tratar uma inferência como fato.</li></ul>
@@ -95,10 +92,10 @@
     <p>A pergunta desta etapa já foi respondida pelo titular:</p>
     <ol><li><p>Qual é o método?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Seis passos com marcas (observado, derivado, inferido, desconhecido), código de conferência do original e lista de lacunas; Credenciamento como primeiro caso; REA no Radar, só observar.</p></li></ol>
     <h2>7. Evidências</h2>
-    <ul><li><strong>Real:</strong> as fichas da V13 e as baterias; a V208 nascida idêntica à C9.2; os estudos do REA.</li><li><strong>Ainda não demonstrado:</strong> as marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião.</li></ul>
+    <ul><li><strong>Funciona hoje:</strong> as fichas da V13 e as baterias; a V208 nascida idêntica à C9.2; os estudos do REA.</li><li><strong>Na esteira:</strong> as marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião.</li></ul>
     <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
     <h2>Fila de desenvolvimento ligada a este módulo</h2>
-    <ol><li><strong>ER-1</strong> ○ proposto — Inventário de comportamento: telas, dados, mensagens e regras.</li><li><strong>ER-2</strong> ○ proposto — Fichas com marcas, código de conferência e lacunas.</li><li><strong>ER-3</strong> ○ proposto — Testes de caracterização com dados sintéticos.</li><li><strong>ER-4</strong> ○ proposto — Igualdade provada e auditada.</li><li><strong>ER-5</strong> ○ proposto — Guardião recusa melhoria antes da igualdade.</li><li><strong>ER-6</strong> ○ proposto — Credenciamento documentado como primeiro caso.</li></ol>
+    <ol><li><strong>ER-1</strong> ○ na esteira — Inventário de comportamento: telas, dados, mensagens e regras.</li><li><strong>ER-2</strong> ○ na esteira — Fichas com marcas, código de conferência e lacunas.</li><li><strong>ER-3</strong> ○ na esteira — Testes de caracterização com dados sintéticos.</li><li><strong>ER-4</strong> ○ na esteira — Igualdade provada e auditada.</li><li><strong>ER-5</strong> ○ na esteira — Guardião recusa melhoria antes da igualdade.</li><li><strong>ER-6</strong> ○ na esteira — Credenciamento documentado como primeiro caso.</li></ol>
     <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
   </article>
 </div>
@@ -110,7 +107,6 @@
         <li><a href="/conceitos/">Glossário</a></li>
         <li><a href="/principios/">Princípios</a></li>
         <li><a href="/estado/">Lista completa do estado</a></li>
-        <li><a href="/decisoes/">Decisões</a></li>
       </ul></div>
       <div><h2>Participe</h2><ul>
         <li><a href="/exercicio/">Para estudantes</a></li>
