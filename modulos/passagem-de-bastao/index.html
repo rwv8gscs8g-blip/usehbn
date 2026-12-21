@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="description" content="">
+  <meta name="description" content="Passagem de bastão: módulo do useHBN nas sete etapas de documentação.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Passagem de bastão — visão do tema 10">
   <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Passagem de bastão — visão do tema 10">
   <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
   <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
-  <title>Passagem de bastão — visão do tema 10 · useHBN</title>
+  <title>Passagem de bastão · Módulo · useHBN</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
   <link rel="stylesheet" href="/estilo.css">
@@ -62,82 +62,45 @@
     </div>
   </header>
   <main id="main">
-
-<div class="wrap">
+<div class="wrap principles-page">
   <nav class="breadcrumb" aria-label="Você está em">
-    <a href="/">Início</a><span aria-hidden="true">/</span>
-    <a href="/temas/">22 temas</a><span aria-hidden="true">/</span>
-    <span aria-current="page">Passagem de bastão — visão do tema 10</span>
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Passagem de bastão</span>
   </nav>
   <header class="page-intro">
-    
-<span class="status ready">Vale hoje</span><span class="theme-header-scope">Regra do bastão em vigor · posse verificável em obra.</span>
-
-
-    <h1>Passagem de bastão — visão do tema 10</h1>
-    
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <h1>Módulo · Passagem de bastão</h1>
+    <p class="lead">Evitar que duas IAs mexam ao mesmo tempo no mesmo lugar e permitir retomada fiel quando uma IA é trocada ou cai.</p>
   </header>
-  <div class="detail-layout">
-    <article class="prose article-copy">
-      
-      
-
-<section class="theme-detail-intro" aria-label="Tema em resumo">
-  <p class="module-num">10 / 22 · Tema</p>
-  <h2>O que este tema faz por você</h2>
-  <p>Evitar edições simultâneas conflitantes e permitir retomada fiel após queda de contexto.</p>
-  <p><span class="status ready">Vale hoje</span> Regra do bastão em vigor · posse verificável em obra.</p>
-  <dl class="theme-meta">
-    <div><dt>O que falta</dt><dd>Criar trava atômica, recuperação e teste com duas sessões concorrentes.</dd></div>
-    <div><dt>Decisão do autor</dt><dd>Pendente — aguardando entrevista do autor</dd></div>
-    <div><dt>Onde está</dt><dd><a href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/05-modulos/passagem-de-bastao/VISAO.md" rel="noopener noreferrer">Fonte pública da v4</a></dd></div>
-  </dl>
-  <p><a href="/temas/#tema-10">Volte ao mapa dos 22 temas <span aria-hidden="true">→</span></a></p>
-</section>
-
-
-
-      <p><a href="/conceitos/bastao/">Conceito: origem, estado e evolução</a>.</p>
-<p><strong>Estado desta página: VISÃO.</strong> A regra de um portador por vez para o livro e o estado está <strong>PRONTA como texto</strong> no <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §7b</a>, aprovado pela <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0009-aprovado-do-titular-ciclo-014.md">decisão 0009</a>. A posse verificável é requisito da futura ferramenta <code>hbn</code>, não função provada nesta oficina. Fonte: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11, requisito B</a>; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/NOTA-DE-ESTADO.md">nota dos aprovados</a>.</p>
-<h2 id="o-que-existe-hoje">O que existe hoje</h2>
-<p>Passar o bastão é entregar à próxima IA o estado, o escopo e as pendências sem depender da memória do chat anterior. No r17, apenas uma IA por vez escreve no livro e no <code>estado.md</code>; cada prompt enviado identifica quem tem o bastão e o único arquivo permitido à destinatária. Sem <code>hbn</code>, isso é regra escrita, não exclusividade mecânica. Fontes: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §7b, itens 2, 3 e 6</a>.</p>
-<p>Há o contrato textual aprovado e a exigência de prompts salvos antes do envio. A v4 desta oficina começa com <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/01-estado/livro-razao.jsonl">livro vazio</a> e <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/01-estado/ESTADO.md">estado editorial</a>; nenhum deles prova portador exclusivo. O token e o guard da v3 são antecedentes <strong>HISTÓRICOS</strong>, não uma capacidade já instalada na v4. Fontes: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §7b</a>; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/01-estado/ESTADO.md">estado inicial</a>; proveniência histórica <code>versao_3_0_0/core/02-papeis.md</code> e <code>versao_3_0_0/guards/assert-baton-token.sh</code>.</p>
-<p>O catálogo histórico chamava a passagem de <strong>parcial</strong>: contrato escrito, sem exclusividade garantida. O r17 aprovado tornou explícito o portador único, os prompts numerados e o limite sem ferramenta; a especificação r11 detalhou testes contra escrita concorrente e transferência interrompida. O estado de implementação continua aberto. Fonte histórica: <code>versao_3_0_0/site/data/temas.toml</code>, tema 10; fontes atuais: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §7b</a>, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11, requisito B</a>, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0009-aprovado-do-titular-ciclo-014.md">decisão 0009</a>.</p>
-<h2 id="como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</h2>
-<p>Veja também <a href="/modulos/coordenacao-entre-ias/">Coordenação entre IAs</a>. A relação descrita na visão não cria garantia nova.</p>
-<h2 id="para-onde-vai">Para onde vai</h2>
-<p>Evitar que duas IAs alterem a mesma história ao mesmo tempo e permitir retomada após troca de sessão ou perda de contexto. A futura ferramenta deve vincular a capacidade ao ciclo e ao escopo, gravar com trava e transferir a posse sem estado intermediário. Fontes: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §§7b–8</a>; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11, requisito B</a>.</p>
-<p>Faltam capacidade não legível por outras IAs, trava atômica, recuperação após queda e prova adversarial com duas sessões. Um hash de token em texto, por si, não impede gravação direta na pasta; o requisito B exige controle fora do alcance da IA. Fonte: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11, requisito B, burlas e testes negativos</a>.</p>
-<h2 id="linha-de-evolucao">Linha de evolução</h2>
-<ol>
-<li><strong>Feito:</strong> Há o contrato textual aprovado e a exigência de prompts salvos antes do envio.</li>
-<li><strong>Próxima Quarta:</strong> A fonte não fixa data; propõe: Registrar um handoff pequeno com escopo, último elo e próxima ação, depois ensaiar duas sessões tentando escrever ao mesmo tempo.</li>
-<li><strong>Depois (VISÃO):</strong> Faltam capacidade não legível por outras IAs, trava atômica, recuperação após queda e prova adversarial com duas sessões.</li>
-</ol>
-<h2 id="onde-esta-no-codigo">Onde está no código</h2>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/05-modulos/passagem-de-bastao/VISAO.md">Visão do tema</a>. A visão não equivale a código executável entregue.</p>
-<h2 id="como-contribuir">Como contribuir</h2>
-<p>Registrar um handoff pequeno com escopo, último elo e próxima ação, depois ensaiar duas sessões tentando escrever ao mesmo tempo. A contribuição deve anotar qual limite foi observado no ambiente usado, sem declarar que a regra escrita já bloqueou a outra IA. Fontes: <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17, §§7b–8</a>; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11, requisito B</a>.</p>
-<p><strong>Ponto em esclarecimento para uma série do Entreviste-me:</strong> qual decisão humana cabe quando o bastão desaparece durante trabalho urgente? Fonte da pergunta: catálogo histórico, tema 10.</p>
-<h2 id="fontes">Fontes</h2>
-<ul>
-<li><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/MODULO-ENTREVISTE-ME-r17.md">Entreviste-me r17</a>, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/02-regras/protocolo/ESPEC-SEGURANCA-FERRAMENTA-HBN-r11.md">especificação r11</a>, <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0009-aprovado-do-titular-ciclo-014.md">decisão 0009</a> e <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/01-estado/ESTADO.md">estado inicial</a>.</li>
-<li><strong>HISTÓRICO, fora do pacote público:</strong> <code>versao_3_0_0/site/data/temas.toml</code>, tema 10; <code>versao_3_0_0/core/02-papeis.md</code>; <code>versao_3_0_0/guards/assert-baton-token.sh</code>. Ver <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/90-ponte-legado/INDICE.md">ponte</a>.</li>
-</ul>
-<p>Licença da v4: <strong>AGPLv3</strong> — <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/decisoes/0011-lancamento-23-11-escopo-e-repositorio-novo.md">decisão 0011, §5</a>; <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/LICENSE">texto da licença</a>.</p>
-<p><em>Licença: AGPLv3 para este texto público; fontes históricas conservam sua licença própria.</em></p>
-
-    </article>
-    
-    <aside class="side-panel"><h2>Nesta página</h2><ul><li><a href="#o-que-existe-hoje">O que existe hoje</a></li><li><a href="#como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</a></li><li><a href="#para-onde-vai">Para onde vai</a></li><li><a href="#linha-de-evolucao">Linha de evolução</a></li><li><a href="#onde-esta-no-codigo">Onde está no código</a></li><li><a href="#como-contribuir">Como contribuir</a></li><li><a href="#fontes">Fontes</a></li></ul></aside>
-    
-  </div>
-  
-  <nav class="page-switcher" aria-label="Páginas anterior e próxima">
-    <a href="https://usehbn.org/modulos/auditoria-cruzada/"><small>← Anterior</small>Auditoria Cruzada</a>
-    <a href="https://usehbn.org/modulos/entreviste-me/"><small>Próximo →</small>Entreviste-me</a>
-  </nav>
-  
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Passagem de bastão. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>Só uma IA por vez segura o bastão de cada área. Quem recebe o bastão recebe junto o estado, o escopo, as pendências, o papel e as pastas onde pode escrever; fora disso, ela não tem condição mecânica de alterar. A passagem conversa com o livro-razão: tudo fica registrado.</strong></p></blockquote>
+    <p>Dela derivam 4 regras:</p><ul><li>um portador por vez em cada área;</li><li>o bastão leva o papel, as pastas autorizadas, a leitura mínima obrigatória, o estado e as pendências;</li><li>cada passagem ganha um número de geração crescente; o portador antigo perde a escrita no mesmo instante e o que ele tentar gravar depois é recusado;</li><li>a passagem é registrada no livro, e a pessoa vê quem tem cada bastão.</li></ul>
+    <p><strong>Como verificar:</strong> a qualquer momento, dá para dizer quem tem cada bastão, desde quando, com quais pastas, e provar que ninguém mais escreveu ali?</p>
+    <h2>2. Rastreabilidade</h2><p>A versão 3 tinha um código de bastão e uma trava em roteiro (históricos). A versão 4 aprovou a regra de um portador por vez, com textos de passagem numerados. Faltava a trava mecânica. A antiga regra dos 50% de memória foi retirada pelo titular em 21/12/2026: as IAs atuais já gerenciam bem a memória e o resumo.</p>
+    <h2>3. Texto proposto</h2><p>Como funciona hoje na fábrica: o orquestrador grava o texto de retomada e a próxima sessão começa por ele; o Codex recebe a ordem de trabalho com a pasta exata onde pode escrever — e parou sozinho duas vezes quando faltava a confirmação da versão ativa, a leitura obrigatória funcionando; as auditoras recebem só leitura.</p><p>Decisão do titular (21/12/2026): quem entrega o bastão é o guardião, um programa sem IA. (1) A IA pede o bastão; (2) o guardião monta a leitura mínima do papel (princípios, regras, pendências) e a entrega com recibo; (3) aplica no sistema as pastas do papel — as do papel para escrita, o resto só leitura ou fechado; (4) grava a passagem no livro com o número de geração; (5) o portador anterior perde a escrita. A pessoa vê tudo e pode intervir; atos críticos seguem pedindo a digital.</p><p>Na estrutura de pastas decidida: a IA escreve em hbn/tmp/&lt;execução&gt;/ e entrega em hbn/spool/; quem tem cada bastão fica em hbn/run/; cada passagem fica registrada em hbn/ledger/.</p><p>Como vira código: um módulo Rust do bastão, com a trava, o número de geração, a leitura mínima e a aplicação das pastas, para qualquer IA pela linha de comando do useHBN. Prova: testes negativos — duas IAs pedindo o mesmo bastão ao mesmo tempo (só uma recebe), o portador antigo gravando depois da passagem, escrita fora das pastas do papel e início de tarefa sem o recibo da leitura mínima precisam ser recusados.</p>
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
+      <tr><td>Mecanismo técnico já demonstrado</td><td>A pasta exata nas ordens do Codex; o modo somente leitura das auditoras; a parada do Codex sem confirmação da versão ativa; os textos de retomada gravados.</td></tr>
+      <tr><td>Ainda é só regra escrita</td><td>A trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima ainda são regra escrita.</td></tr>
+    </tbody></table>
+    <h2>5. Demonstração</h2>
+    <ul><li><strong>A IA age:</strong> gravar a retomada e entregar o bastão com o estado e as pendências.</li><li><strong>A IA para:</strong> continuar escrevendo depois de passar o bastão, ou começar sem a leitura mínima.</li></ul>
+    <h2>6. Entreviste-me</h2>
+    <p>A pergunta desta etapa já foi respondida pelo titular:</p>
+    <ol><li><p>Quem entrega o bastão?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> O guardião, um programa sem IA: confere a leitura mínima, aplica as pastas do papel, dá o número de geração e grava no livro; a pessoa vê tudo e pode intervir. Sem a regra dos 50%.</p></li></ol>
+    <h2>7. Evidências</h2>
+    <ul><li><strong>Real:</strong> os textos de retomada da fábrica; as ordens do Codex com a pasta exata; as duas paradas do Codex por falta da confirmação da versão.</li><li><strong>Ainda não demonstrado:</strong> a trava com número de geração, as pastas aplicadas pelo sistema e o recibo da leitura mínima.</li></ul>
+    <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
+    <h2>Fila de desenvolvimento ligada a este módulo</h2>
+    <ol><li><strong>PB-1</strong> ○ proposto — Bastão em formato aberto: papel, pastas, leitura mínima, estado e pendências.</li><li><strong>PB-2</strong> ○ proposto — Trava com número de geração; o portador antigo perde a escrita.</li><li><strong>PB-3</strong> ○ proposto — Leitura mínima montada e entregue pelo guardião, com recibo.</li><li><strong>PB-4</strong> ○ proposto — Pastas do papel aplicadas pelo sistema operacional.</li><li><strong>PB-5</strong> ○ proposto — Passagem registrada no livro e painel com quem tem cada bastão.</li><li><strong>PB-6</strong> ○ proposto — Testes negativos.</li></ol>
+    <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
+  </article>
 </div>
 </main>
   <footer class="site-footer">
