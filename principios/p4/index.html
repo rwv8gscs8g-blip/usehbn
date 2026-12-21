@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="P4, Explicar antes de automatizar: nas sete etapas de documentação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P4 · Explicar antes de automatizar">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/principios/p4/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P4 · Explicar antes de automatizar">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>P4 · Explicar antes de automatizar · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/principios/">Princípios</a><span aria-hidden="true">/</span><span aria-current="page">P4</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 20/12/2026. Melhorias incrementais seguem.</span>
+    <h1>P4 · Explicar antes de automatizar</h1>
+    <p class="lead">Explique em um documento legível o que uma automação faz e por quê, antes de implementá-la.</p>
+  </header>
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o P4. A primeira versão foi aprovada; as melhorias serão registradas aqui. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. O titular é a pessoa responsável que decide. A fábrica Rust do Credenciamento é o projeto real onde os mecanismos estão sendo testados.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>Toda automação tem explicação em texto legível antes de ser implementada. Comportamento automático sem explicação humana legível é caixa-preta proibida.</strong></p></blockquote>
+    <p>Dela derivam 4 regras:</p>
+    <ul><li>cada automação tem um texto que diz o que ela faz;</li><li>cada regra automática tem um documento de origem;</li><li>se um humano ler só a explicação, ele entende o que a automação faz e por quê;</li><li>o teste automatizado, no modo Assistir, passa cada etapa do que está sendo feito, com a explicação ao lado: o que acontece, por quê e qual o impacto, e não apenas o campo que está sendo registrado. Assistir ao teste é aprender o sistema e a automação.</li></ul>
+    <p><strong>Como verificar:</strong> lendo apenas a explicação, uma pessoa entende o que a automação faz e por quê?</p>
+
+    <h2>2. Rastreabilidade</h2>
+    <p><strong>Etapa pendente.</strong> As versões anteriores do protocolo estão sendo inventariadas. O destino de cada trecho será registrado aqui nas próximas revisões.</p>
+
+    <h2>3. Texto proposto</h2>
+    <p>Nenhuma automação deve ser uma caixa-preta. Antes de existir, ela é explicada em linguagem que a pessoa entende: o que faz, quando age e por quê.</p><p>A explicação mais forte é o próprio teste no modo Assistir: a pessoa vê o sistema funcionando passo a passo, com o motivo e o impacto de cada passo ao lado.</p><p>Um teste que não passa é uma trava. Ele fica ligado à ficha da funcionalidade e ao problema identificado. A correção é proposta, recebe a versão em que vai entrar e só destrava quando o teste passa.</p><p>Este princípio é a ponte entre o código e o humano. Se a pessoa não entende como algo funciona, ela não consegue decidir sobre ele (P5).</p>
+
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table">
+      <caption>Mecanismos técnicos e regras escritas</caption>
+      <thead><tr><th scope="col">Situação</th><th scope="col">O que se aplica</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mecanismo técnico já demonstrado (fábrica Rust do Credenciamento)</th><td>Nenhum ainda como trava de explicação. Existem práticas escritas (roteiro de testes humanos e fichas por funcionalidade). As falhas de teste já são triadas e agrupadas em lotes de correção para a versão seguinte.</td></tr>
+        <tr><th scope="row">Ainda é só regra escrita</th><td>O modo Assistir com explicação e impacto ao lado ainda não cobre todos os testes. A ligação automática entre teste que falha, ficha, problema, versão e proposta de correção ainda não existe. Grande parte do código já gerado não tem explicação que o titular entenda.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Demonstração</h2>
+    <ul>
+      <li><strong>A IA age:</strong> propor uma automação junto com o teste no modo Assistir que a explica.</li>
+      <li><strong>A IA para:</strong> liberar uma versão com um teste falhando sem ficha, problema e versão de correção ligados.</li>
+    </ul>
+
+    <h2>6. Entreviste-me</h2>
+    <p>Decisão em aberto para as próximas melhorias:</p>
+    <ol><li><p>Um teste que falha pode ficar para uma versão futura?</p><ul><li>A — Sim, só se estiver ligado à ficha, ao problema, à versão de correção e aprovado pela pessoa; sem isso, trava. (recomendada)</li><li>B — Nunca: todo teste falhando trava a versão.</li><li>C — Sim, se as IAs auditoras concordarem.</li><li>D — Sim, sem condição, desde que registrado.</li><li>E — Outro caminho.</li></ul></li></ol>
+
+    <h2>7. Evidências</h2>
+    <ul>
+      <li><strong>Real:</strong> roteiro de testes humanos; fichas por funcionalidade; triagem das falhas em lotes de correção para a versão 13.0.2.</li>
+      <li><strong>Ainda não demonstrado:</strong> modo Assistir com explicação e impacto em todos os testes; trava automática ligando teste, ficha, problema, versão e correção.</li>
+      <li><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas é uma etapa pendente.</li>
+    </ul>
+
+    <h2>Fila de desenvolvimento ligada ao P4</h2><p>O que este texto exige que seja construído. Cada item entra na fila do protocolo e só é marcado como feito com prova.</p><ol><li>Modo Assistir com explicação e impacto ao lado de cada passo.</li><li>Trava: teste que falha bloqueia a liberação até estar ligado a ficha, problema, versão de correção e aprovação da pessoa.</li><li>Ligação automática das propostas de correção ao versionamento.</li></ol><p><a href="/fila/#p4">Veja a fila completa e candidate-se a ajudar →</a></p>
+    <div class="principles-outro">
+      <a href="/principios/">Voltar aos princípios <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

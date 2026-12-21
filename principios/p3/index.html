@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="P3, Testar antes de refatorar: nas sete etapas de documentação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P3 · Testar antes de refatorar">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/principios/p3/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P3 · Testar antes de refatorar">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>P3 · Testar antes de refatorar · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/principios/">Princípios</a><span aria-hidden="true">/</span><span aria-current="page">P3</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 20/12/2026. Melhorias incrementais seguem.</span>
+    <h1>P3 · Testar antes de refatorar</h1>
+    <p class="lead">Só refatore código com testes ativos e verdes; sem eles, primeiro estabeleça a suíte.</p>
+  </header>
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o P3. A primeira versão foi aprovada; as melhorias serão registradas aqui. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. O titular é a pessoa responsável que decide. A fábrica Rust do Credenciamento é o projeto real onde os mecanismos estão sendo testados.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>A reorganização de código só ocorre sobre código com testes ativos. Reorganizar sem testes verdes equivale a reescrever às escuras.</strong></p></blockquote>
+    <p>Dela derivam três regras:</p>
+    <ul><li>os testes passam antes e depois da mudança;</li><li>o conjunto de testes é a primeira coisa a estabilizar;</li><li>sem testes, a reorganização espera até eles existirem.</li></ul>
+    <p><strong>Como verificar:</strong> existe registro de testes passando antes da mudança?</p>
+
+    <h2>2. Rastreabilidade</h2>
+    <p><strong>Etapa pendente.</strong> As versões anteriores do protocolo estão sendo inventariadas. O destino de cada trecho será registrado aqui nas próximas revisões.</p>
+
+    <h2>3. Texto proposto</h2>
+    <p>Em palavras simples: refatorar é reorganizar o código sem mudar o que ele faz; testes verdes são testes automáticos que passaram.</p><p>Os testes são o mecanismo de homologação humana: o que tribunais de contas, órgãos de controle, auditorias de código e regras de compliance podem conferir. Eles documentam o comportamento esperado, o que se alcança e o que ainda não se alcança.</p><p><strong>Os tipos de teste:</strong></p><ul><li><strong>Mínimos</strong> — o essencial que precisa passar antes de qualquer mudança.</li><li><strong>Funcionais</strong> — cada funcionalidade faz o que a ficha diz.</li><li><strong>De regra de negócio</strong> — as regras do sistema valem em todos os casos previstos.</li><li><strong>Variações</strong> — os mesmos casos com dados diferentes, limites e erros.</li><li><strong>De carga</strong> — o sistema aguenta o volume e o tempo esperados.</li><li><strong>Baterias automatizadas</strong> — todos os testes rodados juntos pelo computador, a cada cópia.</li><li><strong>Simulações automáticas</strong> — o computador usa a interface como uma pessoa usaria, para o humano assistir.</li></ul><p><strong>O mapa de testes tem cinco formas de usar:</strong></p><ul><li><strong>Rápida</strong> — o computador roda tudo e mostra o resultado.</li><li><strong>Assistir</strong> — o computador executa passo a passo na tela, explicando ao lado o que acontece, por quê e qual o impacto.</li><li><strong>Manual</strong> — a pessoa avança o roteiro clicando em “Próximo”, passo a passo, e vê cada etapa acontecer.</li><li><strong>Faça você mesmo</strong> — a pessoa preenche os campos e executa as ações, seguindo o roteiro pré-estabelecido; o sistema confere se o resultado é o esperado.</li><li><strong>Livre</strong> — a pessoa usa o sistema por conta própria e tenta simular cenários que os testes originais não previram. O que ela descobrir pode depois virar um novo cenário de teste automatizado.</li></ul><p>Os testes são também o treinamento da empresa: quem assiste e executa aprende o sistema.</p><p>O gabarito, a lista dos resultados esperados, é escrito por uma IA sem acesso ao código. Depois se confere se o código produz o que o gabarito diz. Assim quem testa não se adapta ao que foi programado.</p><p>Quando se aplica, o final dos testes inclui a prova matemática (Verus), que mostra que a regra vale para todos os casos. O resultado é descrito na ficha da funcionalidade.</p><p>Duas IAs de fabricantes diferentes fazem auditoria adversarial dos testes, dos resultados e das propostas de novos testes automatizados.</p><p>O humano só entra para testar quando as IAs já liberaram os aspectos funcionais ou já identificaram os defeitos conhecidos, com a correção prevista para versões futuras.</p><p>Cada pessoa ou organização pode intensificar as baterias, as aprovações e as auditorias conforme a sua necessidade: do nível básico ao nível de órgão de controle.</p>
+
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table">
+      <caption>Mecanismos técnicos e regras escritas</caption>
+      <thead><tr><th scope="col">Situação</th><th scope="col">O que se aplica</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mecanismo técnico já demonstrado (fábrica Rust do Credenciamento)</th><td>Toda cópia passa por um conjunto completo de testes automáticos antes de chegar à pessoa, e o resultado é comparado com a rodada anterior. Gabaritos foram gerados a partir do sistema anterior (a planilha oficial), sem olhar o código novo. Regras do motor têm prova Verus. Duas IAs auditam cada entrega.</td></tr>
+        <tr><th scope="row">Ainda é só regra escrita</th><td>Uma IA ainda consegue editar um teste na sua cópia de trabalho; a proteção hoje é conferir, antes de integrar, se algum teste foi tocado. Os níveis de intensificação escolhidos pela pessoa ainda não existem no protocolo.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Demonstração</h2>
+    <ul>
+      <li><strong>A IA age:</strong> antes de reorganizar o programa, confirmar que os testes passam; reorganizar; rodar os mesmos testes de novo.</li>
+      <li><strong>A IA para:</strong> chamar o humano para testar antes de as IAs liberarem os aspectos funcionais.</li>
+    </ul>
+
+    <h2>6. Entreviste-me</h2>
+    <p>Decisão em aberto para as próximas melhorias:</p>
+    <ol><li><p>Quantos níveis de intensificação o protocolo deve oferecer?</p><ul><li>A — Três: básico, profissional e órgão de controle, cada um com baterias, aprovações e auditorias definidas. (recomendada)</li><li>B — Dois: básico e rigoroso.</li><li>C — A pessoa monta o seu próprio nível.</li><li>D — Um só nível, sempre o máximo.</li><li>E — Outro caminho.</li></ul></li></ol>
+
+    <h2>7. Evidências</h2>
+    <ul>
+      <li><strong>Real:</strong> testes automáticos a cada cópia; gabaritos vindos da planilha oficial; provas Verus; auditorias de duas IAs; roteiro de testes humanos.</li>
+      <li><strong>Ainda não demonstrado:</strong> trava técnica contra a edição de testes validados; níveis de intensificação; o modo Assistir com explicação ao lado em todos os testes; o modo Livre.</li>
+      <li><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas é uma etapa pendente.</li>
+    </ul>
+
+    <h2>Fila de desenvolvimento ligada ao P3</h2><p>O que este texto exige que seja construído. Cada item entra na fila do protocolo e só é marcado como feito com prova.</p><ol><li>Especificação dos tipos de teste do protocolo (mínimos, funcionais, regra de negócio, variações, carga, baterias, simulações).</li><li>Mapa de testes com os modos Rápida, Assistir, Manual, Faça você mesmo e Livre.</li><li>Caminho para transformar um cenário descoberto no modo Livre em teste automatizado.</li><li>Regra do gabarito cego: a IA que escreve o gabarito não acessa o código; conferência posterior registrada.</li><li>Níveis de intensificação escolhidos pela pessoa.</li><li>Registro do resultado Verus na ficha.</li></ol><p><a href="/fila/#p3">Veja a fila completa e candidate-se a ajudar →</a></p>
+    <div class="principles-outro">
+      <a href="/principios/">Voltar aos princípios <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

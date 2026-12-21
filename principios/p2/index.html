@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="P2, Documentar antes de executar: nas sete etapas de documentação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P2 · Documentar antes de executar">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/principios/p2/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P2 · Documentar antes de executar">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>P2 · Documentar antes de executar · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/principios/">Princípios</a><span aria-hidden="true">/</span><span aria-current="page">P2</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 20/12/2026. Melhorias incrementais seguem.</span>
+    <h1>P2 · Documentar antes de executar</h1>
+    <p class="lead">Antes de uma mudança não trivial, registre no repositório a intenção, o escopo e o critério de sucesso.</p>
+  </header>
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o P2. A primeira versão foi aprovada; as melhorias serão registradas aqui. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. O titular é a pessoa responsável que decide. A fábrica Rust do Credenciamento é o projeto real onde os mecanismos estão sendo testados.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>Antes de executar uma mudança não trivial, a intenção, o escopo e o critério de sucesso ficam documentados em arquivo do repositório. Executar sem documentação prévia é violação.</strong></p></blockquote>
+    <p>Dela derivam três regras:</p>
+    <ul><li>a decisão registrada vem antes da mudança;</li><li>o plano vem antes da execução;</li><li>execução sem registro anterior é execução não documentada.</li></ul>
+    <p><strong>Como verificar:</strong> existe um registro anterior à mudança, dizendo o que se queria, até onde ir e como saber se deu certo?</p>
+
+    <h2>2. Rastreabilidade</h2>
+    <p><strong>Etapa pendente.</strong> As versões anteriores do protocolo estão sendo inventariadas. O destino de cada trecho será registrado aqui nas próximas revisões.</p>
+
+    <h2>3. Texto proposto</h2>
+    <p>Em palavras simples: repositório é o lugar onde os arquivos do projeto ficam guardados, com o histórico de cada mudança.</p><p>Antes de mudar algo importante, fica escrito o que se quer, até onde a IA pode ir e como se vai saber que deu certo. No useHBN isso não é um texto solto: é uma corrente de documentos ligados entre si, a mesma que funciona hoje na fábrica Rust do Credenciamento e que está em fase de implementação.</p><p><strong>A corrente, do pedido humano até a versão liberada:</strong></p><ol><li><strong>Regras</strong> — o que o sistema deve fazer, nas palavras de quem decide.</li><li><strong>Fichas</strong> — uma por funcionalidade: o comportamento esperado, as telas, as mensagens e o estado de cada uma.</li><li><strong>Código</strong> — escrito pela IA a partir da ficha, numa cópia separada.</li><li><strong>Testes</strong> — conferem se o código faz o que a ficha diz.</li><li><strong>Prova matemática</strong> — quando se aplica, uma ferramenta (Verus) prova que uma regra vale para todos os casos, não só para os testados.</li><li><strong>Recibo</strong> — liga regra, ficha, código, testes e prova pelos códigos únicos de conferência.</li><li><strong>Auditoria</strong> — duas IAs de fabricantes diferentes revisam; vale o veredito mais rigoroso.</li><li><strong>Liberação</strong> — só então a pessoa confirma com a digital, e a versão ganha o seu número.</li></ol><p>Tudo certo, ou nada avança. Se uma ponta da corrente falta ou não confere, a versão não é liberada. Isso evita deixar dívidas técnicas para trás: o sistema nasce certo e evolui aos poucos.</p><p>Podem acontecer mudanças de arquitetura e de tecnologia, mas evitam-se soluções que enfraqueçam a lógica do sistema ou a garantia do resultado esperado. Lento e certo é preferível a rápido e com dívida técnica.</p><p>Quando o tempo não basta, reduz-se o escopo, nunca a qualidade. A redução segue critérios objetivos escritos: o que sai fica registrado na ficha como não entregue nesta versão, com o motivo e a versão prevista.</p><p><strong>O validador acompanha cada entrega.</strong> As entregas das IAs não acontecem no chat: acontecem num repositório definido pelo protocolo, registradas segundo a lógica do Livro-Razão. Para cada entrega, o validador tem um gabarito do que cada IA precisa ter cumprido. A cada passo, o protocolo avisa a pessoa do que está acontecendo e se há alguma violação que mereça atenção, ou que exija parar a interação e o desenvolvimento.</p><p>Como existe uma única cópia viva, essa documentação fica associada à cópia viva em desenvolvimento. Cada versão liberada leva consigo as suas regras, fichas, testes e recibos.</p>
+
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table">
+      <caption>Mecanismos técnicos e regras escritas</caption>
+      <thead><tr><th scope="col">Situação</th><th scope="col">O que se aplica</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mecanismo técnico já demonstrado (fábrica Rust do Credenciamento)</th><td>Cada frente de trabalho começa por uma ordem escrita. Cada ato reservado começa por um pedido que descreve o objeto e os códigos únicos dos arquivos; a assinatura vale só para o que foi descrito. O programa recusa gerar a versão sem esse pedido assinado.</td></tr>
+        <tr><th scope="row">Ainda é só regra escrita</th><td>A corrente completa (regra, ficha, código, testes, prova, recibo) ainda não é conferida automaticamente antes de cada liberação; hoje a conferência é feita pelas IAs auditoras e pelo orquestrador. Os critérios objetivos de redução de escopo ainda não estão escritos.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Demonstração</h2>
+    <ul>
+      <li><strong>A IA age:</strong> executar uma correção que já tem ficha, ordem escrita e as provas esperadas.</li>
+      <li><strong>A IA para:</strong> liberar uma versão com uma ponta da corrente faltando. Nada avança até a ponta existir.</li>
+    </ul>
+
+    <h2>6. Entreviste-me</h2>
+    <p>Decisão em aberto para as próximas melhorias:</p>
+    <ol><li><p>Quando o prazo não basta, como se decide o que sai da versão?</p><ul><li>A — Por critérios objetivos escritos, propostos pelas IAs e aprovados pela pessoa; o que sai fica registrado na ficha. (recomendada)</li><li>B — A pessoa decide caso a caso.</li><li>C — Nunca se reduz escopo: adia-se a versão.</li><li>D — As IAs auditoras decidem.</li><li>E — Outro caminho.</li></ul></li></ol>
+
+    <h2>7. Evidências</h2>
+    <ul>
+      <li><strong>Real:</strong> ordens escritas por frente; pedidos assinados descrevendo objeto e arquivos; fichas por funcionalidade; provas Verus em regras do motor; auditorias de duas IAs.</li>
+      <li><strong>Ainda não demonstrado:</strong> conferência automática da corrente inteira antes da liberação; critérios objetivos de redução de escopo; repositório de entregas, gabarito por IA e avisos do validador.</li>
+      <li><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas é uma etapa pendente.</li>
+    </ul>
+
+    <h2>Fila de desenvolvimento ligada ao P2</h2><p>O que este texto exige que seja construído. Cada item entra na fila do protocolo e só é marcado como feito com prova.</p><ol><li>Conferidor da corrente: antes da liberação, verificar que cada funcionalidade tem regra, ficha, código, testes, prova (quando aplicável) e recibo ligados.</li><li>Modelo de ficha do protocolo, com campo de escopo reduzido (o que saiu, por quê e para qual versão).</li><li>Critérios objetivos de redução de escopo, escritos e aprovados pela pessoa.</li><li>Associação automática da documentação à cópia viva e ao número da versão.</li><li>Repositório de entregas definido pelo protocolo, registrado pela lógica do Livro-Razão.</li><li>Gabarito de entrega por IA no validador.</li><li>Avisos à pessoa a cada passo: andamento, violação que merece atenção e violação que para o desenvolvimento.</li></ol><p><a href="/fila/#p2">Veja a fila completa e candidate-se a ajudar →</a></p>
+    <div class="principles-outro">
+      <a href="/principios/">Voltar aos princípios <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

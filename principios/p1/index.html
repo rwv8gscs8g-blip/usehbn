@@ -1,0 +1,150 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="P1, Preservar antes de transformar: nas sete etapas de documentação.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="P1 · Preservar antes de transformar">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/principios/p1/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="P1 · Preservar antes de transformar">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>P1 · Preservar antes de transformar · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap principles-page">
+  <nav class="breadcrumb" aria-label="Você está em">
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/principios/">Princípios</a><span aria-hidden="true">/</span><span aria-current="page">P1</span>
+  </nav>
+  <header class="page-intro">
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 20/12/2026. Melhorias incrementais seguem.</span>
+    <h1>P1 · Preservar antes de transformar</h1>
+    <p class="lead">Guarde o artefato original antes de transformá-lo; trabalhe em cópias e preserve o original.</p>
+  </header>
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o P1. A primeira versão foi aprovada; as melhorias serão registradas aqui. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. O titular é a pessoa responsável que decide. A fábrica Rust do Credenciamento é o projeto real onde os mecanismos estão sendo testados.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>Todo artefato existente é preservado em estado original antes de qualquer transformação. As cópias trabalham sobre o original; o original fica intocado.</strong></p></blockquote>
+    <p>Dela derivam três regras:</p>
+    <ul><li>faça uma cópia guardada antes de qualquer mudança estrutural;</li><li>o original sobrevive se a transformação falhar;</li><li>copiar só vale como preservação depois de conferido.</li></ul>
+    <p><strong>Como verificar:</strong> existe uma cópia do estado anterior que pode ser recuperada sem perda?</p>
+
+    <h2>2. Rastreabilidade</h2>
+    <p>O protocolo começa com um Glacier: uma cópia de segurança temporária, de preferência fora do computador onde se trabalha (um disco externo, outra máquina). Tudo o que foi passado e processado vai para o Glacier e é conferido arquivo por arquivo. Só depois de conferido o sistema pode apagar o original do computador de trabalho.</p><p>O Glacier é candidato a um Congelamento definitivo (Deep Freeze): uma guarda de longo prazo, numa nuvem ou em outra política de armazenamento escolhida pela pessoa.</p><p>Assim a evolução viva segue com espaço em disco livre, e a IA pode, a qualquer tempo, voltar à cópia anteriormente aprovada.</p><p>Ao final de cada ciclo, a pessoa define a sua política para o conteúdo final: quanto tempo guardar, onde guardar e quando descartar. O protocolo estimula e automatiza o backup progressivo, para garantir que tudo possa ser revertido.</p>
+
+    <h2>3. Texto proposto</h2>
+    <p>Em palavras simples: artefato é qualquer arquivo, documento ou programa.</p><p>Antes de mudar algo que já existe, a IA guarda o original e trabalha numa cópia. Se a mudança der errado, nada se perde.</p><p>Preservar não é só copiar. A cópia é conferida, com uma código único de conferência de cada arquivo, e fica registrado onde está. Apagar o original é um ato separado, que só acontece depois de a preservação estar provada e com a confirmação da pessoa (P5).</p>
+
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table">
+      <caption>Mecanismos técnicos e regras escritas</caption>
+      <thead><tr><th scope="col">Situação</th><th scope="col">O que se aplica</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mecanismo técnico já demonstrado (fábrica Rust do Credenciamento)</th><td>A série que termina é selada inteira, com a lista dos códigos únicos de conferência de cada arquivo, e a série nova nasce apontando para ela. A cópia para o Glacier é conferida arquivo por arquivo. As áreas seladas e o registro de números usam uma trava do sistema que só o titular remove. A abertura da série 13 foi assinada com a digital, o que liga o selo ao conteúdo.</td></tr>
+        <tr><th scope="row">Ainda é só regra escrita</th><td>Regra do protocolo, ainda não construída para qualquer texto: quando um texto é selado com a chave biométrica e com criptografia pós-quântica, as IAs só conseguem ler o conteúdo, nunca modificá-lo. Alterar depois exige outra assinatura biométrica, e a alteração fica registrada. Hoje, impedir uma IA de apagar arquivos fora das áreas seladas ainda depende de pedir o sim da pessoa.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Demonstração</h2>
+    <ul>
+      <li><strong>A IA age:</strong> copiar e conferir uma pasta antes de reorganizá-la.</li>
+      <li><strong>A IA para:</strong> apagar a versão antiga. Na fábrica, uma série foi apagada antes de a conferência terminar, e foram horas para reconstruir o histórico. Hoje apagar exige o sim do titular.</li>
+    </ul>
+
+    <h2>6. Entreviste-me</h2>
+    <p>Decisão em aberto para as próximas melhorias:</p>
+    <ol><li><p>Para apagar ou mover uma versão antiga, a conferência precisa estar completa?</p><ul><li>A — Sim: enquanto houver item sem destino, nada é apagado ou movido. (recomendada)</li><li>B — Basta conferir a maior parte.</li><li>C — Só para versões publicadas.</li><li>D — A pessoa decide caso a caso, sem regra.</li><li>E — Outro caminho.</li></ul></li></ol>
+
+    <h2>7. Evidências</h2>
+    <ul>
+      <li><strong>Real:</strong> série 12 conferida e selada dentro da abertura da série 13; Glacier conferido (5 áreas iguais e 1 divergente, que por isso não pode ser apagada); espaço liberado só depois da conferência.</li>
+      <li><strong>Ainda não demonstrado:</strong> o validador aplicar o selo com digital a qualquer texto; política automática de Deep Freeze e de descarte ao fim do ciclo.</li>
+      <li><strong>Onde está a prova:</strong> Política do Glacier pelas regras do protocolo: (1) copiar para fora do computador de trabalho; (2) conferir cada arquivo pelo código único; (3) registrar onde está; (4) só então liberar o espaço; (5) ao fim do ciclo, a pessoa decide entre Deep Freeze, prazo de guarda ou descarte, com assinatura; (6) uma divergência bloqueia só aquela área. A prova da fábrica está nos registros dela, que ainda não estão abertos à comunidade.</li>
+    </ul>
+
+    <h2>Fila de desenvolvimento ligada ao P1</h2><p>O que este texto exige que seja construído. Cada item entra na fila do protocolo e só é marcado como feito com prova.</p><ol><li>Política de Glacier no protocolo: cópia externa, conferência por código único, registro do local e liberação de espaço só depois da conferência.</li><li>Selo de texto com digital e criptografia pós-quântica, dando às IAs somente leitura; alterar exige nova assinatura e fica registrado.</li><li>Política de fim de ciclo (Deep Freeze, prazo de guarda ou descarte), escolhida e assinada pela pessoa.</li><li>Backup progressivo automático, com aviso quando a cópia externa estiver desatualizada.</li></ol><p><a href="/fila/#p1">Veja a fila completa e candidate-se a ajudar →</a></p>
+    <div class="principles-outro">
+      <a href="/principios/">Voltar aos princípios <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>
