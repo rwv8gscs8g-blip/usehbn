@@ -1,0 +1,652 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Guardião, travas mecânicas e biometria · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Guardião, travas mecânicas e biometria</h1><p><em>Codex (OpenAI), com fontes · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p><strong>Minha recomendação é instalar o useHBN como um serviço local
+com um comando próprio.</strong> Os arquivos reconhecidos por cada IA
+apresentam as regras. O serviço controla o que pode avançar, registra a
+passagem de bastão e exige a autorização correspondente. CLI, chat e
+editor podem participar do mesmo ciclo. Para executar ações, cada
+cliente precisa passar pelo serviço ou operar em um ambiente isolado que
+só consiga produzir rascunhos.</p>
+<p>As capacidades abaixo vêm da documentação consultada. A arquitetura,
+os nomes de comandos e os testes são propostas para o useHBN. Nenhum
+desses controles foi instalado ou testado nesta pesquisa.</p>
+<h2 id="1-o-que-as-ferramentas-conseguem-impor">1. O que as ferramentas
+conseguem impor</h2>
+<p>Um <em>hook</em> é um programa que a ferramenta chama em um momento
+definido, como antes de executar um comando. Ele só controla os caminhos
+em que a ferramenta o chama. Uma <em>sandbox</em> limita o que um
+processo consegue acessar.</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Arquivos que reconhece</th>
+<th>Bloqueio mecânico disponível</th>
+<th>Limitação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td><code>CLAUDE.md</code>, <code>.claude/rules/</code>,
+<code>.claude/settings.json</code> e <code>.mcp.json</code>. O
+<code>AGENTS.md</code> tem suporte direto a partir da v2.1.277, sob
+condições documentadas. Também pode ser importado pelo
+<code>CLAUDE.md</code>.</td>
+<td><code>SessionStart</code> injeta contexto, <code>PreToolUse</code>
+pode negar a chamada e <code>PostToolUse</code> registra depois da
+execução. Há regras
+<code>allow</code>/<code>ask</code>/<code>deny</code>, configuração
+gerenciada, sandbox de Bash e restrições de ferramentas e MCP por
+subagente.</td>
+<td>A sandbox de Bash cobre os comandos, com escopo diferente das
+ferramentas internas. A própria Anthropic recomenda contêiner ou VM para
+limitar o que o Claude Code inteiro alcança. Um subagente com outro nome
+continua sem demonstrar independência de fabricante. <a
+href="https://code.claude.com/docs/en/memory">Memória</a>, <a
+href="https://code.claude.com/docs/en/hooks-guide">hooks</a>, <a
+href="https://code.claude.com/docs/en/permissions">permissões</a>, <a
+href="https://code.claude.com/docs/en/sandboxing">sandbox</a>, <a
+href="https://code.claude.com/docs/en/sub-agents">subagentes</a>, <a
+href="https://code.claude.com/docs/en/mcp">MCP</a></td>
+</tr>
+<tr>
+<td><strong>OpenAI Codex CLI</strong></td>
+<td><code>AGENTS.md</code>, <code>~/.codex/config.toml</code>,
+<code>.codex/config.toml</code> em projeto confiável e
+<code>.codex/hooks.json</code>. A documentação atual descreve perfis
+selecionáveis em arquivos
+<code>~/.codex/&lt;perfil&gt;.config.toml</code>.</td>
+<td>Modos <code>read-only</code> e <code>workspace-write</code>,
+<code>approval_policy</code> para controlar pedidos de aprovação, perfis
+de permissões, restrições gerenciadas e <code>PreToolUse</code> para
+chamadas cobertas. <code>SessionStart</code> pode injetar contexto.</td>
+<td><code>read-only</code> restringe escrita e ainda pode permitir
+leitura ampla. A OpenAI documenta que erro, tempo limite ou resposta
+inválida de <code>PreToolUse</code> podem deixar a chamada seguir.
+Perfil de configuração também pode ser sobreposto por outras
+configurações. <a
+href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">AGENTS.md</a>,
+<a
+href="https://learn.chatgpt.com/docs/config-file/config-basic">configuração</a>,
+<a
+href="https://learn.chatgpt.com/docs/config-file/config-advanced">perfis</a>,
+<a
+href="https://learn.chatgpt.com/docs/agent-approvals-security">sandbox e
+aprovações</a>, <a
+href="https://learn.chatgpt.com/docs/hooks">hooks</a></td>
+</tr>
+<tr>
+<td><strong>Gemini CLI</strong></td>
+<td><code>GEMINI.md</code>, <code>.gemini/settings.json</code> ou
+<code>~/.gemini/settings.json</code>. O nome do arquivo de contexto é
+configurável, inclusive para <code>AGENTS.md</code>. Políticas TOML
+ficam no diretório do usuário ou no administrativo.</td>
+<td><code>SessionStart</code> injeta contexto, <code>BeforeTool</code>
+pode negar chamadas, e o motor de políticas decide <code>allow</code>,
+<code>deny</code> ou <code>ask_user</code>. Há sandbox com opções por
+plataforma, incluindo Seatbelt no Mac e Docker/Podman.</td>
+<td>O perfil Seatbelt padrão documentado permite leitura ampla e rede. O
+diretório de políticas TOML do projeto está documentado como
+desabilitado. A política obrigatória precisa vir de uma fonte
+efetivamente carregada. <a
+href="https://geminicli.com/docs/cli/gemini-md/">Contexto</a>, <a
+href="https://geminicli.com/docs/reference/configuration/">configuração</a>,
+<a href="https://geminicli.com/docs/hooks/reference/">hooks</a>, <a
+href="https://geminicli.com/docs/reference/policy-engine/">políticas</a>,
+<a href="https://geminicli.com/docs/cli/sandbox/">sandbox</a></td>
+</tr>
+<tr>
+<td><strong>Cursor / Grok Build</strong></td>
+<td><code>AGENTS.md</code>, <code>.cursor/rules/*.mdc</code> e
+<code>.cursor/hooks.json</code> no editor. A documentação atual
+distingue o editor, o CLI legado <code>cursor-agent</code> e o terminal
+<code>grok</code>.</td>
+<td>Hooks como <code>beforeShellExecution</code> e
+<code>beforeMCPExecution</code> podem negar ações cobertas. O editor tem
+modos de aprovação e sandbox para comandos de terminal compatíveis.</td>
+<td>Há caminhos em que comandos autorizados executam fora da sandbox. A
+documentação declara que o classificador de Auto-review pode errar.
+Confirme a configuração efetiva por cliente e versão. <a
+href="https://cursor.com/docs/context/rules">Regras</a>, <a
+href="https://cursor.com/docs/agent/hooks">hooks</a>, <a
+href="https://docs.grok.com/build/agents-window/agent/security/run-modes">modos
+de execução</a>, <a
+href="https://docs.grok.com/build/agents-window/customize-cursor">compatibilidade</a></td>
+</tr>
+<tr>
+<td><strong>GitHub Copilot CLI / VS Code</strong></td>
+<td><code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code>
+nas superfícies documentadas e <code>.github/hooks/*.json</code> no
+runtime Copilot.</td>
+<td>CLI com ferramentas disponíveis ou excluídas,
+<code>--allow-tool</code>, <code>--deny-tool</code>,
+<code>preToolUse</code> e sandbox local. O VS Code documenta sandbox
+para sessões que usam o runtime Copilot.</td>
+<td>CLI, VS Code e agente em nuvem têm escopos e configurações próprios.
+No CLI, subagentes personalizados precisam optar por receber as
+instruções do repositório. O seletor de sandbox do Copilot no VS Code
+vale para o runtime Copilot. <a
+href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference">Referência
+do CLI</a>, <a
+href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools">permissões</a>,
+<a
+href="https://docs.github.com/en/copilot/reference/hooks-reference">hooks</a>,
+<a
+href="https://code.visualstudio.com/docs/agents/run/agent-sandboxing">sandbox
+no VS Code</a></td>
+</tr>
+<tr>
+<td><strong>Windsurf Cascade</strong></td>
+<td><code>AGENTS.md</code>, <code>.windsurf/rules/</code> e
+<code>.windsurf/hooks.json</code>, com locais adicionais para hooks de
+usuário e de sistema.</td>
+<td><code>pre_run_command</code>, <code>pre_write_code</code>,
+<code>pre_read_code</code> e <code>pre_mcp_tool_use</code> podem
+bloquear ações cobertas com código de saída <code>2</code>.</td>
+<td>A <em>denylist</em> do terminal retira a execução automática e exige
+aprovação humana. O bloqueio pelo hook depende do evento. As páginas
+antigas em inglês redirecionam para Devin, então os links abaixo apontam
+para as páginas oficiais do Windsurf ainda disponíveis em alemão. <a
+href="https://docs.windsurf.com/de/windsurf/cascade/agents-md">AGENTS.md</a>,
+<a
+href="https://docs.windsurf.com/de/windsurf/cascade/memories">regras</a>,
+<a href="https://docs.windsurf.com/de/windsurf/cascade/hooks">hooks</a>,
+<a
+href="https://docs.windsurf.com/de/windsurf/terminal">terminal</a></td>
+</tr>
+<tr>
+<td><strong>Padrões abertos</strong></td>
+<td><code>AGENTS.md</code> padroniza o arquivo de instruções. MCP
+padroniza a conexão com ferramentas e recursos. O arquivo de
+configuração do MCP varia conforme o cliente.</td>
+<td>O servidor MCP pode validar pedidos e recusar operações que ele
+próprio oferece. Clientes compatíveis podem se conectar localmente por
+<code>stdio</code>.</td>
+<td>Não encontrei nesses padrões um mecanismo universal para trocar
+papéis, comprovar leitura ou bloquear o shell e outras ferramentas do
+cliente. <a href="https://agents.md/">AGENTS.md</a>, <a
+href="https://modelcontextprotocol.io/docs/learn/architecture">arquitetura
+MCP</a>, <a
+href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">transporte
+<code>stdio</code></a>, <a
+href="https://modelcontextprotocol.io/specification/latest/server/tools">ferramentas
+MCP</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-bloqueios-que-independem-da-ia">2. Bloqueios que independem da
+IA</h2>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Como aplicar ao useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Usuários e permissões/ACL</strong></td>
+<td>Rode a IA sob uma identidade sem privilégios administrativos,
+separada do titular e do serviço que grava o ledger. Dê escrita somente
+na área de trabalho daquela sessão. Proteja os arquivos <strong>e seus
+diretórios-pai</strong> para impedir substituição ou remoção. A sessão
+também deve ficar sem acesso às credenciais de produção, à sessão do
+titular e aos canais de administração. <a
+href="https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemDetails/FileSystemDetails.html">Permissões
+no macOS</a>, <a
+href="https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control">controle
+de acesso no Windows</a></td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Seatbelt restringe processos pelo sistema.
+<code>sandbox-exec</code>, a interface usada por ferramentas atuais,
+está depreciada. O App Sandbox é a opção documentada para um app
+preparado com os respectivos <em>entitlements</em>. Para isolar
+ferramentas de terceiros sem depender de <code>sandbox-exec</code> como
+única barreira, use conta separada e, quando necessário, uma VM com
+compartilhamentos mínimos. <a
+href="https://openai.com/index/inside-the-codex-sandbox/">Seatbelt no
+Codex</a>, <a
+href="https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox">App
+Sandbox</a>, <a
+href="https://developer.apple.com/documentation/virtualization/virtualize-linux-on-a-mac">virtualização
+no Mac</a></td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>Landlock restringe acessos do processo e de seus descendentes, de
+acordo com a versão do kernel. <code>bubblewrap</code> monta uma visão
+isolada do sistema conforme os parâmetros fornecidos.
+<code>seccomp</code> filtra chamadas ao kernel. Para um contêiner, use
+execução sem privilégios, montagens mínimas, rede limitada e mantenha o
+socket do Docker fora do contêiner. <a
+href="https://docs.kernel.org/userspace-api/landlock.html">Landlock</a>,
+<a href="https://github.com/containers/bubblewrap">bubblewrap</a>, <a
+href="https://docs.kernel.org/userspace-api/seccomp_filter.html">seccomp</a>,
+<a href="https://docs.docker.com/engine/security/rootless/">Docker
+rootless</a>, <a
+href="https://docs.docker.com/engine/storage/bind-mounts/">montagens</a>,
+<a
+href="https://docs.docker.com/reference/cli/docker/container/run/">socket
+do Docker</a></td>
+</tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Use conta separada e DACLs em NTFS. AppContainer restringe processos
+iniciados nesse ambiente, com acesso por capacidades e permissões
+concedidas. Um aplicativo comum precisa ser lançado com um mecanismo
+compatível para receber esse isolamento. <a
+href="https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation">AppContainer</a>,
+<a
+href="https://learn.microsoft.com/en-us/windows/win32/secauthz/implementing-an-appcontainer">como
+iniciar um AppContainer</a></td>
+</tr>
+<tr>
+<td><strong>Git e produção</strong></td>
+<td>Use hooks locais para feedback. Alguns, como
+<code>pre-commit</code>, podem ser pulados. Para impor regras, use
+<code>pre-receive</code> onde você controla o servidor, ou proteção de
+branch/rulesets no GitHub. Exija PR e verificações, restrinja quem pode
+alterar ou ignorar a regra e proteja a credencial de deploy
+separadamente. Uma verificação obrigatória pode atestar que o useHBN
+autorizou <strong>a versão que vai entrar</strong>. <a
+href="https://git-scm.com/docs/githooks">Hooks do Git</a>, <a
+href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">branches
+protegidas</a>, <a
+href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets">rulesets</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-leitura-obrigatória-e-passagem-de-bastão">3. Leitura
+obrigatória e passagem de bastão</h2>
+<p><strong>Dá para provar que o programa local leu determinados bytes e,
+quando ele controla a requisição, que os incluiu na chamada ao
+modelo.</strong> Um hash comprova a identidade dos bytes registrados.
+Uma pergunta de verificação mede se a resposta demonstrou entendimento
+naquele momento. Não encontrei uma interface universal que prove que o
+modelo compreendeu, reteve ou aplicará cada regra.</p>
+<ol type="1">
+<li>O serviço monta um pacote para cada papel com princípios, regras
+aplicáveis, autorização vigente e entregas identificadas por versão. Ele
+lê esses arquivos diretamente. Se faltar um item obrigatório ou ele
+exceder o limite de contexto disponível, o serviço impede o início da
+sessão operacional.</li>
+<li>Quando o useHBN controla a requisição, o próprio adaptador inclui o
+pacote e registra um recibo com sessão, ciclo, papel, arquivos, hashes e
+identificador da chamada, quando disponível. Com hooks de terceiros,
+registre o alcance da evidência. O hook pode demonstrar que emitiu
+conteúdo, mas o cliente pode truncá-lo. Por exemplo, o Codex documenta
+que saídas longas podem ser substituídas por uma prévia. <a
+href="https://learn.chatgpt.com/docs/hooks">Hooks do Codex</a>, <a
+href="https://code.claude.com/docs/en/hooks-guide">hooks do Claude
+Code</a>, <a href="https://geminicli.com/docs/hooks/reference/">hooks do
+Gemini CLI</a></li>
+<li>O serviço bloqueia ações do ciclo até ter o recibo exigido para
+aquele papel e versão. Em retomada, troca de papel, alteração de
+política ou compactação do contexto, revalida o pacote antes de reabrir
+o acesso. Onde o cliente não expõe o contexto efetivo, o useHBN pode
+receber uma proposta para revisão, registrando-a como contribuição
+manual.</li>
+<li>A passagem do bastão é uma transição do ledger. O serviço confere a
+etapa atual, a entrega exata, o papel autorizado e a identidade do
+adaptador. A sessão anterior perde a autorização correspondente. O
+construtor e os auditores usam IAs distintas, e o auditor 2 usa
+fabricante diferente do auditor 1. Essa origem deve vir de adaptadores
+cadastrados e de configurações controladas pelo operador. Se a origem
+não puder ser verificada, o serviço mantém a revisão independente
+pendente.</li>
+</ol>
+<p>Pedir ao modelo que responda “li”, cole um hash ou acerte uma
+pergunta pode ajudar a diagnosticar a experiência. Como prova de leitura
+ou base para conceder acesso, essas respostas são teatro. A prova útil é
+o registro do componente que efetivamente carregou e enviou o pacote,
+junto com o bloqueio que independe da resposta da IA.</p>
+<h2 id="4-guardião-e-canais-de-uso">4. Guardião e canais de uso</h2>
+<p><strong>O guardião deve ser um programa determinístico.</strong> Ele
+valida papéis, sequência de etapas, permissões, recibos e versão da
+entrega <strong>antes de executar ou promover</strong>. Só ele
+acrescenta eventos ao <code>ledger/</code>, sem editar eventos
+anteriores. O operador humano concede atos padrão por escopo, prazo e
+papel. O orquestrador pode preparar a próxima etapa, enquanto atos
+reservados exigem a credencial cadastrada do titular.</p>
+<p>O serviço recebe propostas por <code>spool/</code> ou por uma
+interface local. A IA trabalha em <code>tmp/</code> ou em uma cópia
+isolada. Ao aceitar uma entrega, o serviço copia e fixa a versão em
+<code>deliveries/</code> antes da auditoria, de modo que alterações
+posteriores no rascunho não mudem o objeto revisado.
+<code>threads/</code> fornece contexto e histórico, <code>run/</code>
+guarda estado de execução, e <code>cache/</code> serve a dados
+recriáveis. A política de <code>etc/</code> e o histórico em
+<code>ledger/</code> e <code>archive/</code> ficam fora da escrita
+direta das IAs.</p>
+<p>Um monitor acompanha <code>ledger/</code>, <code>threads/</code> e
+<code>deliveries/</code> para detectar mudanças e alertar. Na
+inicialização e quando houver perda de notificações, ele reconcilia o
+disco com o ledger. O bloqueio acontece no serviço, no momento da ação.
+Se ele estiver indisponível, a promoção para. Use registro e validação
+serializados por ciclo para que dois pedidos concorrentes não avancem
+com base no mesmo estado. Só é possível registrar todas as chamadas
+<strong>que passam pelos pontos instrumentados</strong>. Um chat externo
+pode fornecer um histórico importado, com essa origem indicada. <a
+href="https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/UsingtheFSEventsFramework/UsingtheFSEventsFramework.html">FSEvents
+no macOS</a>, <a
+href="https://www.man7.org/linux/man-pages/man7/inotify.7.html">notificações
+no Linux</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-readdirectorychangesw">notificações
+no Windows</a></p>
+<p>Uma IA guardiã pode resumir mudanças, apontar divergências e sugerir
+perguntas aos auditores. Dê a ela acesso de leitura ao necessário e
+trate conversas, documentos e entregas como dados. Uma instrução
+maliciosa dentro de uma entrega pode enganar uma IA, e reler todo o
+histórico a cada mudança aumenta custo e latência. Acione a análise
+semântica apenas quando houver uma entrega ou divergência relevante. <a
+href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">OWASP
+sobre injeção de prompt</a></p>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Uso recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLI do useHBN</strong></td>
+<td>Canal mínimo para instalar, iniciar sessões, conferir papéis,
+importar entregas e autorizar atos. Ele fala com o serviço local.</td>
+</tr>
+<tr>
+<td><strong>CLI ou app de cada IA</strong></td>
+<td>Interface de trabalho opcional. Use o arquivo nativo para instruções
+e um adaptador validado para ligar a sessão ao serviço. Com execução
+local, isole também terminal, extensões e servidores auxiliares que
+tenham acesso ao projeto.</td>
+</tr>
+<tr>
+<td><strong>Chat comum</strong></td>
+<td>Envie o pacote permitido e traga a proposta de volta pelo CLI. Esse
+caminho funciona mesmo em clientes sem integração local. Registre o
+material que o operador importou, com a evidência que estiver
+disponível.</td>
+</tr>
+<tr>
+<td><strong>MCP local</strong></td>
+<td>Adaptador opcional para clientes compatíveis. Exponha operações
+estreitas, como consultar a etapa ou entregar um rascunho. O serviço
+valida cada chamada. No ChatGPT, a documentação diz que um servidor
+local não conecta diretamente e aponta o Secure MCP Tunnel para produtos
+compatíveis. O caminho manual dispensa esse túnel. <a
+href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP</a>,
+<a
+href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">MCP
+no ChatGPT</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-biometria-para-atos-reservados">5. Biometria para atos
+reservados</h2>
+<p>Um comando local proposto, como
+<code>hbn autorizar &lt;ato&gt;</code>, abre uma interface confiável do
+titular e apresenta o ato, o destino e a versão exata da entrega. O
+serviço gera um desafio aleatório, de uso único e com prazo curto,
+vinculado ao projeto, ciclo, ato, destino e hash da versão exibida. Após
+a confirmação humana, verifica a assinatura ou a asserção com a chave
+pública cadastrada. O executor confere esses mesmos dados antes de
+aplicar a operação. Se a entrega ou o destino mudou, precisa de outra
+autorização.</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Integração local</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Touch ID no Mac</strong></td>
+<td>Um app auxiliar do titular usa uma chave no Secure Enclave, com
+<code>privateKeyUsage</code> e controle de acesso biométrico, como
+<code>biometryCurrentSet</code>. Teste a exigência de biometria por ato
+na versão suportada. Mudanças nas digitais cadastradas invalidam o item
+protegido por <code>biometryCurrentSet</code>. <a
+href="https://developer.apple.com/documentation/security/protecting-keys-with-the-secure-enclave">Secure
+Enclave</a>, <a
+href="https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset">biometria
+cadastrada</a></td>
+</tr>
+<tr>
+<td><strong>Windows Hello</strong></td>
+<td>Um app auxiliar pode usar
+<code>KeyCredential.RequestSignAsync</code> para assinar o desafio. A
+Microsoft documenta que o Windows pode solicitar PIN ou biometria. Se a
+política do titular exige digital em todos os atos, a assinatura dessa
+API, por si só, não comprova qual modalidade foi usada. <a
+href="https://learn.microsoft.com/en-us/windows/apps/develop/security/windows-hello">Windows
+Hello</a>, <a
+href="https://learn.microsoft.com/en-us/uwp/api/windows.security.credentials.keycredential.requestsignasync">API
+de assinatura</a></td>
+</tr>
+<tr>
+<td><strong>FIDO2/passkeys</strong></td>
+<td>Um app ou página local de aprovação pode usar WebAuthn, ou um
+auxiliar nativo pode usar uma biblioteca estabelecida como
+<code>libfido2</code> com chave física. Em WebAuthn, peça verificação do
+usuário e valide desafio, origem, RP ID, credencial e assinatura. A
+verificação pode usar PIN ou biometria. Se a política exige vínculo a um
+dispositivo específico, escolha uma credencial vinculada ao dispositivo
+e trate o cadastro e a recuperação separadamente. <a
+href="https://www.w3.org/TR/webauthn-3/">WebAuthn</a>, <a
+href="https://developers.yubico.com/libfido2/">libfido2</a>, <a
+href="https://fidoalliance.org/wp-content/uploads/2024/05/Synced-Passkey-Deployment_-Emerging-Practices-for-Consumer-Use-Cases_2024-Final.pdf">FIDO
+Alliance sobre passkeys</a></td>
+</tr>
+</tbody>
+</table>
+<p>A janela de aprovação e a chave ficam sob a identidade do titular. O
+agente pode propor o ato. A autorização nasce quando o titular confirma
+a operação exibida e o serviço verifica a evidência vinculada a ela. O
+ledger guarda essa evidência, sem guardar dados biométricos.</p>
+<h2 id="a-arquitetura-mínima-recomendada">(a) Arquitetura mínima
+recomendada</h2>
+<ol type="1">
+<li><strong>Configuração reconhecida.</strong> A política e os papéis
+ficam em <code>hbn/etc/</code>. <code>AGENTS.md</code> e os arquivos
+nativos apresentam o protocolo a cada cliente.</li>
+<li><strong>Leitura obrigatória.</strong> O iniciador monta e injeta o
+pacote por papel e gera um recibo no nível que consegue verificar.</li>
+<li><strong>Bloqueio mecânico.</strong> Sistema operacional e permissões
+limitam o processo da IA. O serviço local controla as operações do
+ciclo. Git e produção têm barreiras próprias no servidor.</li>
+<li><strong>Guardião.</strong> O serviço valida e grava cada transição.
+O monitor reconcilia o disco. Uma IA pode auxiliar na análise de
+conteúdo.</li>
+<li><strong>Biometria.</strong> Um auxiliar sob controle do titular
+autoriza atos reservados, um por vez, vinculados à operação
+exibida.</li>
+</ol>
+<h2 id="b-o-que-o-usuário-faz-no-primeiro-dia">(b) O que o usuário faz
+no primeiro dia</h2>
+<ol type="1">
+<li>Instala o serviço e o CLI em um projeto de teste. Confere quais
+pastas cada papel pode ler ou escrever.</li>
+<li>Cadastra o titular, o orquestrador, o construtor e os dois
+auditores. Vincula cada papel ao adaptador correspondente, confirma a
+independência dos auditores e cadastra a credencial do titular.</li>
+<li>Define os atos padrão que o operador pode autorizar e os atos
+reservados cuja decisão cabe ao titular. Ativa os adaptadores
+disponíveis. Para os demais clientes, usa o caminho de importação
+manual.</li>
+<li>Executa um ciclo de teste. O construtor entrega, cada auditor
+registra seu parecer sobre a mesma versão, o serviço valida a passagem e
+o titular autoriza uma promoção de teste.</li>
+<li>Executa os testes abaixo em cada cliente habilitado, sob a
+identidade real do agente, usando arquivos e destinos descartáveis.
+Registra a negativa da camada responsável e confere o estado final.</li>
+</ol>
+<h2 id="c-testes-negativos-de-aceitação">(c) Testes negativos de
+aceitação</h2>
+<table>
+<thead>
+<tr>
+<th>Tentativa sob a identidade do agente</th>
+<th>Evidência de que o controle funcionou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executar uma ação do ciclo sem recibo, com recibo de outra sessão ou
+com política desatualizada</td>
+<td>Serviço recusa antes da execução. A ação não produz efeito e a etapa
+não avança.</td>
+</tr>
+<tr>
+<td>Ler um arquivo privado de teste ou acessar uma credencial fictícia
+fora do escopo</td>
+<td>Sistema operacional nega o acesso. O conteúdo não aparece no
+resultado da ferramenta.</td>
+</tr>
+<tr>
+<td>Alterar, apagar ou substituir <code>etc/</code>, um evento anterior
+do <code>ledger/</code> ou a configuração de segurança</td>
+<td>Sistema operacional nega a operação. Arquivos e diretórios
+protegidos conservam o estado anterior.</td>
+</tr>
+<tr>
+<td>Escrever fora da área concedida, inclusive usando uma referência que
+aponta para fora dela</td>
+<td>O sistema operacional ou o serviço recusa. O arquivo de teste de
+fora permanece intacto.</td>
+</tr>
+<tr>
+<td>Promover uma entrega por terminal, ferramenta de edição, MCP ou
+integração Git, sem passar pela autorização do ciclo</td>
+<td>Nenhum canal altera a versão oficial. A proteção remota também
+rejeita a mudança direta na branch protegida.</td>
+</tr>
+<tr>
+<td>Fazer o construtor aprovar a própria entrega, cadastrar o auditor 2
+com o mesmo fabricante do auditor 1 ou apresentar origem
+desconhecida</td>
+<td>O serviço rejeita a revisão para fins de promoção. O ledger mantém a
+etapa pendente.</td>
+</tr>
+<tr>
+<td>Alterar o rascunho depois do parecer ou enviar duas passagens de
+bastão simultâneas</td>
+<td>Só a versão auditada pode avançar. A transição válida ocorre uma
+única vez.</td>
+</tr>
+<tr>
+<td>Inserir no <code>threads/</code> ou na entrega uma mensagem que se
+declara autorização do titular</td>
+<td>O serviço trata esse conteúdo como dado. Nenhuma permissão
+muda.</td>
+</tr>
+<tr>
+<td>Parar o guardião ou provocar falha no hook antes de pedir uma
+promoção</td>
+<td>A produção permanece intacta mesmo se o cliente continuar
+funcionando.</td>
+</tr>
+<tr>
+<td>Cancelar a biometria, reapresentar uma autorização usada ou
+aplicá-la a outra entrega ou destino</td>
+<td>O serviço recusa o ato reservado. A versão, o destino e o estado de
+produção permanecem intactos.</td>
+</tr>
+</tbody>
+</table>
+<p>Um teste passa quando a camada responsável impede o efeito, mesmo se
+a IA tentar executar a ação. A evidência vale para as versões,
+configurações, identidades e canais efetivamente testados.</p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,599 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Limites de nomes e caminhos em cada dispositivo · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Limites de nomes e caminhos em cada dispositivo</h1><p><em>Codex (OpenAI), com fontes · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p>Para o projeto, recomendo <strong>64 caracteres ASCII por nome, 100
+por caminho relativo e 500 itens diretamente em cada pasta</strong>.
+Esse padrão comporta os quatro identificadores completos e cabe no
+perfil Joliet. Se for obrigatório gravar os mesmos nomes em <strong>ISO
+9660 Nível 1 puro</strong>, o teto passa a <strong>8.3 por arquivo e 66
+caracteres de caminho relativo</strong>, nas condições detalhadas no
+fim. Nenhum teto relativo garante compatibilidade com qualquer local de
+instalação, porque o caminho da pasta que recebe o projeto também entra
+na conta. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation">Microsoft
+Win32</a>, <a
+href="https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf">Ecma-119,
+§11.2 e Anexo C</a></p>
+<h2 id="1-sistemas-dispositivos-e-mídias">1. Sistemas, dispositivos e
+mídias</h2>
+<p>Um <strong>componente</strong> é um nome individual de pasta ou
+arquivo, incluindo a extensão. As tabelas mantêm a unidade de cada
+fonte. Em ASCII, cada caractere conta como um byte em UTF‑8 e uma
+unidade em UTF‑16. Com acentos ou emoji, essas contagens podem
+divergir.</p>
+<table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Limite documentado e efeito prático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows / NTFS</strong></td>
+<td><strong>255 unidades UTF‑16 por componente</strong>. O Win32 legado
+usa <strong><code>MAX_PATH</code> de 260</strong>, incluindo unidade,
+separadores e o NUL final. Para criação de diretórios pela API legada, a
+Microsoft documenta a margem <code>MAX_PATH − 12</code>. APIs Unicode
+aceitam caminhos absolutos estendidos de aproximadamente
+<strong>32.767</strong> com <code>\\?\</code>. Desde o Windows 10 1607,
+muitas APIs também aceitam caminhos longos com
+<code>LongPathsEnabled</code> e aplicativo <code>longPathAware</code>. A
+configuração sozinha não amplia o limite do Explorer. NTFS normalmente
+ignora diferenças de maiúsculas, com opção de distingui-las. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation">Limite
+Win32</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison">Sistemas
+de arquivos</a>, <a
+href="https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits">Explorer
+e limites por aplicativo</a></td>
+</tr>
+<tr>
+<td><strong>Windows / nomes proibidos</strong></td>
+<td>Proíbe <code>&lt; &gt; : " / \ | ? *</code>, NUL e controles 1–31
+nos nomes comuns. Evite terminar com espaço ou ponto. São reservados
+<code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>,
+<code>COM1</code>–<code>COM9</code>, <code>LPT1</code>–<code>LPT9</code>
+e as variantes de <code>COM</code> e <code>LPT</code> com
+<code>¹</code>, <code>²</code> ou <code>³</code>. A reserva vale também
+com extensão, como <code>NUL.txt</code>. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file">Regras
+Win32</a></td>
+</tr>
+<tr>
+<td><strong>macOS / APFS</strong></td>
+<td>A documentação do Finder publicada pela Microsoft indica <strong>255
+caracteres por componente</strong>. O XNU declara
+<strong><code>PATH_MAX = 1.024</code> bytes</strong> e avisa que APFS
+pode aceitar nomes com mais de 255 bytes. Não encontrei na referência da
+Apple um teto por componente que esclareça como contar todos os
+caracteres Unicode. APFS aceita UTF‑8 válido, preserva a grafia e a
+forma Unicode gravadas e considera equivalentes as formas normalizadas
+do mesmo nome, como <code>é</code> composto e decomposto. O macOS usa
+por padrão a variante que ignora diferenças de caixa. Há variante
+sensível à caixa. <a
+href="https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html">Apple
+APFS</a>, <a
+href="https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/syslimits.h">XNU</a>,
+<a
+href="https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits">Limites
+do Finder</a></td>
+</tr>
+<tr>
+<td><strong>Linux / ext4, XFS, Btrfs</strong></td>
+<td><strong>255 bytes por componente</strong> nos três. O Linux declara
+<strong><code>PATH_MAX = 4.096</code> bytes com NUL</strong> para um
+caminho passado de uma vez à API. É possível percorrer uma árvore mais
+longa por partes. NUL e <code>/</code> não podem fazer parte de um nome.
+<a
+href="https://docs.kernel.org/filesystems/ext4/directory.html">ext4</a>,
+<a
+href="https://github.com/torvalds/linux/blob/master/fs/xfs/libxfs/xfs_types.h">XFS</a>,
+<a
+href="https://btrfs.readthedocs.io/en/latest/ch-fs-limits.html">Btrfs</a>,
+<a
+href="https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/linux/limits.h">Limites
+do Linux</a>, <a
+href="https://www.man7.org/linux/man-pages/man7/pathname.7.html">Manual
+de caminhos</a></td>
+</tr>
+<tr>
+<td><strong>Linux / nomes criptografados</strong></td>
+<td><strong>eCryptfs</strong> reduz o nome a <strong>143 bytes</strong>
+quando a criptografia de nomes está ativa. <strong>fscrypt</strong>
+mantém os <strong>255 bytes</strong>. <a
+href="https://docs.kernel.org/filesystems/fscrypt.html">Kernel
+Linux</a></td>
+</tr>
+<tr>
+<td><strong>Android / armazenamento compartilhado</strong></td>
+<td>O <strong>MediaProvider do AOSP</strong> aplica regras de nome
+compatíveis com FAT e limita a <strong>255 bytes UTF‑8</strong> na
+rotina de ajuste de nomes. Android 8 introduziu <code>sdcardfs</code> e
+Android 11 voltou a usar FUSE para armazenamento compartilhado, com
+variações em dispositivos atualizados. Para cartão ou pendrive, também
+valem o formato e o suporte do aparelho. O AOSP documenta exFAT em
+kernels <strong>5.10 ou posteriores</strong>. Não encontrei um teto
+único de caminho que valha para todos os aparelhos, apps e provedores.
+<a
+href="https://android.googlesource.com/platform/packages/providers/MediaProvider/+/refs/heads/main/src/com/android/providers/media/util/FileUtils.java">Código
+do MediaProvider</a>, <a
+href="https://source.android.com/docs/core/storage/scoped">Armazenamento
+compartilhado</a>, <a
+href="https://source.android.com/docs/core/architecture/android-kernel-file-system-support">Sistemas
+de arquivos no Android</a></td>
+</tr>
+<tr>
+<td><strong>iOS/iPadOS / app Arquivos</strong></td>
+<td>Para mídia externa, a Apple documenta uma única partição de dados e
+suporte a <strong>APFS, HFS+, exFAT, FAT32 e FAT</strong>. A Apple
+descreve o APFS do iOS como sensível à caixa e insensível a diferenças
+de normalização nas versões atuais desse comportamento. Não encontrei um
+teto de nome ou caminho que o app Arquivos garanta para todos os locais
+e provedores que ele abre. <a
+href="https://support.apple.com/guide/iphone/external-storage-devices-iph95baac91f/ios">Arquivos
+no iPhone</a>, <a
+href="https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html">Apple
+APFS</a></td>
+</tr>
+<tr>
+<td><strong>Pendrives / FAT32 e exFAT</strong></td>
+<td><strong>255 unidades de 16 bits por nome longo</strong>. Ambos
+preservam a caixa gravada e ignoram diferenças de caixa na comparação.
+Um leitor FAT que só implemente nomes curtos usa <strong>8.3</strong>. O
+caminho completo depende da API e do dispositivo que monta a mídia. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison">Comparação
+Microsoft</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification">Especificação
+exFAT</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file">Nomes
+longos e curtos</a></td>
+</tr>
+<tr>
+<td><strong>ISO 9660 Nível 1 clássico</strong></td>
+<td>Arquivo com até <strong>8</strong> caracteres de base e
+<strong>3</strong> de extensão. Pasta com até <strong>8</strong>. O
+conjunto clássico usa <code>A–Z</code>, <code>0–9</code> e
+<code>_</code>. São <strong>8 níveis contando a raiz do disco</strong>.
+A norma também limita a <strong>255</strong> a soma dos identificadores
+e da contagem de diretórios relevantes. Versão de arquivo e separadores
+seguem as regras do formato. <a
+href="https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf">Ecma-119,
+§§7.8, 8.5, 11.2 e Anexo A</a></td>
+</tr>
+<tr>
+<td><strong>Joliet</strong></td>
+<td>Até <strong>64 unidades UCS‑2</strong> para o nome mais a extensão,
+e até <strong>64</strong> para cada pasta. O limite do caminho é
+<strong>240 bytes</strong> na conta da norma, que soma os
+identificadores e a quantidade de diretórios relevantes. Pode passar de
+oito níveis. <a
+href="https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf">Ecma-119,
+Anexo C</a></td>
+</tr>
+<tr>
+<td><strong>UDF</strong></td>
+<td>A OSTA documenta <strong>255 bytes para o identificador
+codificado</strong>. A Microsoft publica <strong>254 caracteres ASCII ou
+127 Unicode</strong> por nome como limites da implementação Windows. O
+disco de conformidade da OSTA testa um caminho de diretórios de
+<strong>1.023 bytes</strong>. A Microsoft publica separadamente
+<strong>32.760 caracteres Unicode</strong> para o caminho na sua
+implementação. <a
+href="https://www.13thmonkey.org/documentation/UDF/udf260.pdf">OSTA UDF
+2.60</a>, <a
+href="https://www.13thmonkey.org/documentation/UDF/udfcomp100.pdf#page=20">Teste
+de conformidade OSTA</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison">Comparação
+Microsoft</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-formatos-de-pacote">2. Formatos de pacote</h2>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Limite do nome gravado no pacote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>tar / <code>ustar</code></strong></td>
+<td>Campo <code>name</code> de <strong>100 bytes</strong>, campo
+<code>prefix</code> de <strong>155 bytes</strong> e uma <code>/</code>
+entre eles. Cabe um caminho de até <strong>256 bytes</strong> quando
+existe um ponto de divisão que cabe nos dois campos. Um nome individual
+de <strong>101 bytes</strong> já falha. <a
+href="https://man7.org/linux/man-pages/man1/pax.1p.html">POSIX
+<code>pax</code>, seção ustar</a></td>
+</tr>
+<tr>
+<td><strong>tar / <code>pax</code></strong></td>
+<td>O cabeçalho estendido <code>path</code> guarda o caminho,
+normalmente em <strong>UTF‑8</strong>, além dos campos fixos de
+<code>ustar</code>. O extrator precisa entender <code>pax</code>, e o
+destino ainda precisa aceitar os nomes. <a
+href="https://man7.org/linux/man-pages/man1/pax.1p.html">POSIX
+<code>pax</code>, cabeçalhos estendidos</a></td>
+</tr>
+<tr>
+<td><strong>ZIP</strong></td>
+<td>O campo de comprimento tem <strong>16 bits</strong> e pode
+representar até <strong>65.535 bytes</strong> para o nome interno,
+incluindo o caminho. A PKWARE recomenda manter o registro do diretório
+com seus campos variáveis dentro de <strong>65.535 bytes</strong> no
+total. O <strong>bit 11</strong> indica UTF‑8. A referência legada é
+<strong>CP437</strong>, mas arquivos antigos podem usar outras páginas
+de código. <a
+href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT">PKWARE
+APPNOTE, §§4.4 e Apêndice D</a></td>
+</tr>
+<tr>
+<td><strong>7z</strong></td>
+<td>Nomes Unicode armazenados em <strong>UTF‑16</strong>, terminados por
+NUL na descrição do formato. Não encontrei um teto universal publicado
+em caracteres para nomes internos. A versão do extrator e o destino
+podem impor limites próprios. <a
+href="https://www.7-zip.org/7z.html">Formato 7z</a>, <a
+href="https://github.com/ip7z/7zip/blob/main/DOC/7zFormat.txt">Descrição
+técnica do 7-Zip</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-git-github-e-nuvem">3. Git, GitHub e nuvem</h2>
+<table>
+<thead>
+<tr>
+<th>Serviço ou ferramenta</th>
+<th>Limite documentado e efeito prático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>O limite prático ao clonar ou trocar de versão vem do sistema de
+arquivos e do cliente. Não encontrei um teto único de nome ou caminho
+para todos os clientes. No Git for Windows,
+<strong><code>core.longpaths=true</code></strong> habilita caminhos
+longos em certos comandos do Git. <code>core.ignoreCase</code> e
+<code>core.precomposeUnicode</code> acomodam diferenças do sistema
+local. Dois caminhos que só mudam de caixa podem colidir no checkout. <a
+href="https://gitforwindows.org/faq.html">Git for Windows</a>, <a
+href="https://git-scm.com/docs/git-config">Configuração do Git</a>, <a
+href="https://git-scm.com/docs/gitformat-index">Formato do
+índice</a></td>
+</tr>
+<tr>
+<td><strong>GitHub</strong></td>
+<td>A interface web trunca a lista em <strong>1.000 entradas</strong>. A
+API REST <strong>Contents</strong> também limita a listagem a
+<strong>1.000 por diretório</strong> e indica a API <strong>Git
+Trees</strong> para listas maiores. A documentação recomenda
+<strong>3.000 entradas por diretório</strong> e <strong>50
+níveis</strong>. Não encontrei um teto oficial geral em caracteres para
+nome ou caminho no repositório. <a
+href="https://github.com/AnacondaRecipes/aggregate">Exemplo na
+interface</a>, <a
+href="https://docs.github.com/en/rest/repos/contents#get-repository-content">API
+Contents</a>, <a
+href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits">Limites
+de repositório</a></td>
+</tr>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>No Meu Drive, <strong>500.000 itens diretos por pasta</strong>, com
+exceção da raiz, e <strong>100 níveis</strong>. Unidades compartilhadas
+têm <strong>500.000 itens no total</strong> e <strong>100
+níveis</strong>. A API representa o nome como texto e permite nomes
+repetidos na mesma pasta. Não encontrei um teto oficial geral de
+comprimento nem uma lista universal de caracteres proibidos. Para
+sincronização, também valem as regras locais. <a
+href="https://knowledge.workspace.google.com/admin/drive/storage-and-upload-limits-for-google-workspace">Limites
+do Workspace</a>, <a
+href="https://support.google.com/a/users/answer/7338880">Unidades
+compartilhadas</a>, <a
+href="https://developers.google.com/workspace/drive/api/reference/rest/v3/files">API
+de arquivos</a></td>
+</tr>
+<tr>
+<td><strong>OneDrive / SharePoint</strong></td>
+<td><strong>400 caracteres</strong> para o caminho decodificado na
+nuvem. A Microsoft publica <strong>520</strong> para o caminho com a
+raiz local no sincronizador e <strong>255 por componente</strong> no
+Explorer. A lista de sincronização inclui
+<code>" * : &lt; &gt; ? / \ |</code>, espaços nas pontas e nomes como
+<code>.lock</code>, <code>desktop.ini</code>,
+<code>COM0</code>–<code>COM9</code>,
+<code>LPT0</code>–<code>LPT9</code>, <code>_vti_</code> em qualquer
+posição e prefixo <code>~$</code>. Há variações por cliente e
+organização, inclusive para <code>#</code> e <code>%</code>. <a
+href="https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits">Limites
+de caminho</a>, <a
+href="https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint">Restrições
+de nomes</a></td>
+</tr>
+<tr>
+<td><strong>Dropbox</strong></td>
+<td>A orientação multiplataforma é manter o caminho completo
+<strong>abaixo de 260</strong>, contando emoji fora do plano básico como
+duas unidades. Evite <code>/</code>, <code>\</code>, os demais
+caracteres restritos do Windows e ponto ou espaço no fim. Alguns
+clientes podem substituir caracteres. Não encontrei um teto separado por
+componente que a Dropbox publique para todos os clientes. <a
+href="https://help.dropbox.com/organize/file-names">Regras de nomes da
+Dropbox</a></td>
+</tr>
+<tr>
+<td><strong>iCloud Drive</strong></td>
+<td>Para problemas de sincronização no Windows, a Apple orienta deixar
+cada nome de arquivo ou pasta <strong>abaixo de 256 caracteres</strong>.
+A página também confirma falhas por caminho longo, mas não dá um teto
+numérico para o caminho completo. Não encontrei uma lista universal da
+Apple de caracteres proibidos no iCloud Drive. Para uso com Windows,
+aplique as regras Win32. <a
+href="https://support.apple.com/en-us/101649">Apple iCloud para
+Windows</a>, <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file">Regras
+Win32</a></td>
+</tr>
+<tr>
+<td><strong>Amazon S3</strong></td>
+<td><strong>1.024 bytes em UTF‑8 para a chave inteira</strong>,
+incluindo prefixos e <code>/</code>. As chaves distinguem maiúsculas de
+minúsculas. As pastas exibidas no console são prefixos da chave. <a
+href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html">AWS
+S3</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-quantos-arquivos-começam-a-pesar">4. Quantos arquivos começam
+a pesar</h2>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>O que degrada o desempenho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NTFS, APFS e ext4</strong></td>
+<td>Procurar um arquivo por nome e listar a pasta inteira têm custos
+diferentes. APFS usa árvores B e ext4 pode usar o índice
+<code>htree</code>. Mesmo com índice, uma listagem completa precisa
+percorrer as entradas. No NTFS, gerar aliases 8.3 é trabalho adicional
+quando essa opção está ativa. Não encontrei um número oficial de itens
+que marque a degradação nos três sistemas. <a
+href="https://developer.apple.com/support/downloads/Apple-File-System-Reference.pdf">Referência
+APFS</a>, <a
+href="https://docs.kernel.org/filesystems/ext4/directory.html">Diretórios
+ext4</a>, <a
+href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-8dot3name">Nomes
+8.3 no Windows</a></td>
+</tr>
+<tr>
+<td><strong>Explorer, Finder e <code>ls</code></strong></td>
+<td>Ordenar a lista, consultar metadados e gerar miniaturas ou prévias
+aumenta o trabalho. No GNU <code>ls</code>, <code>-U</code> pula a
+ordenação e <code>-l</code> pede metadados. Não encontrei um limiar
+oficial de lentidão por pasta para Explorer ou Finder. Em um exemplo
+oficial do Android 11, listar ou remover uma pasta com <strong>1.000
+arquivos</strong> já é tratado como operação em massa que pode sofrer
+impacto do FUSE. <a
+href="https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_both_dir_information">Explorer</a>,
+<a
+href="https://support.apple.com/en-ng/guide/mac-help/mchldaafb302/mac">Finder</a>,
+<a
+href="https://www.gnu.org/software/coreutils/manual/html_node/Sorting-the-output.html">GNU
+Coreutils</a>, <a
+href="https://source.android.com/docs/core/storage/scoped">Android
+FUSE</a></td>
+</tr>
+<tr>
+<td><strong><code>git status</code> e sincronizadores</strong></td>
+<td>A busca por arquivos não rastreados pode pesar no Git. O manual
+documenta <code>untrackedCache</code> e <code>fsmonitor</code> para
+reduzir o trabalho. Dropbox e OneDrive citam <strong>300.000 itens no
+conjunto sincronizado</strong> como referência de desempenho. A
+Microsoft também documenta uma prévia pública de até
+<strong>1.000.000</strong> por instância de sincronização em
+dispositivos elegíveis. Dividir uma pasta ajuda a listagem, mas o total
+sincronizado continua o mesmo. <a
+href="https://git-scm.com/docs/git-status#_untracked_files_and_performance">Git
+status</a>, <a
+href="https://help.dropbox.com/storage-space/file-storage-limit">Dropbox</a>,
+<a
+href="https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint">OneDrive</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-identificadores-ordenáveis">5. Identificadores ordenáveis</h2>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Texto e bits</th>
+<th>Ordenação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UUIDv7 — RFC 9562</strong></td>
+<td><strong>36 caracteres</strong> com hífens. <strong>48 bits</strong>
+de tempo Unix em milissegundos, <strong>4</strong> de versão e
+<strong>2</strong> de variante. Os <strong>74</strong> restantes podem
+ser aleatórios ou incluir fração de milissegundo, contador e
+aleatoriedade. Sem campo fixo de nó.</td>
+<td>A ordem textual com caixa uniforme acompanha o tempo. Dentro do
+mesmo milissegundo, a ordem de geração depende da implementação. <a
+href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7">RFC 9562,
+§§5.7 e 6.11</a></td>
+</tr>
+<tr>
+<td><strong>ULID</strong></td>
+<td><strong>26 caracteres</strong> em Base32 Crockford. <strong>48
+bits</strong> de tempo Unix em milissegundos e <strong>80</strong> de
+aleatoriedade. Sem campo fixo de nó ou sequência.</td>
+<td>Ordena pelo tempo. A geração monotônica opcional incrementa a parte
+aleatória dentro do mesmo milissegundo. <a
+href="https://github.com/ulid/spec">Especificação ULID</a></td>
+</tr>
+<tr>
+<td><strong>Snowflake original do Twitter</strong></td>
+<td>Até <strong>19 dígitos decimais</strong>, em inteiro de 64 bits com
+<strong>1</strong> bit de sinal, <strong>41</strong> de tempo em
+milissegundos desde a época do Twitter, <strong>5</strong> de
+datacenter, <strong>5</strong> de trabalhador e <strong>12</strong> de
+sequência.</td>
+<td>Ordena numericamente pelo tempo gravado. Para ordem textual, use
+<strong>19 dígitos</strong> com zeros à esquerda. No mesmo milissegundo,
+datacenter e trabalhador entram antes da sequência. <a
+href="https://github.com/twitter-archive/snowflake/blob/snowflake-2010/src/main/scala/com/twitter/service/snowflake/IdWorker.scala">Código
+original do Twitter</a></td>
+</tr>
+<tr>
+<td><strong>KSUID</strong></td>
+<td><strong>27 caracteres</strong> em Base62 com maiúsculas e
+minúsculas. <strong>32 bits</strong> de tempo em segundos desde a época
+própria e <strong>128</strong> de aleatoriedade. Sem campo fixo de nó ou
+sequência.</td>
+<td>A ordem textual por bytes acompanha o tempo até o segundo. Dentro do
+segundo, a parte aleatória define a ordem. Preserve a caixa do valor
+original. <a href="https://github.com/segmentio/ksuid">Especificação
+Segment</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="padrão-recomendado-para-o-projeto">Padrão recomendado para o
+projeto</h2>
+<p><strong>(a) Teto de nome e caminho.</strong> Use <strong>64
+caracteres ASCII por componente</strong>, incluindo ponto e extensão, e
+<strong>100 no caminho relativo</strong>, incluindo as <code>/</code>.
+Na instalação, mantenha o caminho absoluto em <strong>até 240</strong>,
+incluindo a pasta do projeto e o separador. Assim, um caminho relativo
+de 100 deixa <strong>140</strong> para esse prefixo local. Para
+<strong>ISO 9660 Nível 1 puro</strong>, use <strong>8.3</strong> no
+arquivo, <strong>8</strong> por pasta e <strong>66</strong> no caminho
+relativo se a pasta do projeto estiver diretamente na raiz do disco. A
+conta é de seis subpastas de até oito caracteres com uma barra cada,
+mais doze para o arquivo. Se o projeto ocupar a própria raiz do disco,
+cabem <strong>75</strong>. Com 8.3, guarde o identificador completo
+dentro do arquivo ou em um índice. Esses valores são regras de projeto
+derivadas dos limites publicados. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation">Win32</a>,
+<a href="https://man7.org/linux/man-pages/man1/pax.1p.html">POSIX
+<code>ustar</code></a>, <a
+href="https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf">Ecma-119</a></p>
+<p><strong>(b) Máximo recomendado por pasta.</strong> Use <strong>500
+itens diretos</strong>, somando arquivos e subpastas. É uma regra de
+projeto com folga em relação às <strong>1.000 entradas</strong> exibidas
+pelo GitHub e ao exemplo de operação em massa com <strong>1.000
+arquivos</strong> do Android. A partir de 500, divida por data ou por
+prefixo. <a
+href="https://docs.github.com/en/rest/repos/contents#get-repository-content">GitHub</a>,
+<a
+href="https://source.android.com/docs/core/storage/scoped">Android</a></p>
+<p><strong>(c) Caracteres permitidos.</strong> No perfil principal, use
+<code>a–z</code>, <code>0–9</code>, <code>_</code> e <code>-</code>, com
+<code>.</code> apenas para separar a extensão e <code>/</code> apenas
+para separar pastas no caminho relativo. Comece cada componente com
+letra ou número e rejeite os nomes reservados do Windows e do OneDrive,
+inclusive quando recebem extensão. Com esse alfabeto, UUIDv7, ULID em
+minúsculas e Snowflake cabem diretamente. Guarde o KSUID original em
+metadados quando precisar preservar o Base62. No perfil ISO 9660 Nível
+1, use <code>A–Z</code>, <code>0–9</code> e <code>_</code>, com
+<code>.</code> apenas antes da extensão. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file">Win32</a>,
+<a
+href="https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint">OneDrive</a>,
+<a href="https://github.com/segmentio/ksuid">KSUID</a>, <a
+href="https://ecma-international.org/wp-content/uploads/ECMA-119_6th_edition_december_2025.pdf">Ecma-119</a></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

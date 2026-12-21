@@ -1,0 +1,1108 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Auditoria dos princípios P1–P14 · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Auditoria dos princípios P1–P14</h1><p><em>Gemini (Google) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h2 id="1-veredito-geral">1. VEREDITO GERAL</h2>
+<p>PRONTO COM AJUSTES — O núcleo conceitual P1–P13 protege efetivamente
+a soberania humana e a numeração inviolável, mas exige sanar
+contradições internas/cruzadas, fechar decisões abertas no P5, corrigir
+omissões e trocas na fila e publicar formatos e provas mínimas fora da
+fábrica privada.</p>
+<hr />
+<h2 id="2-avaliação-por-princípio-p1-a-p13">2. AVALIAÇÃO POR PRINCÍPIO
+(P1 a P13)</h2>
+<h3 id="p1--preservar-antes-de-transformar">P1 · Preservar antes de
+transformar</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Contradiz-se entre a Etapa 6
+(<em>"enquanto houver item sem destino, nada é apagado ou movido"</em>)
+e a Etapa 7 (<em>"5 áreas iguais e 1 divergente... espaço liberado"</em>
+/ <em>"uma divergência bloqueia só aquela área"</em>); a Etapa 2 diz
+<em>"o sistema pode apagar"</em>, colidindo com a Etapa 3/P5
+(<em>"confirmação da pessoa"</em>), e descreve o Glacier em vez do
+inventário de versões exigido pelo método do P5.</li>
+<li><strong>(b) Melhoria do texto:</strong> Mover a arquitetura do
+Glacier/Deep Freeze da Etapa 2 para a Etapa 3, reservar a Etapa 2 ao
+histórico textual do P1, corrigir <em>"uma código único"</em> para
+<em>"um código único (hash criptográfico)"</em> e harmonizar na Etapa
+6/7 se falha parcial bloqueia tudo ou apenas a subárea.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+IA apagar arquivos fora das áreas seladas depende de pedir "sim", e selo
+somente-leitura de texto não existe. <em>Trava simples:</em> rodar a IA
+sob usuário/sandbox com mount somente-leitura nos originais (escrita só
+em cópia <code>worktree</code>) e exigir num binário de expurgo
+manifesto <code>SHA-256</code> 100% batido no Glacier + token assinado
+pela digital do titular.</li>
+<li><strong>(d) Evidência:</strong> Sustenta parcialmente (prova selagem
+da série 12 e bloqueio da área divergente, mas não proteção de arquivos
+vivos fora de áreas seladas); a verificação primária dos logs da fábrica
+é <em>não avaliável com o material</em> por estarem fechados.</li>
+</ul>
+<h3 id="p2--documentar-antes-de-executar">P2 · Documentar antes de
+executar</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Colide com P8 (<em>"travas
+objetivas, que não dependem de as IAs decidirem"</em>) ao admitir na
+Etapa 4 que hoje a conferência da corrente <em>"é feita pelas IAs
+auditoras e pelo orquestrador"</em>; deixa abertos <em>"mudança não
+trivial"</em> (Etapa 1) e <em>"quando se aplica"</em> para Verus (Etapa
+3), sobrepondo-se a P3 (testes/Verus) e P10 (escopo vs. qualidade).</li>
+<li><strong>(b) Melhoria do texto:</strong> Definir critério binário de
+mudança <em>"não trivial"</em> (qualquer diff que afete binário, schema,
+dependência ou regra) e enumerar objetivamente em quais classes de regra
+a prova Verus é obrigatória ou dispensável.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+conferência da corrente por IAs/orquestrador, redução de escopo sem
+critérios escritos e gabarito de entrega no validador. <em>Trava
+simples:</em> verificador CLI determinístico no build de release que
+exige manifesto ligando hashes de <code>regra</code>,
+<code>ficha</code>, <code>código</code>,
+<code>relatório de testes</code> e <code>prova Verus</code> (ou dispensa
+assinada pelo titular), abortando com <code>exit != 0</code> se faltar
+elo.</li>
+<li><strong>(d) Evidência:</strong> Sustenta parcialmente o início e o
+fim da cadeia (ordens escritas e pedido assinado), mas a própria Etapa 7
+admite ausência de prova para o conferidor automático e o Livro-Razão;
+logs privados são <em>não avaliáveis com o material</em>.</li>
+</ul>
+<h3 id="p3--testar-antes-de-refatorar">P3 · Testar antes de
+refatorar</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Título e Etapa 1 restringem-se a
+<em>"reorganização de código"</em>, mas a Etapa 3 regula toda
+homologação funcional; na Fila, <code>P3-3</code> e <code>P3-4</code>
+estão trocados (o roadmap chama gabarito cego de <code>P3-3</code>, mas
+a lista o numera <code>P3-4</code>), a <em>"trava técnica contra a
+edição de testes"</em> (citada em P3 e P5) foi omitida da Fila, e o modo
+Assistir duplica P4.</li>
+<li><strong>(b) Melhoria do texto:</strong> Ampliar título/Etapa 1 para
+cobrir evolução e homologação, corrigir a inversão
+<code>P3-3</code>/<code>P3-4</code>, incluir na Fila o item da trava
+contra edição de testes pela IA e unificar a especificação do modo
+Assistir numa referência única com P4.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+IA ainda edita testes na cópia de trabalho e o isolamento do gabarito
+cego é operacional. <em>Trava simples:</em> bloquear escrita em
+<code>tests/</code> e <code>gabaritos/</code> por hash no manifesto
+pré-execução (qualquer diff em teste falha o build sem assinatura
+específica do titular) e executar a IA do gabarito cego em container
+onde <code>src/</code> não é montado.</li>
+<li><strong>(d) Evidência:</strong> Gabaritos vindos da <em>"planilha
+oficial"</em> sustentam bem o oráculo independente na migração inicial
+(verificação direta <em>não avaliável com o material</em>), mas não
+provam gabarito cego contínuo em features novas nem bloqueio contra
+edição de testes.</li>
+</ul>
+<h3 id="p4--explicar-antes-de-automatizar">P4 · Explicar antes de
+automatizar</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> A Etapa 6 permite adiar <em>"um
+teste que falha"</em> para versão futura (ligado a ficha, problema,
+versão e aprovação humana), criando tensão direta com P2 (<em>"Tudo
+certo, ou nada avança"</em>) e P10 (<em>"nenhuma versão sai sem os
+testes mínimos passando"</em>) por não proibir o adiamento de testes
+mínimos/segurança; sobrepõe-se a P2 (Ficha), P3 (modo Assistir) e P13
+(tradução).</li>
+<li><strong>(b) Melhoria do texto:</strong> Ressalvar explicitamente que
+testes mínimos e controles de segurança (P10) jamais entram na exceção
+de adiamento da Etapa 6, e fundir o documento de explicação da automação
+como seção obrigatória da Ficha do P2.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+não há trava de explicação prévia nem vínculo automático bloqueando
+teste falho. <em>Trava simples:</em> exigir no parser de release campos
+não vazios (<code>o_que_faz</code>, <code>quando_age</code>,
+<code>por_que</code>, <code>impacto</code>) na ficha de cada módulo e
+falhar o release diante de qualquer <code>FAIL</code> ausente de
+<code>excecoes_assinadas.toml</code> (vedado para testes marcados como
+<code>minimo_seguranca = true</code>).</li>
+<li><strong>(d) Evidência:</strong> Não sustenta proteção técnica — a
+Etapa 4 confessa <em>"Nenhum ainda como trava"</em> e que <em>"grande
+parte do código já gerado não tem explicação que o titular
+entenda"</em>; a triagem para a v13.0.2 (<em>não avaliável com o
+material</em>) prova apenas gestão manual.</li>
+</ul>
+<h3 id="p5--humano-no-controle-por-padrão">P5 · Humano no controle por
+padrão</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Ostenta selo <em>"Declaração
+permanente confirmada"</em>, porém mantém <em>"Três decisões seguem
+abertas"</em> na Etapa 6 — inclusive <em>"A regra para mudar princípios
+continua como está?"</em> (base de P9 e P14!) —, fixa <em>"A revisão é
+anual"</em> (em tensão com a emenda imediata de P14) e omite itens
+<code>P5-x</code> na Fila para as pendências da Etapa 7.</li>
+<li><strong>(b) Melhoria do texto:</strong> Resolver e fechar as 3
+questões da Etapa 6, esclarecer se emendas extraordinárias fora da
+revisão anual são válidas e especificar como a confirmação <em>"vale
+para um único ato"</em> (vínculo criptográfico a nonce monotônico + hash
+exato dos arquivos).</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+validador público para aderentes e trava contra edição de testes pela
+IA. <em>Trava simples:</em> CLI verificador aberto
+(<code>hbn-sign</code>/<code>hbn-check</code>) que só invoca a chave
+privada local liberada por biometria + pós-quântica após validar hashes,
+testes e <code>tests/</code> intocado, gravando assinatura de uso único
+(<code>seq + payload_sha256</code>).</li>
+<li><strong>(d) Evidência:</strong> Assinatura biométrica em 20/12/2026,
+recusa em bancada e livro de decisões sustentam o mecanismo dentro da
+fábrica (verificação primária <em>não avaliável com o material</em>),
+mas não provam o validador para terceiros aderentes.</li>
+</ul>
+<h3 id="p6--toda-evolução-deve-ser-reversível">P6 · Toda evolução deve
+ser reversível</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Harmoniza-se bem com P1 e P5 ao
+converter atos irreversíveis (como queimar número de versão) em
+<em>"atos reservados"</em> (Etapa 3/6), mas apresenta lacuna
+arquitetural interna: cobre reversão de código numerado e de arquivos
+via Glacier, omitindo reversão de <strong>estado persistente e migrações
+de banco de dados</strong>.</li>
+<li><strong>(b) Melhoria do texto:</strong> Incluir explicitamente
+reversibilidade de esquemas/dados operacionais e explicar como a
+reversão em produção respeita a numeração inviolável (lançando nova
+versão <code>N+2</code> que restaura o código/estado exato de
+<code>N</code>, sem reutilizar nem apagar <code>N+1</code>).</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+teste de volta por versão e restauração de configurações fora do código
+ainda dependem de cuidado manual. <em>Trava simples:</em> job
+obrigatório de CI (<code>rollback-test</code>) que instala
+<code>vN</code> com snapshot de dados/configs, atualiza para
+<code>v(N+1)</code>, executa o script declarativo de volta à
+<code>vN</code> e exige 100% dos testes mínimos da <code>vN</code>
+verdes.</li>
+<li><strong>(d) Evidência:</strong> Não sustenta a regra central (<em>"o
+caminho de volta é testado"</em>): usar <em>"cópias separadas por
+frente"</em> prova isolamento pré-integração, não reversão pós-entrega
+(como admite a Etapa 7; registros privados <em>não avaliáveis com o
+material</em>).</li>
+</ul>
+<h3 id="p7--nenhuma-tecnologia-fagocitada-perde-sua-identidade">P7 ·
+Nenhuma tecnologia fagocitada perde sua identidade</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Descompasso interno entre a Etapa 1
+(que define <em>"fagocitose"</em> como módulo de engenharia reversa de
+<em>"tecnologias não documentadas"</em>/legados) e a Etapa 3 (que a
+generaliza para qualquer biblioteca, ferramenta ou ideia de IA); além
+disso, fragmenta o mesmo cadastro de dependências com P9
+(<code>P9-1</code>) e P11 (<code>P11-1</code>).</li>
+<li><strong>(b) Melhoria do texto:</strong> Distinguir no texto (1) o
+módulo de absorção/engenharia reversa de sistemas legados e (2) a
+rastreabilidade padrão de dependências e propostas de IA, consolidando
+um esquema único de Ficha de Origem compartilhado com P9 e P11.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+recusa de dependência por falta de ficha de origem
+(motivo/autor/licença) e registro de autoria/rodada de ideias de IA são
+manuais. <em>Trava simples:</em> linter no build offline que falha se
+algum pacote de <code>Cargo.lock</code> não tiver entrada completa em
+<code>origens.toml</code> e hook de entrega exigindo metadado
+estruturado (<code>ia_origem</code>, <code>rodada_id</code>).</li>
+<li><strong>(d) Evidência:</strong> Sustenta parcialmente: vendoring
+local com hash e livro append-only provam integridade e imutabilidade de
+pacotes na fábrica (registros <em>não avaliáveis com o material</em>),
+mas não provam registro de motivo original, licença ou autoria de
+propostas de IA.</li>
+</ul>
+<h3 id="p8--o-protocolo-importa-mais-que-a-ferramenta">P8 · O protocolo
+importa mais que a ferramenta</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Há tensão direta entre P8 Etapa
+1/Fila <code>P8-3</code> (<em>"nenhuma ferramenta é a única forma"</em>
+/ <em>"conferência refeita por um segundo programa independente"</em> em
+outra linguagem) e P12 Etapa 3 / rodapé da Fila (<em>"Todos os módulos
+do protocolo, 100%, são escritos em linguagem compilada...
+Rust"</em>).</li>
+<li><strong>(b) Melhoria do texto:</strong> Nomear os formatos abertos
+canônicos adotados (ex.: JSON canônico RFC 8785, TOML, SHA-256, ML-DSA)
+e esclarecer que a exigência de Rust (P12) rege a implementação oficial
+de referência, enquanto <code>P8-3</code> exige deliberadamente um
+verificador mínimo noutra linguagem.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+formatos abertos ainda não estão formalmente publicados e o validador
+público não existe. <em>Trava simples:</em> publicar schemas formais +
+vetores de teste oficiais (válidos/inválidos) no repositório e exigir em
+CI que 2 verificadores independentes (Rust oficial + script curto
+Python/Go sem código compartilhado) produzam veredito idêntico.</li>
+<li><strong>(d) Evidência:</strong> A <em>"conferência independente dos
+recibos, em outra linguagem"</em> sustenta conceitualmente a
+independência de ferramenta, mas sem os schemas públicos nem código
+aberto essa prova permanece <em>não avaliável com o material</em>.</li>
+</ul>
+<h3 id="p9--frameworks-são-descartáveis-princípios-são-permanentes">P9 ·
+Frameworks são descartáveis; princípios são permanentes</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> A Etapa 3 exige para mudar princípio
+<em>"um rito próprio, com votação e validação"</em>, contradizendo o
+modelo monocrático do titular em P5 (não há corpo votante definido no
+protocolo) e omitindo a cláusula <em>"A revisão é anual"</em> do P5;
+sobrepõe-se fortemente a P7, P8 e P11.</li>
+<li><strong>(b) Melhoria do texto:</strong> Remover o termo
+<em>"votação"</em> (ou definir quem vota sem violar P5), unificar a
+redação do rito de emenda num único ponto normativo (P5) referenciado
+por P9 e integrar o critério de saída diretamente como campo obrigatório
+da Ficha de Origem do P7.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+frase de critério de saída por dependência e bloqueio técnico do rito de
+emenda. <em>Trava simples:</em> exigir campo não vazio
+<code>criterio_saida</code> em <code>origens.toml</code> validado contra
+<code>Cargo.lock</code>, e bloquear em CI qualquer diff em
+<code>principios/</code> sem recibo assinado pelo titular + hashes de 2
+auditorias de fabricantes distintos + cópia anterior marcada
+<code>superado</code>.</li>
+<li><strong>(d) Evidência:</strong> A migração da planilha para Rust
+sustenta a descartabilidade de ferramenta preservando regras (detalhes
+<em>não avaliáveis com o material</em>), mas não sustenta o critério de
+saída por biblioteca nem o rito de emenda (ambos ainda não
+demonstrados).</li>
+</ul>
+<h3 id="p10--segurança-e-não-regressão-valem-mais-que-velocidade">P10 ·
+Segurança e não-regressão valem mais que velocidade</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Tensão interna grave entre a Etapa 1
+(<em>"um controle de segurança violado bloqueia a entrega; nenhuma
+versão sai sem os testes mínimos passando"</em>) e a Etapa 6 (que
+permite à pessoa <em>"aceitar um risco conhecido para não atrasar"</em>
+por escrito), sem vedar explicitamente dispensa humana de testes
+mínimos/segurança; repete a redução de escopo de P2.</li>
+<li><strong>(b) Melhoria do texto:</strong> Explicitar que o aceite
+assinado de risco (Etapa 6) aplica-se apenas a limitações/riscos não
+críticos delimitados, sendo <strong>nulo e bloqueado</strong> para
+testes mínimos (<code>P10-3</code>), integridade criptográfica e
+numeração inviolável; restringir o bloqueio da palavra
+<em>"validado"</em> a estados formais e artefatos de entrega.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+proibir alegação de <em>"validado"</em> sem prova, lista de testes
+mínimos e registro assinado de risco. <em>Trava simples:</em> tornar o
+status <code>validado</code> um campo computado exclusivamente pelo
+binário verificador (só emitido se <code>testes_minimos == PASS</code> e
+<code>2_auditorias + recibo</code> válidos) e rejeitar manifests com
+<code>risco_aceito</code> sem assinatura escopada ao hash exato da
+entrega.</li>
+<li><strong>(d) Evidência:</strong> A interrupção automática dos testes
+por falta de espaço em 20/12/2026 seguida de reexecução em disco externo
+sustenta bem o desenho <em>fail-closed</em> na fábrica (logs <em>não
+avaliáveis com o material</em>), mas não prova bloqueio de alegações sem
+prova.</li>
+</ul>
+<h3 id="p11--minimalismo-de-cadeia">P11 · Minimalismo de cadeia</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Sobrepõe-se diretamente a P7 e P9
+(<em>"registrada na ficha de origem do P7, junto com o critério de saída
+do P9"</em>, Etapa 3), pulverizando a governança do mesmo arquivo de
+dependências em seis itens separados da Fila (<code>P7-1/2</code>,
+<code>P9-1</code>, <code>P11-1/2/3</code>).</li>
+<li><strong>(b) Melhoria do texto:</strong> Substituir a expressão
+subjetiva <em>"supera com folga"</em> por métricas auditáveis
+obrigatórias no pedido (nº de crates transitivos adicionados, presença
+de <code>unsafe</code>, <code>build.rs</code> ou
+<code>proc-macro</code>, e tamanho/superfície adicionada).</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+avaliação do ganho vs. custo transitivo é puramente manual, sem cálculo
+automático da árvore. <em>Trava simples:</em> comando no build que
+extrai o grafo real de <code>Cargo.lock</code>, gera o delta exato de
+dependências transitivas/flags de risco a cada versão e bloqueia reserva
+de número se houver adição sem <code>aprovacao_dependencia.sig</code> do
+titular.</li>
+<li><strong>(d) Evidência:</strong> Conferir a lista de dependências
+antes de reservar número sustenta <em>congelamento contra inserção
+clandestina</em> (logs <em>não avaliáveis com o material</em>), mas não
+prova que as dependências aprovadas seguiram critério objetivo de
+minimalismo.</li>
+</ul>
+<h3 id="p12--substrato-sólido">P12 · Substrato Sólido</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> Três tensões: (1) Etapa 1 diz
+<em>"transição é gradual... não impõe reescrita imediata"</em>, mas
+Etapa 3 afirma no presente que <em>"Todos os módulos do protocolo, 100%,
+são escritos em linguagem compilada"</em> (desmentido pela Etapa 4 e
+<code>G-1</code>); (2) prega <em>"estabilidade de décadas"</em>, mas
+cogita migrar para <em>Rattle</em> (<em>"prévia de pesquisa... não serve
+para produção"</em>); (3) colide com <code>P8-3</code>.</li>
+<li><strong>(b) Melhoria do texto:</strong> Ajustar o verbo da Etapa 3
+para meta convergente (<em>"devem ser escritos"</em>), excetuar
+explicitamente o verificador secundário independente de
+<code>P8-3</code> e fixar quarentena mínima de maturidade (anos de
+produção e auditoria formal) antes de qualquer candidata substituir
+Rust.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+100% dos módulos do protocolo compilados com prova de validação anexa
+conferível sem ler código. <em>Trava simples:</em> CI do repositório
+oficial recusar novos módulos executáveis fora de workspace Rust com
+<code>rust-toolchain.toml</code> fixado por hash (salvo pasta isolada de
+<code>P8-3</code>) e exigir de cada crate recibo de contrato/testes
+verificável por <code>hbn-check</code>.</li>
+<li><strong>(d) Evidência:</strong> A fábrica em Rust com compilador
+fixado sustenta o substrato na aplicação-piloto (logs <em>não avaliáveis
+com o material</em>), mas não sustenta o estado atual do protocolo
+público (onde o validador ainda não existe e <code>G-1</code> aponta
+legado heterogêneo).</li>
+</ul>
+<h3 id="p13--a-ia-traduz-a-linguagem-para-a-pessoa">P13 · A IA traduz a
+linguagem para a pessoa</h3>
+<ul>
+<li><strong>(a) Coerência:</strong> A Etapa 1 declara como fato <em>"O
+operador humano é fluente em qualquer linguagem que sua IA fala"</em>,
+contradizendo a Etapa 4 (<em>"o titular relata não entender o código
+gerado"</em>); pior, <code>P13-3</code> diz que <em>"a IA confere se o
+entendimento [da pessoa] bate com o código"</em>, tornando uma IA juíza
+subjetiva da aprovação humana contra P5 e P8.</li>
+<li><strong>(b) Melhoria do texto:</strong> Formular a Etapa 1 como
+requisito condicional (a fluência depende de tradução fiel auditada),
+consolidar os requisitos de explicação com P4 e substituir em
+<code>P13-3</code> o julgamento aberto por IA por verificação
+determinística ancorada nos testes.</li>
+<li><strong>(c) Trava técnica objetiva:</strong> <em>Regra escrita:</em>
+tradução simples dos módulos, revisão cruzada por outro fabricante e
+teste de compreensão antes da decisão. <em>Trava simples:</em> bloquear
+o prompt biométrico em <code>hbn-sign</code> se faltar resumo
+estruturado (<code>o_que_muda</code>, <code>por_que</code>,
+<code>impacto</code>, <code>exemplos</code> extraídos de testes reais),
+atestado assinado de 2º fabricante contra o <code>diff</code> e acerto
+do humano num quiz objetivo gerado dos asserts.</li>
+<li><strong>(d) Evidência:</strong> O titular conduzir a fábrica em
+português prova viabilidade operacional da interface humana, mas o
+próprio relato de não entender o código gerado prova que a evidência
+atual <strong>não sustenta</strong> tradução suficiente nem
+auditável.</li>
+</ul>
+<hr />
+<h2 id="3-como-alcançar-a-fila">3. COMO ALCANÇAR A FILA</h2>
+<p>A "Linha do roadmap" atual do site tem três falhas estruturais de
+engenharia: (1) tenta construir conferidor de corrente
+(<code>P2-1</code>) e travas de recibo (<code>P10-1</code>)
+<strong>antes</strong> de definir os formatos abertos
+(<code>P8-2</code>) e o binário base em Rust (<code>P12-1</code>); (2)
+joga a preservação (<code>P1-1</code>) para o 9º grupo, arriscando
+perder histórico ao limpar o repositório antigo (<code>G-1</code>); (3)
+troca <code>P3-3</code> com <code>P3-4</code> e esquece a trava contra
+edição de testes pelas IAs (P3/P5).</p>
+<p>Abaixo está a ordem reestruturada em <strong>7 blocos encadeados e
+econômicos</strong> (incluindo os itens corretivos <code>[C-1]</code>
+imutabilidade de <code>tests/</code> e <code>[C-2]</code> publicação
+sanitizada de provas, além dos itens de P14 caso aprovado):</p>
+<h3
+id="bloco-0--preservação-do-legado-e-formatos-abertos-canônicos">Bloco 0
+— Preservação do Legado e Formatos Abertos Canônicos</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P1-1</code> (Glacier básico),
+<code>P8-2</code> (schemas abertos: recibo, livro de decisões, ficha e
+origem), <code>P9-3</code> (separação clara no site: quarta-feira vs.
+rito de emenda) e passo zero de <code>G-1</code> (arquivar código legado
+do GitHub no Glacier antes de limpar o repositório).</li>
+<li><strong>Dependências:</strong> Nenhuma (fundação obrigatória para
+cumprir P1 e P8 antes de codificar ferramentas).</li>
+<li><strong>Menor passo verificável:</strong> Script
+<code>glacier-backup</code> que copia o repositório atual para mídia
+externa gerando manifesto <code>SHA-256</code> verificado + 4 arquivos
+JSON Schema/TOML documentados no repositório limpo.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Manifesto
+<code>SHA-256</code> da cópia externa conferido 100% sem divergência;
+schemas validando automaticamente 1 exemplo válido e rejeitando 1
+inválido de cada formato em CI; commit inicial assinado.</li>
+<li><strong>Riscos:</strong> Limpar o GitHub antes da conferência
+completa (repetindo o incidente de P1 Etapa 5) ou desenhar schemas
+verbosos demais para manutenção humana.</li>
+</ul>
+<h3
+id="bloco-1--núcleo-compilado-do-validador-corrente-e-portão-fail-closed">Bloco
+1 — Núcleo Compilado do Validador, Corrente e Portão Fail-Closed</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P12-1</code> (núcleo do validador em
+Rust com toolchain fixada), <code>P2-2</code> (modelo de ficha com
+escopo reduzido), <code>P2-3</code> (critérios escritos de redução de
+escopo), <code>P3-6</code> (campo Verus na ficha), <code>P2-1</code>
+(conferidor da corrente), <code>P2-4</code> (vínculo documentação ↔︎
+cópia viva/versão), <code>P10-3</code> (lista de testes mínimos),
+<code>P10-1</code> (bloqueio do status <code>validado</code> sem
+recibo/auditoria), <code>P10-2</code> (registro assinado de risco
+aceito), <code>P4-2</code> e <code>P4-3</code> (trava de teste falho
+ligado a ficha/problema/versão/aprovação).</li>
+<li><strong>Dependências:</strong> Bloco 0 (<code>P8-2</code>).</li>
+<li><strong>Menor passo verificável:</strong> Binário CLI único
+<code>hbn-check</code> em Rust que lê um pacote de versão e retorna
+<code>exit 0</code> somente se todos os hashes da corrente existirem,
+<code>P10-3</code> estiver 100% verde, qualquer outro teste falho tiver
+<code>risco_aceito</code> assinado com versão-alvo, e o recibo trouxer
+≥2 auditorias de fabricantes distintos.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Bateria
+automatizada de testes negativos onde adulterar ou omitir qualquer elo
+(regra, ficha, teste mínimo, assinatura de risco ou 2ª auditoria) força
+<code>hbn-check</code> a abortar com código de erro específico.</li>
+<li><strong>Riscos:</strong> Deixar brecha para
+<code>P4-2</code>/<code>P10-2</code> contornarem <code>P10-3</code>
+(testes mínimos), ou acoplar <code>hbn-check</code> à estrutura interna
+privada da fábrica.</li>
+</ul>
+<h3
+id="bloco-2--blindagem-de-testes-gabarito-cego-e-verificador-independente">Bloco
+2 — Blindagem de Testes, Gabarito Cego e Verificador Independente</h3>
+<ul>
+<li><strong>Itens:</strong> <code>[C-1]</code> (trava técnica contra
+edição de <code>tests/</code> pela IA — P3/P5), <code>P3-1</code>
+(especificação dos tipos de teste), <code>P3-4</code> (gabarito cego —
+corrigindo a troca com <code>P3-3</code>), <code>P3-5</code> (3 níveis
+de intensificação: básico, profissional, órgão de controle),
+<code>P8-1</code> (validador público empacotado), <code>P8-3</code>
+(teste de troca de ferramenta com 2º programa independente),
+<code>P12-2</code> (prova de validação junto de cada módulo) e
+<code>[C-2]</code> (abertura de 1 lote sanitizado de recibos/provas
+reais).</li>
+<li><strong>Dependências:</strong> Bloco 1
+(<code>hbn-check</code>).</li>
+<li><strong>Menor passo verificável:</strong> Verificação de hash
+pré/pós-execução bloqueando qualquer diff não autorizado em
+<code>tests/</code>; execução da IA geradora de gabarito em diretório
+isolado contendo apenas <code>regras/</code> e <code>fichas/</code>; e
+um 2º verificador independente (&lt;200 linhas em Python/Go stdlib)
+conferindo os mesmos recibos do <code>hbn-check</code>.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Simulação
+gravada onde (a) edição de 1 linha em <code>tests/</code> pela IA
+codificadora falha no gate, (b) IA de gabarito opera sem
+<code>src/</code> montado, e (c) <code>hbn-check</code> (Rust) e o 2º
+verificador concordam em 100% dos vetores públicos.</li>
+<li><strong>Riscos:</strong> Vazamento indireto do código para a IA do
+gabarito cego via memória de sessão/chat se o isolamento não for em
+processo limpo.</li>
+</ul>
+<h3 id="bloco-3--governança-unificada-da-cadeia-de-dependências">Bloco 3
+— Governança Unificada da Cadeia de Dependências</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P7-1</code> (ficha de origem),
+<code>P7-2</code> (recusa de dependência sem ficha), <code>P7-3</code>
+(registro de IA/rodada de ideias aproveitadas), <code>P9-1</code>
+(critério de saída em 1 frase), <code>P11-1</code> (pedido aprovado de
+nova dependência), <code>P11-2</code> (relatório do tamanho/delta da
+cadeia por versão), <code>P11-3</code> (critério objetivo de
+ganho).</li>
+<li><strong>Dependências:</strong> Blocos 0 e 1
+(<code>origens.toml</code> + <code>hbn-check</code>).</li>
+<li><strong>Menor passo verificável:</strong> Subcomando
+<code>hbn-check deps</code> que cruza <code>Cargo.lock</code> e pasta
+<code>vendor/</code> com <code>origens.toml</code>, calcula o delta
+transitivo contra a versão anterior e falha se faltar qualquer campo
+(origem, autor, licença, hash, motivo, ganho, critério de saída) ou
+assinatura do titular para novas entradas.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Teste
+automatizado adicionando dependência sem ficha ou sem assinatura de
+delta bloqueado em CI; relatório de delta gerado deterministicamente a
+cada release.</li>
+<li><strong>Riscos:</strong> Travar correções urgentes de segurança
+(patch de versão) se o fluxo de assinatura de delta não destacar
+claramente <em>bump de patch</em> vs. <em>novo crate na
+árvore</em>.</li>
+</ul>
+<h3
+id="bloco-4--selo-pós-quânticobiométrico-rito-de-emenda-e-volta-testada">Bloco
+4 — Selo Pós-Quântico/Biométrico, Rito de Emenda e Volta Testada</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P1-2</code> (selo de texto com digital
++ pós-quântica e somente-leitura para IAs), <code>P9-2</code> (rito de
+emenda travado pelo selo), <code>P6-2</code> (lista do que tem volta vs.
+ato reservado), <code>P6-1</code> (teste de volta em cada versão),
+<code>P6-3</code> (volta de configurações/arquivos fora do código pelo
+Glacier), <code>P1-3</code> (política assinada de fim de ciclo: Deep
+Freeze/prazo/descarte), <code>P1-4</code> (backup progressivo com alerta
+de defasagem).</li>
+<li><strong>Dependências:</strong> Blocos 0 e 2 (<code>Glacier</code> +
+<code>P8-1</code> validador de assinaturas).</li>
+<li><strong>Menor passo verificável:</strong> Ferramenta
+<code>hbn-seal</code> que assina textos normativos
+(<code>principios/</code>, <code>regras/</code>) exigindo chave
+biométrica local + pós-quântica (e recibo de 2 IAs para
+<code>principios/</code>) + pipeline <code>rollback-smoke</code> que
+exercita
+<code>vN → v(N+1) → restauração vN (código + estado/config Glacier)</code>.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Alteração
+de 1 caractere num princípio selado rejeitada pelos 2 verificadores; log
+reprodutível de upgrade seguido de restauração completa com bateria
+mínima <code>P10-3</code> passando.</li>
+<li><strong>Riscos:</strong> Lockout permanente por perda/defeito do
+dispositivo biométrico do titular se não for desenhada contingência de
+recuperação/rotação de chave assinada; corrupção de estado se
+<code>P6-1</code> ignorar migrações de dados.</li>
+</ul>
+<h3
+id="bloco-5--tradução-auditada-livro-razão-de-entregas-e-versão-honesta-site--github">Bloco
+5 — Tradução Auditada, Livro-Razão de Entregas e Versão Honesta (Site ↔︎
+GitHub)</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P13-1</code> (tradução dos módulos
+conferida por outro fabricante), <code>P13-2</code> (perguntas de
+decisão com o que muda/por quê/impacto), <code>P13-3</code> (teste de
+compreensão), <code>P2-5</code> (repositório de entregas Livro-Razão),
+<code>P2-6</code> (gabarito de entrega por IA no validador),
+<code>P2-7</code> (avisos graduados à pessoa), conclusão de
+<code>G-1</code> (correspondência plena site ↔︎ GitHub) — e, aprovado o
+P14, os itens de P14 (teste de retomada por pessoa externa, guia
+comunitário e versão em inglês).</li>
+<li><strong>Dependências:</strong> Blocos 1, 2 e 4.</li>
+<li><strong>Menor passo verificável:</strong> Log encadeado por hash
+(<code>entregas.jsonl</code>) validando escopo de arquivos por IA
+(<code>P2-6</code>), emitindo alertas em 3 níveis (<code>info</code>,
+<code>atencao</code>, <code>bloqueio</code> — <code>P2-7</code>),
+exigindo pacote de tradução auditado + quiz determinístico antes da
+assinatura (<code>P13</code>), e publicando manifesto assinado que
+amarra cada página do site ao commit do GitHub (<code>G-1</code>).</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> Decisão
+real assinada após aprovação no pacote de tradução/compreensão;
+verificador público confirmando 100% de paridade entre selos do site e
+artefatos no GitHub (mais 1 teste de retomada documentado com pessoa
+externa, para P14).</li>
+<li><strong>Riscos:</strong> Fadiga decisória do titular por excesso de
+avisos (<code>P2-7</code>) ou bloqueio arbitrário se <code>P13-3</code>
+usar julgamento livre de LLM em vez de quiz amarrado aos testes.</li>
+</ul>
+<h3
+id="bloco-6--mapa-interativo-dos-5-modos-de-teste-e-pesquisa-de-substrato-futuro">Bloco
+6 — Mapa Interativo dos 5 Modos de Teste e Pesquisa de Substrato
+Futuro</h3>
+<ul>
+<li><strong>Itens:</strong> <code>P3-2</code> (mapa de testes nos 5
+modos), <code>P4-1</code> (modo Assistir com explicação e impacto passo
+a passo), <code>P3-3</code> (conversão de exploração no modo Livre em
+teste automatizado), <code>P12-3</code> (rito formal de troca de
+linguagem) e <code>P12-4</code> (ensaio isolado da linguagem
+Rattle).</li>
+<li><strong>Dependências:</strong> Blocos 1, 2 e 5 (deixado por último
+para que interface visual e pesquisa experimental não atrasem nenhuma
+trava de segurança).</li>
+<li><strong>Menor passo verificável:</strong> Formato JSON de trilha de
+execução renderizado em página HTML estática passo-a-passo (cobrindo
+Assistir/Manual sem framework pesado), gravador simples de entradas do
+modo Livre gerando fixture de teste, e 1 micro-módulo puro reescrito em
+Rattle em branch isolado apenas para benchmark contra Rust+Verus.</li>
+<li><strong>Critério objetivo de "feito com prova":</strong> 1
+bug/cenário encontrado no modo Livre convertido e rodando em CI;
+relatório técnico comparativo Rust+Verus vs. Rattle auditado por 2 IAs e
+arquivado com decisão do titular.</li>
+<li><strong>Riscos:</strong> Desviar esforço de engenharia para UI
+complexa ou linguagem experimental não auditada
+(<code>Rattle</code>).</li>
+</ul>
+<hr />
+<h2 id="4-padrões-propostos">4. PADRÕES PROPOSTOS</h2>
+<p>Todos os padrões abaixo usam <strong>texto aberto UTF-8</strong>
+(JSON canônico RFC 8785 / JSONL para registros assinados e cadeias de
+hash; TOML para fichas editáveis por humanos), sem banco binário nem
+dependência de ferramenta proprietária.</p>
+<h3 id="a-registro-de-decisãoaprovação-e-recibo">(a) Registro de
+decisão/aprovação e Recibo</h3>
+<ul>
+<li><strong>Campos mínimos — Registro de Decisão
+(<code>decisoes.jsonl</code>, append-only):</strong>
+<ul>
+<li><code>seq</code> (inteiro sequencial estrito <code>1..N</code>) e
+<code>prev_sha256</code> (hash da linha <code>seq-1</code>, formando
+cadeia imutável);</li>
+<li><code>ato_id</code>, <code>tipo_ato</code>
+(<code>abertura_serie</code> | <code>liberacao_versao</code> |
+<code>aceite_risco</code> | <code>nova_dependencia</code> |
+<code>fim_ciclo_glacier</code> | <code>emenda_principio</code>) e
+<code>timestamp_utc</code>;</li>
+<li><code>titular_nome</code>, <code>pubkey_fingerprint</code> (chave
+híbrida: hardware biométrico local + pós-quântica, ex.: Ed25519/P-256 +
+ML-DSA-65);</li>
+<li><code>alvo_hashes</code> (mapa
+<code>{ "arquivo": "sha256:..." }</code> exato do objeto aprovado —
+garante validade para um único ato);</li>
+<li><code>pacote_traducao_sha256</code> (prova do texto em português
+lido pelo titular, P13) e <code>assinatura</code> (sobre os bytes
+canônicos do registro).</li>
+</ul></li>
+<li><strong>Campos mínimos — Recibo de Versão
+(<code>recibos/v&lt;numero&gt;.json</code>):</strong>
+<ul>
+<li><code>versao_numero</code> (inteiro/versão queimada sem reuso),
+<code>serie</code>, <code>rustc_toolchain_sha256</code>;</li>
+<li><code>funcionalidades</code>: lista de
+<code>{ ficha_id, regra_sha256, ficha_sha256, codigo_hashes, testes_relatorio_sha256, verus_status: "provado"|"nao_aplicavel", verus_artefato_sha256 }</code>;</li>
+<li><code>cargo_lock_sha256</code>, <code>origens_toml_sha256</code>,
+<code>teste_volta_sha256</code>;</li>
+<li><code>auditorias</code>: ≥2 entradas
+<code>{ fabricante, modelo, rodada_id, veredito: "APROVADO"|"RESSALVA"|"REPROVADO", parecer_sha256 }</code>
+com <code>fabricante[0] != fabricante[1]</code>;</li>
+<li><code>riscos_aceitos_seqs</code> (lista de <code>seq</code> de
+<code>decisoes.jsonl</code>, vazia por padrão) e
+<code>liberacao_decisao_seq</code>.</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> Programa independente
+recalcula todos os <code>prev_sha256</code> desde <code>seq=1</code>,
+valida criptograficamente as assinaturas híbridas, verifica
+<code>fabricante[0] != fabricante[1]</code>, confirma
+<code>max_rigor(vereditos) != REPROVADO</code> e recalcula os
+<code>SHA-256</code> dos arquivos reais no repositório.</li>
+</ul>
+<h3 id="b-ficha-de-origem-unificando-p7-p9-e-p11">(b) Ficha de origem
+(unificando P7, P9 e P11)</h3>
+<ul>
+<li><strong>Campos mínimos (<code>origens.toml</code>, uma tabela
+<code>[[origem]]</code> por item incorporado):</strong>
+<ul>
+<li><code>id</code> (<code>nome@versao</code> para pacote ou slug para
+legado/ideia) e <code>categoria</code> (<code>dependencia</code> |
+<code>legado_fagocitado</code> | <code>proposta_ia</code> |
+<code>padrao_externo</code>);</li>
+<li><code>fonte</code> (URL/commit ou, para IA,
+<code>fabricante + modelo + rodada_id</code>), <code>autor</code> e
+<code>licenca_spdx</code>;</li>
+<li><code>sha256</code> (hash do artefato/tarball local em
+<code>vendor/</code>);</li>
+<li><code>motivo_incorporacao</code> (P7) e <code>ganho_objetivo</code>
+(P11);</li>
+<li><code>custo_cadeia</code> (P11):
+<code>{ transitivas_trazidas = int, contem_unsafe = bool, contem_build_script = bool }</code>;</li>
+<li><code>criterio_saida</code> (P9): string obrigatória de 1 frase
+dizendo como substituir/remover se acabar;</li>
+<li><code>aprovacao_decisao_seq</code> (P11): referência à aprovação
+assinada pelo titular.</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> Linter em CI parseia
+<code>Cargo.lock</code> e <code>vendor/</code>, exige cobertura 1:1 em
+<code>origens.toml</code>, confere os <code>SHA-256</code>, recalcula
+via <code>cargo metadata</code> o número real de transitivas e
+<code>build.rs</code> (falhando se o manifesto subestimar o custo) e
+valida <code>aprovacao_decisao_seq</code> em
+<code>decisoes.jsonl</code>.</li>
+</ul>
+<h3 id="c-critério-de-feito-com-prova">(c) Critério de "feito com
+prova"</h3>
+<ul>
+<li><strong>Regras mínimas (5 pré-condições binárias em
+<code>fila.toml</code> para status
+<code>feito_com_prova</code>):</strong>
+<ol type="1">
+<li><code>ficha_e_codigo_sha256</code>: especificação e código
+integrados na cópia viva;</li>
+<li><code>teste_positivo_id</code> e <code>teste_negativo_id</code>:
+ambos passando em CI (o teste negativo deve injetar a violação que o
+item impede e provar que a trava retorna <code>exit != 0</code>);</li>
+<li><code>verus_prova_sha256</code> (ou justificativa formal
+<code>nao_aplicavel</code> na ficha);</li>
+<li><code>dupla_auditoria_seqs</code>: 2 pareceres de fabricantes
+distintos sem <code>REPROVADO</code>;</li>
+<li><code>recibo_publico_path</code>: recibo e logs reprodutíveis
+acessíveis no repositório público, assinados pelo titular.</li>
+</ol></li>
+<li><strong>Conferência automática:</strong> O build do site/repositório
+falha se qualquer item marcado <code>feito_com_prova</code> em
+<code>fila.toml</code> apontar para recibo inexistente, assinatura
+inválida, ausência de teste negativo passando ou menos de 2 fabricantes
+distintos nos pareceres.</li>
+</ul>
+<h3 id="d-teste-de-volta-p6">(d) Teste de volta (P6)</h3>
+<ul>
+<li><strong>Campos e regras mínimas (<code>reversao.toml</code> por
+versão):</strong>
+<ul>
+<li><code>natureza</code>: <code>reversivel</code> |
+<code>ato_reservado_sem_volta</code> (se <code>sem_volta</code>, exige
+<code>seq</code> prévio de assinatura P5 específico);</li>
+<li><code>versao_anterior_num</code>,
+<code>binario_anterior_sha256</code> e
+<code>glacier_config_snapshot_sha256</code>;</li>
+<li><code>impacto_dados</code>: <code>compativel_retroativo</code> |
+<code>requer_migracao_reversa</code> |
+<code>requer_restauracao_snapshot</code>;</li>
+<li><code>script_volta</code>: comando determinístico e autônomo de
+restauração (em produção, respeita a numeração inviolável gerando
+registro/release novo apontando para a árvore restaurada de
+<code>vN</code>, sem apagar <code>v(N+1)</code>).</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> Container efêmero de CI
+executa:
+<code>instalar vN + carga de dados → atualizar para v(N+1) → rodar script_volta → verificar SHA-256 do binário/configs de vN + rodar 100% dos testes mínimos (P10-3) de vN</code>,
+gravando o log e seu hash no recibo da <code>v(N+1)</code>.</li>
+</ul>
+<h3 id="e-gabarito-por-ia-a-cada-entrega-unificando-p2-6-e-p3-4">(e)
+Gabarito por IA a cada entrega (unificando P2-6 e P3-4)</h3>
+<ul>
+<li><strong>Campos e regras mínimas:</strong>
+<ul>
+<li><em>Gabarito de Escopo da Entrega
+(<code>gabarito_entrega.toml</code>, P2-6):</em> <code>rodada_id</code>,
+<code>papel</code> (<code>gabarito_cego</code> |
+<code>implementacao</code> | <code>auditoria</code>),
+<code>fabricante_modelo</code>, <code>allowlist_leitura</code> (globs),
+<code>allowlist_escrita</code> (globs),
+<code>entregaveis_obrigatorios</code> e <code>gates_cli</code> (comandos
+que devem retornar <code>0</code>).</li>
+<li><em>Gabarito Cego Funcional (<code>gabarito_cego.json</code>,
+P3-4):</em> casos
+<code>{ id, entrada, resultado_esperado, regra_origem }</code>, gerado
+antes/independentemente do código, contendo apenas hashes de
+<code>regras/</code> e <code>fichas/</code> em
+<code>arquivos_lidos</code>.</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> O orquestrador/runner monta
+em sandbox apenas os diretórios de <code>allowlist_leitura</code> (para
+<code>gabarito_cego</code>, <code>src/</code> não existe no filesystem);
+ao término da rodada, um check determinístico sobre
+<code>git diff --name-only</code> aborta e emite alerta de bloqueio
+(<code>P2-7</code>) se qualquer arquivo fora de
+<code>allowlist_escrita</code> (como <code>tests/</code>) tiver sido
+tocado, e executa o binário contra <code>gabarito_cego.json</code>.</li>
+</ul>
+<h3 id="f-tradução-compreensível-e-teste-de-compreensão-p13">(f)
+Tradução compreensível e Teste de compreensão (P13)</h3>
+<ul>
+<li><strong>Campos e regras mínimas
+(<code>pacote_decisao.toml</code>):</strong>
+<ul>
+<li><code>o_que_muda</code>, <code>por_que_muda</code> (ligado à regra
+humana) e <code>impacto_pratico</code> (linguagem simples, máx. 1
+página, sem sintaxe de código);</li>
+<li><code>casos_concretos</code>: ≥2 exemplos
+<code>{ cenario, entrada, saida_sistema }</code> extraídos diretamente
+de testes automatizados reais;</li>
+<li><code>revisao_outro_fabricante</code>: registro de 2ª IA
+(<code>fabricante != autor</code>) atestando 3 booleanos contra o
+<code>git diff</code>: <code>sem_omissao_material</code>,
+<code>exemplos_fieis_aos_testes</code>,
+<code>texto_compreensivel</code>;</li>
+<li><code>quiz_compreensao</code>: 3 questões objetivas de consequência
+operacional cujas respostas corretas são derivadas deterministicamente
+dos asserts dos testes e do campo <code>escopo_reduzido</code> da ficha
+(mais campo opcional de resumo livre do titular gravado no Livro de
+Decisões, <strong>sem</strong> IA julgando subjetivamente a aprovação
+humana).</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> O comando
+<code>hbn-sign</code> recusa abrir a solicitação biométrica se
+<code>revisao_outro_fabricante</code> não tiver os 3 booleanos
+<code>true</code> de fabricante distinto, se os IDs de teste de
+<code>casos_concretos</code> não estiverem <code>PASS</code> no
+relatório de CI, ou se as respostas marcadas pelo titular no
+<code>quiz_compreensao</code> divergirem do gabarito
+determinístico.</li>
+</ul>
+<h3 id="g-prova-de-correspondência-site--github-versão-honesta--g-1">(g)
+Prova de correspondência Site ↔︎ GitHub ("versão honesta" — G-1)</h3>
+<ul>
+<li><strong>Campos e regras mínimas (<code>/manifesto-site.json</code>
+publicado no site e assinado no GitHub):</strong>
+<ul>
+<li><code>repo_url</code>, <code>git_commit_sha</code>,
+<code>build_timestamp_utc</code> e <code>assinatura_titular</code>;</li>
+<li><code>paginas</code>: mapa
+<code>{ "/principios/p1": { fonte_path: "site/p1.md", fonte_sha256: "...", html_sha256: "..." } }</code>;</li>
+<li><code>afirmacoes</code>: toda badge visual (<code>Decidido</code>,
+<code>Mecanismo demonstrado</code>, <code>✔ feito com prova</code>) deve
+referenciar um <code>evidencia_repo_path</code> existente no mesmo
+commit — se a prova ainda estiver restrita à fábrica privada, o gerador
+rebaixa automaticamente o rótulo visual para
+<code>Demonstrado em fábrica privada (prova pública pendente)</code>.</li>
+</ul></li>
+<li><strong>Conferência automática:</strong> Script público (e GitHub
+Action agendada) baixa o site em produção e o
+<code>manifesto-site.json</code>, verifica a assinatura do titular,
+confere os hashes dos arquivos no <code>git_commit_sha</code> do GitHub,
+reconstrói o HTML estático de forma reprodutível e testa se 100% dos
+<code>evidencia_repo_path</code> existem e passam no
+<code>hbn-check</code>.</li>
+</ul>
+<hr />
+<h2 id="5-p14--parecer-do-rito-de-emenda">5. P14 — PARECER DO RITO DE
+EMENDA</h2>
+<ul>
+<li><p><strong>(a) Veredito sobre a aprovação do P14:</strong>
+<strong>APROVO COM AJUSTES</strong>. O princípio preenche uma lacuna
+vital que nenhum princípio de P1 a P13 cobre — a <strong>sucessão e
+continuidade humana</strong> (<em>durar além das pessoas fundadoras /
+bus factor &gt; 1</em>) —, mas precisa separar tecnicamente trava de
+continuidade e norma ética finalística, harmonizar redação e delimitar
+fronteiras com P1, P5, P8 e P13.</p></li>
+<li><p><strong>(b) Avaliação da redação A e proposta
+melhorada:</strong></p>
+<ul>
+<li><em>Avaliação da redação A
+(<code>"Durar além das pessoas e das tecnologias, e fazer o bem."</code>):</em>
+É concisa, memorável e fiel à voz do titular (nota: corrigir a pequena
+divergência interna na página P14, onde o título traz <em>"das
+tecnologias"</em> e a opção A na Etapa 6 omite o artigo
+<code>"das"</code>). Contudo, por misturar numa única oração um
+requisito arquitetural testável (<em>durar além de pessoas e
+tecnologias</em>) e um valor moral amplo (<em>fazer o bem</em>), a
+própria seção <em>"Como verificar"</em> da Etapa 1 acabou ignorando a
+segunda metade.</li>
+<li><em>Redação proposta (mantendo a frase original do titular como lema
+e explicitando a norma operacional):</em>
+<blockquote>
+<p><strong>Lema:</strong> <em>"Durar além das pessoas e das tecnologias,
+e fazer o bem."</em> <strong>Regra operacional:</strong> <em>"Mantenha o
+protocolo e seus registros simples, abertos e autossuficientes para que
+outras pessoas, com outras tecnologias, consigam retomá-los e auditá-los
+sem os autores originais, orientando seu uso à proteção humana, à
+transparência e ao interesse público."</em></p>
+</blockquote></li>
+</ul></li>
+<li><p><strong>(c) Verificabilidade de <em>"fazer o
+bem"</em>:</strong></p>
+<ul>
+<li><strong>Reconhecimento explícito:</strong> <em>"Fazer o bem"</em>,
+enquanto juízo moral substantivo, <strong>é norma constitucional de
+orientação humana e NÃO trava técnica automática</strong> — nenhum
+software ou IA pode atestar algoritmicamente que algo "faz o bem", e
+fingir isso violaria P5, P8 e P10 (<em>"não se afirma nada sem
+prova"</em>).</li>
+<li><strong>Critérios objetivos verificáveis (proxies de não-dano e
+interesse público que PODEM virar trava):</strong>
+<ol type="1">
+<li><em>Auditabilidade pública sem caixa-preta:</em> 100% das decisões
+irreversíveis deixam recibo em formato aberto verificável por terceiro
+independente (<code>P8-1</code>/<code>P8-3</code>);</li>
+<li><em>Imputabilidade humana nominal:</em> proibição técnica de ato
+reservado sem humano nomeado (<code>titular_nome</code>, P5), impedindo
+terceirizar culpa à IA;</li>
+<li><em>Liberdade de saída (anti-captura):</em> código/formatos do
+protocolo sob licença aberta e dados exportáveis sem aprisionamento
+tecnológico do ente público ou usuário;</li>
+<li><em>Declaração assinada de finalidade e salvaguardas:</em> campo
+obrigatório na abertura de série onde o titular declara quem o sistema
+protege e quais danos ele evita (a presença e assinatura do campo são
+verificadas por software; o mérito fica exposto ao escrutínio
+humano/social).</li>
+</ol></li>
+</ul></li>
+<li><p><strong>(d) Incidentes reais na história descrita que motivam o
+princípio (regra antiga de ≥2 incidentes):</strong></p>
+<ul>
+<li><em>Ressalva de rigor:</em> Termos específicos mencionados entre
+parênteses na pergunta, como <em>"exúvias malfeitas que destruíram
+material"</em> ou relatos detalhados de <em>"IAs se perdendo entre
+textos"</em>, não aparecem literalmente nas páginas fornecidas
+(<strong>não avaliável com o material</strong> nesses termos
+exatos).</li>
+<li><em>Incidentes e fatos reais explicitamente documentados nas páginas
+que satisfazem com folga o requisito (4 ocorrências no texto):</em>
+<ol type="1">
+<li><strong>Destruição prematura de série na fábrica (P1, Etapa
+5):</strong> <em>"uma série foi apagada antes de a conferência terminar,
+e foram horas para reconstruir o histórico"</em> — incidente real de
+perda de material em transição.</li>
+<li><strong>Opacidade crítica do código gerado para o próprio titular /
+dependência de contexto não traduzido (P4 Etapa 4 e P13 Etapa
+4):</strong> <em>"Grande parte do código já gerado não tem explicação
+que o titular entenda"</em>, somado à concentração atual de todas as
+chaves e provas na fábrica privada de um único titular sem teste de
+retomada demonstrado (P14 Etapa 4) — risco real imediato de
+descontinuidade humana.</li>
+<li><strong>Desalinhamento real entre versões de textos e repositório
+(<code>G-1</code> e Etapa 2 de P2–P14):</strong> <em>"Hoje o repositório
+ainda guarda código e linguagens de versões anteriores que não seguem
+estas decisões"</em> (<code>G-1</code>) e versões anteriores do
+protocolo dispersas ainda em inventário.</li>
+<li><strong>Superação tecnológica real de sistema crítico público (P3
+Etapa 4 e P9 Etapa 7):</strong> necessidade real de migrar o
+Credenciamento da <em>"planilha oficial"</em> anterior para Rust sem
+perder regras, dados e auditabilidade.</li>
+</ol></li>
+</ul></li>
+<li><p><strong>(e) Riscos de sobreposição com P1, P5, P8 e P13 (e como
+delimitar):</strong></p>
+<ul>
+<li><strong>P1:</strong> P1 preserva <em>bytes e cópias</em>
+(Glacier/Deep Freeze); P14 deve focar na <em>transmissibilidade
+institucional e comunitária</em> desses artefatos.</li>
+<li><strong>P5:</strong> A regra derivada <em>"as pessoas continuam no
+comando (P5)"</em> na Etapa 1 de P14 é pura repetição; P14 deve tratar
+da <strong>sucessão no comando</strong> (rotação de chaves/titularidade
+e governança comunitária quando o titular original não estiver
+presente).</li>
+<li><strong>P8:</strong> <em>"Durar além das tecnologias"</em>
+sobrepõe-se diretamente a P8 (e P9/P12); P14 deve apenas referenciar P8
+como meio técnico para a longevidade intergeracional, sem duplicar
+regras de formatos.</li>
+<li><strong>P13:</strong> P13 traduz mudanças para o <em>operador
+atual</em> decidir; P14 exige <em>documentação autossuficiente (teste de
+retomada a frio + idioma internacional)</em> para um humano futuro sem
+acesso à sessão original da IA.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="6-riscos-e-contradições-gerais-do-mais-grave-ao-menos-grave">6.
+RISCOS E CONTRADIÇÕES GERAIS (do mais grave ao menos grave)</h2>
+<ol type="1">
+<li><strong>Ponto único de falha humana e criptográfica (<em>bus factor
+= 1</em> e risco de lockout biométrico) [P1, P5, P14]:</strong> Toda
+assinatura pós-quântica/biométrica e destravamento de áreas seladas
+depende do dispositivo e da digital de um único titular, sem protocolo
+documentado de rotação de chaves, backup de custódia ou sucessão
+institucional — a perda do aparelho ou ausência do titular paralisa o
+sistema ou obriga a violar o protocolo.</li>
+<li><strong>Provas 100% fechadas na fábrica privada vs. exigência de não
+afirmar nada sem prova [P1–P14, P10, G-1]:</strong> O site exibe
+<em>"Mecanismo técnico já demonstrado"</em> em quase todos os
+princípios, mas todas as evidências estão em registros privados fechados
+e o GitHub público contém código antigo incompatível (<code>G-1</code>),
+sem nenhum item na Fila dedicado a abrir pacotes sanitizados de
+prova.</li>
+<li><strong>Brecha para dispensa de testes mínimos ou segurança sob
+pressão de prazo [P2, P4, P10]:</strong> P4 (Etapa 6) permite adiar
+teste falho para versão futura e P10 (Etapa 6) permite ao humano aceitar
+risco por escrito para não atrasar, contradizendo P2 (<em>"Tudo certo,
+ou nada avança"</em>) e P10 Etapa 1 (<em>"nenhuma versão sai sem os
+testes mínimos passando"</em>) por não bloquear o contorno humano da
+suíte mínima de segurança.</li>
+<li><strong>IAs exercendo papel de trava onde o P8 exige verificação
+determinística [P2, P8, P13]:</strong> P8 proíbe depender de decisão de
+IA para avançar, mas a corrente do P2 hoje é conferida por
+IAs/orquestrador e <code>P13-3</code> propõe que a própria IA julgue se
+a explicação falada pela pessoa bate com o código.</li>
+<li><strong>Risco de "carimbo humano às cegas"
+(<em>rubber-stamping</em>) sobre código incompreendido [P4, P5,
+P13]:</strong> O titular assina digitalmente liberações irreversíveis
+enquanto P4 e P13 relatam honestamente que grande parte do código já
+gerado ainda não tem explicação que ele entenda.</li>
+<li><strong>Omissão na Fila da trava contra edição de testes pela IA e
+inversão <code>P3-3</code>/<code>P3-4</code> [P3, P5, Fila]:</strong> A
+possibilidade reconhecida de a IA editar testes na cópia de trabalho
+(P3/P5) não ganhou item na Fila de Desenvolvimento, e os códigos
+<code>P3-3</code> (modo Livre) e <code>P3-4</code> (gabarito cego) estão
+trocados entre o roadmap e a listagem do P3.</li>
+<li><strong>Ausência de reversibilidade de dados/esquemas persistentes
+no P6 [P1, P6]:</strong> Reverter binário numerado e arquivos de
+configuração sem cobrir migrações de estado/banco de dados falha assim
+que uma versão nova gravar dados incompatíveis com a versão
+anterior.</li>
+<li><strong>Incerteza constitucional no próprio P5 sobre o rito de
+emenda [P5, P9, P14]:</strong> P5 é declarado permanente, mas deixa
+aberta na Etapa 6 a decisão sobre manter ou não a regra de mudança de
+princípios, exige revisão <em>"anual"</em> (em atrito com a aprovação
+imediata do P14) e diverge de P9, que menciona <em>"votação"</em>
+inexistente.</li>
+<li><strong>Contradição em P12 entre "100% compilado", verificador
+independente (P8) e linguagem experimental (Rattle) [P8, P12,
+Fila]:</strong> P12 afirma no presente que 100% dos módulos são
+compilados (contradito pela Etapa 4 e <code>G-1</code>), tensiona com o
+2º verificador em outra linguagem de <code>P8-3</code> e inclui na fila
+ensaio de <em>Rattle</em> (prévia experimental de dez/2026 sem
+auditoria), contrariando a própria regra de <em>"estabilidade de
+décadas"</em>.</li>
+<li><strong>Aprovação P1–P13 com Etapa 2 ("Rastreabilidade") pendente e
+contradição de bloqueio parcial/total no Glacier [P1–P13]:</strong>
+Todos os princípios foram marcados <em>"Decidido"</em> sem concluir a
+Etapa 2 (e com uso indevido da Etapa 2 em P1), restando ainda
+divergência interna em P1 entre bloquear tudo (Etapa 6) ou só a área
+divergente (Etapa 7).</li>
+</ol>
+<hr />
+<h2 id="7-três-ações-prioritárias">7. TRÊS AÇÕES PRIORITÁRIAS</h2>
+<ol type="1">
+<li><strong>Preservar o GitHub legado no Glacier (<code>P1-1</code>),
+sanear as contradições normativas/fila e publicar os schemas abertos + 1
+pacote real de provas (<code>P8-2</code>, <code>G-1</code>
+inicial):</strong> Arquivar o repositório antigo com manifesto
+<code>SHA-256</code> externo; corrigir no site a troca
+<code>P3-3</code>/<code>P3-4</code>, incluir na fila a trava de
+imutabilidade de <code>tests/</code> e a abertura sanitizada de provas,
+fechar as 3 questões abertas do P5 Etapa 6 (incluindo plano de
+recuperação/sucessão de chave biométrica), subordinar P4/P10-2 à
+inegociabilidade de <code>P10-3</code>, harmonizar P1 Etapa 6/7 e
+aprovar P14 com os ajustes; publicar no GitHub limpo os schemas de
+<code>ficha</code>, <code>recibo</code>, <code>decisao</code> e
+<code>origem</code> com um recibo real sanitizado.</li>
+<li><strong>Entregar o verificador determinístico mínimo
+<code>hbn-check</code> em Rust + o 2º verificador independente curto
+(<code>P12-1</code>, <code>P2-1</code>, <code>P10-1/3</code>,
+<code>P7/P9/P11</code>, <code>P8-1/3</code> e trava de
+<code>tests/</code>):</strong> Construir um único binário enxuto (sem
+depender de IA) que bloqueie qualquer release se faltar elo na corrente,
+se <code>tests/</code> tiver sido modificado sem ordem assinada, se
+<code>Cargo.lock</code> divergir de <code>origens.toml</code>, se teste
+mínimo falhar ou se faltarem 2 auditorias de fabricantes distintos +
+assinatura válida do titular — validado em paralelo por um script
+independente de &lt;200 linhas noutra linguagem.</li>
+<li><strong>Travar fisicamente o gabarito cego (<code>P3-4</code>) e o
+pacote de tradução + compreensão objetiva antes da biometria
+(<code>P13-1..3</code>):</strong> Rodar a IA geradora de gabarito em
+ambiente sem <code>src/</code> montado e impedir que a ferramenta de
+assinatura solicite a digital do titular sem resumo estruturado revisado
+por outro fabricante e acerto num quiz determinístico derivado dos
+asserts dos testes, aplicando isso imediatamente aos módulos críticos já
+existentes que o titular relatou não compreender.</li>
+</ol>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

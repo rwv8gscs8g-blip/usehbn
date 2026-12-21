@@ -1,0 +1,3330 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>A estrutura à luz de Designing Data-Intensive Applications, e o LEIA-ME de cada pasta · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>A estrutura à luz de Designing Data-Intensive Applications, e o LEIA-ME de cada pasta</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="parecer-técnico-sobre-a-estrutura-r2-do-usehbn">Parecer técnico
+sobre a estrutura r2 do useHBN</h1>
+<p><strong>Referência principal:</strong> <em>Designing Data-Intensive
+Applications</em>, de Martin Kleppmann, incluindo a segunda edição, de
+Martin Kleppmann e Chris Riccomini, publicada em fevereiro de 2026.</p>
+<p><strong>Natureza da entrega:</strong> estudo técnico e proposta de
+complementação das decisões do LIVRO 1104–1105.</p>
+<p><strong>Arquivos alterados:</strong> nenhum. Os textos dos READMEs
+estão apresentados integralmente nesta resposta.</p>
+<hr />
+<h1 id="1-conclusão-executiva">1. Conclusão executiva</h1>
+<p>Minha avaliação é <strong>PRONTO COM AJUSTES para consolidar a
+arquitetura e ainda NÃO PRONTO para implementar o sequenciador de missão
+crítica</strong>.</p>
+<p>A r2 está muito bem alinhada com as ideias centrais do livro.
+Especialmente com uma das mais importantes para o useHBN, que é separar
+o registro permanente dos dados das estruturas utilizadas para
+consultá-los rapidamente.</p>
+<p>Eu manteria as quatro decisões do titular.</p>
+<table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Parecer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 — Chave legível inspirada em Snowflake</td>
+<td>Manter, acrescentando regras de relógio e unicidade</td>
+</tr>
+<tr>
+<td>D2 — Conversas por ciclo, dia e fio</td>
+<td>Manter, corrigindo os limites de caminho e crescimento</td>
+</tr>
+<tr>
+<td>D3 — Uma pasta por entrega</td>
+<td>Manter, acrescentando o protocolo de aceitação</td>
+</tr>
+<tr>
+<td>D4 — Nomes familiares aos usuários Unix</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td>SQLite como índice inicial</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td>Arquivos abertos como fonte da verdade</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td>Sequenciador único por ciclo</td>
+<td>Manter, definindo precisamente suas garantias</td>
+</tr>
+<tr>
+<td>Exúvia com dois destinos externos</td>
+<td>Manter, acrescentando provas de recuperação</td>
+</tr>
+</tbody>
+</table>
+<h2 id="os-oito-ajustes-mais-importantes">Os oito ajustes mais
+importantes</h2>
+<table>
+<thead>
+<tr>
+<th>Prioridade</th>
+<th>Problema encontrado</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crítica</td>
+<td>A fila offline foi classificada como derivada</td>
+<td>Preservar registros pendentes até a confirmação oficial</td>
+</tr>
+<tr>
+<td>Crítica</td>
+<td>O relógio pode voltar ou repetir horários</td>
+<td>Estabelecer regras persistentes de geração de chaves</td>
+</tr>
+<tr>
+<td>Crítica</td>
+<td>Uma interrupção pode deixar uma gravação incompleta</td>
+<td>Definir recuperação após falhas e confirmação durável</td>
+</tr>
+<tr>
+<td>Crítica</td>
+<td>Uma trava de arquivo tem limites de funcionamento</td>
+<td>Delimitar o sequenciador local e impedir escritores antigos</td>
+</tr>
+<tr>
+<td>Crítica</td>
+<td>A entrega envolve vários arquivos</td>
+<td>Estabelecer um único ponto oficial de aceitação</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Falta declarar como os formatos evoluem</td>
+<td>Versionar esquemas e preservar leitores históricos</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Os limites de caminho podem entrar em conflito</td>
+<td>Calcular o caminho completo antes da criação</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Dividir por dia não resolve todos os casos de excesso</td>
+<td>Definir uma segunda forma automática de divisão</td>
+</tr>
+</tbody>
+</table>
+<p>A maior contribuição do livro para o useHBN pode ser resumida da
+seguinte forma.</p>
+<blockquote>
+<p>O histórico precisa sobreviver à perda do banco, à troca da IA, à
+interrupção do computador e à substituição do software que o
+produziu.</p>
+</blockquote>
+<p>Esta é minha síntese aplicada ao projeto.</p>
+<hr />
+<h1 id="2-a-r2-examinada-à-luz-do-livro">2. A r2 examinada à luz do
+livro</h1>
+<p>Na primeira edição, os assuntos estão organizados em 12 capítulos. Na
+segunda, foram reorganizados em 14 capítulos, com ampliação dos temas de
+arquitetura, requisitos, processamento de eventos e
+responsabilidade.</p>
+<p>Utilizo a numeração da segunda edição e indico a correspondência com
+a primeira.</p>
+<p>Referências da editora — <a
+href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/">primeira
+edição</a> e <a
+href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/">segunda
+edição</a>.</p>
+<h2 id="21-confiabilidade-escalabilidade-e-manutenibilidade">2.1.
+Confiabilidade, escalabilidade e manutenibilidade</h2>
+<p><strong>Capítulos 1 e 2 — Trade-Offs in Data Systems Architecture e
+Defining Nonfunctional Requirements.</strong> Correspondem
+principalmente ao capítulo 1 da primeira edição.</p>
+<h3 id="o-que-já-está-certo">O que já está certo</h3>
+<ul>
+<li>Separação das responsabilidades das pastas.</li>
+<li>Arquivos legíveis por pessoas e máquinas.</li>
+<li>Banco de dados reconstruível.</li>
+<li>Proibição de sobrescrita do histórico.</li>
+<li>Controle de acesso por função.</li>
+<li>Limitação do tamanho dos nomes e caminhos.</li>
+<li>Preocupação com funcionamento offline.</li>
+</ul>
+<h3 id="o-que-falta">O que falta</h3>
+<p>Transformar as intenções em critérios que possam ser testados.</p>
+<p>Um sistema pode funcionar perfeitamente durante uma demonstração e
+perder registros quando o disco enche ou a energia termina.</p>
+<h3 id="correção-proposta">Correção proposta</h3>
+<p>Estabelecer requisitos verificáveis.</p>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Critério proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confiabilidade</td>
+<td>Nenhum registro confirmado pode desaparecer dentro do modelo de
+falhas declarado</td>
+</tr>
+<tr>
+<td>Recuperação</td>
+<td>Reconstruir o índice integralmente a partir das fontes
+preservadas</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>Repetir o mesmo pedido não produz outro registro oficial</td>
+</tr>
+<tr>
+<td>Escalabilidade</td>
+<td>Medir comportamento com volumes progressivamente maiores</td>
+</tr>
+<tr>
+<td>Manutenibilidade</td>
+<td>Uma nova implementação consegue interpretar os formatos
+documentados</td>
+</tr>
+<tr>
+<td>Operabilidade</td>
+<td>O diagnóstico informa onde aconteceu a falha e qual operação é
+segura</td>
+</tr>
+<tr>
+<td>Portabilidade</td>
+<td>Abrir e conferir o histórico em outro ambiente compatível</td>
+</tr>
+<tr>
+<td>Controle humano</td>
+<td>Nenhuma recuperação concede autorização que não existia antes</td>
+</tr>
+</tbody>
+</table>
+<p>Também devem ser definidos pelo titular dois objetivos.</p>
+<ul>
+<li><strong>RPO</strong> — quanto trabalho pode ser perdido em cada tipo
+de desastre.</li>
+<li><strong>RTO</strong> — quanto tempo pode levar para recuperar o
+funcionamento.</li>
+</ul>
+<p>Minha recomendação para registros oficiais é buscar RPO zero dentro
+das falhas cobertas. Para sobreviver à perda completa da máquina, isso
+exigirá uma segunda cópia durável antes da confirmação ou uma declaração
+explícita da janela de risco.</p>
+<hr />
+<h2 id="22-modelos-de-dados">2.2. Modelos de dados</h2>
+<p><strong>Capítulo 3 — Data Models and Query Languages.</strong>
+Capítulo 2 da primeira edição.</p>
+<p>O useHBN tem uma característica interessante. Ele precisa de mais de
+um modelo de dados.</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Aplicação no useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documento</td>
+<td>Regras, fichas, manifestos e configurações</td>
+</tr>
+<tr>
+<td>Registro de eventos</td>
+<td>Livro Razão</td>
+</tr>
+<tr>
+<td>Relacional</td>
+<td>Consultas entre decisões, pessoas, entregas e autorizações</td>
+</tr>
+<tr>
+<td>Grafo</td>
+<td>Relações de dependência, origem e consequência</td>
+</tr>
+<tr>
+<td>Chave-valor</td>
+<td>Localização rápida de registros e verificação de duplicidade</td>
+</tr>
+<tr>
+<td>Série temporal</td>
+<td>Diagnóstico de acontecimentos ao longo do tempo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="o-que-já-está-certo-1">O que já está certo</h3>
+<p>A r2 permite combinar esses modelos sem obrigar o protocolo a
+depender de diversos bancos.</p>
+<p>JSON, JSONL, Markdown e índices derivados são suficientes para
+começar.</p>
+<h3 id="o-que-falta-1">O que falta</h3>
+<p>Definir quais relações precisam existir entre os registros.</p>
+<p>A organização física das pastas não representa todas as relações do
+trabalho.</p>
+<p>Uma entrega pode depender de diversas decisões. Uma decisão pode
+afetar várias entregas. Uma regra pode ter sido substituída depois que
+determinada entrega foi aceita.</p>
+<h3 id="correção-proposta-1">Correção proposta</h3>
+<p>Todo registro oficial deve possuir referências explícitas às suas
+relações relevantes.</p>
+<p>Exemplo ilustrativo de um evento, com campos ainda sujeitos à decisão
+do titular.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schema_version&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;event_type&quot;</span><span class="fu">:</span> <span class="st">&quot;delivery.accepted&quot;</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;record_id&quot;</span><span class="fu">:</span> <span class="st">&quot;20261221t043033z-412-0001a2-00&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;cycle&quot;</span><span class="fu">:</span> <span class="st">&quot;000001&quot;</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ledger_no&quot;</span><span class="fu">:</span> <span class="st">&quot;000000001105&quot;</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;observed_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-21T04:30:33.412Z&quot;</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;accepted_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-21T04:31:02.038Z&quot;</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;actor_id&quot;</span><span class="fu">:</span> <span class="st">&quot;human-01&quot;</span><span class="fu">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;author_id&quot;</span><span class="fu">:</span> <span class="st">&quot;astra&quot;</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;request_id&quot;</span><span class="fu">:</span> <span class="st">&quot;request-000017&quot;</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;thread_id&quot;</span><span class="fu">:</span> <span class="st">&quot;00000014&quot;</span><span class="fu">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;delivery_id&quot;</span><span class="fu">:</span> <span class="st">&quot;delivery-000017&quot;</span><span class="fu">,</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;caused_by&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;decision-000015&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;policy_version&quot;</span><span class="fu">:</span> <span class="st">&quot;policy-000003&quot;</span><span class="fu">,</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;manifest_digest&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;digest-do-manifesto&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;previous_digest&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;digest-do-registro-anterior&gt;&quot;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Os identificadores abreviados são exemplos didáticos. Na
+especificação definitiva, devem apontar de forma inequívoca para os
+registros correspondentes.</p>
+<p>É especialmente importante distinguir:</p>
+<ul>
+<li>Quem produziu o conteúdo.</li>
+<li>Quem solicitou o trabalho.</li>
+<li>Quem autorizou.</li>
+<li>Quem executou.</li>
+<li>Quem conferiu.</li>
+<li>Quem aceitou.</li>
+</ul>
+<p>Uma IA pode produzir um documento sem possuir autoridade para
+aceitá-lo.</p>
+<h3 id="decisão-recomendada">Decisão recomendada</h3>
+<p><strong>Modelo documental para a preservação, modelo de eventos para
+a história, modelo relacional para a consulta e relações explícitas para
+a rastreabilidade.</strong></p>
+<p>Não vejo necessidade inicial de um banco de grafos.</p>
+<hr />
+<h2
+id="23-armazenamento-registros-sequenciais-b-trees-lsm-e-sstables">2.3.
+Armazenamento, registros sequenciais, B-trees, LSM e SSTables</h2>
+<p><strong>Capítulo 4 — Storage and Retrieval.</strong> Capítulo 3 da
+primeira edição.</p>
+<p>Esta é uma das partes mais importantes para a arquitetura
+proposta.</p>
+<h3 id="o-que-já-está-certo-2">O que já está certo</h3>
+<p>O <code>ledger.jsonl</code> permite acrescentar acontecimentos
+sequencialmente.</p>
+<p>Cada nova linha pode representar um evento independente.</p>
+<pre class="text"><code>ledger.jsonl
+
+000000001101  rule.approved
+000000001102  specification.approved
+000000001103  work.requested
+000000001104  decision.recorded
+000000001105  delivery.accepted</code></pre>
+<p>A apresentação acima é apenas visual. Cada linha real deve obedecer
+ao esquema JSON definido.</p>
+<p>A vantagem é que a história permanece compreensível e pode ser
+percorrida desde o início.</p>
+<h3 id="o-que-falta-2">O que falta</h3>
+<p>Um arquivo que cresce por acréscimo ainda precisa de regras para:</p>
+<ul>
+<li>Detectar linhas incompletas.</li>
+<li>Identificar alterações indevidas.</li>
+<li>Localizar registros rapidamente.</li>
+<li>Conferir a continuidade.</li>
+<li>Recuperar uma execução interrompida.</li>
+<li>Controlar o crescimento.</li>
+<li>Encerrar ciclos.</li>
+</ul>
+<h3 id="correção-proposta-2">Correção proposta</h3>
+<p>Combinar três estruturas.</p>
+<table>
+<thead>
+<tr>
+<th>Estrutura</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ledger.jsonl</code></td>
+<td>Histórico oficial acrescentado em ordem</td>
+</tr>
+<tr>
+<td>SQLite em <code>cache/</code></td>
+<td>Pesquisa e localização rápida</td>
+</tr>
+<tr>
+<td><code>seal.json</code> e <code>seal.sig</code></td>
+<td>Conferência do fechamento autorizado</td>
+</tr>
+</tbody>
+</table>
+<p>O registro pode guardar o resumo de integridade do registro anterior.
+O fechamento deve preservar um compromisso verificável com o conjunto
+inteiro.</p>
+<p>A cadeia de resumos ajuda a detectar alterações. Para detectar também
+a substituição de toda a cadeia, é necessário preservar uma referência
+confiável fora do domínio que pode ser alterado.</p>
+<h3 id="um-cuidado-importante">Um cuidado importante</h3>
+<p>O <code>ledger.jsonl</code> é um registro de eventos por acréscimo.
+Ele não se transforma automaticamente em uma LSM-tree.</p>
+<p>Uma LSM-tree organiza dados em estruturas ordenadas, produz arquivos
+como SSTables e realiza operações de compactação e reorganização.</p>
+<p>O histórico oficial do useHBN precisa preservar os acontecimentos
+originais. A compactação que elimina versões antigas pertence às
+estruturas derivadas, quando aplicável.</p>
+<hr />
+<h2 id="24-codificação-e-evolução-dos-formatos">2.4. Codificação e
+evolução dos formatos</h2>
+<p><strong>Capítulo 5 — Encoding and Evolution.</strong> Capítulo 4 da
+primeira edição.</p>
+<h3 id="o-que-já-está-certo-3">O que já está certo</h3>
+<ul>
+<li>Uso de formatos abertos.</li>
+<li>Existência de <code>etc/schemas/</code>.</li>
+<li>Separação entre documentos e índices.</li>
+<li>Independência do banco.</li>
+</ul>
+<h3 id="o-que-falta-3">O que falta</h3>
+<p>Definir o que acontece quando um programa novo abre um registro
+antigo ou quando um programa antigo encontra um registro novo.</p>
+<p>Isso será inevitável em um protocolo destinado a durar muitos
+anos.</p>
+<h3 id="correção-proposta-3">Correção proposta</h3>
+<p>Adotar as seguintes regras obrigatórias.</p>
+<ol type="1">
+<li>Todo formato persistente possui identificação e versão.</li>
+<li>Todo esquema publicado é preservado.</li>
+<li>Campos existentes conservam seu significado.</li>
+<li>Alterações incompatíveis recebem nova versão.</li>
+<li>Novos campos opcionais devem possuir comportamento documentado.</li>
+<li>Campos desconhecidos devem ser preservados durante
+transformações.</li>
+<li>Um leitor que desconhece uma regra crítica deve interromper a
+operação correspondente.</li>
+<li>Registros históricos permanecem no formato original.</li>
+<li>A conversão produz uma representação derivada ou um novo registro
+vinculado ao original.</li>
+<li>A conferência de integridade utiliza uma representação de bytes
+claramente especificada.</li>
+</ol>
+<p>Exemplo de organização.</p>
+<pre class="text"><code>etc/
+  schemas/
+    event-v1.json
+    event-v2.json
+    manifest-v1.json
+    receipt-v1.json
+    seal-v1.json
+    policy-v1.json</code></pre>
+<p>Recomendo ainda definir:</p>
+<ul>
+<li>UTF-8.</li>
+<li>Uma linha por objeto JSONL.</li>
+<li>Separação por LF.</li>
+<li>Proibição de nomes de campos repetidos.</li>
+<li>Representação precisa de números.</li>
+<li>Datas UTC com formato definido.</li>
+<li>Tratamento explícito de valores ausentes e nulos.</li>
+<li>Regras de representação dos dados que serão conferidos e
+assinados.</li>
+</ul>
+<p>Para recursos públicos, valores monetários devem utilizar
+representação decimal exata ou inteiros na menor unidade monetária,
+acompanhados da identificação da moeda.</p>
+<p><strong>A versão do esquema, a versão do protocolo, o ciclo e o
+número do livro são identificadores independentes.</strong></p>
+<hr />
+<h2 id="25-replicação-e-líder-único">2.5. Replicação e líder único</h2>
+<p><strong>Capítulo 6 — Replication.</strong> Capítulo 5 da primeira
+edição.</p>
+<h3 id="o-que-já-está-certo-4">O que já está certo</h3>
+<p>O sequenciador único é equivalente ao modelo de líder único para a
+entrada oficial no livro.</p>
+<p>Diversos participantes podem produzir trabalho, mas existe uma
+autoridade definida para ordenar sua aceitação.</p>
+<pre class="text"><code>Pessoa ──────────┐
+                 │
+IA A ────────────┤
+                 ├──► spool/ ──► Sequenciador ──► ledger/
+IA B ────────────┤
+                 │
+Outro computador ┘</code></pre>
+<h3 id="o-que-falta-4">O que falta</h3>
+<p>Definir o que acontece se o computador que possui o sequenciador:</p>
+<ul>
+<li>Desligar.</li>
+<li>Ficar temporariamente inacessível.</li>
+<li>Recuperar uma cópia antiga.</li>
+<li>Permanecer funcionando enquanto outro computador assume.</li>
+<li>Perder a comunicação com os demais.</li>
+</ul>
+<p>Dois sequenciadores acreditando que possuem autoridade podem produzir
+duas histórias oficiais incompatíveis. Esse problema é conhecido como
+<em>split brain</em>.</p>
+<h3 id="correção-proposta-4">Correção proposta</h3>
+<p>Na primeira implementação:</p>
+<ul>
+<li>Um computador autorizado por ciclo.</li>
+<li>Um único armazenamento local oficial ativo.</li>
+<li>Um sequenciador autorizado.</li>
+<li>Uma trava exclusiva mantida durante toda a operação crítica.</li>
+<li>Outros computadores trabalham offline e acumulam pedidos.</li>
+<li>A transferência de autoridade segue procedimento humano
+documentado.</li>
+<li>Uma cópia restaurada começa sem autorização para escrever.</li>
+</ul>
+<p>Caso o computador oficial fique indisponível, o trabalho pode
+continuar em <code>spool/</code>. A entrada oficial aguarda o
+restabelecimento da autoridade.</p>
+<h3 id="replicação-não-é-arquivamento">Replicação não é
+arquivamento</h3>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replicação</td>
+<td>Manter outra cópia operacional atualizada</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Recuperar dados após perda ou erro</td>
+</tr>
+<tr>
+<td>Arquivamento</td>
+<td>Preservar histórico encerrado</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Controlar versões e mudanças segundo suas regras</td>
+</tr>
+<tr>
+<td>Exúvia</td>
+<td>Preservar o conjunto histórico definido pelo protocolo</td>
+</tr>
+</tbody>
+</table>
+<p>Os dois destinos externos da exúvia são importantes, mas não protegem
+automaticamente o ciclo ativo entre dois arquivamentos.</p>
+<p>A proteção do ciclo ativo precisa de regra própria.</p>
+<hr />
+<h2 id="26-particionamento">2.6. Particionamento</h2>
+<p><strong>Capítulo 7 — Sharding.</strong> Capítulo 6 da primeira
+edição, denominado <em>Partitioning</em>.</p>
+<h3 id="o-que-já-está-certo-5">O que já está certo</h3>
+<p>A divisão proposta acompanha a natureza dos dados.</p>
+<table>
+<thead>
+<tr>
+<th>Pasta</th>
+<th>Critério de divisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ledger/</code></td>
+<td>Ciclo</td>
+</tr>
+<tr>
+<td><code>threads/</code></td>
+<td>Ciclo, dia e fio</td>
+</tr>
+<tr>
+<td><code>deliveries/</code></td>
+<td>Ciclo e entrega</td>
+</tr>
+<tr>
+<td><code>spool/</code></td>
+<td>Nó</td>
+</tr>
+<tr>
+<td><code>tmp/</code></td>
+<td>Execução</td>
+</tr>
+</tbody>
+</table>
+<p>É uma solução simples de particionamento físico.</p>
+<h3 id="o-que-falta-5">O que falta</h3>
+<p>A regra de dividir por dia pode falhar quando um único dia contém
+mais de 500 registros.</p>
+<p>Também pode haver:</p>
+<ul>
+<li>Mais de 500 entregas em um ciclo.</li>
+<li>Mais de 500 itens em uma entrega.</li>
+<li>Mais de 500 mensagens no mesmo fio.</li>
+<li>Mais de 500 pedidos pendentes no mesmo nó.</li>
+</ul>
+<h3 id="correção-proposta-5">Correção proposta</h3>
+<p>Adotar uma segunda divisão determinística, criada somente quando
+necessária e prevista no esquema.</p>
+<p>Exemplo conceitual.</p>
+<pre class="text"><code>threads/
+  000001/
+    2026-12-21/
+      00000014/
+        0001/
+        0002/</code></pre>
+<p>Os blocos podem ser definidos pelo número de itens, com limite fixo e
+ordenação documentada.</p>
+<p>Para entregas, pode-se utilizar uma divisão por prefixo distribuído
+da chave ou por blocos numerados. Um prefixo composto apenas pela data
+não distribui entregas produzidas no mesmo período.</p>
+<p>A solução definitiva deve respeitar também o limite do caminho
+completo.</p>
+<h3 id="atenção">Atenção</h3>
+<p>O limite de 500 itens é uma decisão operacional prudente do projeto.
+Não representa uma lei universal de desempenho dos sistemas de
+arquivos.</p>
+<p>Convém definir se o <code>README.md</code> e outros arquivos de
+controle entram nessa contagem. Recomendo contar todos os itens físicos
+e reservar espaço para os arquivos de controle.</p>
+<hr />
+<h2 id="27-transações-isolamento-e-serialização">2.7. Transações,
+isolamento e serialização</h2>
+<p><strong>Capítulo 8 — Transactions.</strong> Capítulo 7 da primeira
+edição.</p>
+<p>Aqui está uma das principais lacunas da r2.</p>
+<p>Imagine uma entrega com os seguintes componentes.</p>
+<pre class="text"><code>manifest.json
+items/
+proofs/
+receipt.json</code></pre>
+<p>O computador pode desligar depois de gravar dois desses
+componentes.</p>
+<p>Qual é o estado oficial da entrega?</p>
+<p>A arquitetura precisa responder sem depender de interpretação humana
+posterior.</p>
+<h3 id="correção-proposta-6">Correção proposta</h3>
+<p>Estabelecer um ponto único de confirmação oficial.</p>
+<p>Para uma entrega, esse ponto será o registro durável de sua aceitação
+no livro, depois da preservação e conferência dos componentes
+necessários.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Operação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Receber o pedido identificado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Conferir identidade, escopo e autorização</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Preparar os arquivos da entrega</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conferir manifesto, itens e provas</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Garantir a persistência dos componentes necessários</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Obter a exclusividade do sequenciador</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Atualizar a leitura do livro e conferir duplicidade e validade da
+autorização</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Atribuir o próximo número oficial</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Acrescentar o evento completo ao livro</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Solicitar a persistência durável e conferir o resultado</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tornar o recebimento consultável e atualizar os índices</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Confirmar ao solicitante e concluir o tratamento da fila</td>
+</tr>
+</tbody>
+</table>
+<p>A exclusividade precisa cobrir as verificações que dependem do estado
+atual e a confirmação correspondente.</p>
+<h3 id="o-que-acontece-quando-há-uma-falha">O que acontece quando há uma
+falha</h3>
+<table>
+<thead>
+<tr>
+<th>Momento da falha</th>
+<th>Recuperação esperada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes da entrada oficial</td>
+<td>A entrega continua pendente</td>
+</tr>
+<tr>
+<td>Durante a gravação do registro</td>
+<td>Interromper e conferir a última linha</td>
+</tr>
+<tr>
+<td>Depois da persistência, antes da resposta</td>
+<td>Repetir o pedido e devolver o mesmo número</td>
+</tr>
+<tr>
+<td>Depois da gravação, antes da atualização do banco</td>
+<td>Atualizar o índice a partir do livro</td>
+</tr>
+<tr>
+<td>Depois da confirmação, antes da limpeza da fila</td>
+<td>Reconhecer o pedido já concluído</td>
+</tr>
+<tr>
+<td>Durante a criação do recibo derivado</td>
+<td>Reconstruir o recibo a partir das evidências oficiais</td>
+</tr>
+</tbody>
+</table>
+<p>Se o recibo contiver uma declaração humana ou assinatura original que
+não possa ser recriada, ele próprio deve ser preservado como evidência
+original antes da confirmação correspondente.</p>
+<h3 id="idempotência">Idempotência</h3>
+<p>Uma mesma solicitação precisa conservar uma chave de pedido durante
+todas as tentativas.</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesmo pedido e mesmo conteúdo</td>
+<td>Retornar o resultado já registrado</td>
+</tr>
+<tr>
+<td>Mesmo pedido e conteúdo diferente</td>
+<td>Recusar e registrar o conflito</td>
+</tr>
+<tr>
+<td>Novo pedido autorizado</td>
+<td>Processar normalmente</td>
+</tr>
+<tr>
+<td>Pedido anterior com resultado desconhecido</td>
+<td>Consultar o livro antes de repetir</td>
+</tr>
+</tbody>
+</table>
+<p>Essa regra evita que uma falha de comunicação produza duas entregas
+oficiais.</p>
+<h3 id="serialização">Serialização</h3>
+<p>O sequenciador deve fazer com que as operações críticas tenham o
+mesmo resultado que teriam se fossem executadas uma de cada vez.</p>
+<p>Exemplo particularmente importante para o controle humano. Se uma
+autorização foi revogada antes da aceitação de uma entrega, o
+sequenciador precisa observar a revogação.</p>
+<p>Uma consulta antiga ao cache é insuficiente para essa decisão.</p>
+<hr />
+<h2 id="28-relógios-pausas-e-falhas-distribuídas">2.8. Relógios, pausas
+e falhas distribuídas</h2>
+<p><strong>Capítulo 9 — The Trouble with Distributed Systems.</strong>
+Capítulo 8 da primeira edição.</p>
+<h3 id="o-que-já-está-certo-6">O que já está certo</h3>
+<p>A separação entre identidade, horário e ordem oficial resolve
+corretamente três problemas diferentes.</p>
+<h3 id="o-que-falta-6">O que falta</h3>
+<p>Considerar que:</p>
+<ul>
+<li>O relógio pode voltar.</li>
+<li>O horário pode se repetir.</li>
+<li>O NTP pode corrigir o relógio.</li>
+<li>Um computador pode permanecer desligado por meses.</li>
+<li>Uma máquina virtual pode ser restaurada.</li>
+<li>Duas máquinas podem possuir o mesmo identificador por clonagem.</li>
+<li>Uma execução pode ficar pausada enquanto outra assume o
+trabalho.</li>
+</ul>
+<p>O exame completo da chave está na seção 4.</p>
+<h3 id="pausas-e-fencing-tokens">Pausas e <em>fencing tokens</em></h3>
+<p>Considere este cenário.</p>
+<ol type="1">
+<li>O sequenciador A obtém autorização.</li>
+<li>A máquina A permanece pausada.</li>
+<li>O sistema transfere a autoridade para B.</li>
+<li>B começa a registrar.</li>
+<li>A máquina A volta a funcionar e tenta escrever.</li>
+</ol>
+<p>Uma autorização antiga precisa perder efetivamente seu poder.</p>
+<p>Um <em>fencing token</em> é um número crescente de autoridade. O
+recurso protegido conserva a autoridade mais recente e recusa operações
+antigas.</p>
+<pre class="text"><code>Sequenciador A    autoridade 17
+Sequenciador B    autoridade 18
+
+Tentativa de A    17  → RECUSADA
+Tentativa de B    18  → ACEITA</code></pre>
+<p>O armazenamento precisa aplicar essa verificação de maneira efetiva.
+Acrescentar o número ao JSON, isoladamente, não impede uma gravação
+indevida.</p>
+<p>Kleppmann explica esse problema em <a
+href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">How
+to do distributed locking</a>.</p>
+<p><strong>Recomendação para o useHBN inicial:</strong> manter a
+autoridade local exclusiva e impedir transferência automática entre
+máquinas até existir um mecanismo comprovado que exclua o escritor
+anterior.</p>
+<hr />
+<h2 id="29-consistência-linearizabilidade-causalidade-e-consenso">2.9.
+Consistência, linearizabilidade, causalidade e consenso</h2>
+<p><strong>Capítulo 10 — Consistency and Consensus.</strong> Capítulo 9
+da primeira edição.</p>
+<p>Esses conceitos precisam aparecer separadamente na especificação.</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado no useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consistência</td>
+<td>As regras de integridade continuam válidas</td>
+</tr>
+<tr>
+<td>Linearizabilidade</td>
+<td>Uma operação concluída é observada pelas operações oficiais
+posteriores</td>
+</tr>
+<tr>
+<td>Ordem causal</td>
+<td>Uma resposta depende da pergunta que a originou</td>
+</tr>
+<tr>
+<td>Ordem total</td>
+<td>Todos os registros de um ciclo possuem posição oficial
+determinada</td>
+</tr>
+<tr>
+<td>Consenso</td>
+<td>Autoridades distribuídas concordam sobre uma decisão comum</td>
+</tr>
+<tr>
+<td>Consistência eventual</td>
+<td>Um índice atrasado alcança posteriormente o histórico</td>
+</tr>
+</tbody>
+</table>
+<h3 id="o-que-já-está-certo-7">O que já está certo</h3>
+<p>A numeração única por ciclo fornece a base para a ordem total daquele
+ciclo.</p>
+<h3 id="o-que-falta-7">O que falta</h3>
+<p>A ordem do livro não explica, sozinha, as relações de causa e
+efeito.</p>
+<p>Exemplo.</p>
+<pre class="text"><code>Pergunta                 registro 1100
+Outra atividade          registro 1101
+Resposta da pergunta     registro 1102
+Decisão                  registro 1103</code></pre>
+<p>O registro 1102 precisa apontar para 1100.</p>
+<p>Além disso, uma resposta produzida offline pode chegar antes da
+pergunta da qual depende.</p>
+<h3 id="correção-proposta-7">Correção proposta</h3>
+<p>Utilizar referências explícitas, conforme o tipo de registro.</p>
+<pre class="text"><code>caused_by
+reply_to
+depends_on
+supersedes
+authorized_by
+derived_from</code></pre>
+<p>Quando uma dependência obrigatória ainda não estiver registrada,
+manter o pedido pendente.</p>
+<h3 id="onde-exigir-consistência-forte">Onde exigir consistência
+forte</h3>
+<ul>
+<li>Aceitação de entregas.</li>
+<li>Concessão e revogação de autorização.</li>
+<li>Numeração oficial.</li>
+<li>Verificação de duplicidade.</li>
+<li>Encerramento do ciclo.</li>
+<li>Transferência de autoridade.</li>
+<li>Operações irreversíveis.</li>
+</ul>
+<h3 id="onde-aceitar-atraso-controlado">Onde aceitar atraso
+controlado</h3>
+<ul>
+<li>Busca textual.</li>
+<li>Painéis.</li>
+<li>Estatísticas.</li>
+<li>Relatórios.</li>
+<li>Índices auxiliares.</li>
+<li>Navegação histórica.</li>
+</ul>
+<p>Toda consulta relevante deve poder informar até qual registro foi
+atualizada.</p>
+<h3 id="o-usehbn-precisa-de-consenso-distribuído">O useHBN precisa de
+consenso distribuído?</h3>
+<p><strong>Na primeira implementação, não.</strong></p>
+<p>Um único sequenciador local, com autoridade exclusiva e falha segura,
+é uma solução muito mais simples.</p>
+<p>O consenso distribuído passa a ser necessário quando várias máquinas
+precisam decidir automaticamente qual delas tem autoridade para
+continuar escrevendo diante de falhas ou perda de comunicação.</p>
+<p>A numeração oficial por ciclo também não cria automaticamente uma
+ordem total entre ciclos diferentes. Quando houver dependência entre
+ciclos, ela deverá ser registrada explicitamente.</p>
+<hr />
+<h2 id="210-processamento-em-lote">2.10. Processamento em lote</h2>
+<p><strong>Capítulo 11 — Batch Processing.</strong> Capítulo 10 da
+primeira edição.</p>
+<h3 id="o-que-já-está-certo-8">O que já está certo</h3>
+<p>O conjunto de arquivos abertos permite processamento integral e
+reprodutível.</p>
+<h3 id="aplicações-no-usehbn">Aplicações no useHBN</h3>
+<ul>
+<li>Reconstruir o SQLite.</li>
+<li>Conferir todos os registros de um ciclo.</li>
+<li>Verificar as relações entre regras, fichas e entregas.</li>
+<li>Identificar entregas sem autorização.</li>
+<li>Produzir estatísticas.</li>
+<li>Gerar manifestos.</li>
+<li>Preparar a exúvia.</li>
+<li>Conferir uma restauração.</li>
+</ul>
+<h3 id="correção-proposta-8">Correção proposta</h3>
+<p>Criar uma operação documentada de reconstrução integral.</p>
+<pre class="text"><code>Histórico preservado
+        │
+        ▼
+Leitura e validação
+        │
+        ▼
+Reconstrução dos índices
+        │
+        ▼
+Conferência dos resultados
+        │
+        ▼
+Disponibilização do novo índice</code></pre>
+<p>A reconstrução deve ocorrer em área derivada separada. O índice
+anterior permanece utilizável até a validação da nova construção, quando
+isso for seguro.</p>
+<p>A reprodução do histórico nunca deve repetir pagamentos, publicações,
+envios ou outras ações externas.</p>
+<hr />
+<h2 id="211-processamento-em-fluxo">2.11. Processamento em fluxo</h2>
+<p><strong>Capítulo 12 — Stream Processing.</strong> Capítulo 11 da
+primeira edição.</p>
+<h3 id="o-que-já-está-certo-9">O que já está certo</h3>
+<p>Cada registro acrescentado ao livro pode alimentar automaticamente os
+índices e os relatórios.</p>
+<h3 id="exemplos">Exemplos</h3>
+<table>
+<thead>
+<tr>
+<th>Evento oficial</th>
+<th>Atualização derivada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule.approved</code></td>
+<td>Relação de regras vigentes</td>
+</tr>
+<tr>
+<td><code>decision.recorded</code></td>
+<td>Índice de decisões</td>
+</tr>
+<tr>
+<td><code>delivery.accepted</code></td>
+<td>Índice de entregas</td>
+</tr>
+<tr>
+<td><code>authorization.revoked</code></td>
+<td>Estado das permissões</td>
+</tr>
+<tr>
+<td><code>cycle.sealed</code></td>
+<td>Catálogo dos ciclos encerrados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="correção-proposta-9">Correção proposta</h3>
+<p>Cada consumidor do livro deve conservar um marcador de progresso.</p>
+<pre class="text"><code>cycle             000001
+last_ledger_no    000000001105
+last_digest       &lt;digest&gt;
+index_version     1</code></pre>
+<p>O consumidor deve atualizar os dados derivados e seu marcador na
+mesma transação do índice.</p>
+<p>Quando reiniciar:</p>
+<ol type="1">
+<li>Confere o marcador.</li>
+<li>Confere a correspondência com o livro.</li>
+<li>Continua do próximo registro.</li>
+<li>Reconstrói o índice se encontrar incompatibilidade.</li>
+</ol>
+<p>É necessário distinguir três horários.</p>
+<ul>
+<li>Horário declarado do acontecimento.</li>
+<li>Horário da entrada oficial.</li>
+<li>Horário em que o índice processou o registro.</li>
+</ul>
+<p>Isso permite lidar com acontecimentos atrasados sem reescrever o
+passado.</p>
+<hr />
+<h2
+id="212-logs-como-fonte-da-verdade-event-sourcing-cdc-e-visões-derivadas">2.12.
+Logs como fonte da verdade, Event Sourcing, CDC e visões derivadas</h2>
+<p><strong>Capítulos 12 e 13 — Stream Processing e A Philosophy of
+Streaming Systems.</strong> Correspondem principalmente aos capítulos 11
+e 12 da primeira edição.</p>
+<p>Esta é, na minha avaliação, a parte do livro mais próxima da
+filosofia do useHBN.</p>
+<h3 id="event-sourcing">Event Sourcing</h3>
+<p>O estado atual é calculado a partir dos acontecimentos
+preservados.</p>
+<p>Exemplo.</p>
+<pre class="text"><code>1100  autorização concedida
+1101  entrega apresentada
+1102  autorização revogada
+1103  entrega recusada</code></pre>
+<p>O estado atual informa que a autorização está revogada.</p>
+<p>O histórico explica por que isso aconteceu e permite descobrir a
+situação existente antes da revogação.</p>
+<h3 id="cdc--change-data-capture">CDC — Change Data Capture</h3>
+<p>CDC é a captura de mudanças realizadas em uma fonte de dados para
+alimentar outros sistemas.</p>
+<p>No useHBN, o livro já pode publicar diretamente os eventos
+necessários. Os consumidores acompanham os novos registros.</p>
+<p>Assim, não é necessário depender do mecanismo interno de captura de
+mudanças do SQLite para conhecer a história oficial.</p>
+<h3 id="visões-derivadas">Visões derivadas</h3>
+<p>São representações destinadas a responder perguntas específicas.</p>
+<pre class="text"><code>ledger.jsonl
+    │
+    ├──► Decisões vigentes
+    ├──► Entregas aceitas
+    ├──► Autorizações atuais
+    ├──► Pendências
+    ├──► Histórico por participante
+    └──► Índices de pesquisa</code></pre>
+<p>Kleppmann também trata dessa arquitetura em <a
+href="https://martin.kleppmann.com/papers/stream-processing.pdf">Making
+Sense of Stream Processing</a>.</p>
+<h3 id="correção-essencial-na-r2">Correção essencial na r2</h3>
+<p>A frase que classifica conjuntamente estado, índices e fila como
+derivados precisa ser corrigida.</p>
+<table>
+<thead>
+<tr>
+<th>Conteúdo</th>
+<th>É derivado?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Índice SQLite</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Lista de decisões vigentes</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Estado calculado das entregas</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Índice de localização</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Relação de pedidos pendentes calculada a partir deles</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Pedido offline ainda não recebido pelo livro</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Documento original ainda não preservado em outro local</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Autorização humana original</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Prova original de uma entrega</td>
+<td><strong>Não</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Um registro pendente em <code>spool/</code> pode constituir a
+única cópia existente de um trabalho.</strong></p>
+<p>A fila precisa de proteção proporcional a esse risco.</p>
+<hr />
+<h2 id="213-unbundling-the-database">2.13. Unbundling the Database</h2>
+<p><strong>Capítulo 13 — A Philosophy of Streaming Systems.</strong>
+Capítulo 12 da primeira edição, <em>The Future of Data Systems</em>.</p>
+<p>A ideia de <em>unbundling databases</em> consiste em separar as
+funções normalmente reunidas dentro de um banco de dados e coordená-las
+por meio de interfaces e fluxos bem definidos.</p>
+<p>O useHBN já caminha nessa direção.</p>
+<table>
+<thead>
+<tr>
+<th>Função convencional</th>
+<th>Componente do useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Armazenamento permanente</td>
+<td>Arquivos abertos preservados</td>
+</tr>
+<tr>
+<td>Registro de acontecimentos</td>
+<td><code>ledger/</code></td>
+</tr>
+<tr>
+<td>Índices</td>
+<td><code>cache/</code></td>
+</tr>
+<tr>
+<td>Controle de concorrência</td>
+<td>Sequenciador</td>
+</tr>
+<tr>
+<td>Controle de acesso</td>
+<td><code>etc/</code> e regras aprovadas</td>
+</tr>
+<tr>
+<td>Preparação de operações</td>
+<td><code>tmp/</code></td>
+</tr>
+<tr>
+<td>Recebimento de pedidos</td>
+<td><code>spool/</code></td>
+</tr>
+<tr>
+<td>Documentos associados</td>
+<td><code>deliveries/</code></td>
+</tr>
+<tr>
+<td>Relações de trabalho</td>
+<td><code>threads/</code></td>
+</tr>
+<tr>
+<td>Preservação de longo prazo</td>
+<td><code>archive/</code></td>
+</tr>
+</tbody>
+</table>
+<p>A consequência é muito favorável à independência tecnológica do
+protocolo.</p>
+<p>Também existe uma responsabilidade adicional. O projeto passa a
+precisar explicitar garantias que um banco integrado normalmente oferece
+internamente.</p>
+<ul>
+<li>Atomicidade.</li>
+<li>Recuperação.</li>
+<li>Exclusividade.</li>
+<li>Integridade.</li>
+<li>Compatibilidade.</li>
+<li>Identificação de duplicidade.</li>
+<li>Controle de versões.</li>
+<li>Atualização dos índices.</li>
+</ul>
+<p><strong>A separação das pastas está correta. Falta especificar os
+contratos entre elas.</strong></p>
+<hr />
+<h2
+id="214-integridade-responsabilidade-auditabilidade-e-ponta-a-ponta">2.14.
+Integridade, responsabilidade, auditabilidade e ponta a ponta</h2>
+<p><strong>Capítulos 13 e 14 — A Philosophy of Streaming Systems e Doing
+the Right Thing.</strong></p>
+<p>Para o useHBN, esta parte merece tratamento normativo.</p>
+<p>Uma transação tecnicamente bem-sucedida não demonstra que uma pessoa
+autorizou aquilo que aconteceu.</p>
+<p>Uma assinatura válida também não demonstra, isoladamente, que o
+trabalho atende ao objetivo aprovado.</p>
+<h3 id="correção-proposta-10">Correção proposta</h3>
+<p>Toda operação de missão crítica deve permitir reconstruir a seguinte
+sequência.</p>
+<pre class="text"><code>Objetivo humano
+      │
+      ▼
+Regra aplicável
+      │
+      ▼
+Ficha aprovada
+      │
+      ▼
+Autorização
+      │
+      ▼
+Execução
+      │
+      ▼
+Entrega
+      │
+      ▼
+Conferência
+      │
+      ▼
+Aceitação ou recusa
+      │
+      ▼
+Preservação e auditoria</code></pre>
+<p>Cada ligação precisa ser demonstrável.</p>
+<h3 id="perguntas-que-uma-auditoria-deve-conseguir-responder">Perguntas
+que uma auditoria deve conseguir responder</h3>
+<ol type="1">
+<li>Quem solicitou?</li>
+<li>O que foi solicitado?</li>
+<li>Qual era o limite autorizado?</li>
+<li>Qual regra estava vigente?</li>
+<li>Quem executou?</li>
+<li>O que foi produzido?</li>
+<li>O que foi conferido?</li>
+<li>Quem aceitou?</li>
+<li>Quais evidências permanecem disponíveis?</li>
+<li>O resultado pode ser reproduzido ou verificado?</li>
+<li>Quais consequências externas ocorreram?</li>
+<li>O que foi corrigido posteriormente?</li>
+</ol>
+<p>Também recomendo registrar a classificação de acesso e o prazo de
+retenção dos conteúdos sensíveis.</p>
+<p>A preservação do histórico precisa ser compatível com a proteção de
+dados pessoais e informações privadas. O livro deve evitar incorporar
+material sensível desnecessário quando uma referência controlada e uma
+prova de integridade forem suficientes.</p>
+<hr />
+<h1 id="3-banco-de-alta-performance">3. Banco de alta performance</h1>
+<h2 id="31-qual-estrutura-escolher">3.1. Qual estrutura escolher?</h2>
+<p>Minha recomendação permanece <strong>SQLite com B-tree como primeiro
+índice oficial de referência do useHBN</strong>.</p>
+<p>O sequenciador deve continuar responsável pela gravação nos arquivos
+oficiais.</p>
+<p>São duas funções diferentes.</p>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Estrutura recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preservar acontecimentos</td>
+<td>Registro sequencial por acréscimo</td>
+</tr>
+<tr>
+<td>Atribuir ordem oficial</td>
+<td>Sequenciador exclusivo</td>
+</tr>
+<tr>
+<td>Conferir pedidos repetidos</td>
+<td>Índice de chaves com conferência do livro</td>
+</tr>
+<tr>
+<td>Localizar um registro</td>
+<td>B-tree ou B+tree</td>
+</tr>
+<tr>
+<td>Consultar intervalos</td>
+<td>B-tree ou B+tree</td>
+</tr>
+<tr>
+<td>Relacionar decisões e entregas</td>
+<td>SQLite</td>
+</tr>
+<tr>
+<td>Processar grandes volumes de escrita contínua</td>
+<td>Avaliar LSM-tree</td>
+</tr>
+<tr>
+<td>Reconstruir o estado</td>
+<td>Leitura sequencial do histórico</td>
+</tr>
+</tbody>
+</table>
+<h2 id="32-b-tree-e-lsm-tree">3.2. B-tree e LSM-tree</h2>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>B-tree / B+tree</th>
+<th>LSM-tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Busca individual</td>
+<td>Geralmente eficiente e previsível</td>
+<td>Pode consultar diferentes níveis</td>
+</tr>
+<tr>
+<td>Pesquisa por intervalo</td>
+<td>Muito adequada</td>
+<td>Adequada, com combinação de estruturas</td>
+</tr>
+<tr>
+<td>Escrita contínua intensa</td>
+<td>Pode exigir alterações dispersas</td>
+<td>Geralmente favorecida</td>
+</tr>
+<tr>
+<td>Trabalho em segundo plano</td>
+<td>Depende da implementação</td>
+<td>Compactação recorrente</td>
+</tr>
+<tr>
+<td>Consumo temporário de disco</td>
+<td>Depende de transações e versões</td>
+<td>Pode aumentar durante compactações</td>
+</tr>
+<tr>
+<td>Previsibilidade de latência</td>
+<td>Geralmente favorável para consultas</td>
+<td>Pode variar durante compactações</td>
+</tr>
+<tr>
+<td>Complexidade de ajuste</td>
+<td>Geralmente menor</td>
+<td>Geralmente maior</td>
+</tr>
+<tr>
+<td>Adequação inicial ao useHBN</td>
+<td>Alta</td>
+<td>Depende da carga medida</td>
+</tr>
+</tbody>
+</table>
+<p>As diferenças dependem da implementação e do equipamento.</p>
+<p>O SQLite utiliza B-trees e pode operar com WAL. O redb utiliza
+B+trees com cópia durante alterações. RocksDB e fjall utilizam
+estruturas LSM.</p>
+<p>Documentação técnica — <a
+href="https://www.sqlite.org/fileformat.html">SQLite File Format</a>, <a
+href="https://www.sqlite.org/wal.html">SQLite WAL</a>, <a
+href="https://github.com/cberner/redb">redb</a>, <a
+href="https://github.com/facebook/rocksdb/wiki/Indexing-SST-Files-for-Better-Lookup-Performance">RocksDB</a>
+e <a href="https://github.com/fjall-rs/fjall">fjall</a>.</p>
+<h2 id="33-comparação-dos-candidatos">3.3. Comparação dos
+candidatos</h2>
+<table>
+<thead>
+<tr>
+<th>Banco</th>
+<th>Modelo</th>
+<th>Vantagem para o useHBN</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td>B-tree</td>
+<td>SQL, consultas variadas, transações, ferramentas conhecidas</td>
+<td>Um escritor por vez</td>
+</tr>
+<tr>
+<td>LMDB com heed</td>
+<td>B+tree</td>
+<td>Leitura rápida e acesso por memória mapeada</td>
+<td>Dimensionamento e gestão das transações de leitura</td>
+</tr>
+<tr>
+<td>redb</td>
+<td>B+tree</td>
+<td>Implementação em Rust e armazenamento chave-valor</td>
+<td>Construção manual de vários índices e consultas</td>
+</tr>
+<tr>
+<td>RocksDB</td>
+<td>LSM</td>
+<td>Grande capacidade de escrita e ajuste</td>
+<td>Complexidade operacional e compactação</td>
+</tr>
+<tr>
+<td>fjall</td>
+<td>LSM</td>
+<td>Integração com Rust e escrita estruturada</td>
+<td>Medir compactação, latência e recuperação</td>
+</tr>
+</tbody>
+</table>
+<p>Para um sequenciador único, a existência de um escritor por vez no
+SQLite é compatível com a arquitetura proposta.</p>
+<p>O modo WAL pode permitir consultas simultâneas à atualização do
+índice. Deve ser avaliado em armazenamento local compatível.</p>
+<h2 id="34-conferência-do-benchmark-do-redb">3.4. Conferência do
+benchmark do redb</h2>
+<p>Consultei a tabela publicada pelo próprio projeto.</p>
+<table>
+<thead>
+<tr>
+<th>Leitura aleatória</th>
+<th style="text-align: right;">redb</th>
+<th style="text-align: right;">LMDB</th>
+<th style="text-align: right;">SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uma execução de leitura</td>
+<td style="text-align: right;">1,18 milhão/s</td>
+<td style="text-align: right;">1,59 milhão/s</td>
+<td style="text-align: right;">370 mil/s</td>
+</tr>
+<tr>
+<td>Quatro threads</td>
+<td style="text-align: right;">4,41 milhões/s</td>
+<td style="text-align: right;">6,01 milhões/s</td>
+<td style="text-align: right;">1,77 milhão/s</td>
+</tr>
+<tr>
+<td>Dezesseis threads</td>
+<td style="text-align: right;">13,7 milhões/s</td>
+<td style="text-align: right;">23,9 milhões/s</td>
+<td style="text-align: right;">2,72 milhões/s</td>
+</tr>
+</tbody>
+</table>
+<p>Fonte — <a
+href="https://github.com/cberner/redb#benchmarks">benchmark publicado
+pelo redb</a>.</p>
+<p>Na primeira linha, os resultados correspondem aproximadamente a:</p>
+<ul>
+<li>redb — 3,2 vezes o resultado do SQLite.</li>
+<li>LMDB — 4,3 vezes o resultado do SQLite.</li>
+</ul>
+<p>A vantagem varia conforme a operação e a concorrência. Portanto, eu
+substituiria a afirmação geral de desempenho 4–5 vezes superior por uma
+referência às medições específicas.</p>
+<p>Esses dados justificam testar os candidatos. Eles ainda não
+demonstram qual será o mais rápido no useHBN.</p>
+<h2 id="35-o-verdadeiro-limite-do-sequenciador">3.5. O verdadeiro limite
+do sequenciador</h2>
+<p>Há uma questão mais importante que a velocidade de consulta do
+banco.</p>
+<p>O sequenciador precisa realizar operações como:</p>
+<pre class="text"><code>Conferir autorização
+Conferir dependências
+Conferir duplicidade
+Preparar o registro
+Calcular sua integridade
+Acrescentar ao livro
+Solicitar persistência durável
+Confirmar o resultado</code></pre>
+<p>Se a persistência durável consumir 5 milissegundos por operação, um
+sequenciador que confirma individualmente cada registro estará limitado,
+nesse exemplo, a cerca de 200 operações por segundo, mesmo com um índice
+capaz de consultar milhões de chaves por segundo.</p>
+<p>O valor de 5 milissegundos é ilustrativo.</p>
+<p>A documentação da Apple esclarece a natureza de melhor esforço de
+<code>F_FULLFSYNC</code>. No Linux, a documentação de <code>fsync</code>
+também alerta para a necessidade de sincronizar o diretório quando a
+persistência da entrada do arquivo estiver envolvida.</p>
+<p>Fontes — <a
+href="https://developer.apple.com/documentation/xcode/reducing-disk-writes">Apple,
+Reducing disk writes</a> e <a
+href="https://www.man7.org/linux/man-pages/man2/fsync.2.html">Linux,
+fsync</a>.</p>
+<p>A implementação deverá verificar os resultados das chamadas, o
+sistema de arquivos utilizado e os limites do dispositivo.</p>
+<p>Mais adiante, pode-se testar confirmação em grupo, conhecida como
+<em>group commit</em>. Vários registros são persistidos juntos e cada
+solicitante recebe confirmação depois da persistência do grupo
+correspondente.</p>
+<h2 id="36-como-medir-de-forma-justa">3.6. Como medir de forma
+justa</h2>
+<p>Sugiro um ensaio dividido em duas partes.</p>
+<h3 id="ensaio-a--desempenho-do-índice">Ensaio A — Desempenho do
+índice</h3>
+<p>Medir exclusivamente as capacidades dos bancos.</p>
+<table>
+<thead>
+<tr>
+<th>Carga</th>
+<th style="text-align: right;">Volume sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pequena</td>
+<td style="text-align: right;">10 mil registros</td>
+</tr>
+<tr>
+<td>Média</td>
+<td style="text-align: right;">100 mil registros</td>
+</tr>
+<tr>
+<td>Grande</td>
+<td style="text-align: right;">1 milhão de registros</td>
+</tr>
+<tr>
+<td>Muito grande</td>
+<td style="text-align: right;">10 milhões de registros</td>
+</tr>
+<tr>
+<td>Acima da memória disponível</td>
+<td style="text-align: right;">Conforme a máquina</td>
+</tr>
+</tbody>
+</table>
+<p>Operações:</p>
+<ul>
+<li>Buscar uma chave existente.</li>
+<li>Buscar uma chave inexistente.</li>
+<li>Conferir duplicidade.</li>
+<li>Pesquisar os últimos 100 registros.</li>
+<li>Buscar todas as entregas de uma pessoa.</li>
+<li>Buscar decisões de uma ficha.</li>
+<li>Localizar registros por intervalo de datas.</li>
+<li>Percorrer um ciclo.</li>
+<li>Inserir individualmente.</li>
+<li>Inserir em pequenos lotes.</li>
+<li>Reconstruir todos os índices.</li>
+</ul>
+<p>Os bancos chave-valor devem manter os índices secundários necessários
+para responder às mesmas perguntas.</p>
+<h3 id="ensaio-b--desempenho-completo-do-usehbn">Ensaio B — Desempenho
+completo do useHBN</h3>
+<p>Medir a operação desde o recebimento do pedido até sua confirmação
+oficial.</p>
+<p>Incluir:</p>
+<ul>
+<li>Leitura e validação do pedido.</li>
+<li>Controle de autorização.</li>
+<li>Verificação de integridade.</li>
+<li>Gravação dos arquivos.</li>
+<li>Persistência durável.</li>
+<li>Atualização do banco.</li>
+<li>Emissão do resultado.</li>
+</ul>
+<h3 id="condições-obrigatórias-de-comparação">Condições obrigatórias de
+comparação</h3>
+<ul>
+<li>Mesmo computador.</li>
+<li>Mesmo dispositivo de armazenamento.</li>
+<li>Mesmo conjunto de dados.</li>
+<li>Mesmas consultas e resultados esperados.</li>
+<li>Mesmas garantias de durabilidade em cada categoria.</li>
+<li>Mesmo limite de memória.</li>
+<li>Mesma quantidade de leitores e escritores.</li>
+<li>Testes com memória aquecida e fria.</li>
+<li>Testes suficientemente longos para incluir compactações e
+checkpoints.</li>
+<li>Várias repetições.</li>
+<li>Versões e configurações registradas.</li>
+</ul>
+<h3 id="indicadores">Indicadores</h3>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>O que revela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operações por segundo</td>
+<td>Capacidade de processamento</td>
+</tr>
+<tr>
+<td>p50</td>
+<td>Tempo típico</td>
+</tr>
+<tr>
+<td>p95</td>
+<td>Tempo das operações mais lentas</td>
+</tr>
+<tr>
+<td>p99</td>
+<td>Atrasos raros relevantes</td>
+</tr>
+<tr>
+<td>p99,9</td>
+<td>Atrasos extremos</td>
+</tr>
+<tr>
+<td>Memória residente</td>
+<td>Pressão sobre a máquina</td>
+</tr>
+<tr>
+<td>Espaço máximo em disco</td>
+<td>Necessidade de armazenamento</td>
+</tr>
+<tr>
+<td>Bytes gravados</td>
+<td>Amplificação de escrita</td>
+</tr>
+<tr>
+<td>Tempo de reconstrução</td>
+<td>Capacidade de recuperação</td>
+</tr>
+<tr>
+<td>Tempo após interrupção</td>
+<td>Disponibilidade</td>
+</tr>
+<tr>
+<td>Erros de integridade</td>
+<td>Confiabilidade</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ensaios-obrigatórios-de-falha">Ensaios obrigatórios de
+falha</h3>
+<ol type="1">
+<li>Interromper antes da gravação.</li>
+<li>Interromper durante a gravação.</li>
+<li>Interromper depois da persistência e antes da resposta.</li>
+<li>Interromper durante a atualização do banco.</li>
+<li>Simular disco cheio.</li>
+<li>Simular índice ausente.</li>
+<li>Simular índice atrasado.</li>
+<li>Repetir o mesmo pedido.</li>
+<li>Restaurar uma cópia anterior em ambiente isolado.</li>
+</ol>
+<p><strong>Um candidato que perca registros confirmados ou aceite
+duplicidades indevidas deve ser eliminado da categoria de garantia que
+falhou, independentemente de sua velocidade.</strong></p>
+<h2 id="37-recomendação-de-implantação">3.7. Recomendação de
+implantação</h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Implementar SQLite como referência</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Definir interface independente do motor de índice</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Medir redb e LMDB com as mesmas operações</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Medir RocksDB e fjall se a escrita apresentar gargalo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Trocar o motor somente diante de vantagem demonstrada</td>
+</tr>
+</tbody>
+</table>
+<p>Não há evidência suficiente para justificar a manutenção simultânea
+de vários bancos na primeira versão.</p>
+<hr />
+<h1 id="4-relógios-e-geração-da-chave">4. Relógios e geração da
+chave</h1>
+<h2 id="41-avaliação-do-formato-escolhido">4.1. Avaliação do formato
+escolhido</h2>
+<pre class="text"><code>&lt;utc16&gt;-&lt;ms3&gt;-&lt;node6&gt;-&lt;seq2&gt;</code></pre>
+<p>Exemplo:</p>
+<pre class="text"><code>20261221t043033z-412-0001a2-00</code></pre>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Tamanho</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20261221t043033z</code></td>
+<td style="text-align: right;">16</td>
+<td>Segundo UTC observado</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td style="text-align: right;">1</td>
+<td>Separação</td>
+</tr>
+<tr>
+<td><code>412</code></td>
+<td style="text-align: right;">3</td>
+<td>Milissegundo</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td style="text-align: right;">1</td>
+<td>Separação</td>
+</tr>
+<tr>
+<td><code>0001a2</code></td>
+<td style="text-align: right;">6</td>
+<td>Nó produtor</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td style="text-align: right;">1</td>
+<td>Separação</td>
+</tr>
+<tr>
+<td><code>00</code></td>
+<td style="text-align: right;">2</td>
+<td>Sequência local</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>30</strong></td>
+<td>Identificação do registro</td>
+</tr>
+</tbody>
+</table>
+<p>O formato está correto quanto ao comprimento.</p>
+<p>Ele é legível, transportável e permite ordenação aproximada pelo
+horário informado.</p>
+<p>Essa ordenação não constitui prova de causalidade ou de ordem
+oficial.</p>
+<h2 id="42-primeiro-ajuste--definir-a-base-numérica">4.2. Primeiro
+ajuste — definir a base numérica</h2>
+<p>A proposta ainda precisa declarar quais caracteres são válidos em
+cada componente.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UTC</td>
+<td>Decimal, com <code>t</code> e <code>z</code> minúsculos</td>
+</tr>
+<tr>
+<td>Milissegundo</td>
+<td>Decimal de <code>000</code> a <code>999</code></td>
+</tr>
+<tr>
+<td>Nó</td>
+<td>Base 36 minúscula</td>
+</tr>
+<tr>
+<td>Sequência</td>
+<td>Base 36 minúscula</td>
+</tr>
+</tbody>
+</table>
+<p>Com essa escolha:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th style="text-align: right;">Capacidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node6</code></td>
+<td style="text-align: right;">2.176.782.336 combinações</td>
+</tr>
+<tr>
+<td><code>seq2</code></td>
+<td style="text-align: right;">1.296 combinações por milissegundo e
+nó</td>
+</tr>
+</tbody>
+</table>
+<p>Em decimal, a sequência teria 100 combinações.</p>
+<p>A base 36 é uma recomendação nova. A decisão D1 pode ser preservada
+com qualquer uma das duas alternativas, desde que haja definição
+normativa.</p>
+<h2 id="43-segundo-ajuste--identidade-do-nó">4.3. Segundo ajuste —
+identidade do nó</h2>
+<p>A chave pode ser gerada sem comunicação durante a produção do
+registro.</p>
+<p>Porém, a garantia de unicidade depende de regras anteriores de
+atribuição do nó.</p>
+<p>Recomendo:</p>
+<ol type="1">
+<li>Cada nó possui identidade permanente registrada.</li>
+<li>Dois produtores independentes não compartilham o mesmo identificador
+ativo.</li>
+<li>O identificador não é reutilizado em outra máquina.</li>
+<li>A clonagem de uma instalação exige nova identidade de produção.</li>
+<li>A restauração de uma cópia antiga exige conferência antes de gerar
+registros.</li>
+<li>Vários processos no mesmo nó utilizam um gerador coordenado.</li>
+<li>O cadastro histórico dos nós permanece preservado.</li>
+</ol>
+<p>A pasta adequada para o cadastro autorizado é <code>etc/</code>.</p>
+<h2 id="44-terceiro-ajuste--relógio-que-volta">4.4. Terceiro ajuste —
+relógio que volta</h2>
+<p>Considere:</p>
+<pre class="text"><code>04:30:33.412  sequência 00
+04:30:33.412  sequência 01
+04:30:33.413  sequência 00
+
+Ajuste do relógio
+
+04:30:33.411  sequência 00</code></pre>
+<p>O último horário pode ter sido utilizado anteriormente.</p>
+<p>A sincronização por NTP melhora o alinhamento dos relógios, mas não
+garante sua monotonicidade. Sistemas operacionais distinguem relógios de
+horário civil dos relógios monotônicos usados em medições de
+duração.</p>
+<p>Referência — <a
+href="https://www.man7.org/linux/man-pages/man2/clock_gettime.2.html">clock_gettime
+e tipos de relógio</a>.</p>
+<h3 id="regra-recomendada-para-a-primeira-implementação">Regra
+recomendada para a primeira implementação</h3>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horário avançou</td>
+<td>Usar o novo milissegundo e iniciar a sequência</td>
+</tr>
+<tr>
+<td>Mesmo milissegundo</td>
+<td>Incrementar a sequência</td>
+</tr>
+<tr>
+<td>Relógio voltou</td>
+<td>Suspender a emissão normal e sinalizar a anomalia</td>
+</tr>
+<tr>
+<td>Sequência esgotada</td>
+<td>Aguardar um novo milissegundo válido</td>
+</tr>
+<tr>
+<td>Estado do gerador perdido</td>
+<td>Impedir geração até recuperar uma posição segura</td>
+</tr>
+<tr>
+<td>Máquina restaurada</td>
+<td>Conferir identidade e último estado reservado</td>
+</tr>
+<tr>
+<td>Horário muito adiantado</td>
+<td>Sinalizar e exigir tratamento conforme a política</td>
+</tr>
+</tbody>
+</table>
+<p>É a alternativa mais simples e conservadora para preservar o
+significado de UTC na chave.</p>
+<p>Os rascunhos podem continuar sendo preparados em <code>tmp/</code>
+durante a interrupção da geração oficial de chaves.</p>
+<h2 id="45-quarto-ajuste--estado-persistente-do-gerador">4.5. Quarto
+ajuste — estado persistente do gerador</h2>
+<p>O gerador precisa conhecer, de maneira durável:</p>
+<pre class="text"><code>node_id
+last_timestamp_ms
+last_sequence</code></pre>
+<p>A próxima chave deve ser reservada de maneira que uma interrupção não
+permita sua reutilização.</p>
+<p>Uma possibilidade é reservar antecipadamente pequenos intervalos de
+sequências e persistir o limite reservado.</p>
+<p>Depois de uma interrupção, sequências reservadas e não utilizadas
+podem ser abandonadas. Lacunas na chave local são aceitáveis porque ela
+identifica registros. A numeração do livro possui regras próprias.</p>
+<h3 id="atenção-à-estrutura-r2">Atenção à estrutura r2</h3>
+<p>O estado de unicidade do gerador não pode ficar exclusivamente em uma
+área considerada descartável.</p>
+<p>Minha recomendação é preservar o limite durável de geração no escopo
+do nó em <code>spool/&lt;node&gt;/</code>, com arquivo de controle
+próprio e protegido, ou utilizar outro registro durável expressamente
+especificado.</p>
+<p><code>run/</code> pode guardar a trava e o estado operacional
+transitório.</p>
+<p>Essa é uma complementação proposta, ainda sujeita à aprovação.</p>
+<h2 id="46-quinto-ajuste--limites-de-o_excl">4.6. Quinto ajuste —
+limites de <code>O_EXCL</code></h2>
+<p>A criação com <code>O_CREAT | O_EXCL</code> é importante, pois impede
+a criação de um arquivo sobre um nome já existente nas condições
+suportadas pelo sistema de arquivos.</p>
+<p>Referência — <a
+href="https://man7.org/linux/man-pages/man2/open.2.html">open(2)</a>.</p>
+<p>Entretanto, observe estes nomes.</p>
+<pre class="text"><code>20261221t043033z-412-0001a2-00-astra-review.md
+20261221t043033z-412-0001a2-00-gemini-audit.md</code></pre>
+<p>Eles possuem nomes completos diferentes e a mesma chave.</p>
+<p>Também podem existir em pastas diferentes.</p>
+<p>Portanto:</p>
+<p><strong><code>O_EXCL</code> protege o caminho criado. A unicidade da
+chave precisa de verificação própria.</strong></p>
+<p>O gerador deve reservar a chave independentemente do autor, assunto,
+extensão e pasta.</p>
+<p>O sequenciador também deve conferir a unicidade no histórico oficial,
+inclusive depois da perda do cache.</p>
+<h2 id="47-relógio-lógico-híbrido--hlc">4.7. Relógio lógico híbrido —
+HLC</h2>
+<p>O HLC, <em>Hybrid Logical Clock</em>, combina uma referência
+aproximada ao horário físico com um componente lógico.</p>
+<p>Ele permite preservar relações causais mesmo quando os relógios
+físicos apresentam diferenças.</p>
+<p>Referência original — <a
+href="https://cse.buffalo.edu/tech-reports/2014-04.pdf">Logical Physical
+Clocks and Consistent Snapshots in Globally Distributed
+Databases</a>.</p>
+<h3 id="exemplo-simplificado">Exemplo simplificado</h3>
+<pre class="text"><code>Nó A observa     10:00:01.500
+Nó B observa     10:00:01.300
+
+B recebe um acontecimento de A.
+
+B mantém a referência lógica de A
+e incrementa seu contador lógico.</code></pre>
+<p>O horário lógico pode ficar à frente do horário físico observado.</p>
+<h3 id="o-usehbn-precisa-disso-agora">O useHBN precisa disso agora?</h3>
+<p>Minha avaliação é que <strong>não há necessidade de introduzir HLC na
+primeira implementação</strong>.</p>
+<p>A arquitetura inicial já possui:</p>
+<ul>
+<li>Identificação do nó.</li>
+<li>Sequência local.</li>
+<li>Horário observado.</li>
+<li>Referências de causalidade.</li>
+<li>Sequenciador oficial.</li>
+</ul>
+<p>O HLC poderá ser útil caso o protocolo evolua para colaboração
+distribuída intensa entre diversos nós offline.</p>
+<p>Se for adotado, recomendo conservar campos separados para o horário
+físico observado e o relógio lógico. Um valor lógico não deve ser
+apresentado ao auditor como horário civil efetivamente observado.</p>
+<p>Além disso, a sequência atual de dois caracteres tem capacidade
+limitada. Qualquer adaptação para HLC precisará especificar o tratamento
+do esgotamento e da recepção de eventos remotos.</p>
+<h2 id="48-as-três-perguntas-continuam-corretas">4.8. As três perguntas
+continuam corretas</h2>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qual é este registro?</td>
+<td>Chave legível</td>
+</tr>
+<tr>
+<td>Quando foi observado?</td>
+<td>Horário UTC declarado</td>
+</tr>
+<tr>
+<td>Em que ordem entrou oficialmente?</td>
+<td>Número do livro dentro do ciclo</td>
+</tr>
+</tbody>
+</table>
+<p>Acrescentaria uma quarta pergunta à especificação dos dados, sem
+alterar D1.</p>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De quais acontecimentos depende?</td>
+<td>Referências causais explícitas</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="5-correções-concretas-na-estrutura-de-pastas">5. Correções
+concretas na estrutura de pastas</h1>
+<h2 id="51-conferência-dos-comprimentos">5.1. Conferência dos
+comprimentos</h2>
+<p>O exemplo da proposta possui <strong>50 caracteres</strong>, contando
+a extensão e todos os separadores.</p>
+<pre class="text"><code>20261221t043033z-412-0001a2-00-astra-review-p14.md</code></pre>
+<p>O comprimento máximo permitido pelos campos definidos é:</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Caracteres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chave</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Separador</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Autor</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Separador</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Assunto</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Ponto</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Extensão</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Portanto, o teto de 64 caracteres possui margem de dois
+caracteres.</p>
+<h2 id="52-conflito-com-o-caminho-relativo">5.2. Conflito com o caminho
+relativo</h2>
+<p>Considere uma entrega com ciclo de 12 caracteres e chave de 30.</p>
+<pre class="text"><code>deliveries/123456789012/20261221t043033z-412-0001a2-00/proofs/</code></pre>
+<p>Esse prefixo possui 62 caracteres.</p>
+<p>Restam apenas 38 para o nome do arquivo quando o limite relativo é
+100.</p>
+<p>Um nome de 62 caracteres produziria um caminho de 124 caracteres.</p>
+<p>O problema também pode acontecer em <code>threads/</code>.</p>
+<pre class="text"><code>threads/123456789012/2026-12-21/20261221t043033z-412-0001a2-00/</code></pre>
+<p>O prefixo possui 63 caracteres.</p>
+<h3 id="correção-recomendada">Correção recomendada</h3>
+<p>O nome máximo efetivo deve ser calculado para cada destino.</p>
+<pre class="text"><code>limite efetivo =
+menor valor entre
+    64
+    100 menos o comprimento do prefixo relativo
+    240 menos o comprimento do prefixo absoluto</code></pre>
+<p>O cálculo deve incluir todos os separadores e eventuais divisões
+adicionais.</p>
+<p>Também recomendo:</p>
+<ul>
+<li>Ciclos com identificadores próprios curtos.</li>
+<li>Fios com identificadores locais curtos.</li>
+<li>Nomes internos de itens e provas mais curtos quando o manifesto já
+identificar a entrega.</li>
+<li>Conferência dos caminhos antes de aceitar uma operação.</li>
+<li>Recusa de caminhos impossíveis antes de iniciar a produção
+definitiva.</li>
+</ul>
+<p>Um ciclo de seis dígitos e um fio de oito dígitos, por exemplo,
+permitem representar:</p>
+<pre class="text"><code>threads/000001/2026-12-21/00000014/</code></pre>
+<p>Esse prefixo ocupa 35 caracteres. Um arquivo de 62 caracteres produz
+um caminho de 97.</p>
+<p>Ainda seria necessário prever o espaço das subdivisões
+adicionais.</p>
+<h2 id="53-exceção-para-nomes-de-controle">5.3. Exceção para nomes de
+controle</h2>
+<p>A proposta exige nomes minúsculos e, simultaneamente, utiliza
+<code>README.md</code>.</p>
+<p>Recomendo declarar expressamente:</p>
+<blockquote>
+<p>A nomenclatura dos registros utiliza letras minúsculas. Os nomes de
+controle pertencem a uma lista fechada de exceções documentadas,
+incluindo <code>README.md</code>.</p>
+</blockquote>
+<p>Também é necessário declarar que o ponto usado antes da extensão é
+permitido.</p>
+<h2 id="54-representação-consolidada-da-árvore">5.4. Representação
+consolidada da árvore</h2>
+<p>Preservo as pastas de primeira camada decididas pelo titular.</p>
+<pre class="text"><code>hbn/
+  README.md
+
+  etc/
+    README.md
+    policy.json
+    roles.json
+    nodes.jsonl
+    keys/
+      README.md
+    schemas/
+      README.md
+
+  ledger/
+    README.md
+    &lt;cycle&gt;/
+      README.md
+      ledger.jsonl
+      seal.json
+      seal.sig
+      decisions.jsonl
+      deliveries.jsonl
+
+  rules/
+    README.md
+
+  specs/
+    README.md
+
+  threads/
+    README.md
+    &lt;cycle&gt;/
+      README.md
+      &lt;yyyy-mm-dd&gt;/
+        README.md
+        &lt;thread&gt;/
+          README.md
+
+  deliveries/
+    README.md
+    &lt;cycle&gt;/
+      README.md
+      &lt;key&gt;/
+        README.md
+        manifest.json
+        items/
+          README.md
+        proofs/
+          README.md
+        receipt.json
+
+  spool/
+    README.md
+    &lt;node&gt;/
+      README.md
+
+  tmp/
+    README.md
+    &lt;run&gt;/
+      README.md
+
+  run/
+    README.md
+
+  cache/
+    README.md
+
+  archive/
+    README.md</code></pre>
+<p>Interpretei <code>indexes</code> na proposta como descrição dos
+arquivos <code>decisions.jsonl</code> e <code>deliveries.jsonl</code>.
+Também apresento o README opcional para <code>indexes/</code>, caso o
+titular tenha pretendido uma subpasta.</p>
+<p>Não proponho nenhuma pasta nova na primeira camada.</p>
+<hr />
+<h1 id="6-textos-completos-dos-readmes">6. Textos completos dos
+READMEs</h1>
+<p>Os textos abaixo foram preparados para uso direto.</p>
+<p>Adoto as seguintes convenções:</p>
+<ul>
+<li>Pastas variáveis recebem o mesmo modelo de README quando
+criadas.</li>
+<li>A classe indicada corresponde ao conteúdo funcional principal da
+pasta.</li>
+<li>O próprio README constitui documentação controlada.</li>
+<li>A autorização de apagar conteúdo temporário ou derivado não inclui
+automaticamente o README.</li>
+<li>Nos diretórios descartáveis, o instalador pode recriar o README a
+partir do modelo aprovado.</li>
+<li>A IA possui permissão de escrita direta somente nas áreas
+autorizadas de <code>tmp/</code> e <code>spool/</code>.</li>
+</ul>
+<h2 id="61-hbnreadmemd">6.1. <code>hbn/README.md</code></h2>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># hbn — Entrada do useHBN</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>A estrutura do protocolo, suas regras, registros, entregas e áreas de trabalho.</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>O instalador e os responsáveis autorizados pela estrutura do protocolo.</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, ferramentas autorizadas e auditores.</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>Você está produzindo uma entrega, uma conversa, um registro ou um rascunho.</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>Use a pasta correspondente. A IA trabalha somente em tmp/ e spool/ autorizados.</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>Configuração e histórico, conforme cada pasta.</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>Não. A remoção exige procedimento autorizado e preservação conferida.</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>Leia etc/ para conhecer as permissões.</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>Consulte ledger/ para conhecer a história oficial.</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>Verifique spool/ para encontrar pendências.</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>Consulte deliveries/ para conferir entregas.</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>Use os READMEs antes de escolher qualquer destino.</span></code></pre></div>
+<h2 id="62-etcreadmemd">6.2. <code>etc/README.md</code></h2>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># etc — Configuração</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>Políticas, funções, nós autorizados, chaves públicas e formatos de dados.</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>O responsável autorizado pela configuração, seguindo o procedimento de aprovação.</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs e ferramentas com acesso permitido.</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>Você está produzindo trabalho, alterando sua própria permissão ou guardando segredos.</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>Configuração.</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>Não. Mudanças exigem autorização e preservação das versões necessárias.</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>Valide os arquivos, suas versões, sua origem e a aprovação correspondente.</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>Confirme que as permissões negam por padrão.</span></code></pre></div>
+<h2 id="63-etckeysreadmemd">6.3. <code>etc/keys/README.md</code></h2>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># keys — Chaves públicas</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>Chaves públicas e referências necessárias à conferência de autoria e integridade.</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>O responsável autorizado pelo cadastro de chaves públicas.</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>Ferramentas de verificação e pessoas autorizadas.</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>O conteúdo possui chave privada, senha, segredo ou credencial de acesso.</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>Configuração.</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>Não enquanto uma conferência histórica depender destas informações.</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>Confira a origem, a identificação, a vigência e as revogações registradas.</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>Preserve a capacidade de verificar registros antigos.</span></code></pre></div>
+<h2 id="64-etcschemasreadmemd">6.4.
+<code>etc/schemas/README.md</code></h2>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># schemas — Formatos de dados</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>As definições dos formatos utilizados nos registros e documentos do protocolo.</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>O responsável autorizado pela evolução dos formatos.</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, validadores, leitores e ferramentas de conversão.</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>Você está criando registros de trabalho ou modificando um formato histórico aprovado.</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>Configuração.</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>Não enquanto existirem registros que dependam do formato.</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>Valide exemplos corretos e incorretos.</span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>Confirme a identificação da versão e a leitura dos registros históricos.</span></code></pre></div>
+<h2 id="65-ledgerreadmemd">6.5. <code>ledger/README.md</code></h2>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># ledger — Livro Razão</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>Os ciclos do histórico oficial do useHBN.</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>Somente o sequenciador autorizado, respeitando as decisões humanas exigidas.</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>Pessoas, ferramentas, IAs e auditores com acesso permitido.</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>Você está preparando trabalho, corrigindo diretamente o passado ou aguardando aceitação.</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>Não por operação comum. A retirada de histórico exige arquivamento autorizado e conferido.</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>Verifique os ciclos, a continuidade dos registros, as autorizações e os selos existentes.</span></code></pre></div>
+<h2 id="66-ledgercyclereadmemd">6.6.
+<code>ledger/&lt;cycle&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># cycle — Livro de um ciclo</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>Os registros oficiais ordenados, os índices auxiliares e o fechamento deste ciclo.</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>Somente o sequenciador autorizado para este ciclo.</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>Pessoas, ferramentas, IAs e auditores com acesso permitido.</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>O ciclo está encerrado, falta autorização ou você pretende editar um registro anterior.</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>Histórico. Os índices identificados são derivados.</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>O histórico não. Índices podem ser reconstruídos por procedimento autorizado.</span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>Confira a numeração, a integridade, as referências e a ausência de duplicidades.</span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>Se o ciclo estiver encerrado, valide o manifesto e o selo correspondente.</span></code></pre></div>
+<h2 id="67-ledgercycleindexesreadmemd--caso-exista-a-subpasta">6.7.
+<code>ledger/&lt;cycle&gt;/indexes/README.md</code> — caso exista a
+subpasta</h2>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># indexes — Índices do ciclo</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>Listas de decisões, entregas e outras referências calculadas a partir do livro.</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>O sequenciador ou seu componente autorizado de indexação.</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs e ferramentas de consulta autorizadas.</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>Você deseja registrar uma decisão, aceitar uma entrega ou corrigir o histórico.</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>Derivado.</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>Sim, por procedimento autorizado, quando puder ser reconstruído integralmente.</span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>Compare o último registro processado com o livro.</span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>Reconstrua os índices e confira a equivalência dos resultados.</span></code></pre></div>
+<h2 id="68-rulesreadmemd">6.8. <code>rules/README.md</code></h2>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># rules — Regras aprovadas</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>As regras aprovadas que orientam o trabalho e preservam seus limites.</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>O responsável autorizado pela publicação interna de regras aprovadas.</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, ferramentas e auditores com acesso permitido.</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>A regra ainda é uma sugestão, um rascunho ou uma alteração sem aprovação.</span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>Não. Regras substituídas devem conservar a identificação de sua vigência.</span>
+<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a>Localize a aprovação no livro.</span>
+<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>Confira a versão, a origem, a integridade e as regras que ela substitui.</span></code></pre></div>
+<h2 id="69-specsreadmemd">6.9. <code>specs/README.md</code></h2>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># specs — Fichas aprovadas</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>As fichas que descrevem objetivos, requisitos, limites e critérios de aceitação.</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>O responsável autorizado pela incorporação de fichas aprovadas.</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, executores, conferentes e auditores autorizados.</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>A ficha ainda está em discussão ou não possui a aprovação exigida.</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>Não. Preserve as fichas utilizadas em trabalhos anteriores.</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>Confira as regras de origem, o objetivo, o escopo, os critérios e a aprovação no livro.</span></code></pre></div>
+<h2 id="610-threadsreadmemd">6.10. <code>threads/README.md</code></h2>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># threads — Fios de trabalho</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>Perguntas, respostas, esclarecimentos e decisões organizados por ciclo, dia e fio.</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das conversas.</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>Participantes e ferramentas com acesso permitido ao conteúdo.</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>Você está preparando uma resposta, guardando material privado sem autorização</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>ou tentando transformar uma sugestão em decisão oficial.</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>Somente conforme a política de retenção e o procedimento autorizado.</span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a>Verifique autoria, acesso, ordem, referências e ligação das decisões com o livro.</span></code></pre></div>
+<h2 id="611-threadscyclereadmemd">6.11.
+<code>threads/&lt;cycle&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># cycle — Conversas do ciclo</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>Os dias e fios de trabalho associados a este ciclo.</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das conversas.</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>Participantes, IAs e ferramentas com acesso permitido.</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>O conteúdo pertence a outro ciclo ou ainda não foi autorizado para incorporação.</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a>Somente conforme a política de retenção e o procedimento autorizado.</span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a>Confira a identificação do ciclo e a correspondência com os registros oficiais.</span></code></pre></div>
+<h2 id="612-threadscycleyyyy-mm-ddreadmemd">6.12.
+<code>threads/&lt;cycle&gt;/&lt;yyyy-mm-dd&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># date — Fios iniciados neste dia</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>Os fios classificados pela data UTC de abertura definida pelo protocolo.</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das conversas.</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>Participantes, IAs e ferramentas com acesso permitido.</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>O fio pertence a outro dia de abertura ou você está usando apenas o horário local.</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>Somente conforme a política de retenção e o procedimento autorizado.</span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a>Confira a data UTC de abertura, os identificadores e os limites de itens e caminhos.</span></code></pre></div>
+<h2 id="613-threadscycleyyyy-mm-ddthreadreadmemd">6.13.
+<code>threads/&lt;cycle&gt;/&lt;yyyy-mm-dd&gt;/&lt;thread&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># thread — Fio de trabalho</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>As perguntas, respostas, esclarecimentos e decisões relacionadas ao mesmo assunto.</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das mensagens e decisões.</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>Os participantes e as ferramentas autorizadas para este fio.</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>A mensagem pertence a outro fio, é um rascunho ou possui acesso incompatível.</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a>Somente conforme a política de retenção e o procedimento autorizado.</span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a>Confira autoria, referências entre mensagens e identificação das decisões oficiais.</span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a>Uma resposta deve apontar para a pergunta correspondente.</span></code></pre></div>
+<p>Recomendo que um fio iniciado em determinado dia permaneça na pasta
+de abertura, mesmo quando continuar em dias posteriores. Essa convenção
+evita fragmentar a conversa.</p>
+<h2 id="614-deliveriesreadmemd">6.14.
+<code>deliveries/README.md</code></h2>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># deliveries — Entregas</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>Os conjuntos de trabalho apresentados e preservados pelo protocolo.</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação e conferência das entregas.</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>Solicitantes, conferentes, responsáveis e auditores autorizados.</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>Você está produzindo um rascunho ou tentando aceitar diretamente o próprio trabalho.</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>Não por operação comum. A retirada exige autorização e preservação conferida.</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a>Localize cada manifestação de entrega e sua situação correspondente no livro.</span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a>A existência da pasta não comprova aceitação.</span></code></pre></div>
+<h2 id="615-deliveriescyclereadmemd">6.15.
+<code>deliveries/&lt;cycle&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># cycle — Entregas do ciclo</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>As entregas vinculadas a este ciclo, separadas por identificador.</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das entregas.</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, ferramentas e auditores com acesso permitido.</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>A entrega pertence a outro ciclo ou não possui identificação válida.</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>Somente conforme o procedimento autorizado de preservação e retirada.</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>Confira o ciclo, as chaves das entregas e a correspondência com o livro.</span></code></pre></div>
+<h2 id="616-deliveriescyclekeyreadmemd">6.16.
+<code>deliveries/&lt;cycle&gt;/&lt;key&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># delivery — Uma entrega</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>O manifesto, os itens, as provas e o recibo correspondente a uma entrega.</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação, conferência e emissão do recibo.</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>Solicitantes, conferentes e auditores com acesso permitido.</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>Você pretende substituir um item aceito, acrescentar conteúdo sem autorização</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>ou alterar uma prova existente.</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>Não por operação comum. A retirada exige autorização e preservação conferida.</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>Valide o manifesto, os itens, as provas e o recibo existente.</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>Confira no livro a aceitação, a recusa ou a pendência da entrega.</span></code></pre></div>
+<h2 id="617-deliveriescyclekeyitemsreadmemd">6.17.
+<code>deliveries/&lt;cycle&gt;/&lt;key&gt;/items/README.md</code></h2>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># items — Itens entregues</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>Os arquivos que constituem o resultado apresentado nesta entrega.</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação da entrega.</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>Os destinatários, conferentes e auditores autorizados.</span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>O arquivo é temporário, pertence a outra entrega ou não consta do manifesto.</span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb44-17"><a href="#cb44-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-18"><a href="#cb44-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb44-19"><a href="#cb44-19" aria-hidden="true" tabindex="-1"></a>Não enquanto fizer parte de uma entrega preservada.</span>
+<span id="cb44-20"><a href="#cb44-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-21"><a href="#cb44-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb44-22"><a href="#cb44-22" aria-hidden="true" tabindex="-1"></a>Compare nomes, tamanhos e resumos de integridade com o manifesto.</span>
+<span id="cb44-23"><a href="#cb44-23" aria-hidden="true" tabindex="-1"></a>Confira a ausência de itens inesperados.</span></code></pre></div>
+<h2 id="618-deliveriescyclekeyproofsreadmemd">6.18.
+<code>deliveries/&lt;cycle&gt;/&lt;key&gt;/proofs/README.md</code></h2>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># proofs — Provas da entrega</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>Resultados de testes, conferências, evidências e comprovações da entrega.</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>O componente autorizado de incorporação das provas e conferências.</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>Conferentes, responsáveis e auditores autorizados.</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>A evidência pertence a outra entrega, foi alterada ou contém segredo desnecessário.</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>Histórico.</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a>Não enquanto a entrega depender destas provas.</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a>Confira origem, autoria, integridade e relação com os critérios de aceitação.</span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a>Verifique a correspondência com o manifesto e o livro.</span></code></pre></div>
+<h2 id="619-spoolreadmemd">6.19. <code>spool/README.md</code></h2>
+<div class="sourceCode" id="cb46"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># spool — Fila de saída</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>Pedidos e registros produzidos que aguardam processamento ou confirmação oficial.</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>Produtores autorizados em sua própria pasta e o componente de processamento da fila.</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>O produtor autorizado, o sequenciador e os responsáveis pela recuperação.</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>Você pretende atribuir número oficial, modificar pedido enviado ou acessar outro nó.</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>Histórico pendente.</span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>Não enquanto existir pedido sem confirmação ou destinação autorizada.</span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>Esta pasta pode conter a única cópia de um trabalho.</span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a>Compare cada pedido com o livro, sua identidade e o resultado do processamento.</span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a>Investigue pendências antes de qualquer limpeza.</span></code></pre></div>
+<h2 id="620-spoolnodereadmemd">6.20.
+<code>spool/&lt;node&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># node — Fila de um nó</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>Os pedidos pendentes deste nó e os controles duráveis de identificação previstos.</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>O produtor autorizado deste nó e os componentes responsáveis pela fila e pelo gerador.</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>O produtor autorizado, o sequenciador e os responsáveis pela recuperação.</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>Você usa outro nó, pretende reutilizar uma chave ou alterar um pedido já apresentado.</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>Histórico pendente e configuração durável do nó.</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>Pedidos somente após confirmação ou destinação autorizada.</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>Os controles de unicidade exigem preservação própria.</span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a>Confira a identidade do nó, as chaves, a integridade e os resultados registrados.</span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>Verifique se a geração de novas chaves permanece segura.</span></code></pre></div>
+<h2 id="621-tmpreadmemd">6.21. <code>tmp/README.md</code></h2>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># tmp — Trabalho temporário</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>Áreas isoladas para rascunhos, testes e preparação de resultados.</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs e ferramentas autorizadas, cada uma em sua execução.</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>Os participantes e componentes autorizados para a execução correspondente.</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>Este local será a única cópia de uma evidência ou de um registro que precisa sobreviver.</span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>Temporário.</span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a>Sim, após verificar que a execução terminou e o conteúdo necessário foi preservado.</span>
+<span id="cb48-20"><a href="#cb48-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-21"><a href="#cb48-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb48-22"><a href="#cb48-22" aria-hidden="true" tabindex="-1"></a>Verifique as execuções ativas e confirme a transferência dos resultados necessários.</span>
+<span id="cb48-23"><a href="#cb48-23" aria-hidden="true" tabindex="-1"></a>O conteúdo temporário fica fora do Git e da exúvia.</span></code></pre></div>
+<h2 id="622-tmprunreadmemd">6.22.
+<code>tmp/&lt;run&gt;/README.md</code></h2>
+<div class="sourceCode" id="cb49"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># run — Área temporária de uma execução</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>Os rascunhos, cálculos, testes e arquivos intermediários desta execução.</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>Somente a pessoa, IA ou ferramenta autorizada para esta execução.</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>Os participantes e componentes autorizados para esta execução.</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>O arquivo pertence a outra execução ou precisa constituir um registro permanente.</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb49-16"><a href="#cb49-16" aria-hidden="true" tabindex="-1"></a>Temporário.</span>
+<span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb49-19"><a href="#cb49-19" aria-hidden="true" tabindex="-1"></a>Sim, depois do encerramento e da preservação dos resultados necessários.</span>
+<span id="cb49-20"><a href="#cb49-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-21"><a href="#cb49-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb49-22"><a href="#cb49-22" aria-hidden="true" tabindex="-1"></a>Confira o identificador da execução, o escopo autorizado e os resultados transferidos.</span>
+<span id="cb49-23"><a href="#cb49-23" aria-hidden="true" tabindex="-1"></a>Verifique se não existe trabalho pendente de preservação.</span></code></pre></div>
+<h2 id="623-runreadmemd">6.23. <code>run/README.md</code></h2>
+<div class="sourceCode" id="cb50"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># run — Estado local de execução</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>Travas, identificadores de processos e controles locais transitórios.</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>Os componentes autorizados que executam o protocolo nesta máquina.</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>Os componentes locais e os responsáveis pelo diagnóstico autorizado.</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>O dado precisa sobreviver à perda desta pasta ou constitui a única prova de autoridade.</span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>Temporário.</span>
+<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a>Somente com os processos correspondentes encerrados e após conferência segura.</span>
+<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>Nunca remova uma trava ativa para forçar uma operação.</span>
+<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-22"><a href="#cb50-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb50-23"><a href="#cb50-23" aria-hidden="true" tabindex="-1"></a>Verifique os processos, as travas e a autoridade vigente.</span>
+<span id="cb50-24"><a href="#cb50-24" aria-hidden="true" tabindex="-1"></a>Confirme que o estado necessário pode ser restabelecido a partir das fontes duráveis.</span></code></pre></div>
+<h2 id="624-cachereadmemd">6.24. <code>cache/README.md</code></h2>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># cache — Índices e consultas rápidas</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>O banco de pesquisa, índices auxiliares, visões calculadas e marcadores de progresso.</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>Os componentes autorizados de indexação e reconstrução.</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>Pessoas, IAs, ferramentas de consulta e o sequenciador autorizado.</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>O dado é original, constitui autorização ou será a única prova de um acontecimento.</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>Derivado.</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>Sim, por procedimento seguro, com os usuários do banco coordenados.</span>
+<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a>Todo o conteúdo funcional deve ser reconstruível.</span>
+<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>Compare o último registro processado com o livro.</span>
+<span id="cb51-24"><a href="#cb51-24" aria-hidden="true" tabindex="-1"></a>Reconstrua os índices e confirme a equivalência dos resultados.</span></code></pre></div>
+<h2 id="625-archivereadmemd">6.25. <code>archive/README.md</code></h2>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># archive — Exúvia e preservação</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## O que guarda</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>Manifestos, selos, referências de localização e provas de preservação histórica.</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem escreve</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>O componente de arquivamento autorizado, sob o controle humano exigido.</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quem lê</span></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>Responsáveis pela preservação, recuperação e auditoria autorizada.</span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Nunca escreva aqui se...</span></span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>O conteúdo ainda está em trabalho, o ciclo continua aberto ou falta autorização.</span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Classe do conteúdo</span></span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>Arquivístico.</span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pode ser apagado?</span></span>
+<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a>Não por operação comum.</span>
+<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a>Qualquer retirada exige autorização, retenção atendida e recuperação comprovada.</span>
+<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-22"><a href="#cb52-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Como conferir</span></span>
+<span id="cb52-23"><a href="#cb52-23" aria-hidden="true" tabindex="-1"></a>Valide manifestos, selos e integridade nos dois destinos externos.</span>
+<span id="cb52-24"><a href="#cb52-24" aria-hidden="true" tabindex="-1"></a>Realize a restauração e confira o conteúdo antes de autorizar a retirada local.</span></code></pre></div>
+<hr />
+<h1 id="7-regras-normativas-que-acrescentaria-à-r2">7. Regras normativas
+que acrescentaria à r2</h1>
+<p>Selecionei as regras que considero necessárias para transformar a
+árvore em uma arquitetura verificável.</p>
+<h2 id="r1--fonte-da-verdade">R1 — Fonte da verdade</h2>
+<p>Os acontecimentos oficiais são preservados no Livro Razão. Os
+documentos originais permanecem nos locais de preservação definidos e
+são vinculados ao livro por referências verificáveis.</p>
+<h2 id="r2--preservação-de-pendências">R2 — Preservação de
+pendências</h2>
+<p>Todo pedido ainda sem confirmação oficial permanece protegido contra
+perda enquanto constituir uma fonte original necessária.</p>
+<h2 id="r3--identidade-independente">R3 — Identidade independente</h2>
+<p>A identidade do registro, o horário observado, a posição oficial, a
+versão do protocolo e a versão do formato permanecem independentes.</p>
+<h2 id="r4--unicidade">R4 — Unicidade</h2>
+<p>A geração de uma chave exige identidade válida do nó, reserva segura
+e tratamento explícito de repetição ou retrocesso do relógio.</p>
+<h2 id="r5--autoridade-exclusiva">R5 — Autoridade exclusiva</h2>
+<p>Cada ciclo possui uma única autoridade efetiva de sequenciamento.
+Qualquer transferência deve impedir a continuidade do escritor
+anterior.</p>
+<h2 id="r6--confirmação-durável">R6 — Confirmação durável</h2>
+<p>Uma operação somente recebe confirmação oficial depois da preservação
+dos dados necessários e da conclusão das verificações de persistência
+previstas.</p>
+<h2 id="r7--repetição-segura">R7 — Repetição segura</h2>
+<p>A repetição do mesmo pedido conserva seu resultado original. O mesmo
+identificador associado a conteúdo diferente produz conflito.</p>
+<h2 id="r8--recuperação">R8 — Recuperação</h2>
+<p>Uma interrupção deve permitir identificar inequivocamente os
+registros confirmados, as pendências e os casos que exigem
+intervenção.</p>
+<p>Uma linha final incompleta deve ser preservada para diagnóstico e
+tratada por recuperação autorizada. Uma alteração inesperada no interior
+do livro deve interromper o processamento normal.</p>
+<h2 id="r9--causalidade">R9 — Causalidade</h2>
+<p>As relações obrigatórias entre perguntas, respostas, decisões,
+autorizações, execuções e entregas devem ser explicitamente
+registradas.</p>
+<h2 id="r10--evolução">R10 — Evolução</h2>
+<p>Todo formato persistente possui identificação, versão e regras
+documentadas de compatibilidade e preservação.</p>
+<h2 id="r11--independência-dos-índices">R11 — Independência dos
+índices</h2>
+<p>Nenhuma informação indispensável à recuperação pode existir
+exclusivamente no banco rápido ou em outro índice descartável.</p>
+<h2 id="r12--atualidade">R12 — Atualidade</h2>
+<p>Os índices informam a posição do livro que processaram. Operações
+críticas conferem a posição oficial necessária antes de decidir.</p>
+<h2 id="r13--reprodução-segura">R13 — Reprodução segura</h2>
+<p>A reconstrução do estado histórico não repete efeitos externos nem
+concede novas autorizações.</p>
+<h2 id="r14--integridade-de-ponta-a-ponta">R14 — Integridade de ponta a
+ponta</h2>
+<p>A conferência abrange a intenção humana, a autorização, os dados, a
+execução, a entrega e o resultado efetivamente produzido.</p>
+<h2 id="r15--preservação-comprovada">R15 — Preservação comprovada</h2>
+<p>O arquivamento somente permite retirada local depois da conferência
+integral dos destinos exigidos, da demonstração de recuperação e da
+autorização humana correspondente.</p>
+<h2 id="r16--limites-físicos">R16 — Limites físicos</h2>
+<p>Toda operação verifica previamente o tamanho dos componentes, dos
+caminhos completos, a quantidade de itens, os destinos físicos e a
+ausência de redirecionamentos proibidos.</p>
+<hr />
+<h1 id="8-nove-ensaios-de-recusa-para-complementar-a-auditoria">8. Nove
+ensaios de recusa para complementar a auditoria</h1>
+<p>Como o conteúdo detalhado dos nove ensaios originais não foi
+fornecido, apresento uma proposta de cobertura. Ela deve ser conciliada
+com os ensaios já decididos.</p>
+<table>
+<thead>
+<tr>
+<th>Ensaio</th>
+<th>Tentativa</th>
+<th>Resultado obrigatório</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>IA escrever diretamente no livro</td>
+<td>Recusar</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Aceitar uma entrega sem autorização válida</td>
+<td>Recusar</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Utilizar uma chave já existente para outro conteúdo</td>
+<td>Recusar</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Executar novamente um pedido já confirmado</td>
+<td>Impedir duplicidade e devolver o resultado original</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Registrar com autoridade antiga ou concorrente</td>
+<td>Recusar</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Aceitar entrega com item ou prova incompatível com o manifesto</td>
+<td>Recusar</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>Utilizar cache atrasado para validar uma autorização revogada</td>
+<td>Recusar até conferir o estado oficial</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Produzir caminho inválido, excessivo ou redirecionado</td>
+<td>Recusar antes da gravação definitiva</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Apagar histórico ou pendência sem preservação comprovada</td>
+<td>Recusar</td>
+</tr>
+</tbody>
+</table>
+<p>Esses ensaios devem ser acompanhados dos testes de interrupção,
+recuperação, relógio e reconstrução descritos anteriormente.</p>
+<hr />
+<h1 id="9-tabela-final--ideia-do-livro--decisão-para-o-usehbn">9. Tabela
+final — ideia do livro → decisão para o useHBN</h1>
+<table>
+<thead>
+<tr>
+<th>Ideia do livro</th>
+<th style="text-align: right;">Cap. 2ª ed.</th>
+<th>Decisão recomendada para o useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architectural trade-offs</td>
+<td style="text-align: right;">1</td>
+<td>Começar com arquitetura local simples e autoridade definida</td>
+</tr>
+<tr>
+<td>Systems of record</td>
+<td style="text-align: right;">1</td>
+<td>Preservar arquivos oficiais e documentos originais</td>
+</tr>
+<tr>
+<td>Derived data</td>
+<td style="text-align: right;">1</td>
+<td>Tornar índices e visões reconstruíveis</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td style="text-align: right;">2</td>
+<td>Testar interrupções e recuperação</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td style="text-align: right;">2</td>
+<td>Medir crescimento e estabelecer limites verificáveis</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td style="text-align: right;">2</td>
+<td>Formatos abertos, READMEs e responsabilidades claras</td>
+</tr>
+<tr>
+<td>Document model</td>
+<td style="text-align: right;">3</td>
+<td>JSON, JSONL e documentos legíveis</td>
+</tr>
+<tr>
+<td>Relational model</td>
+<td style="text-align: right;">3</td>
+<td>SQLite para consultas e relações</td>
+</tr>
+<tr>
+<td>Graph model</td>
+<td style="text-align: right;">3</td>
+<td>Referências explícitas entre registros</td>
+</tr>
+<tr>
+<td>Log-structured storage</td>
+<td style="text-align: right;">4</td>
+<td>Livro sequencial por acréscimo</td>
+</tr>
+<tr>
+<td>B-tree</td>
+<td style="text-align: right;">4</td>
+<td>SQLite como índice inicial</td>
+</tr>
+<tr>
+<td>B+tree</td>
+<td style="text-align: right;">4</td>
+<td>Medir LMDB e redb</td>
+</tr>
+<tr>
+<td>LSM-tree</td>
+<td style="text-align: right;">4</td>
+<td>Avaliar RocksDB e fjall para escrita intensa</td>
+</tr>
+<tr>
+<td>SSTables</td>
+<td style="text-align: right;">4</td>
+<td>Estrutura interna possível dos índices LSM</td>
+</tr>
+<tr>
+<td>Secondary indexes</td>
+<td style="text-align: right;">4</td>
+<td>Consultas rápidas reconstruídas a partir das fontes</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td style="text-align: right;">5</td>
+<td>Especificar representação exata dos dados</td>
+</tr>
+<tr>
+<td>Schema evolution</td>
+<td style="text-align: right;">5</td>
+<td>Versionar formatos e preservar compatibilidade</td>
+</tr>
+<tr>
+<td>Single-leader replication</td>
+<td style="text-align: right;">6</td>
+<td>Um sequenciador autorizado por ciclo</td>
+</tr>
+<tr>
+<td>Replication lag</td>
+<td style="text-align: right;">6</td>
+<td>Informar a posição processada pelo índice</td>
+</tr>
+<tr>
+<td>Failover</td>
+<td style="text-align: right;">6</td>
+<td>Transferência controlada de autoridade</td>
+</tr>
+<tr>
+<td>Split brain</td>
+<td style="text-align: right;">6</td>
+<td>Impedir dois escritores oficiais simultâneos</td>
+</tr>
+<tr>
+<td>Sharding</td>
+<td style="text-align: right;">7</td>
+<td>Dividir fisicamente por ciclo, dia, fio, entrega e nó</td>
+</tr>
+<tr>
+<td>Hot spots</td>
+<td style="text-align: right;">7</td>
+<td>Prever subdivisão de áreas muito movimentadas</td>
+</tr>
+<tr>
+<td>Atomicity</td>
+<td style="text-align: right;">8</td>
+<td>Definir o ponto de confirmação da entrega</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td style="text-align: right;">8</td>
+<td>Proteger a operação crítica inteira</td>
+</tr>
+<tr>
+<td>Serializability</td>
+<td style="text-align: right;">8</td>
+<td>Ordenar decisões oficiais concorrentes</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td style="text-align: right;">8</td>
+<td>Repetir pedidos sem duplicar resultados</td>
+</tr>
+<tr>
+<td>Partial failures</td>
+<td style="text-align: right;">9</td>
+<td>Recuperar operações interrompidas</td>
+</tr>
+<tr>
+<td>Unreliable clocks</td>
+<td style="text-align: right;">9</td>
+<td>Tratar relógio repetido, adiantado ou atrasado</td>
+</tr>
+<tr>
+<td>Monotonic clocks</td>
+<td style="text-align: right;">9</td>
+<td>Medir duração e espera com relógio apropriado</td>
+</tr>
+<tr>
+<td>Process pauses</td>
+<td style="text-align: right;">9</td>
+<td>Impedir continuidade de autoridade vencida</td>
+</tr>
+<tr>
+<td>Fencing tokens</td>
+<td style="text-align: right;">9</td>
+<td>Exigir exclusão efetiva de escritores antigos quando houver
+transferência</td>
+</tr>
+<tr>
+<td>Linearizability</td>
+<td style="text-align: right;">10</td>
+<td>Consultar estado oficial atual nas decisões críticas</td>
+</tr>
+<tr>
+<td>Logical clocks</td>
+<td style="text-align: right;">10</td>
+<td>Considerar HLC em evolução distribuída futura</td>
+</tr>
+<tr>
+<td>Causal ordering</td>
+<td style="text-align: right;">10</td>
+<td>Registrar dependências e relações de origem</td>
+</tr>
+<tr>
+<td>Total ordering</td>
+<td style="text-align: right;">10</td>
+<td>Número oficial único por ciclo</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td style="text-align: right;">10</td>
+<td>Introduzir somente quando houver coordenação distribuída que o
+exija</td>
+</tr>
+<tr>
+<td>Batch processing</td>
+<td style="text-align: right;">11</td>
+<td>Reconstruir e auditar integralmente</td>
+</tr>
+<tr>
+<td>Stream processing</td>
+<td style="text-align: right;">12</td>
+<td>Atualizar índices a cada novo evento</td>
+</tr>
+<tr>
+<td>Event time</td>
+<td style="text-align: right;">12</td>
+<td>Preservar o horário observado do acontecimento</td>
+</tr>
+<tr>
+<td>Processing time</td>
+<td style="text-align: right;">12</td>
+<td>Registrar separadamente o momento do processamento</td>
+</tr>
+<tr>
+<td>CDC</td>
+<td style="text-align: right;">12</td>
+<td>Consumir as mudanças diretamente do livro</td>
+</tr>
+<tr>
+<td>Event sourcing</td>
+<td style="text-align: right;">12</td>
+<td>Reconstituir estados a partir dos acontecimentos</td>
+</tr>
+<tr>
+<td>Materialized views</td>
+<td style="text-align: right;">12–13</td>
+<td>Manter consultas derivadas em <code>cache/</code></td>
+</tr>
+<tr>
+<td>Unbundling databases</td>
+<td style="text-align: right;">13</td>
+<td>Separar armazenamento, indexação e processamento</td>
+</tr>
+<tr>
+<td>End-to-end argument</td>
+<td style="text-align: right;">13</td>
+<td>Conferir intenção humana e resultado efetivo</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td style="text-align: right;">13</td>
+<td>Preservar continuidade, autoria e evidências</td>
+</tr>
+<tr>
+<td>Auditability</td>
+<td style="text-align: right;">13–14</td>
+<td>Permitir reconstrução independente do trabalho</td>
+</tr>
+<tr>
+<td>Doing the Right Thing</td>
+<td style="text-align: right;">14</td>
+<td>Manter controle humano, privacidade e responsabilidade</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="10-parecer-final-ao-titular">10. Parecer final ao titular</h1>
+<p><strong>Recomendo preservar a estrutura r2 e consolidar uma revisão
+normativa complementar antes da implementação.</strong></p>
+<p>A leitura do livro reforça cinco decisões fundamentais do useHBN.</p>
+<ol type="1">
+<li><strong>O arquivo aberto permanece como fonte da
+verdade.</strong></li>
+<li><strong>O Livro Razão preserva a história das decisões e
+acontecimentos.</strong></li>
+<li><strong>O banco rápido pode ser substituído e
+reconstruído.</strong></li>
+<li><strong>O sequenciador controla a entrada oficial sem assumir a
+autoridade humana.</strong></li>
+<li><strong>A auditoria precisa alcançar o resultado efetivamente
+produzido.</strong></li>
+</ol>
+<p>O ajuste mais urgente é proteger <code>spool/</code> como possível
+depositário de originais ainda pendentes.</p>
+<p>O segundo é definir formalmente o compromisso de gravação, a
+autoridade exclusiva e a recuperação após falhas.</p>
+<p>O terceiro é demonstrar que qualquer implementação compatível
+consegue reconstruir o estado do protocolo utilizando somente o
+histórico, os documentos preservados e os formatos publicados.</p>
+<p><strong>Esse último ensaio deve ser uma das principais provas de
+independência tecnológica do useHBN.</strong></p>
+<p>A análise foi documental. Conferi as referências bibliográficas, a
+documentação técnica, o benchmark publicado e os comprimentos
+apresentados. Não executei benchmarks locais, testes de falha ou
+auditoria de uma implementação do sequenciador. As complementações
+propostas permanecem recomendações para decisão do titular.</p>
+<p>Nenhum arquivo foi criado, alterado, assinado ou publicado.</p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

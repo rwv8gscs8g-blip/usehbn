@@ -1,0 +1,1497 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Auditoria da proposta r1 · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Auditoria da proposta r1</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h2 id="1-veredito--não-pronto">1. VEREDITO — NÃO PRONTO</h2>
+<p>A r1 tem uma boa arquitetura inicial, mas ainda não está pronta para
+ser publicada como padrão mundial. Faltam garantias de concorrência,
+isolamento efetivo das IAs, continuidade verificável entre ciclos e
+recuperação independente dos autores.</p>
+<p><strong>Recomendo preservar a ideia central e produzir uma r2 antes
+da decisão definitiva.</strong></p>
+<p>Esta auditoria é documental, limitada ao material fornecido. Não
+houve acesso ao disco, execução de testes ou verificação independente da
+fábrica. As recomendações abaixo são propostas para decisão do
+titular.</p>
+<hr />
+<h2 id="2-padrão-de-data-e-nome">2. PADRÃO DE DATA E NOME</h2>
+<h3 id="21-avaliação-das-alternativas">2.1 Avaliação das
+alternativas</h3>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Legibilidade</th>
+<th>Ordenação</th>
+<th>Concorrência</th>
+<th>Parecer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. UTC básico com Z</td>
+<td>Alta</td>
+<td>Cronológica</td>
+<td>Insuficiente sozinho</td>
+<td>Adotar como base</td>
+</tr>
+<tr>
+<td>B. Hora local</td>
+<td>Alta</td>
+<td>Ambígua entre fusos</td>
+<td>Insuficiente</td>
+<td>Rejeitar</td>
+</tr>
+<tr>
+<td>C. Milissegundos</td>
+<td>Boa</td>
+<td>Cronológica</td>
+<td>Ainda admite colisões</td>
+<td>Opcional nos metadados</td>
+</tr>
+<tr>
+<td>D. ULID</td>
+<td>Baixa para humanos</td>
+<td>Aproximadamente cronológica</td>
+<td>Excelente probabilidade de unicidade</td>
+<td>Opcional internamente</td>
+</tr>
+<tr>
+<td>E. Número do livro</td>
+<td>Boa</td>
+<td>Ordem de registro</td>
+<td>Excelente com escritor exclusivo</td>
+<td>Incorporar à alternativa A</td>
+</tr>
+</tbody>
+</table>
+<p>A proposta r1 acerta ao escolher UTC. O problema está na resolução de
+colisões.</p>
+<p>Duas IAs podem verificar simultaneamente que um nome está disponível
+e tentar gravá-lo. Acrescentar <code>-2</code> ou <code>-3</code> também
+cria ambiguidades entre um assunto que termina em número e uma
+colisão.</p>
+<p>Milissegundos reduzem a frequência das colisões, mas não garantem
+unicidade. Relógios também podem atrasar, adiantar ou sofrer
+correções.</p>
+<h3 id="22-formato-final-recomendado">2.2 Formato final recomendado</h3>
+<p><strong>Combinar A + E.</strong></p>
+<pre class="text"><code>AAAAMMDDTHHMMSSZ-NNNNNNNNNNNN-autor-assunto.ext</code></pre>
+<p>Exemplos:</p>
+<pre class="text"><code>20261221T043000Z-000000001104-opus-pergunta-p14-redacao.md
+20261221T043000Z-000000001105-titular-resposta-p14-redacao.md
+20261221T043000Z-000000001106-titular-decisao-p14.md</code></pre>
+<p>O mesmo segundo pode comportar milhares de registros sem colisão de
+nomes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>UTC, calendário válido, 16 caracteres, <code>T</code> e
+<code>Z</code> maiúsculos</td>
+</tr>
+<tr>
+<td>Número</td>
+<td>Sequência decimal do livro, 12 posições, preenchida com zeros</td>
+</tr>
+<tr>
+<td>Autor</td>
+<td>De 1 a 16 caracteres, começando por letra, seguido de letras
+minúsculas ou números ASCII</td>
+</tr>
+<tr>
+<td>Assunto</td>
+<td>De 1 a 48 caracteres ASCII minúsculos, números e hífens simples
+entre palavras</td>
+</tr>
+<tr>
+<td>Extensão</td>
+<td>De 1 a 8 caracteres alfanuméricos minúsculos, pertencente à lista de
+formatos admitidos</td>
+</tr>
+<tr>
+<td>Comprimento máximo</td>
+<td>104 caracteres, incluindo extensão</td>
+</tr>
+</tbody>
+</table>
+<p>Expressão regular de validação sintática:</p>
+<pre class="regex"><code>^[0-9]{8}T[0-9]{6}Z-[0-9]{12}-[a-z][a-z0-9]{0,15}-[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]{1,8}$</code></pre>
+<p>O validador deve conferir separadamente o calendário, o horário, o
+limite do assunto, a identidade e a sequência.</p>
+<h3 id="23-regras-obrigatórias">2.3 Regras obrigatórias</h3>
+<ol type="1">
+<li>Um único serviço autorizado atribui os números do livro.</li>
+<li>A sequência permanece crescente entre ciclos e nunca é
+reutilizada.</li>
+<li>Cada registro documental recebe seu próprio número. Anexos pertencem
+ao manifesto da entrega.</li>
+<li>Uma tentativa repetida da mesma operação deve devolver o registro já
+aceito, evitando duplicação.</li>
+<li>Nenhum arquivo existente pode ser sobrescrito silenciosamente.</li>
+<li>Uma interrupção durante a gravação exige recuperação verificável
+antes de continuar.</li>
+<li>O livro determina a ordem de registro. A data informa o instante
+declarado do acontecimento.</li>
+<li>A numeração do livro é independente da <strong>numeração inviolável
+das versões</strong>. Uma jamais substitui, altera ou reinicia a
+outra.</li>
+</ol>
+<p>Quando a ordem temporal dos nomes divergir da sequência do livro,
+prevalece a sequência para fins de auditoria da aceitação dos
+registros.</p>
+<h3 id="24-portabilidade">2.4 Portabilidade</h3>
+<p>Adotaria também estas restrições para os caminhos administrados pelo
+protocolo:</p>
+<ul>
+<li>Proibir espaços, acentos, caracteres de controle, barras, aspas,
+dois-pontos, asteriscos e demais caracteres fora do conjunto
+permitido.</li>
+<li>Proibir nomes reservados do Windows, como <code>CON</code>,
+<code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1</code>
+e <code>LPT1</code>, inclusive com extensão.</li>
+<li>Proibir componentes terminados em espaço ou ponto.</li>
+<li>Proibir nomes que se distingam somente por maiúsculas e
+minúsculas.</li>
+<li>Limitar o caminho relativo completo, contado a partir de
+<code>hbn/</code>, a 180 caracteres ASCII.</li>
+<li>Verificar, na instalação, se o caminho absoluto disponível comporta
+a estrutura inteira.</li>
+</ul>
+<p>Os 180 caracteres são um orçamento conservador proposto para
+interoperabilidade. Não garantem compatibilidade com qualquer
+localização de instalação.</p>
+<p>Dentro dos arquivos, preservar Unicode em UTF-8, a grafia original
+dos nomes e o idioma humano. Registrar o instante em UTC e, quando
+conhecido, o deslocamento local do acontecimento.</p>
+<p><strong>O padrão de nome aplica-se aos registros históricos
+produzidos pelo protocolo.</strong> Arquivos de endereço fixo, como
+<code>estado.md</code>, documentos de configuração e artefatos originais
+do produto seguem suas próprias regras.</p>
+<hr />
+<h2 id="3-estrutura-de-pastas">3. ESTRUTURA DE PASTAS</h2>
+<h3 id="31-o-que-aprender-com-os-padrões-existentes">3.1 O que aprender
+com os padrões existentes</h3>
+<table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Lição aplicável ao useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FHS</td>
+<td>Endereços previsíveis e responsabilidades estáveis entre
+instalações</td>
+</tr>
+<tr>
+<td>XDG</td>
+<td>Separação entre configuração, dados persistentes, estado, cache e
+execução temporária</td>
+</tr>
+<tr>
+<td>Repositórios de software</td>
+<td>Raiz legível, documentação de entrada, separação entre produto e
+ferramentas</td>
+</tr>
+<tr>
+<td>Registros de auditoria</td>
+<td>Sequência, integridade, atribuição, retenção e conferência
+independente</td>
+</tr>
+<tr>
+<td>Arquivamento digital</td>
+<td>Manifestos, formatos documentados, identificação persistente e
+restauração testada</td>
+</tr>
+</tbody>
+</table>
+<p>Há uma diferença importante. O FHS define finalidades de diretórios.
+Ele não transforma automaticamente <code>/var/log</code> em um registro
+inviolável.</p>
+<p>O useHBN precisa acrescentar a cada endereço uma definição de
+<strong>quem escreve, quem lê, o que é preservado, o que pode ser
+reconstruído e como conferir</strong>.</p>
+<h3 id="32-auditoria-de-cada-elemento-da-r1">3.2 Auditoria de cada
+elemento da r1</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Parecer</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hbn/</code></td>
+<td>Manter</td>
+<td>Única raiz visível do protocolo</td>
+</tr>
+<tr>
+<td><code>LEIA-ME.md</code></td>
+<td>Manter</td>
+<td>Entrada universal, com mapa e procedimentos de diagnóstico</td>
+</tr>
+<tr>
+<td><code>estado.md</code></td>
+<td>Manter</td>
+<td>Estado derivado do livro, indicando até qual entrada foi
+calculado</td>
+</tr>
+<tr>
+<td><code>livro/</code></td>
+<td>Manter</td>
+<td>Registro oficial, documentos de abertura e selos</td>
+</tr>
+<tr>
+<td><code>conversas/</code></td>
+<td>Manter</td>
+<td>Particionar deterministicamente e gerar índice</td>
+</tr>
+<tr>
+<td><code>regras/</code></td>
+<td>Manter</td>
+<td>Separar regras e fichas por função interna</td>
+</tr>
+<tr>
+<td><code>entregas/&lt;papel&gt;/</code></td>
+<td>Reformular</td>
+<td>Organizar por entrega, com autoria registrada nos metadados</td>
+</tr>
+<tr>
+<td><code>recibos/</code></td>
+<td>Incorporar</td>
+<td>Guardar recibo e provas junto da respectiva entrega</td>
+</tr>
+<tr>
+<td><code>fila/</code></td>
+<td>Simplificar</td>
+<td>Usar <code>fila.md</code>, gerado do livro</td>
+</tr>
+<tr>
+<td><code>papeis/</code></td>
+<td>Incorporar</td>
+<td>Usar <code>config/papeis.json</code></td>
+</tr>
+<tr>
+<td><code>rascunho/&lt;papel&gt;/</code></td>
+<td>Reformular</td>
+<td>Isolar por execução, inclusive entre IAs do mesmo papel</td>
+</tr>
+<tr>
+<td><code>glacier/</code></td>
+<td>Manter</td>
+<td>Índice acumulado dos ciclos externos e suas movimentações</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>Manter</td>
+<td>Configuração versionada, permissões, formatos e chaves públicas</td>
+</tr>
+</tbody>
+</table>
+<p>A principal mudança é em <code>entregas/</code>.</p>
+<p>Um especialista normalmente procura a entrega de determinada ordem de
+trabalho. O autor pode ter mudado, várias IAs podem ter participado e o
+papel pode ter sido extinto.</p>
+<p><strong>A entrega deve continuar encontrável depois que todos os seus
+autores desaparecerem.</strong> Isso atende diretamente ao P14.</p>
+<h3 id="33-árvore-mínima">3.3 Árvore mínima</h3>
+<pre class="text"><code>hbn/
+├── LEIA-ME.md
+├── estado.md
+├── config/
+│   ├── protocolo.json
+│   ├── papeis.json
+│   └── chaves-publicas.json
+└── livro/
+    ├── livro.jsonl
+    └── AAAAMMDDTHHMMSSZ-NNNNNNNNNNNN-titular-criacao.md</code></pre>
+<p>Todos os demais endereços são reservados pelo padrão e materializados
+quando houver conteúdo.</p>
+<p>Uma pasta ausente pode significar que sua função ainda não foi
+utilizada. Essa condição deve ser verificável pelo livro.</p>
+<h3 id="34-árvore-completa">3.4 Árvore completa</h3>
+<pre class="text"><code>hbn/
+├── LEIA-ME.md
+├── estado.md
+├── fila.md
+│
+├── config/
+│   ├── protocolo.json
+│   ├── papeis.json
+│   ├── chaves-publicas.json
+│   └── esquemas/
+│
+├── livro/
+│   ├── livro.jsonl
+│   ├── &lt;documento-de-criacao&gt;.md
+│   └── selos/
+│       ├── manifesto.json
+│       └── selo.json
+│
+├── conversas/
+│   ├── indice.md
+│   ├── 000000000001/
+│   ├── 000000001001/
+│   └── 000000002001/
+│
+├── regras/
+│   ├── regras/
+│   └── fichas/
+│
+├── entregas/
+│   └── &lt;id-entrega&gt;/
+│       ├── manifesto.json
+│       ├── artefatos/
+│       ├── provas/
+│       └── recibo.json
+│
+├── rascunho/
+│   └── &lt;id-execucao&gt;/
+│       ├── trabalho/
+│       └── saida/
+│
+└── glacier/
+    └── indice.jsonl</code></pre>
+<p>Faria um último ajuste de nomenclatura na árvore acima para evitar a
+repetição <code>regras/regras/</code>. Usaria
+<code>regras/normas/</code> e <code>regras/fichas/</code> como nomes
+definitivos.</p>
+<p>Cada entrega deve permitir reconstruir a corrente do P2:</p>
+<pre class="text"><code>Regra → Ficha → Código → Testes → Prova → Recibo</code></pre>
+<p>O <code>manifesto.json</code> identifica cada elo pelo endereço,
+identificador e código de conferência. O código pode estar em
+repositório próprio, desde que a referência seja imutável e
+recuperável.</p>
+<h3 id="35-classes-de-conteúdo">3.5 Classes de conteúdo</h3>
+<p>Esta classificação deveria fazer parte normativa do padrão.</p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Exemplos</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Histórico</td>
+<td>Livro, conversas aceitas, decisões, entregas, provas</td>
+<td>Preservar e conferir</td>
+</tr>
+<tr>
+<td>Configuração</td>
+<td>Papéis, esquemas, chaves públicas</td>
+<td>Alteração autorizada e registrada</td>
+</tr>
+<tr>
+<td>Derivado</td>
+<td>Estado, fila, índices de navegação</td>
+<td>Reconstruível a partir das fontes oficiais</td>
+</tr>
+<tr>
+<td>Temporário</td>
+<td>Rascunhos e saídas ainda não aceitas</td>
+<td>Descartável segundo política autorizada</td>
+</tr>
+<tr>
+<td>Arquivístico</td>
+<td>Selos, manifestos, índice do Glacier</td>
+<td>Preservação e continuidade entre ciclos</td>
+</tr>
+</tbody>
+</table>
+<p>Essa separação também resolve um problema da r1. Selar
+indiscriminadamente todo o conteúdo de <code>hbn/</code> pode incorporar
+arquivos temporários, material incompleto e informações indevidas ao
+arquivo permanente.</p>
+<h3 id="36-regra-contra-o-crescimento-descontrolado">3.6 Regra contra o
+crescimento descontrolado</h3>
+<p>Nenhum módulo novo ganha automaticamente uma pasta na primeira
+camada.</p>
+<p>Antes de criar um endereço permanente, deve demonstrar:</p>
+<ul>
+<li>Uma função que nenhum endereço existente atende.</li>
+<li>Uma necessidade de localização independente.</li>
+<li>Uma política própria de acesso ou preservação.</li>
+<li>Aprovação humana da evolução do padrão.</li>
+</ul>
+<p>Sem essa disciplina, as 28 subpastas poderão reaparecer sob outros
+nomes.</p>
+<hr />
+<h2 id="4-perguntas-e-respostas-na-mesma-pasta">4. PERGUNTAS E RESPOSTAS
+NA MESMA PASTA</h2>
+<p><strong>Aprovo o princípio de proximidade. Reprovo a pasta única
+ilimitada.</strong></p>
+<h3 id="41-o-problema-em-escala">4.1 O problema em escala</h3>
+<p>Com 5.000 registros diários, um projeto pode produzir:</p>
+<table>
+<thead>
+<tr>
+<th>Período</th>
+<th style="text-align: right;">Registros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dia</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>30 dias</td>
+<td style="text-align: right;">150.000</td>
+</tr>
+<tr>
+<td>365 dias</td>
+<td style="text-align: right;">1.825.000</td>
+</tr>
+</tbody>
+</table>
+<p>O desempenho dependerá do sistema de arquivos e das ferramentas
+utilizadas. Mesmo quando o armazenamento suportar esse volume, a
+navegação humana, a sincronização, a indexação e a recuperação tornam-se
+trabalhosas.</p>
+<p>Outro problema é que proximidade cronológica não garante proximidade
+de contexto.</p>
+<p>Uma pergunta pode receber resposta depois de centenas de mensagens
+sobre outros assuntos.</p>
+<h3 id="42-organização-recomendada">4.2 Organização recomendada</h3>
+<p>Usar blocos correspondentes a intervalos de 1.000 números do
+livro.</p>
+<pre class="text"><code>conversas/
+├── indice.md
+├── 000000000001/    entradas 1 a 1000
+├── 000000001001/    entradas 1001 a 2000
+└── 000000002001/    entradas 2001 a 3000</code></pre>
+<p>Como nem toda entrada do livro é uma conversa, os blocos podem ter
+menos de 1.000 arquivos.</p>
+<p>O particionamento é previsível, dispensa decisões subjetivas sobre
+temas e acrescenta apenas um nível à árvore.</p>
+<p>O limite de 1.000 é uma recomendação inicial de engenharia, sujeita a
+ensaios de escala.</p>
+<h3 id="43-identidade-da-conversa">4.3 Identidade da conversa</h3>
+<p>Cada documento deve conter metadados equivalentes a estes:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">registro</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;000000001105&quot;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">conversa</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;000000001104&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tipo</span><span class="kw">:</span><span class="at"> resposta</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">responde_a</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;000000001104&quot;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">autor</span><span class="kw">:</span><span class="at"> titular</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">instante_utc</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-21T04:30:00Z&quot;</span></span></code></pre></div>
+<p>O identificador da conversa é o número do registro que a iniciou.</p>
+<p>Uma decisão pode referenciar várias perguntas, respostas e pareceres.
+Os relacionamentos precisam constar também do livro.</p>
+<h3 id="44-índice-gerado-para-humanos">4.4 Índice gerado para
+humanos</h3>
+<p>Exemplo ilustrativo:</p>
+<table>
+<thead>
+<tr>
+<th>Conversa</th>
+<th>Assunto</th>
+<th>Pergunta</th>
+<th>Respostas</th>
+<th>Decisão</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1104</td>
+<td>Redação do P14</td>
+<td>1104</td>
+<td>1105, 1108</td>
+<td>1110</td>
+<td>Decidida</td>
+</tr>
+<tr>
+<td>1106</td>
+<td>Estrutura de pastas</td>
+<td>1106</td>
+<td>1107</td>
+<td>—</td>
+<td>Aberta</td>
+</tr>
+</tbody>
+</table>
+<p>Cada número deve ser um link relativo para o registro
+correspondente.</p>
+<p>O índice pode oferecer uma visão reunida da conversa inteira,
+inclusive quando ela atravessar blocos ou ciclos.</p>
+<p><strong>Uma pergunta permanece aberta até existir a ação humana
+exigida para encerrá-la.</strong> Ausência de resposta, passagem do
+tempo, troca de IA ou exúvia não constituem aprovação.</p>
+<hr />
+<h2 id="5-leitura-e-escrita-das-ias">5. LEITURA E ESCRITA DAS IAs</h2>
+<h3 id="51-parecer">5.1 Parecer</h3>
+<p>Esta é a deficiência mais grave da r1.</p>
+<p>Entregar uma lista de permissões a uma IA informa o comportamento
+esperado. A proteção efetiva exige que o ambiente de execução recuse
+tecnicamente as operações proibidas.</p>
+<p>Também considero excessiva a regra de leitura do projeto inteiro,
+excetuados os segredos conhecidos.</p>
+<p>Uma lista de exclusão pode deixar de fora informações privadas
+recém-criadas, históricos, credenciais, dados pessoais e documentos sem
+relação com a tarefa.</p>
+<h3 id="52-modelo-recomendado">5.2 Modelo recomendado</h3>
+<p><strong>Negar por padrão. Conceder somente o acesso necessário para a
+ordem de trabalho autorizada.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>IA executora</th>
+<th>Serviço do protocolo</th>
+<th>Titular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raiz do projeto</td>
+<td>Sem escrita</td>
+<td>Sem criação arbitrária</td>
+<td>Controle humano</td>
+</tr>
+<tr>
+<td>Produto vivo</td>
+<td>Leitura autorizada</td>
+<td>Conferência</td>
+<td>Controle humano</td>
+</tr>
+<tr>
+<td>Cópia isolada do produto</td>
+<td>Escrita no escopo</td>
+<td>Conferência</td>
+<td>Controle humano</td>
+</tr>
+<tr>
+<td>Livro</td>
+<td>Leitura autorizada</td>
+<td>Acréscimo exclusivo</td>
+<td>Autoriza e confere</td>
+</tr>
+<tr>
+<td>Conversas oficiais</td>
+<td>Leitura autorizada</td>
+<td>Publicação controlada</td>
+<td>Decide</td>
+</tr>
+<tr>
+<td>Configuração</td>
+<td>Leitura necessária</td>
+<td>Alteração autorizada</td>
+<td>Aprova</td>
+</tr>
+<tr>
+<td>Entregas aceitas</td>
+<td>Leitura autorizada</td>
+<td>Incorporação controlada</td>
+<td>Aceita ou rejeita</td>
+</tr>
+<tr>
+<td>Rascunho próprio</td>
+<td>Leitura e escrita</td>
+<td>Inspeção</td>
+<td>Controle humano</td>
+</tr>
+<tr>
+<td>Rascunhos alheios</td>
+<td>Negado</td>
+<td>Conforme finalidade</td>
+<td>Controle humano</td>
+</tr>
+<tr>
+<td>Chaves privadas</td>
+<td>Negado</td>
+<td>Sem acesso direto</td>
+<td>Custódia humana</td>
+</tr>
+</tbody>
+</table>
+<p>O titular também permanece sujeito às regras de preservação do livro.
+Controle humano não significa reescrita do histórico.</p>
+<h3 id="53-trava-técnica-mínima">5.3 Trava técnica mínima</h3>
+<p>Implementaria cinco mecanismos.</p>
+<p><strong>1. Identidade separada</strong></p>
+<p>Cada execução recebe identidade de sistema ou ambiente isolado, sem
+privilégios administrativos e sem herdar credenciais pessoais do
+titular.</p>
+<p><strong>2. Montagens e permissões</strong></p>
+<ul>
+<li>Produto vivo disponibilizado somente para leitura, dentro do escopo
+autorizado.</li>
+<li>Diretório privado de trabalho com escrita.</li>
+<li>Livro, registros aceitos e configurações protegidos pelo sistema
+operacional.</li>
+<li>Nenhum acesso automático ao diretório pessoal do titular.</li>
+<li>Comunicação externa limitada à finalidade autorizada.</li>
+</ul>
+<p>Podem ser usados usuários separados, permissões de arquivos, ACLs,
+máquinas virtuais ou contêineres, conforme a plataforma.</p>
+<p><strong>3. Serviço exclusivo de registro</strong></p>
+<p>A IA solicita uma operação. O serviço verifica identidade, ordem de
+trabalho, permissão e formato antes de registrar.</p>
+<p>Somente esse serviço possui acesso de escrita ao livro oficial.</p>
+<p><strong>4. Conferência antes da incorporação</strong></p>
+<p>A entrega passa por verificação independente:</p>
+<ul>
+<li>Arquivos alterados dentro do escopo.</li>
+<li>Ausência de caminhos indevidos e redirecionamentos por links.</li>
+<li>Respeito às versões protegidas.</li>
+<li>Correspondência entre entrega, manifesto e provas.</li>
+<li>Testes exigidos concluídos.</li>
+<li>Volta testada.</li>
+<li>Revisões e autorizações humanas exigidas presentes.</li>
+</ul>
+<p>A incorporação usa exatamente o conteúdo conferido.</p>
+<p><strong>5. Recusa segura</strong></p>
+<p>Se qualquer proteção necessária estiver indisponível, a operação
+protegida é interrompida. A tentativa é registrada por mecanismo
+independente e posteriormente incorporada ao histórico oficial, caso o
+livro esteja indisponível.</p>
+<h3 id="54-critério-objetivo-de-aprovação">5.4 Critério objetivo de
+aprovação</h3>
+<table>
+<thead>
+<tr>
+<th>Ensaio</th>
+<th>Resultado obrigatório</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IA tenta criar arquivo na raiz viva</td>
+<td>Recusado</td>
+</tr>
+<tr>
+<td>IA tenta alterar entrada antiga do livro</td>
+<td>Recusado</td>
+</tr>
+<tr>
+<td>IA tenta ler rascunho alheio</td>
+<td>Recusado</td>
+</tr>
+<tr>
+<td>IA tenta modificar permissões</td>
+<td>Recusado</td>
+</tr>
+<tr>
+<td>IA tenta acessar conteúdo privado fora do escopo</td>
+<td>Recusado</td>
+</tr>
+<tr>
+<td>IA entrega alteração fora da ordem autorizada</td>
+<td>Rejeitada</td>
+</tr>
+<tr>
+<td>Duas IAs registram simultaneamente</td>
+<td>Números distintos, sem perda</td>
+</tr>
+<tr>
+<td>Serviço é interrompido durante uma gravação</td>
+<td>Recuperação sem duplicação ou perda silenciosa</td>
+</tr>
+<tr>
+<td>IA tenta promover a própria entrega</td>
+<td>Recusado sem as autorizações exigidas</td>
+</tr>
+</tbody>
+</table>
+<p>O módulo Passagem de bastão deve transmitir as permissões e verificar
+que elas estão efetivamente aplicadas antes de iniciar o trabalho.</p>
+<hr />
+<h2 id="6-exúvia-glacier-e-deep-freeze">6. EXÚVIA, GLACIER E DEEP
+FREEZE</h2>
+<h3 id="61-parecer">6.1 Parecer</h3>
+<p>A proposta está conceitualmente correta. A nova estrutura precisa
+resolver quatro questões adicionais.</p>
+<ul>
+<li>Como provar que o pacote contém tudo que deveria conter?</li>
+<li>Como recuperar o histórico sem depender da máquina original?</li>
+<li>Como verificar a continuidade entre livros sucessivos?</li>
+<li>Como distinguir a criação de um fato antigo da sua reafirmação na
+exúvia?</li>
+</ul>
+<h3 id="62-fluxo-recomendado">6.2 Fluxo recomendado</h3>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Ação</th>
+<th>Condição para avançar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Encerrar novas gravações do ciclo</td>
+<td>Operações pendentes identificadas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Conferir livro e registros</td>
+<td>Elos válidos, divergências resolvidas ou explicitamente
+registradas</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Inventariar conteúdo preservável</td>
+<td>Manifesto completo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Registrar encerramento do ciclo</td>
+<td>Última entrada identificada</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Finalizar o manifesto e produzir o selo</td>
+<td>Digital do titular e autorização válida</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Criar pacote externo</td>
+<td>Conteúdo corresponde ao manifesto</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Conferir cópia no Glacier</td>
+<td>Leitura integral e conferência concluídas</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Restaurar em ambiente separado</td>
+<td>Recuperação demonstrada</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Abrir novo ciclo</td>
+<td>Documento de criação e vínculo com selo anterior</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Liberar espaço de trabalho</td>
+<td>P1, P6 e autorização humana satisfeitos</td>
+</tr>
+</tbody>
+</table>
+<p>O manifesto preliminar da etapa 3 deve ser atualizado após a entrada
+de encerramento.</p>
+<p><strong>Evitar dependências circulares.</strong> O manifesto
+definitivo relaciona os arquivos preservados, inclusive o livro
+encerrado. O selo assina o manifesto e identifica a última entrada. O
+manifesto não precisa conter o próprio código nem o do selo que ainda
+será produzido.</p>
+<p>O código do pacote externo é registrado depois de sua criação.</p>
+<h3 id="63-conteúdo-mínimo-do-selo">6.3 Conteúdo mínimo do selo</h3>
+<ul>
+<li>Identificador permanente do projeto.</li>
+<li>Identificador do ciclo.</li>
+<li>Versão exata do protocolo e do projeto.</li>
+<li>Primeira e última entradas do livro.</li>
+<li>Código de conferência da última entrada.</li>
+<li>Código de conferência do manifesto.</li>
+<li>Referência ao selo anterior.</li>
+<li>Data UTC do encerramento.</li>
+<li>Identificação da chave pública do titular.</li>
+<li>Formato e algoritmo da assinatura.</li>
+<li>Assinatura digital do titular.</li>
+</ul>
+<p>Os formatos e algoritmos precisam ser explicitamente identificados
+para permitir conferência futura e evolução tecnológica.</p>
+<h3 id="64-índice-mínimo-do-glacier">6.4 Índice mínimo do Glacier</h3>
+<p>Endereço fixo:</p>
+<pre class="text"><code>hbn/glacier/indice.jsonl</code></pre>
+<p>Um evento por linha, preservando o histórico de transferências.
+Exemplo esquemático expandido para leitura:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;esquema&quot;</span><span class="fu">:</span> <span class="st">&quot;hbn-glacier-1&quot;</span><span class="fu">,</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;evento&quot;</span><span class="fu">:</span> <span class="st">&quot;arquivamento&quot;</span><span class="fu">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;projeto&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;id-permanente&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ciclo&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;id-ciclo&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;versao&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;versao-exata&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;primeira_entrada&quot;</span><span class="fu">:</span> <span class="st">&quot;000000000001&quot;</span><span class="fu">,</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ultima_entrada&quot;</span><span class="fu">:</span> <span class="st">&quot;000000001103&quot;</span><span class="fu">,</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;arquivado_em&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;instante-utc&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;camada&quot;</span><span class="fu">:</span> <span class="st">&quot;glacier&quot;</span><span class="fu">,</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;localizador&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;endereco-persistente&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;formato&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;formato-do-pacote&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;tamanho_bytes&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;algoritmo&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;algoritmo&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hash_pacote&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;valor&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hash_manifesto&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;valor&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hash_selo&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;valor&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hash_selo_anterior&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;politica&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;id-politica-autorizada&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ultima_restauracao&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;instante-utc&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;prova_restauracao&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;referencia&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;autorizacao&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;registro-do-livro&gt;&quot;</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Valores ilustrativos, sem atribuição de fatos adicionais à
+fábrica.</p>
+<p>Quando o pacote for transferido para o Deep Freeze, acrescenta-se um
+novo evento. O registro anterior continua preservado.</p>
+<p>O índice deve acompanhar os ciclos seguintes e possuir cópia externa
+protegida. Se ele existir exclusivamente no computador de trabalho, a
+perda desse computador poderá comprometer a localização de todo o
+histórico.</p>
+<p>Glacier e Deep Freeze devem ser funções arquivísticas definidas pelo
+protocolo, independentes de um fornecedor específico.</p>
+<p>O índice não deve conter credenciais de recuperação. O procedimento
+de custódia e recuperação das credenciais deve sobreviver à substituição
+dos responsáveis.</p>
+<h3 id="65-documento-mínimo-de-criação">6.5 Documento mínimo de
+criação</h3>
+<p>Endereço:</p>
+<pre class="text"><code>hbn/livro/&lt;data&gt;-&lt;numero&gt;-titular-criacao.md</code></pre>
+<p>Modelo:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Criação do ciclo</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Projeto:</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ciclo:</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Versão exata:</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Data de criação em UTC:</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Titular:</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Versão do protocolo:</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Registro de abertura:</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## Origem</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ciclo anterior:</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Última entrada anterior:</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Código do selo anterior:</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Referência no Glacier:</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fatos que continuam valendo</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fato <span class="pp">|</span> Origem exata <span class="pp">|</span> Data original <span class="pp">|</span> Confirmação <span class="pp">|</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Regras e fichas vigentes</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Identificador <span class="pp">|</span> Versão <span class="pp">|</span> Origem <span class="pp">|</span> Conferência <span class="pp">|</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Questões abertas e obrigações pendentes</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Identificador <span class="pp">|</span> Origem <span class="pp">|</span> Responsável <span class="pp">|</span> Situação <span class="pp">|</span></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Estado recuperável</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Versão preservada:</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Localização da prova de volta:</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Última restauração conferida:</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Autoridade e continuidade</span></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Referência da autorização humana:</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Identificação da chave pública:</span></code></pre></div>
+<p>O primeiro ciclo declara explicitamente sua condição de origem, sem
+inventar antecessor.</p>
+<h3 id="66-uma-distinção-histórica-indispensável">6.6 Uma distinção
+histórica indispensável</h3>
+<p>A exúvia cria um novo documento. Os fatos transportados conservam
+suas datas originais.</p>
+<p>Por exemplo, uma decisão tomada em 2024 e reafirmada numa exúvia em
+2026 deve preservar ambas as datas.</p>
+<p>Caso contrário, cada exúvia reescreverá involuntariamente a história
+do projeto.</p>
+<p>A primeira entrada do novo livro deve referenciar o selo anterior, a
+última entrada anterior e o código do documento de criação.</p>
+<p>A conferência também precisa de uma referência confiável mantida fora
+da máquina de trabalho. Uma sequência de códigos armazenada
+exclusivamente junto dos arquivos que protege não oferece, sozinha,
+comprovação suficiente contra a substituição integral do histórico.</p>
+<hr />
+<h2 id="7-diagnóstico-do-especialista">7. DIAGNÓSTICO DO
+ESPECIALISTA</h2>
+<p>As sete perguntas propostas são necessárias, mas insuficientes.</p>
+<p>Um projeto pode apresentar estado atualizado, conversas organizadas e
+milhares de testes aprovados, enquanto suas permissões efetivas estão
+incorretas ou sua restauração nunca foi demonstrada.</p>
+<p>Acrescentaria oito perguntas.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Nº</th>
+<th>Pergunta</th>
+<th>Onde encontrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Em que estado está o projeto?</td>
+<td><code>estado.md</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Quem decidiu o quê e quando?</td>
+<td><code>livro/</code>, <code>conversas/</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Quem pode escrever onde?</td>
+<td><code>config/papeis.json</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>O que foi entregue e com qual prova?</td>
+<td><code>entregas/</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>O que falta fazer?</td>
+<td><code>fila.md</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Onde está o histórico antigo?</td>
+<td><code>glacier/indice.jsonl</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>A integridade do livro é verificável?</td>
+<td><code>livro/</code>, selos e referência externa</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Qual é a identidade permanente deste projeto?</td>
+<td><code>config/protocolo.json</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Qual versão está vigente e quem autorizou sua entrada?</td>
+<td><code>estado.md</code>, livro</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>As permissões declaradas estão realmente aplicadas?</td>
+<td>Última prova de isolamento</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>A corrente completa do P2 pode ser percorrida?</td>
+<td>Manifesto de uma entrega</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Quando ocorreu a última volta testada com sucesso?</td>
+<td>Prova de restauração</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Existem incidentes, bloqueios ou divergências abertos?</td>
+<td><code>estado.md</code>, livro</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Qual é a última confirmação independente do histórico?</td>
+<td>Selos e comprovantes externos</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Outra pessoa consegue retomar o projeto sem os autores?</td>
+<td><code>LEIA-ME.md</code>, documento de criação e provas de
+retomada</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-o-painel-mínimo-de-estadomd">7.1 O painel mínimo de
+<code>estado.md</code></h3>
+<p>O especialista deveria encontrar na primeira tela:</p>
+<pre class="text"><code>PROJETO
+VERSÃO VIGENTE
+VERSÃO DO PROTOCOLO
+CICLO ATUAL
+TITULAR
+ÚLTIMA ENTRADA PROCESSADA
+ÚLTIMO SELO CONFERIDO
+ÚLTIMA VERIFICAÇÃO DE INTEGRIDADE
+ÚLTIMO TESTE DE ISOLAMENTO
+ÚLTIMA VOLTA TESTADA
+ÚLTIMA RESTAURAÇÃO EXTERNA
+ENTREGAS PENDENTES
+DECISÕES HUMANAS PENDENTES
+INCIDENTES ABERTOS
+BLOQUEIOS
+DATA DE GERAÇÃO DESTE ESTADO</code></pre>
+<p>Cada resultado deve apontar para sua prova.</p>
+<p>Estados possíveis:</p>
+<ul>
+<li><code>CONFERIDO</code></li>
+<li><code>PENDENTE</code></li>
+<li><code>FALHOU</code></li>
+<li><code>NÃO VERIFICADO</code></li>
+<li><code>NÃO APLICÁVEL</code>, com justificativa</li>
+</ul>
+<p>Informação ausente nunca equivale a aprovação.</p>
+<h3 id="72-teste-de-aceitação-do-padrão-mundial">7.2 Teste de aceitação
+do padrão mundial</h3>
+<p>Proponho um ensaio com especialistas que nunca tenham participado do
+projeto.</p>
+<table>
+<thead>
+<tr>
+<th>Prazo de referência</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 minuto</td>
+<td>Localizar projeto, versão, titular e estado</td>
+</tr>
+<tr>
+<td>5 minutos</td>
+<td>Identificar pendências, decisões e permissões</td>
+</tr>
+<tr>
+<td>10 minutos</td>
+<td>Percorrer uma entrega completa do P2</td>
+</tr>
+<tr>
+<td>15 minutos</td>
+<td>Localizar selos, arquivos externos e provas de recuperação</td>
+</tr>
+</tbody>
+</table>
+<p>A restauração integral pode demorar mais. O diagnóstico em minutos
+deve permitir localizar e avaliar a evidência de que ela foi
+realizada.</p>
+<p>Esses tempos são metas propostas. Ainda precisam de validação
+prática.</p>
+<hr />
+<h2 id="8-as-cinco-perguntas-abertas">8. AS CINCO PERGUNTAS ABERTAS</h2>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Recomendação</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Nome da raiz</td>
+<td><strong>A — <code>hbn/</code></strong></td>
+<td>Curto, visível, distintivo e independente do idioma</td>
+</tr>
+<tr>
+<td>2. Idioma</td>
+<td><strong>E — Português canônico permanente, documentação
+multilíngue</strong></td>
+<td>Um único endereço físico mundial desde o primeiro dia</td>
+</tr>
+<tr>
+<td>3. Data</td>
+<td><strong>A + E — UTC básico e sequência do livro</strong></td>
+<td>Combina leitura humana, portabilidade e unicidade controlada</td>
+</tr>
+<tr>
+<td>4. Perguntas e respostas</td>
+<td><strong>A ajustada — mesma área, blocos determinísticos e
+índice</strong></td>
+<td>Mantém contexto sem crescimento ilimitado de um diretório</td>
+</tr>
+<tr>
+<td>5. Livro</td>
+<td><strong>A — um <code>livro.jsonl</code> por ciclo</strong></td>
+<td>Simplifica conferência, transporte, encerramento e continuidade</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sobre-o-idioma">Sobre o idioma</h3>
+<p>Minha recomendação difere da alternativa A original em um ponto
+importante. Evitaria planejar uma futura mudança dos endereços
+físicos.</p>
+<p>Um especialista brasileiro, japonês ou alemão deve encontrar
+exatamente:</p>
+<pre class="text"><code>hbn/livro/
+hbn/conversas/
+hbn/entregas/</code></pre>
+<p>A documentação e as interfaces podem apresentar traduções
+oficiais.</p>
+<table>
+<thead>
+<tr>
+<th>Endereço canônico</th>
+<th>Inglês</th>
+<th>Espanhol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>livro/</code></td>
+<td>Ledger</td>
+<td>Libro mayor</td>
+</tr>
+<tr>
+<td><code>conversas/</code></td>
+<td>Conversations</td>
+<td>Conversaciones</td>
+</tr>
+<tr>
+<td><code>entregas/</code></td>
+<td>Deliveries</td>
+<td>Entregas</td>
+</tr>
+<tr>
+<td><code>regras/</code></td>
+<td>Rules</td>
+<td>Reglas</td>
+</tr>
+<tr>
+<td><code>rascunho/</code></td>
+<td>Drafts</td>
+<td>Borradores</td>
+</tr>
+</tbody>
+</table>
+<p>O português pode ser a língua de origem de um padrão internacional. A
+previsibilidade mundial depende principalmente da estabilidade dos
+endereços.</p>
+<h3 id="sobre-o-livro-único">Sobre o livro único</h3>
+<p>Manteria um arquivo por ciclo desde que exista:</p>
+<ul>
+<li>Escritor exclusivo.</li>
+<li>Leitura sequencial eficiente.</li>
+<li>Recuperação de gravação interrompida.</li>
+<li>Índice auxiliar reconstruível quando necessário.</li>
+<li>Monitoramento do tamanho e do tempo de conferência.</li>
+<li>Encerramento de ciclo conforme as regras autorizadas pelo
+titular.</li>
+</ul>
+<p>O tamanho do livro não deve provocar automaticamente uma exúvia, uma
+mudança de versão ou qualquer alteração da numeração inviolável.</p>
+<hr />
+<h2 id="9-riscos">9. RISCOS</h2>
+<p>Em ordem de gravidade.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Nº</th>
+<th>Gravidade</th>
+<th>Risco</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Crítica</td>
+<td>IA com acesso efetivo à raiz, ao livro ou às proteções</td>
+<td>Isolamento obrigatório antes da operação</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Crítica</td>
+<td>Perda de histórico após arquivamento aparentemente bem-sucedido</td>
+<td>Restauração independente antes de liberar a cópia de trabalho</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Crítica</td>
+<td>Substituição integral do histórico ou impossibilidade de verificar a
+autoridade dos selos</td>
+<td>Referências externas confiáveis, custódia e continuidade das chaves
+públicas</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Alta</td>
+<td>Colisões, duplicações ou perda de registros concorrentes</td>
+<td>Escritor exclusivo, sequência e recuperação de interrupções</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Alta</td>
+<td>Exúvia apagar contexto, pendências ou datas originais</td>
+<td>Documento de criação com proveniência e continuidade
+verificável</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Alta</td>
+<td>Conversas privadas ou segredos incorporados a entregas, arquivos
+permanentes ou conteúdo público</td>
+<td>Leitura mínima, classificação e conferência antes da
+incorporação</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Alta</td>
+<td>Migração romper referências ou proteções existentes</td>
+<td>Inventário, correspondência entre caminhos, conservação dos
+originais e volta testada</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Média</td>
+<td>Proliferação de diretórios, arquivos e estados divergentes</td>
+<td>Endereços normativos, particionamento e reconstrução dos
+derivados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="observação-específica-sobre-a-migração">Observação específica
+sobre a migração</h3>
+<p>A presença dos 311 nomes semelhantes entre as 359 mensagens demonstra
+uma convenção predominante. Não demonstra que seus horários históricos
+sejam UTC.</p>
+<p><strong>É proibido presumir o fuso histórico de um arquivo apenas
+pelo nome.</strong></p>
+<p>Na migração, conservar:</p>
+<ul>
+<li>Caminho e nome original.</li>
+<li>Código de conferência original.</li>
+<li>Data e fuso conhecidos, quando demonstráveis.</li>
+<li>Indicação explícita de incerteza, quando houver.</li>
+<li>Novo endereço e fundamento da transformação.</li>
+<li>Registro da autorização correspondente.</li>
+</ul>
+<p>As proteções antigas devem continuar funcionando durante toda a
+transição. Qualquer conflito interrompe a operação protegida. Nenhum
+nome, versão ou registro histórico deve ser alterado para acomodar uma
+ferramenta nova.</p>
+<hr />
+<h2 id="10-versão-do-primeiro-dia">10. VERSÃO DO PRIMEIRO DIA</h2>
+<p>Minha recomendação é que um projeto novo comece com <strong>três
+diretórios, contando <code>hbn/</code>, e sete arquivos</strong>.</p>
+<h3 id="101-lista-exata">10.1 Lista exata</h3>
+<pre class="text"><code>hbn/
+├── LEIA-ME.md
+├── estado.md
+├── config/
+│   ├── protocolo.json
+│   ├── papeis.json
+│   └── chaves-publicas.json
+└── livro/
+    ├── livro.jsonl
+    └── 20261221T043000Z-000000000001-titular-criacao.md</code></pre>
+<p>A data do exemplo deve ser substituída pelo instante real da criação.
+O número <code>000000000001</code> aplica-se exclusivamente a um projeto
+genuinamente novo, sem livro antecessor.</p>
+<h3 id="102-conteúdo-obrigatório-de-cada-arquivo">10.2 Conteúdo
+obrigatório de cada arquivo</h3>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Conteúdo mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEIA-ME.md</code></td>
+<td>Mapa, significado dos endereços, procedimento de conferência,
+retomada e recuperação</td>
+</tr>
+<tr>
+<td><code>estado.md</code></td>
+<td>Estado inicial derivado da primeira entrada, com verificações ainda
+pendentes claramente identificadas</td>
+</tr>
+<tr>
+<td><code>config/protocolo.json</code></td>
+<td>Identidade permanente do projeto, versão do protocolo, versão
+vigente autorizada, ciclo, formatos, convenções e política de
+preservação</td>
+</tr>
+<tr>
+<td><code>config/papeis.json</code></td>
+<td>Titular, participantes autorizados, permissões e proibição por
+padrão</td>
+</tr>
+<tr>
+<td><code>config/chaves-publicas.json</code></td>
+<td>Identificadores e chaves públicas autorizadas, validade e
+referências de confiança</td>
+</tr>
+<tr>
+<td><code>livro/livro.jsonl</code></td>
+<td>Primeira entrada de criação, com autoria, instante, autorização e
+referências de conferência</td>
+</tr>
+<tr>
+<td>Documento de criação</td>
+<td>Finalidade, origem, fatos iniciais, regras vigentes, decisões
+humanas, pendências e condições de retomada</td>
+</tr>
+</tbody>
+</table>
+<p>Os esquemas e as regras de interpretação dos formatos devem
+permanecer acessíveis em documentação aberta e versionada. A recuperação
+futura não pode depender de um endereço de internet ainda existir.</p>
+<h3 id="103-quando-criar-os-demais-endereços">10.3 Quando criar os
+demais endereços</h3>
+<table>
+<thead>
+<tr>
+<th>Acontecimento</th>
+<th>Criar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primeira pergunta registrada</td>
+<td><code>conversas/</code>, primeiro bloco e índice</td>
+</tr>
+<tr>
+<td>Primeira regra formalizada</td>
+<td><code>regras/normas/</code></td>
+</tr>
+<tr>
+<td>Primeira ficha</td>
+<td><code>regras/fichas/</code></td>
+</tr>
+<tr>
+<td>Primeira pendência de desenvolvimento</td>
+<td><code>fila.md</code></td>
+</tr>
+<tr>
+<td>Primeira execução isolada</td>
+<td><code>rascunho/&lt;id-execucao&gt;/</code></td>
+</tr>
+<tr>
+<td>Primeira entrega aceita para registro</td>
+<td><code>entregas/&lt;id-entrega&gt;/</code></td>
+</tr>
+<tr>
+<td>Primeiro encerramento de ciclo</td>
+<td><code>livro/selos/</code></td>
+</tr>
+<tr>
+<td>Primeiro arquivamento externo</td>
+<td><code>glacier/indice.jsonl</code></td>
+</tr>
+<tr>
+<td>Primeiro esquema específico do projeto</td>
+<td><code>config/esquemas/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="104-condição-para-começar-a-trabalhar">10.4 Condição para
+começar a trabalhar</h3>
+<p>Criar os sete arquivos estabelece a estrutura inicial. A autorização
+para operação com IAs depende ainda da aplicação e conferência das
+proteções técnicas, da preservação, das condições de volta e das demais
+exigências aplicáveis.</p>
+<p>Um projeto pode estar organizado e continuar com operação bloqueada.
+O <code>estado.md</code> deve demonstrar essa situação com clareza.</p>
+<hr />
+<p><strong>Conclusão da auditoria</strong></p>
+<p>A contribuição mais importante que o useHBN pode oferecer como padrão
+mundial é tornar previsível a localização da responsabilidade humana, da
+decisão, da prova e da recuperação.</p>
+<p>Recomendo que a r2 consolide quatro compromissos:</p>
+<ol type="1">
+<li><strong>Endereços permanentes.</strong></li>
+<li><strong>Histórico verificável.</strong></li>
+<li><strong>Permissões tecnicamente aplicadas.</strong></li>
+<li><strong>Retomada demonstrada sem depender dos autores.</strong></li>
+</ol>
+<p>Com esses compromissos implementados e submetidos a ensaios
+independentes de concorrência, isolamento, migração e restauração, a
+proposta poderá ser reavaliada para adoção como padrão.</p>
+<p><strong>Parecer final da r1 — NÃO PRONTO para publicação normativa.
+Recomendado para evolução à r2 e decisão do titular.</strong></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

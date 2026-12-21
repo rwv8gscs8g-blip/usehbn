@@ -1,0 +1,335 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Ensaio da linguagem Rattle · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Ensaio da linguagem Rattle</h1><p><em>Codex (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="relatório-do-ensaio-da-rattle-p12-4-do-usehbn">Relatório do
+ensaio da Rattle (P12-4 do useHBN)</h1>
+<p>Data: 21/12/2026, madrugada. Máquina: MacBook (Apple M2 Max, ARM, 32
+GiB de memória, 12 núcleos). Pasta do ensaio:
+<code>usehbn/versao_4_0_0/Provisorio/Ensaio-Rattle/</code>. Nada foi
+escrito no Credenciamento. Nenhuma cópia do aplicativo foi compilada, e
+nenhum número foi queimado.</p>
+<h2 id="1-em-uma-frase">1. Em uma frase</h2>
+<p>O compilador da Rattle não pode ser montado neste MacBook, porque o
+fabricante só oferece a Rattle para Linux em processador Intel/AMD de 64
+bits. A parte que prova a matemática (o verificador AnTT) montou e
+funcionou: provei duas propriedades da regra do rodízio, e o verificador
+recusou as afirmações falsas que coloquei de propósito.</p>
+<h2 id="2-origem-do-código">2. Origem do código</h2>
+<ul>
+<li>O endereço oficial veio da página rattlelang.dev, que aponta para o
+repositório da Anthropic no GitHub (anthropics/rattle). Conferi pelo
+próprio GitHub que o repositório pertence à organização da Anthropic,
+usa licença Apache 2.0 e foi publicado em 17/12/2026. A página
+rattlelang.dev diz que é um guia independente, sem vínculo com a
+Anthropic. Usei a página só para achar o endereço e segui as instruções
+do próprio repositório.</li>
+<li>Baixei só a versão mais recente: 59.151 arquivos, 966 MB, em 28
+segundos.</li>
+<li>Antes de rodar qualquer coisa, li as instruções de montagem e os
+roteiros que rodam durante a montagem do verificador. Eles só leem a
+versão do compilador e usam uma pasta temporária nos testes. Não acessam
+a rede, não apagam nada fora do que montam e não tocam em pastas do
+usuário.</li>
+</ul>
+<h2 id="3-o-que-o-fabricante-exige-e-por-que-o-compilador-não-montou">3.
+O que o fabricante exige, e por que o compilador não montou</h2>
+<p>As próprias instruções do repositório pedem:</p>
+<table>
+<thead>
+<tr>
+<th>Exigência</th>
+<th>O MacBook tem</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux em processador x86-64 com AVX2</td>
+<td>macOS em processador ARM</td>
+<td><strong>Impede.</strong> O fabricante diz que só existe esse
+alvo</td>
+</tr>
+<tr>
+<td>32 GiB de memória para montar o compilador</td>
+<td>32 GiB no total, divididos com o sistema</td>
+<td><strong>Impede na prática</strong></td>
+</tr>
+<tr>
+<td>4 a 6 horas de montagem em 12 núcleos</td>
+<td>12 núcleos, mas exigiria emulação</td>
+<td>Seriam dias sob emulação</td>
+</tr>
+<tr>
+<td>Cerca de 100 GB de disco para a bateria de testes</td>
+<td>114 GiB livres, com piso de 105</td>
+<td><strong>Impede.</strong> Ultrapassaria o piso</td>
+</tr>
+</tbody>
+</table>
+<p>Para contornar, seria preciso instalar uma máquina virtual Linux x86
+no Mac, o que é uma instalação no sistema e exige o seu sim. Mesmo
+assim, o disco e a memória não bastariam. Por isso parei aqui e não
+instalei nada.</p>
+<p><strong>Bateria de testes da Rattle: não rodou.</strong> Contei os
+testes que o repositório declara: 152 programas de teste, 149 programas
+de exemplo, 1.941 bibliotecas com provas, 45 testes de roteiro e 10
+testes do verificador. Nenhum deles foi executado neste ensaio.</p>
+<h2 id="4-o-que-montou-e-rodou-o-verificador-antt">4. O que montou e
+rodou: o verificador AnTT</h2>
+<p>O AnTT é o verificador de provas sobre o qual a Rattle se apoia: é
+ele que confere os contratos e as provas. É escrito em Rust e o
+fabricante diz que só o testou a fundo em Linux, mas montou no Mac.</p>
+<ul>
+<li>Ferramentas: Rust nightly de 15/08/2026 (rustc 1.99.0-nightly), na
+versão fixada pelo repositório. Instalei essa versão <strong>dentro da
+pasta do ensaio</strong>, sem mexer no Rust usado pela fábrica.</li>
+<li>Montagem: 9 min 48 s, com pico de 5,5 GB de memória.</li>
+<li>Disco: o ensaio inteiro ocupa 2,1 GB (repositório, ferramentas e
+verificador montado). O disco ficou sempre acima de 110 GiB, vigiado a
+cada 20 segundos. A montagem de testes chegou a ocupar 3,9 GB e apaguei
+esses arquivos intermediários depois. Fechou com 114 GiB livres.</li>
+<li>Biblioteca padrão do AnTT conferida: 85 módulos e 2.178 declarações
+aceitas, nenhuma recusada.</li>
+<li>Bateria do verificador (o teste que confere o que ele deve aceitar e
+o que deve recusar): <strong>11 de 11 passaram.</strong> Na primeira
+rodada passaram 9 e falharam 2, com esta mensagem literal: "run this
+gate with debug assertions on, as plain <code>cargo test</code> does". A
+falha foi minha: rodei no modo otimizado, e esses dois testes exigem o
+modo de depuração. Repeti os dois no modo certo e passaram.</li>
+</ul>
+<p>Limitações encontradas no Mac:</p>
+<ul>
+<li><strong>O núcleo lento, o único que foi verificado, só roda em
+Linux.</strong> Mensagem literal: "the proved kernel runs on Linux
+alone". As provas foram conferidas só pelo núcleo rápido, que não foi
+verificado.</li>
+<li><strong>Sem cache no Mac</strong>, porque o AnTT procura o próprio
+executável num caminho que só existe no Linux. O resultado das provas
+não muda, só fica mais lento em projetos grandes.</li>
+</ul>
+<h2 id="5-o-ensaio-do-rodízio">5. O ensaio do rodízio</h2>
+<p>Regra escolhida, tirada das fichas da V13 (só leitura): <strong>no
+aceite, a empresa vai para o fim da fila daquela atividade, e as demais
+mantêm a ordem.</strong> O ensaio usa uma fila só, com dados sintéticos
+(as empresas são números).</p>
+<p>Escrevi a mesma regra de três formas:</p>
+<p><strong>a) Rust, com testes</strong>
+(<code>ensaio-rust-rodizio/</code>)</p>
+<ul>
+<li>7 testes, <strong>7 passaram</strong>. Montagem e testes em 1,5
+segundo.</li>
+<li>Um dos testes confere todas as filas de 0 a 7 empresas, em todas as
+posições (28 casos): o tamanho não muda, nenhuma empresa some ou se
+repete, a escolhida fica no fim e a ordem das outras se mantém. Outro
+teste confere que uma volta completa do rodízio devolve a fila original,
+para filas de 1 a 9 empresas.</li>
+</ul>
+<p><strong>b) Prova matemática no AnTT</strong>
+(<code>ensaio-antt-rodizio/</code>)</p>
+<ul>
+<li><strong>10 declarações aceitas, nenhuma recusada e nenhuma
+lacuna</strong>, em 0,47 segundo. Passou na primeira tentativa.</li>
+<li>Teorema 1: o aceite <strong>nunca</strong> muda o tamanho da fila,
+seja qual for a fila e a posição.</li>
+<li>Teorema 2: para qualquer posição válida, depois do aceite a empresa
+que estava ali <strong>é a última da fila</strong>.</li>
+<li>Exemplo conferido por cálculo: na fila 10, 20, 30, 40, aceitar a
+posição 1 dá 10, 30, 40, 20.</li>
+<li><strong>Contraprova</strong>
+(<code>ensaio-antt-rodizio-contraprova/</code>): numa cópia, acrescentei
+três afirmações falsas. O verificador recusou o exemplo errado,
+mostrando a diferença exata, e recusou a afirmação de que "a fila
+cresce". A terceira, que não tem a condição de posição válida, ficou
+como prova incompleta, sem ser aceita. Ou seja, o verificador não aceita
+qualquer coisa.</li>
+</ul>
+<p><strong>c) Rascunho em Rattle</strong>
+(<code>ensaio-rattle-rodizio/</code>)</p>
+<ul>
+<li>Contém o contrato completo: quem chama precisa provar que a posição
+existe, e a função garante que a fila nova é a antiga sem a escolhida,
+com ela no fim. Tem também a descrição do que precisa ser provado no
+laço.</li>
+<li><strong>Não foi compilado nem provado</strong>, porque não há
+compilador. Pode ter erros de nome e de forma. Serve só para medir o
+esforço de escrever o contrato.</li>
+</ul>
+<h2 id="6-comparação-com-o-rust">6. Comparação com o Rust</h2>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Rust (fábrica atual)</th>
+<th>Rattle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rodou neste Mac?</td>
+<td>Sim, em segundos</td>
+<td>Não. Só o verificador AnTT rodou</td>
+</tr>
+<tr>
+<td>Velocidade do programa</td>
+<td>Conhecida e madura</td>
+<td>O fabricante diz que se compara a um compilador otimizado padrão,
+sem medição independente. Não pude medir</td>
+</tr>
+<tr>
+<td>O que se garante</td>
+<td>O que os testes experimentam: 28 filas pequenas, mais os
+exemplos</td>
+<td>Para <strong>todas</strong> as filas de qualquer tamanho, uma vez
+provado. Na Rattle completa, a garantia desceria até o código de
+máquina</td>
+</tr>
+<tr>
+<td>Esforço</td>
+<td>Baixo</td>
+<td>O contrato e a prova pura foram simples. A prova do laço sobre a
+memória real exigiria bem mais trabalho, que não pude medir</td>
+</tr>
+<tr>
+<td>Sistemas</td>
+<td>Mac, Windows e Linux (exigência do LIVRO 969)</td>
+<td><strong>Só Linux x86-64.</strong> Não atende a regra dos três
+sistemas</td>
+</tr>
+<tr>
+<td>Maturidade</td>
+<td>Linguagem estável</td>
+<td>Prévia de pesquisa, sem manutenção nem auditoria de segurança. O
+fabricante diz para não usar em produção e admite falhas conhecidas na
+tradução do código e no próprio verificador</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O que a prova garante e os testes do Rust não
+garantem:</strong> os testes conferem os casos que alguém escolheu. A
+prova cobre todos os casos possíveis, inclusive uma fila de 10 mil
+empresas que nenhum teste experimentou. <strong>O que a prova não
+garante:</strong> que a regra escrita seja a regra certa. Se a
+especificação estiver errada, a prova prova a coisa errada. Por isso o
+contrato continua precisando de leitura humana, e o próprio fabricante
+pede isso.</p>
+<p><strong>O que foi difícil:</strong> só a plataforma. A escrita das
+provas puras foi direta, porque o guia e a biblioteca são bem
+documentados.</p>
+<h2 id="7-recomendação">7. Recomendação</h2>
+<p><strong>Seguir observando.</strong> A Rattle não serve ainda para o
+Credenciamento. Primeiro, só roda em Linux x86-64, e a regra do titular
+exige o mesmo código em Mac, Windows e Linux. Segundo, o próprio
+fabricante diz que não é auditada nem serve para produção. A ideia,
+porém, combina com a cadeia regra → ficha → código → testes → prova: o
+verificador funcionou bem no Mac e escrever provas da regra do rodízio
+foi simples.</p>
+<p>Um ensaio maior só faz sentido com uma máquina Linux x86-64 com pelo
+menos 32 GiB de memória e uns 100 GB livres. Essa decisão é do titular,
+porque envolve máquina ou custo. Até lá, o verificador AnTT já montado
+permite treinar a escrita de especificações das fichas como matemática,
+sem tocar no aplicativo.</p>
+<h2 id="8-arquivos-e-conferência">8. Arquivos e conferência</h2>
+<ul>
+<li><code>rattle/</code>: repositório oficial, versão 3237c149 de
+17/12/2026.</li>
+<li><code>ensaio-rust-rodizio/</code>,
+<code>ensaio-antt-rodizio/</code>,
+<code>ensaio-antt-rodizio-contraprova/</code>,
+<code>ensaio-rattle-rodizio/</code>: o ensaio.</li>
+<li><code>medidas/</code>: roteiros e registros de montagem, testes e
+disco.</li>
+<li><code>.ferramentas/</code>: o Rust nightly e o cache, locais ao
+ensaio. Para limpar tudo, basta apagar a pasta
+<code>Ensaio-Rattle/</code> inteira.</li>
+<li>Impressões digitais (SHA-256): verificador <code>antt</code>
+9b401ea7…e52e; prova do rodízio 0f138eed…ee86; Rust do rodízio
+8c7ff609…072c; rascunho Rattle f6c466d8…4de2.</li>
+</ul>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

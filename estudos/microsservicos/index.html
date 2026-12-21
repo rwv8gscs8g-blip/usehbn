@@ -1,0 +1,530 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Lições dos sistemas com milhares de chamadas simultâneas · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Lições dos sistemas com milhares de chamadas simultâneas</h1><p><em>Codex (OpenAI), com fontes · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p><strong>Para o useHBN, eu começaria com muitas ferramentas entregando
+em paralelo e um único sequenciador lógico por ciclo.</strong> Cada
+ferramenta cria o identificador da entrega, inclusive offline. O serviço
+atribui o número oficial quando grava a decisão no livro do ciclo. Se a
+resposta se perder, a ferramenta reenvia a mesma entrega e recupera o
+mesmo resultado.</p>
+<p>Essa é a lição central dos sistemas que atendem muitas chamadas
+simultâneas. Eles distribuem o trabalho que pode acontecer em paralelo,
+limitam o que aceitam durante picos e coordenam apenas as operações que
+precisam de uma ordem comum. Para o useHBN, <strong>o identificador
+responde “qual entrega?”, a hora UTC responde “quando foi registrada
+pelo relógio indicado?” e o número do livro responde “em que ordem a
+decisão entrou?”</strong>. <a
+href="https://kafka.apache.org/41/design/design/">Arquitetura do Apache
+Kafka</a>, <a
+href="https://sre.google/sre-book/handling-overload/">Google SRE sobre
+sobrecarga</a></p>
+<h2 id="1-identificadores-distribuídos">1. Identificadores
+distribuídos</h2>
+<p>Há duas famílias. Snowflake, Sonyflake e o esquema do Instagram
+combinam hora, número da máquina ou partição e contador local. Cada
+emissor gera IDs sem consultar os outros a cada chamada, depois de
+receber uma identidade exclusiva. UUIDv7, ULID e KSUID combinam hora com
+aleatoriedade. Dispensam o cadastro de máquinas e oferecem unicidade
+probabilística, que deve ser reforçada no serviço por uma restrição de
+unicidade.</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Como gera e qual o tamanho</th>
+<th>Relógio, vantagens e custos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snowflake, Twitter/X</strong></td>
+<td>Inteiro de 64 bits, com 41 bits de tempo em milissegundos, 10 para
+datacenter e máquina, 12 para sequência e 1 de sinal.</td>
+<td>Compacto. O código original rejeita a geração quando o relógio volta
+e espera o próximo milissegundo quando a sequência se esgota. Precisa
+administrar os IDs das máquinas. <a
+href="https://blog.x.com/en/engineering/the-infrastructure-behind-twitter-scale">Engenharia
+do X</a>, <a
+href="https://github.com/twitter-archive/snowflake/blob/snowflake-2010/src/main/scala/com/twitter/service/snowflake/IdWorker.scala">código
+original</a></td>
+</tr>
+<tr>
+<td><strong>Sonyflake</strong></td>
+<td>Inteiro de 64 bits com 63 bits usados. Por padrão, 39 para tempo em
+unidades de 10 ms, 8 para sequência e 16 para máquina.</td>
+<td>Reserva mais espaço para máquinas e menos para a sequência. Com o
+processo em execução, mantém o último tempo lógico quando o relógio
+recua, avança a sequência e espera quando ela dá a volta. A
+exclusividade do ID da máquina continua necessária. <a
+href="https://github.com/sony/sonyflake">Documentação da Sony</a>, <a
+href="https://github.com/sony/sonyflake/blob/v2.2.0/sonyflake.go">implementação</a></td>
+</tr>
+<tr>
+<td><strong>Instagram</strong></td>
+<td>O esquema publicado usa um inteiro de 64 bits com 41 para
+milissegundos, 13 para a partição lógica e 10 para uma sequência local
+do PostgreSQL reduzida módulo 1.024.</td>
+<td>Gera o ID no próprio banco da partição. O exemplo consulta o relógio
+diretamente e não mostra tratamento de retrocesso. O contador reduzido
+pode voltar ao mesmo valor, por isso o exemplo não serve como garantia
+geral para relógios e cargas arbitrários. <a
+href="https://medium.com/instagram-engineering/sharding-ids-at-instagram-1cf5a71e5a5c">Engenharia
+do Instagram</a></td>
+</tr>
+<tr>
+<td><strong>UUIDv7</strong></td>
+<td>128 bits, ou 36 caracteres na forma usual. Usa 48 bits de tempo Unix
+em milissegundos. Dos demais, 74 podem ser aleatórios ou incluir
+precisão adicional e contador, conforme a implementação.</td>
+<td>Padrão aberto, sem número de máquina. A monotonicidade local depende
+do gerador. Um relógio atrasado pode afetar a ordenação entre
+dispositivos. <a
+href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7">RFC 9562,
+§§ 5.7 e 6.2</a></td>
+</tr>
+<tr>
+<td><strong>ULID</strong></td>
+<td>128 bits, ou 26 caracteres em Base32. Usa 48 bits para milissegundos
+e 80 para aleatoriedade.</td>
+<td>Texto mais curto. O modo monotônico descrito incrementa a parte
+final dentro do mesmo milissegundo. O comportamento sob retrocesso
+depende da biblioteca. <a
+href="https://github.com/ulid/spec">Especificação ULID</a></td>
+</tr>
+<tr>
+<td><strong>KSUID, Segment</strong></td>
+<td>160 bits, ou 27 caracteres em Base62. Usa 32 bits de tempo em
+segundos e 128 de aleatoriedade.</td>
+<td>Texto curto e sem cadastro de máquinas. A ordenação por horário tem
+resolução de um segundo e acompanha o relógio de origem. Maiúsculas e
+minúsculas fazem parte da codificação. <a
+href="https://github.com/segmentio/ksuid">Segment, biblioteca
+KSUID</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lição para o useHBN.</strong> Usar UUIDv7 gerado por
+biblioteca estabelecida. Persistir o ID antes do primeiro envio e
+conservá-lo nas tentativas seguintes. Se o mesmo ID chegar com conteúdo
+diferente, registrar a colisão ou o uso indevido e mostrar um conflito.
+A sequência do livro continua válida mesmo se dois relógios
+discordarem.</p>
+<h2 id="2-registro-ordenado-de-eventos">2. Registro ordenado de
+eventos</h2>
+<p><strong>Kafka.</strong> No LinkedIn, o Kafka distribui fluxos de
+eventos em <em>partições</em>. Cada partição é um log com sua própria
+ordem. O <em>offset</em> é a posição do evento dentro daquela partição.
+Produtores e consumidores podem trabalhar em paralelo em partições
+diferentes. Uma partição muito movimentada, porém, continua limitada
+pela sua própria capacidade. O produtor idempotente evita duplicatas
+geradas pelas repetições cobertas pelo protocolo do produtor. Transações
+Kafka podem gravar juntos os resultados e os offsets consumidos, com
+leitura de resultados confirmados. Esse “exatamente uma vez” vale no
+fluxo configurado entre tópicos Kafka. Um banco externo ou uma API de
+pagamento precisa participar da garantia pelo seu próprio mecanismo.
+Políticas de retenção e compactação também tornam inadequado tratar
+qualquer tópico como arquivo permanente por padrão. <a
+href="https://kafka.apache.org/intro/">Kafka, introdução</a>, <a
+href="https://kafka.apache.org/41/design/design/">Kafka, garantias de
+entrega</a>, <a
+href="https://engineering.linkedin.com/teams/data/data-infrastructure/streams-streams-processing">Engenharia
+do LinkedIn</a></p>
+<p><strong>Event sourcing e contabilidade.</strong> Em <em>event
+sourcing</em>, o sistema acrescenta fatos ao histórico e pode
+reconstruir a tela ou o estado atual a partir deles. Corrigir um fato
+significa acrescentar uma correção. Isso ajuda a auditar, mas exige
+manter leitores compatíveis com eventos antigos. Na contabilidade por
+partidas dobradas, o diário registra os lançamentos cronologicamente e
+cada operação tem débitos e créditos que se equilibram. O Monzo usa esse
+princípio em seu ledger. O equilíbrio é uma regra que o sistema verifica
+antes de aceitar o lançamento. <a
+href="https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing">Microsoft,
+Event Sourcing</a>, <a
+href="https://monzo.com/blog/2022/02/18/how-we-calculate-balances">Monzo,
+cálculo de saldos</a>, <a
+href="https://www.moderntreasury.com/journal/how-to-scale-a-ledger-part-v">Modern
+Treasury, imutabilidade e partidas dobradas</a></p>
+<p><strong>Certificate Transparency.</strong> Os logs de certificados
+acrescentam registros e publicam um resumo assinado da árvore de Merkle.
+Uma prova de inclusão comprova que determinado item aparece naquela
+árvore. Uma prova de consistência comprova que o histórico novo estende
+o anterior. Isso permite verificar itens sem baixar o livro inteiro, ao
+custo de manter a árvore, publicar provas e contar com observadores
+independentes. <a href="https://www.rfc-editor.org/rfc/rfc9162.html">RFC
+9162</a></p>
+<p><strong>Lição para o useHBN.</strong> Copiar a ordem por ciclo do
+Kafka, as correções por acréscimo do <em>event sourcing</em> e a
+validação antes de registrar dos bancos. Aplicar partidas dobradas se
+houver movimentação financeira a contabilizar. Para o histórico de
+trabalho, a regra equivalente é verificável de outra forma, por exemplo,
+toda decisão aponta para uma entrega e toda correção aponta para o
+registro corrigido.</p>
+<h2 id="3-idempotência-e-repetição">3. Idempotência e repetição</h2>
+<p>Se o serviço gravou a entrega e a rede caiu antes da resposta, o
+cliente fica sem saber o resultado. Reenviar é a opção segura quando o
+servidor reconhece a mesma operação. Na API v1 da Stripe, a mesma chave
+e os mesmos parâmetros recuperam a resposta registrada, inclusive certos
+erros. A Stripe pode remover a chave depois de pelo menos 24 horas. Um
+cliente useHBN pode voltar de um período offline maior, então essa
+janela não deve ser copiada. <a
+href="https://docs.stripe.com/api/idempotent_requests">Stripe,
+requisições idempotentes</a></p>
+<p>Em <em>at-least-once</em>, o transporte pode entregar a mesma
+mensagem mais de uma vez. Para o efeito acontecer uma vez, o consumidor
+persiste a deduplicação junto com o efeito. O <em>transactional
+outbox</em> resolve outro ponto de falha. Se a decisão precisa gerar uma
+notificação, o serviço grava a decisão e a tarefa de notificar na mesma
+transação. Um processo separado envia a notificação e pode repeti-la.
+Uma <em>saga</em> serve quando vários sistemas precisam fazer etapas
+independentes. Se uma etapa posterior falhar, o sistema pode compensar a
+anterior, por exemplo, liberando uma reserva. Isso exige mais estados e
+tratamento de falhas. <a
+href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS,
+transactional outbox</a>, <a
+href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html">AWS,
+sagas</a></p>
+<p><strong>Lição para o useHBN.</strong> Manter o vínculo entre ID,
+conteúdo e resultado enquanto o protocolo aceitar reenvios daquele
+ciclo. Duas ferramentas podem enviar a mesma ação com IDs diferentes.
+Quando a regra de negócio proibir isso, verificar também uma chave da
+ação, como a combinação de decisão e revisão aprovada. Igualdade de
+conteúdo, por si só, pode representar duas entregas legítimas.</p>
+<h2 id="4-contrapressão-e-filas">4. Contrapressão e filas</h2>
+<p><em>Backpressure</em> é o receptor sinalizar que precisa receber mais
+devagar. <em>Rate limiting</em> é aplicar uma cota de chamadas. A fila
+absorve picos temporários, mas acumula atraso se a entrada superar
+continuamente o processamento. No RabbitMQ, a confirmação do produtor
+indica que o broker recebeu a mensagem nas condições configuradas. O
+consumidor dá outra confirmação depois do processamento. Mensagens que
+falham repetidamente podem ir para uma <em>dead-letter queue</em>, uma
+fila de exceções para inspeção e reprocessamento. A durabilidade dessa
+transferência depende da configuração. <a
+href="https://sre.google/sre-book/addressing-cascading-failures/">Google
+SRE, filas e falhas em cascata</a>, <a
+href="https://www.rabbitmq.com/docs/confirms">RabbitMQ,
+confirmações</a>, <a
+href="https://www.rabbitmq.com/docs/quorum-queues">RabbitMQ, filas de
+quórum</a></p>
+<p><strong>Lição para o useHBN.</strong> Limitar chamadas simultâneas e
+aplicar cotas por projeto para que um pico local não paralise os demais.
+Se o serviço ainda não gravou a entrega, pode responder <code>429</code>
+com <code>Retry-After</code>. O cliente mantém a cópia local e tenta de
+novo com intervalo crescente e uma variação aleatória, para evitar que
+todas as ferramentas voltem juntas. Depois do recibo de recebimento, a
+entrega fica sob responsabilidade do serviço. Falhas persistentes ficam
+visíveis numa fila de exceções, com motivo e possibilidade de retomar
+pelo mesmo ID. <a
+href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4">RFC 6585,
+HTTP 429</a>, <a
+href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS,
+retries com backoff e jitter</a></p>
+<h2 id="5-escritor-único-e-vários-escritores">5. Escritor único e vários
+escritores</h2>
+<p>Um <strong>sequenciador</strong> determina qual evento vem a seguir.
+Pode haver várias instâncias da API, desde que apenas uma transação por
+vez consiga avançar o mesmo livro. Em sistemas como o etcd, o Raft elege
+um líder e usa a maioria das réplicas para confirmar o log. Se a rede se
+dividir, o lado sem maioria para de confirmar escritas. O custo é
+esperar a replicação e, quando necessário, a eleição de um novo líder.
+<a href="https://raft.github.io/raft.pdf">Artigo original do Raft</a>,
+<a href="https://etcd.io/docs/v3.6/op-guide/failures/">etcd, modos de
+falha</a></p>
+<p><strong>CRDTs</strong> são estruturas desenhadas para que réplicas
+independentes cheguem ao mesmo estado depois de trocar suas alterações.
+São úteis, por exemplo, para juntar comentários ou editar um rascunho
+compartilhado. Duas réplicas offline podem acrescentar ao mesmo conjunto
+sem disputar uma posição. A regra “existe um único registro oficial
+número 42” exige coordenação antes de considerar esse número definitivo.
+<a href="https://arxiv.org/abs/0907.0929">Artigo sobre CRDTs</a>, <a
+href="https://arxiv.org/abs/1402.2237">Bailis e outros, quando um banco
+precisa de coordenação</a></p>
+<p><strong>Lição para o useHBN.</strong> Serializar a confirmação
+<strong>por ciclo</strong>. Usar um banco transacional para essa
+coordenação inicial e permitir que ciclos diferentes avancem em
+paralelo. Deixar edição colaborativa e reconciliação automática no
+espaço de rascunhos.</p>
+<h2 id="6-offline-e-sincronização">6. Offline e sincronização</h2>
+<p>O <strong>Git</strong> permite criar commits locais e combinar
+histórias na volta da conexão. A fusão usa um ancestral comum e pode
+pedir intervenção humana. <strong>CouchDB e PouchDB</strong> replicam
+documentos e suas revisões. Se duas pessoas editam a mesma versão
+offline, ambas as revisões podem chegar. O CouchDB escolhe uma revisão
+para exibição de forma determinística e permite consultar o conflito. A
+aplicação ainda precisa decidir o que fazer com as duas versões. A
+vantagem é continuar trabalhando sem rede. O custo aparece na volta, com
+conflitos, permissões que mudaram e trabalho feito sobre versões
+antigas. <a
+href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging">Pro
+Git, branches e merges</a>, <a
+href="https://docs.couchdb.org/en/stable/replication/conflicts.html">CouchDB,
+replicação e conflitos</a>, <a
+href="https://pouchdb.com/guides/replication.html">PouchDB, replicação e
+reconexão</a></p>
+<p><strong>Lição para o useHBN.</strong> Guardar localmente cada
+proposta com seu ID e, quando depender de uma versão anterior, a
+referência dessa versão. Na reconexão, enviar o original e conferir a
+situação atual. Se o ciclo fechou ou a revisão mudou de forma relevante,
+mostrar a recusa ou o conflito junto com seu motivo. Uma proposta
+corrigida recebe outro ID e aponta para a anterior. Um trabalho feito
+offline pode ter hora de criação mais antiga e receber um número oficial
+posterior.</p>
+<h2 id="7-integridade-e-auditoria">7. Integridade e auditoria</h2>
+<ul>
+<li><strong>Hash encadeado.</strong> Cada linha carrega o resumo
+criptográfico da linha anterior. Conferir a cadeia contra um resumo já
+guardado por um auditor permite detectar alterações naquele trecho.
+Definir a representação exata dos dados mantém a verificação consistente
+entre ferramentas. Para JSON, o RFC 8785 fornece uma representação
+padronizada. <a href="https://www.rfc-editor.org/rfc/rfc8785.html">RFC
+8785</a></li>
+<li><strong>Assinatura e digital do titular.</strong> Vincular a
+autorização ao conteúdo exato e à ação mostrada à pessoa. Se “digital”
+significa impressão digital, usar a biometria para desbloquear uma
+credencial no dispositivo. A prova armazenada é criptográfica. Convém
+distinguir a aprovação do titular da confirmação emitida pelo serviço,
+porque cada uma atesta um ato diferente. <a
+href="https://www.w3.org/TR/webauthn-3/">W3C, WebAuthn</a>, <a
+href="https://fidoalliance.org/passkeys/">FIDO Alliance, passkeys e
+biometria</a></li>
+<li><strong>Carimbo e transparência.</strong> Uma autoridade RFC 3161
+assina um carimbo que prova que o conteúdo correspondente a um resumo já
+existia até aquele momento. A hora de criação informada offline continua
+sendo uma declaração do dispositivo. Guardar resumos assinados fora do
+serviço permite que auditores comparem o histórico com cópias
+independentes. Carimbar cada registro adiciona custo e dependência.
+Carimbar resumos periódicos reduz esse custo e deixa uma janela entre
+carimbos. <a href="https://www.rfc-editor.org/rfc/rfc3161.html">RFC
+3161</a>, <a href="https://www.rfc-editor.org/rfc/rfc9162.html">RFC
+9162</a></li>
+</ul>
+<p><strong>Lição para o useHBN.</strong> Começar com a cadeia por ciclo
+e resumos periódicos assinados e guardados por um auditor independente.
+Usar carimbo externo quando for necessário comprovar prazo. Adotar
+provas de Merkle se a auditoria passar a exigir verificação de itens
+isolados em livros grandes.</p>
+<h2 id="proposta-de-arquitetura-mínima">Proposta de arquitetura
+mínima</h2>
+<ol type="1">
+<li><strong>A ferramenta prepara e guarda.</strong> A IA ou ferramenta
+cria um UUIDv7 e salva um arquivo completo em <code>hbn/outbox/</code>,
+antes de tentar transmitir. Um cliente sincronizador envia a mesma
+proposta por uma API aberta. O arquivo local só sai da fila pendente
+depois que o recibo do serviço estiver guardado localmente. A pessoa
+consegue abrir a pasta e conferir o que aguarda envio.</li>
+<li><strong>O serviço recebe e dá recibo.</strong> Uma API e uma tabela
+de entrada durável no PostgreSQL bastam para começar. A gravação inicial
+guarda o conteúdo, sua identificação e a hora de recebimento, com chave
+única por projeto e ID. Mesmo ID e mesmo conteúdo recuperam o recibo e o
+estado atual. Mesmo ID com conteúdo diferente gera conflito explícito.
+<strong>Recebido</strong> significa que o serviço já guardou a entrega.
+<strong>Aceito</strong> ou <strong>Recusado</strong> comunica o
+resultado da avaliação.</li>
+<li><strong>O serviço numera e grava a decisão.</strong> Validar o
+conteúdo fora da seção que exige exclusividade sempre que possível. Ao
+finalizar, uma transação trava a linha de controle do ciclo, confere
+novamente as condições que podem ter mudado e grava juntos o próximo
+número, o hash anterior, a decisão e o resultado vinculado ao ID. A
+decisão pode ser aceite ou recusa fundamentada de uma entrega recebida.
+Se a gravação falhar, o contador e a ponta do livro também voltam ao
+estado anterior. A autorização humana, quando exigida, fica vinculada à
+proposta exata. A API só confirma o resultado após a transação durável.
+<a
+href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL,
+bloqueios de linha</a>, <a
+href="https://www.postgresql.org/docs/current/ddl-constraints.html">restrições
+de unicidade</a>, <a
+href="https://www.postgresql.org/docs/current/functions-sequence.html">comportamento
+de sequências em falhas</a></li>
+<li><strong>O serviço exporta e permite recuperar.</strong>
+<code>hbn/ledger/</code> é a cópia verificável para leitura,
+reconstruível a partir do banco. O cliente baixa as linhas após o último
+número verificado e confere a cadeia. Para proteger recibos já emitidos
+no cenário de falha coberto, usar replicação síncrona com troca de
+primário controlada, cópias independentes e restauração testada. Se
+faltar a confirmação de durabilidade exigida, a entrega continua
+pendente. Um dispositivo destruído com a única cópia offline ainda pode
+perder o rascunho. Antes de produção, exercitar perda de resposta,
+reenvio simultâneo, troca de primário, restauração e rajadas com
+projetos disputando capacidade. A meta diária, sozinha, não dimensiona o
+pico. <a
+href="https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION">PostgreSQL,
+replicação síncrona</a>, <a
+href="https://www.postgresql.org/docs/current/continuous-archiving.html">recuperação
+para um ponto no tempo</a></li>
+</ol>
+<h3 id="nomes-de-arquivo-e-orçamento">Nomes de arquivo e orçamento</h3>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Exemplo de nome</th>
+<th>Orçamento proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proposta local em <code>hbn/outbox/</code></td>
+<td><code>20261221T143005.123Z_01a29902-7643-7a25-9c54-7d5a63bd320e.json</code></td>
+<td><strong>62 caracteres</strong> = 20 da hora UTC local + 1 separador
++ 36 do UUID + 5 da extensão</td>
+</tr>
+<tr>
+<td>Linha oficial em
+<code>hbn/ledger/&lt;cycle-id&gt;/records/</code></td>
+<td><code>000000000042_20261221T143107.456Z.json</code></td>
+<td><strong>38 caracteres</strong> = 12 do número + 1 separador + 20 da
+hora UTC do registro no serviço + 5 da extensão</td>
+</tr>
+</tbody>
+</table>
+<p>O <code>Z</code> indica UTC. Os zeros à esquerda fazem a pasta
+ordenar pelo número do livro. Com um UUID de 36 caracteres para o ciclo,
+os caminhos relativos dos exemplos têm <strong>73</strong> e
+<strong>94</strong> caracteres. São orçamentos do formato proposto. O
+caminho completo ainda inclui a pasta onde a pessoa instalou o projeto.
+Título, autoria, horários e motivo ficam dentro do registro. <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation">Microsoft,
+nomes de arquivo e limites de caminho</a></p>
+<p>Para a pessoa que usa o sistema, bastam mensagens como <strong>“Salvo
+neste dispositivo”</strong>, <strong>“Recebido pelo serviço”</strong>,
+<strong>“Aceito no registro nº 42”</strong> ou <strong>“Recusado, veja o
+motivo”</strong>. Se o envio for repetido, a tela volta ao mesmo recibo.
+Se houver correção, a tela mostra o registro original e o novo.</p>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Lição</th>
+<th>Decisão sugerida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificadores</td>
+<td>Cada ferramenta pode identificar sua entrega offline.</td>
+<td>UUIDv7 persistido antes de enviar.</td>
+</tr>
+<tr>
+<td>Registro ordenado</td>
+<td>A ordem precisa de um escopo explícito.</td>
+<td>Livro só-acréscimo por ciclo, com correções em novas linhas.</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>Uma resposta perdida pode exigir reenvio.</td>
+<td>Mesmo ID e conteúdo recuperam o resultado. Ações exclusivas têm
+regra própria de unicidade.</td>
+</tr>
+<tr>
+<td>Contrapressão e filas</td>
+<td>Uma fila absorve picos temporários.</td>
+<td>Fila durável no banco, cotas por projeto e exceções visíveis.</td>
+</tr>
+<tr>
+<td>Escritores</td>
+<td>Só o avanço do mesmo livro exige serialização.</td>
+<td>API em paralelo, transação que numera por ciclo e um único primário
+efetivo.</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>O usuário pode preparar trabalho e reconciliar ao voltar.</td>
+<td><code>hbn/outbox/</code>, reenvio pelo mesmo ID e revisão explícita
+de conflitos.</td>
+</tr>
+<tr>
+<td>Integridade e auditoria</td>
+<td>Cada prova responde a uma pergunta diferente.</td>
+<td>Hash anterior em cada linha, autorização vinculada ao conteúdo e
+resumos assinados sob guarda independente.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

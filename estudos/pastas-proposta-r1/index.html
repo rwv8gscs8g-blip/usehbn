@@ -1,0 +1,377 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Estrutura de pastas — proposta r1 · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Estrutura de pastas — proposta r1</h1><p><em>Opus (Anthropic) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="proposta-inicial--estrutura-de-pastas-do-usehbn-r1">Proposta
+inicial — Estrutura de pastas do useHBN (r1)</h1>
+<p>Autor: Opus (orquestrador). Data: 2026-12-21. Estado: PROPOSTA para
+auditoria (Astra e Gemini) e decisão do titular. Nada aqui está
+decidido.</p>
+<h2 id="0-pedido-do-titular-palavras-dele-resumidas-fielmente">0. Pedido
+do titular (palavras dele, resumidas fielmente)</h2>
+<ul>
+<li>Tirar o livro-razão de pasta oculta (<code>.hbn</code>): o que deve
+ser legível para todos não pode ficar escondido.</li>
+<li>Padronizar a escrita com data. O formato atual
+(<code>AAAAMMDD-HHMMSS-autor-assunto.md</code>) atende, mas pensar em
+"milhares de chamadas de tudo".</li>
+<li>Na exúvia, os fatos que ficam ganham um documento de criação com a
+data da exúvia; os anteriores vão para o Glacier e depois para o Deep
+Freeze. Recuperação fácil e direta por humanos e IAs no futuro.</li>
+<li>Perguntas e respostas na mesma pasta, para entender o contexto sem
+navegar em árvores de pastas.</li>
+<li>Limitar onde as IAs escrevem e leem, para impedir que poluam a raiz
+dos projetos.</li>
+<li>Um especialista no protocolo deve poder ir a qualquer empresa que o
+aplique e ir direto à pasta "x" para um diagnóstico preciso — como a
+estrutura de pastas do Linux.</li>
+<li>Simples, claro, previsível e eficiente. Pretende virar padrão
+mundial, como o Linux.</li>
+</ul>
+<h2 id="1-fatos-de-hoje-por-que-mudar">1. Fatos de hoje (por que
+mudar)</h2>
+<ul>
+<li>No Credenciamento, a pasta oculta <code>.hbn/</code> tem 28
+subpastas (audits, bypasses, dispatch, evidencias, freeze, gate,
+hearbacks, incidents, knowledge, locks, messages (359 arquivos), models,
+proposals, protocol-evolutions, readbacks, relay, relay-archive,
+reports, results, schemas, specs, tools…). Cresceu por acúmulo: cada
+novidade criou uma pasta. Ninguém sabe onde procurar sem perguntar à
+IA.</li>
+<li>O livro de decisões da fábrica (1.103 entradas) fica em
+<code>V208_0001_FABRICA_RUST/logs/destravador/canal-opus-root/LIVRO_DECISOES.jsonl</code>:
+visível, mas enterrado em 4 níveis, sem elos nem selo.</li>
+<li>311 de 359 mensagens seguem
+<code>AAAAMMDD-HHMMSS-autor-assunto.md</code>; as demais variam (HHMM,
+sem autor etc.).</li>
+<li>Princípios já decididos que esta estrutura precisa servir: P1
+(preservar, Glacier, Deep Freeze), P2 (corrente
+regra→ficha→código→testes→prova→recibo; entregas num repositório
+definido pelo protocolo, pela lógica do livro-razão), P5 (humano no
+controle), P6 (volta), P8 (formatos abertos), P13 (tradução
+compreensível), P14 (retomável sem os autores). Módulo Livro-razão
+decidido: livro só cresce, citação exata, elos de conferência e selo de
+ciclo com a digital.</li>
+</ul>
+<h2 id="2-padrão-de-data-e-nome--proposta">2. Padrão de data e nome —
+proposta</h2>
+<h3 id="21-o-problema-com-milhares-de-chamadas">2.1 O problema com
+milhares de chamadas</h3>
+<ul>
+<li><strong>Fuso</strong>: <code>20261221-013000</code> não diz em que
+fuso foi escrito. Com equipes e IAs em vários países (ou horário de
+verão), a ordem dos arquivos pode mentir.</li>
+<li><strong>Colisão</strong>: duas escritas no mesmo segundo geram o
+mesmo prefixo.</li>
+<li><strong>Identidade</strong>: o nome do arquivo não deve ser a única
+chave; quem dá a ordem verdadeira é o livro-razão.</li>
+</ul>
+<h3 id="22-proposta-recomendada">2.2 Proposta (recomendada)</h3>
+<p>Nome de arquivo:</p>
+<pre><code>AAAAMMDDTHHMMSSZ-autor-assunto.ext
+exemplo: 20261221T043000Z-titular-decisao-p14.md</code></pre>
+<ul>
+<li>Data e hora em <strong>UTC</strong> (o <code>Z</code> no fim), no
+formato ISO 8601 básico, que é padrão internacional, ordena sozinho em
+qualquer computador e não depende de fuso nem de horário de verão.</li>
+<li>Dentro do arquivo e no livro, a data completa com o fuso local para
+leitura humana: <code>2026-12-21T01:30:00-03:00</code>.</li>
+<li><code>autor</code>: identificador curto e fixo de quem escreveu
+(titular, opus, codex, astra, gemini, ferramenta…), sempre em
+minúsculas, sem espaços; vem de uma lista mantida em
+<code>hbn/papeis/</code> (ver 3).</li>
+<li><code>assunto</code>: minúsculas, palavras separadas por hífen, sem
+acentos (para funcionar em qualquer sistema de arquivos e
+terminal).</li>
+<li>Colisão no mesmo segundo: acrescenta-se <code>-2</code>,
+<code>-3</code>… antes da extensão. A ordem real é a do livro.</li>
+<li><strong>A chave única é o número da entrada no livro-razão</strong>
+(sequência que só cresce). Todo arquivo relevante tem uma entrada no
+livro que aponta para ele pelo nome e pelo código de conferência
+(hash).</li>
+</ul>
+<h3 id="23-alternativas-consideradas">2.3 Alternativas consideradas</h3>
+<ul>
+<li>A — UTC ISO básico + autor + assunto (recomendada acima).</li>
+<li>B — Manter o atual <code>AAAAMMDD-HHMMSS-autor-assunto</code> (hora
+local, sem fuso). Simples, mas ambíguo no mundo.</li>
+<li>C — Prefixo com milissegundos. Resolve colisão, mas fica menos
+legível.</li>
+<li>D — Identificador técnico ordenável (tipo ULID: 26 letras e
+números). Único e ordenável, mas ilegível para humanos.</li>
+<li>E — Número da entrada do livro como prefixo
+(<code>000123-...</code>). Ordem perfeita, mas exige a ferramenta para
+criar qualquer arquivo.</li>
+</ul>
+<h2 id="3-a-pasta-única-do-protocolo--proposta">3. A pasta única do
+protocolo — proposta</h2>
+<p>Uma única pasta <strong>visível</strong> na raiz de cada projeto:
+<code>hbn/</code>. É o <strong>único</strong> lugar onde o protocolo e
+as IAs escrevem registros. A raiz do projeto fica só com o que é do
+projeto (código, documentação do produto, licença).</p>
+<p>Estrutura fixa (como o FHS do Linux: cada pasta tem uma única função,
+e o nome diz a função):</p>
+<pre><code>hbn/
+  LEIA-ME.md        mapa da pasta; o especialista começa aqui (gerado, igual em todo projeto)
+  estado.md         onde o projeto está agora (gerado do livro; nunca editado à mão)
+  livro/            livro-razão: livro.jsonl (só cresce) + selos/ (selo de ciclo com digital)
+  conversas/        perguntas, respostas e decisões, juntas, em ordem de data
+  regras/           regras e fichas (P2): o que deve ser feito
+  entregas/&lt;papel&gt;/ o que cada IA entrega; cada IA só escreve na sua
+  recibos/          provas: testes, auditorias, assinaturas, compilações
+  fila/             fila de desenvolvimento (itens e estados)
+  papeis/           quem participa, o que cada um pode ler e escrever (lista de permissões)
+  rascunho/&lt;papel&gt;/ trabalho temporário de cada IA; pode ser apagado a qualquer momento
+  glacier/          índice do que foi para o Glacier e o Deep Freeze (onde está, código de conferência); não o conteúdo
+  config/           configuração técnica do protocolo (versão, chaves públicas)</code></pre>
+<p>Analogia com o Linux, para o especialista:</p>
+<table>
+<thead>
+<tr>
+<th>useHBN</th>
+<th>Linux</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hbn/livro/</code></td>
+<td><code>/var/log</code></td>
+<td>o que aconteceu, em ordem, só cresce</td>
+</tr>
+<tr>
+<td><code>hbn/config/</code></td>
+<td><code>/etc</code></td>
+<td>configuração</td>
+</tr>
+<tr>
+<td><code>hbn/papeis/</code></td>
+<td><code>/etc/passwd</code> + permissões</td>
+<td>quem é quem e o que pode</td>
+</tr>
+<tr>
+<td><code>hbn/entregas/&lt;papel&gt;/</code></td>
+<td><code>/home/&lt;usuário&gt;</code></td>
+<td>área de cada participante</td>
+</tr>
+<tr>
+<td><code>hbn/rascunho/&lt;papel&gt;/</code></td>
+<td><code>/tmp</code></td>
+<td>temporário, descartável</td>
+</tr>
+<tr>
+<td><code>hbn/glacier/</code></td>
+<td>índice de backup</td>
+<td>onde está o que saiu</td>
+</tr>
+<tr>
+<td><code>hbn/estado.md</code></td>
+<td><code>/proc</code></td>
+<td>estado atual, gerado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-perguntas-e-respostas-na-mesma-pasta-proposta-sim">3.1
+Perguntas e respostas na mesma pasta (proposta: sim)</h3>
+<ul>
+<li><code>hbn/conversas/</code> guarda pergunta, resposta e decisão como
+arquivos vizinhos, em ordem de data: quem abre a pasta lê o contexto em
+sequência.</li>
+<li>Cada pergunta tem um identificador curto no assunto; a resposta
+repete o identificador:
+<code>20261221T043000Z-opus-pergunta-p14-redacao.md</code> →
+<code>20261221T044500Z-titular-resposta-p14-redacao.md</code>.</li>
+<li>A decisão vira entrada no livro, com a citação exata, apontando para
+os dois arquivos.</li>
+<li>Sem subpastas por tema: a busca é por nome (data, autor, assunto) e
+pelo livro.</li>
+</ul>
+<h3 id="32-onde-as-ias-leem-e-escrevem">3.2 Onde as IAs leem e
+escrevem</h3>
+<ul>
+<li><strong>Escrevem</strong> só em:
+<code>hbn/entregas/&lt;seu papel&gt;/</code>,
+<code>hbn/rascunho/&lt;seu papel&gt;/</code> e, por meio da ferramenta
+(nunca à mão), no <code>hbn/livro/</code> e em
+<code>hbn/conversas/</code>.</li>
+<li><strong>Código do produto</strong>: só numa cópia separada (P6),
+dentro do escopo da ordem de trabalho registrada; nunca direto na cópia
+viva.</li>
+<li><strong>Leem</strong>: o projeto inteiro, exceto segredos listados
+em <code>hbn/config/</code> (chaves privadas nunca ficam no
+projeto).</li>
+<li><strong>Nunca</strong>: criar arquivos ou pastas na raiz do projeto;
+criar subpastas novas em <code>hbn/</code> fora das previstas.</li>
+<li><strong>Quem aplica</strong>: o módulo Passagem de bastão. Quem
+recebe o bastão recebe a lista de pastas autorizadas do seu papel
+(<code>hbn/papeis/</code>); escrita fora dela é recusada e registrada no
+livro. Hoje isso é regra escrita; a trava técnica entra na fila.</li>
+</ul>
+<h3 id="33-exúvia-glacier-e-deep-freeze">3.3 Exúvia, Glacier e Deep
+Freeze</h3>
+<ul>
+<li>Na exúvia, o conteúdo de <code>hbn/</code> do ciclo que fecha é
+<strong>selado</strong>: lista de arquivos com códigos de conferência,
+assinada com a digital.</li>
+<li>O pacote selado vai para o <strong>Glacier</strong> (cópia externa
+conferida, P1). Só depois de conferido sai do computador de
+trabalho.</li>
+<li>O <code>hbn/</code> novo nasce limpo, com um <strong>documento de
+criação</strong> datado da exúvia
+(<code>AAAAMMDDTHHMMSSZ-titular-criacao-ciclo-N.md</code>) que lista os
+fatos que continuam valendo e aponta para o selo anterior (código de
+conferência). A primeira entrada do livro novo cita o último selo do
+livro antigo: a corrente nunca se rompe.</li>
+<li><code>hbn/glacier/</code> guarda o índice: o que foi, quando, para
+onde, código de conferência e a política (Deep Freeze, prazo, descarte)
+escolhida pela pessoa.</li>
+<li>Recuperar = ler o índice, buscar o pacote, conferir o código, abrir.
+Humano ou IA, sem depender de memória de chat.</li>
+</ul>
+<h3 id="34-diagnóstico-pelo-especialista-o-teste-do-padrão">3.4
+Diagnóstico pelo especialista (o teste do padrão)</h3>
+<p>Um especialista que chega a uma empresa deve responder em minutos,
+sem perguntar a ninguém:</p>
+<ol type="1">
+<li>Em que estado está o projeto? → <code>hbn/estado.md</code></li>
+<li>Quem decidiu o quê e quando? → <code>hbn/livro/</code> e
+<code>hbn/conversas/</code></li>
+<li>Quem pode escrever onde? → <code>hbn/papeis/</code></li>
+<li>O que foi entregue e com que prova? → <code>hbn/entregas/</code> e
+<code>hbn/recibos/</code></li>
+<li>O que falta fazer? → <code>hbn/fila/</code></li>
+<li>Onde está o histórico antigo? → <code>hbn/glacier/</code></li>
+<li>O livro foi alterado? → conferir elos e selos em
+<code>hbn/livro/</code></li>
+</ol>
+<h2 id="4-migração-do-que-existe-sem-quebrar">4. Migração do que existe
+(sem quebrar)</h2>
+<ul>
+<li>Nada é apagado (P1). As 28 subpastas de <code>.hbn/</code> do
+Credenciamento são inventariadas; cada uma ganha um destino (pasta nova,
+Glacier ou histórico), registrado no livro.</li>
+<li>Arquivos fora do padrão de nome mantêm o nome original no Glacier; a
+cópia na estrutura nova pode ganhar o nome padronizado, com o nome
+antigo registrado no livro.</li>
+<li>A pasta oculta <code>.hbn/</code> fica só com o que for estritamente
+técnico (ou some), quando nada mais apontar para ela.</li>
+<li>Migração por etapas, com teste de volta (P6). Atos de Git são do
+titular.</li>
+</ul>
+<h2 id="5-perguntas-abertas-entreviste-me-a-decidir-pelo-titular">5.
+Perguntas abertas (Entreviste-me, a decidir pelo titular)</h2>
+<ol type="1">
+<li>Nome da pasta na raiz: A <code>hbn/</code> (recomendada: curta, liga
+ao protocolo, visível); B <code>usehbn/</code>; C
+<code>protocolo/</code>; D <code>.hbn/</code> (oculta — contraria o
+pedido); E outro.</li>
+<li>Idioma dos nomes das pastas: A português agora, com tradução oficial
+fixa para inglês quando o padrão for internacional; B inglês desde já
+(padrão mundial); C bilíngue com apelidos; D cada projeto escolhe; E
+outro.</li>
+<li>Padrão de data: A UTC ISO básico <code>AAAAMMDDTHHMMSSZ</code>
+(recomendada); B manter hora local <code>AAAAMMDD-HHMMSS</code>; C–E
+conforme 2.3.</li>
+<li>Perguntas e respostas: A mesma pasta <code>conversas/</code>,
+arquivos vizinhos ligados por identificador (recomendada); B um arquivo
+por conversa, com perguntas e respostas acrescentadas; C pastas por
+tema; D outro.</li>
+<li>O livro: A um único arquivo <code>livro.jsonl</code> por ciclo
+(recomendada); B um arquivo por mês; C um arquivo por entrada; D
+outro.</li>
+</ol>
+<h2 id="6-pedido-às-auditorias">6. Pedido às auditorias</h2>
+<p>Avaliar se a estrutura é simples, clara, previsível e eficiente para
+virar padrão mundial; comparar com o FHS do Linux e com padrões
+conhecidos (por exemplo XDG, convenções de repositórios, registros de
+auditoria); apontar o que falta, o que sobra e o que pode dar errado em
+escala (milhares de arquivos por dia, muitas IAs, muitos projetos);
+opinar sobre as cinco perguntas; e propor a versão mínima que um projeto
+novo cria no primeiro dia.</p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

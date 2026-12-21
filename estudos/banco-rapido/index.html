@@ -1,0 +1,412 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Banco de dados rápido para índice e carimbador · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Banco de dados rápido para índice e carimbador</h1><p><em>Codex (OpenAI), com fontes · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p>Eu começaria com <strong>SQLite embutido para o índice</strong> e
+<strong>um sequenciador em Rust que trava e grava o próprio livro JSON
+Lines</strong>. O SQLite tem a combinação mais simples de consultas por
+chave, filtros ordenados, acesso por vários processos e ferramentas de
+inspeção. <strong>LMDB com <code>heed</code> é a primeira alternativa a
+medir</strong> se a latência do SQLite ficar acima da meta. No
+comparativo publicado pelo redb, LMDB teve os menores tempos de leitura
+pontual e por faixa. <a
+href="https://docs.rs/crate/redb/3.1.0#benchmarks">Benchmark do redb</a>
+· <a href="https://www.sqlite.org/wal.html">Documentação do SQLite sobre
+WAL</a> · <a href="https://www.symas.com/lmdb.php">Documentação do
+LMDB</a></p>
+<h2 id="1-tabela-comparativa">1. Tabela comparativa</h2>
+<p><strong>Como ler os números.</strong> Nas seis linhas marcadas com
+<strong>A</strong>, os tempos são totais do benchmark publicado com
+<strong>redb 3.1.0</strong>, em um Ryzen 9950X3D com SSD Samsung 9100
+PRO. A coluna mostra, em ordem, a primeira rodada de <strong>1 milhão de
+buscas por chave</strong>, a primeira rodada de <strong>500 mil
+consultas por faixa de 10 itens</strong>, <strong>1.000 gravações
+individuais</strong> e <strong>100 lotes de 1.000 gravações</strong>.
+Cada motor usa seu próprio adaptador. O SQLite desse teste usa uma
+tabela chave–valor sem ativar WAL. Os demais números vêm de testes
+diferentes. <a
+href="https://docs.rs/crate/redb/3.1.0#benchmarks">Resultados
+publicados</a> · <a
+href="https://raw.githubusercontent.com/cberner/redb/v3.1.0/crates/redb-bench/benches/common.rs">Código
+e configuração da carga</a></p>
+<table>
+<thead>
+<tr>
+<th>Alternativa e modelo</th>
+<th>Transações, queda de energia e concorrência</th>
+<th>Leitura e escrita publicadas</th>
+<th>Manutenção, licença e plataformas</th>
+<th>Corrupção e leitura sem o aplicativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQLite</strong> · SQL, árvores B</td>
+<td>ACID. Em WAL com <code>synchronous=FULL</code>, sincroniza a cada
+commit. Vários processos locais, muitos leitores e uma transação de
+escrita por vez.</td>
+<td><strong>A:</strong> 4.283 / 8.431 / 7.040 / 2.625 ms.</td>
+<td>Maduro e mantido. Domínio público. Mac, Linux e Windows, com suporte
+a x64 e ARM64, incluindo binários oficiais para Windows ARM64.</td>
+<td>Binário. O CLI <code>sqlite3</code> permite consultar, exportar,
+checar integridade e tentar <code>.recover</code>. Para o índice,
+reconstruir pelo livro é mais direto. <a
+href="https://www.sqlite.org/wal.html">WAL</a> · <a
+href="https://www.sqlite.org/download.html">Downloads</a> · <a
+href="https://www.sqlite.org/copyright.html">Licença</a> · <a
+href="https://www.sqlite.org/recovery.html">Recuperação</a></td>
+</tr>
+<tr>
+<td><strong>redb</strong> · chave–valor em Rust, árvores B+ com cópia na
+escrita</td>
+<td>ACID, muitos leitores e uma transação de escrita por vez.
+<code>Durability::Immediate</code> para commit persistente. Desde a 4.5
+há modos explícitos para compartilhar o arquivo entre processos, em
+plataformas com as travas exigidas. A abertura padrão usa acesso
+exclusivo para o processo escritor.</td>
+<td><strong>A:</strong> 1.138 / 1.174 / 920 / 1.595 ms. O teste antecede
+os modos multiprocesso atuais.</td>
+<td>Ativo, com mudanças recentes de API e formato. MIT ou Apache-2.0. CI
+cobre Windows, Mac, Linux e Linux ARM64. Validaria Windows ARM64 com o
+modo de trava escolhido.</td>
+<td>Binário. Tem verificação de integridade e reparo de abertura. Se
+houver dano no índice, reconstruir. <a
+href="https://github.com/cberner/redb/blob/master/docs/design.md">Design</a>
+· <a href="https://github.com/cberner/redb/releases">Versões</a> · <a
+href="https://github.com/cberner/redb/blob/master/.github/workflows/ci.yml">CI</a></td>
+</tr>
+<tr>
+<td><strong>LMDB via <code>heed</code></strong> · chave–valor, árvore B+
+mapeada em memória</td>
+<td>ACID, muitos leitores e um escritor de cada vez, inclusive entre
+processos no mesmo host. Commit síncrono por padrão.
+<code>NO_SYNC</code> e <code>NO_META_SYNC</code> relaxam a
+persistência.</td>
+<td><strong>A:</strong> 637 / 565 / 1.598 / 942 ms.</td>
+<td>Motor maduro do OpenLDAP, com wrapper Rust mantido pelo Meilisearch.
+OpenLDAP Public License no motor, MIT no <code>heed</code>. CI do
+wrapper cobre os três sistemas. Validaria o build do wrapper em Windows
+ARM64.</td>
+<td>Binário. <code>mdb_dump</code> exporta dados legíveis se a base
+puder ser lida. Para um índice danificado, reconstruir. <a
+href="https://www.symas.com/lmdb.php">LMDB</a> · <a
+href="https://github.com/meilisearch/heed">heed e licença</a> · <a
+href="https://github.com/meilisearch/heed/blob/main/.github/workflows/rust.yml">CI</a>
+· <a
+href="https://manpages.debian.org/testing/lmdb-utils/mdb_dump.1.en.html">mdb_dump</a></td>
+</tr>
+<tr>
+<td><strong>RocksDB</strong> · chave–valor, LSM em C++ com binding
+Rust</td>
+<td>Lotes atômicos e API transacional para leitura e escrita. Para
+persistir antes de confirmar, manter o WAL e usar escrita síncrona.
+Várias threads leitoras e escritoras dentro do processo que abre a base
+para escrita.</td>
+<td><strong>A:</strong> 2.911 / 2.734 / 2.432 / 451 ms.</td>
+<td>Maduro e mantido pela Meta. Apache-2.0 ou GPLv2 no motor. Mac e
+Linux x64/ARM64. A matriz oficial lista Windows x64. Windows ARM64 fica
+por validar com o binding.</td>
+<td>Diretório com arquivos binários. <code>ldb</code> ajuda na inspeção
+e <code>RepairDB</code> tenta recuperar dados. Para o useHBN,
+reconstruir é mais simples. <a
+href="https://github.com/meta/rocksdb">Projeto</a> · <a
+href="https://github.com/meta/rocksdb/wiki/Basic-Operations">Operações e
+durabilidade</a> · <a
+href="https://github.com/meta/rocksdb/wiki/Platform-Requirements">Plataformas</a>
+· <a
+href="https://github.com/meta/rocksdb/wiki/RocksDB-Repairer">Reparo</a></td>
+</tr>
+<tr>
+<td><strong>fjall</strong> · chave–valor, LSM em Rust</td>
+<td>Transações serializáveis opcionais. Tem modo com um escritor e
+leitores por snapshot dentro do mesmo processo. Por padrão, escreve nos
+buffers do SO. Use <code>SyncAll</code> para esperar a
+persistência.</td>
+<td><strong>A:</strong> 2.177 / 2.564 / 3.488 / 353 ms. Foi o menor
+tempo de escrita em lote deste teste.</td>
+<td>Ativo e mais jovem. MIT ou Apache-2.0. Validaria o build e a
+recuperação nos seis alvos, especialmente Windows ARM64.</td>
+<td>Diretório binário com journal. Para corrupção do índice,
+reconstruir. <a href="https://github.com/fjall-rs/fjall">Projeto e
+durabilidade</a> · <a
+href="https://github.com/fjall-rs/fjall/releases">Versões</a> · <a
+href="https://docs.rs/fjall/latest/fjall/struct.SingleWriterTxDatabase.html">Modo
+com um escritor</a></td>
+</tr>
+<tr>
+<td><strong>sled</strong> · chave–valor, árvore concorrente sobre
+páginas gravadas em log</td>
+<td>Transações serializáveis e concorrência entre threads do mesmo
+processo. A sincronização padrão é periódica. Para aguardar
+persistência, use <code>flush()</code>.</td>
+<td><strong>A:</strong> 1.601 / 1.992 / 2.701 / 853 ms.</td>
+<td>Beta. O mantenedor documenta uma reescrita do armazenamento e
+mudanças de formato. MIT ou Apache-2.0. Validaria Windows e ARM64 nas
+versões escolhidas.</td>
+<td>Binário. Há APIs de exportação e importação. Se o índice corromper,
+reconstruir. <a href="https://github.com/spacejam/sled">Projeto e estado
+da manutenção</a> · <a
+href="https://docs.rs/sled/latest/sled/struct.Tree.html#method.flush">API
+de persistência</a></td>
+</tr>
+<tr>
+<td><strong>Tantivy</strong> · índice invertido de texto, em
+segmentos</td>
+<td>Um <code>IndexWriter</code> por índice, com threads de indexação e
+leitores de snapshots. <code>commit()</code> publica e persiste o lote.
+Leitores abertos precisam recarregar para vê-lo. A API é de busca, sem
+transação geral para um contador.</td>
+<td>O projeto relata busca <strong>cerca de 2× mais rápida</strong> que
+Lucene no seu teste de latência. O README relata indexar a Wikipédia em
+inglês em <strong>menos de 3 min</strong> no desktop do autor, com
+poucos detalhes de hardware.</td>
+<td>Ativo, MIT. Declara suporte a Mac, Linux e Windows. Validaria os
+alvos ARM64, especialmente Windows.</td>
+<td>Segmentos binários. A recuperação prática é reindexar os textos
+permitidos a partir dos arquivos. <a
+href="https://docs.rs/crate/tantivy/latest">Projeto e resultados</a> ·
+<a href="https://tantivy-search.github.io/bench/">Benchmark de busca</a>
+· <a
+href="https://docs.rs/tantivy/latest/tantivy/indexer/struct.IndexWriter.html">API
+de commit</a></td>
+</tr>
+<tr>
+<td><strong>DuckDB</strong> · SQL colunar, índices ART para buscas
+seletivas</td>
+<td>ACID com recuperação pelo WAL. Em modo embutido, várias threads
+podem escrever dentro de um processo. Vários processos podem abrir
+diretamente em modo somente leitura. A escrita compartilhada via Quack
+usa cliente e servidor.</td>
+<td>No teste ART de 2022, buscas pontuais logo após abrir custaram
+<strong>cerca de 3×</strong> mais com o índice persistido e carregado
+sob demanda. Com cache aquecido, os tempos ficaram próximos. Em outro
+teste, DuckDB <strong>1.5.2</strong> em disco gravou <strong>1 milhão de
+linhas em 6.544 ms</strong> via Appender Java no Linux.</td>
+<td>Ativo, MIT. Suporte oficial a x64 e ARM64 em Mac, Linux e
+Windows.</td>
+<td>Binário. Reabre e reaplica o WAL após interrupção. Para corrupção
+real, restaurar uma exportação ou reconstruir o índice. <a
+href="https://duckdb.org/2022/07/27/art-storage">ART</a> · <a
+href="https://sqg.dev/blog/java-duckdb-benchmark/">Benchmark de
+escrita</a> · <a
+href="https://www.duckdb.org/docs/current/connect/concurrency">Concorrência</a>
+· <a
+href="https://duckdb.org/docs/lts/guides/performance/environment">Plataformas</a>
+· <a
+href="https://www.duckdb.org/docs/2.0/guides/troubleshooting/crashes">Recuperação</a>
+· <a href="https://github.com/duckdb/duckdb">Licença</a></td>
+</tr>
+<tr>
+<td><strong>Sistema de arquivos + JSON Lines</strong> · linhas de texto,
+com índices auxiliares feitos pelo aplicativo</td>
+<td>O formato define uma linha por valor JSON. Travas, ordem de
+gravação, sincronização e consistência entre arquivos são
+responsabilidade do aplicativo. Uma interrupção pode deixar a última
+linha incompleta.</td>
+<td>Em um teste Python/Linux com <strong>100 mil linhas</strong>, a
+varredura JSONL levou mediana de <strong>51,604 ms</strong> por busca.
+Acrescentar <strong>1.000 linhas</strong> com sincronização levou
+<strong>5,030 ms</strong>. Um JSONL com índice de offsets próprio tem
+outro perfil.</td>
+<td>Formato aberto e portátil nos seis alvos. A licença é a do código
+escolhido para ler e gravar. O useHBN mantém a lógica do índice.</td>
+<td><strong>Legível em editor de texto.</strong> Índices auxiliares
+podem ser refeitos a partir das linhas válidas do livro. <a
+href="https://jsonlines.org/">Formato JSON Lines</a> · <a
+href="https://ramwise.dev/blog/sqlite-or-jsonl-row-count-wrong-question/">Benchmark
+publicado</a> · <a
+href="https://doc.rust-lang.org/std/fs/struct.File.html">Travas e
+sincronização em Rust</a></td>
+</tr>
+</tbody>
+</table>
+<p>As garantias de persistência pressupõem que o sistema de arquivos e o
+dispositivo cumpram a operação de sincronização. Para Windows ARM64,
+“validar” significa compilar e rodar os testes de abertura, concorrência
+e reabertura com a versão e as opções que seriam distribuídas. <a
+href="https://sqlite.org/howtocorrupt.html">SQLite sobre falhas de
+armazenamento</a> · <a
+href="https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html">Manual
+da Apple sobre <code>fsync</code></a></p>
+<h2 id="2-recomendação-para-o-índice-e-o-sequenciador">2. Recomendação
+para o índice e o sequenciador</h2>
+<p><strong>Índice — SQLite com <code>rusqlite</code> e
+<code>bundled</code>.</strong> Use a chave do registro como chave
+primária. Guarde o caminho relativo do livro, a posição em bytes e o
+comprimento da linha. Crie um índice por data e índices compostos como
+<code>(fio, data, chave)</code>, <code>(entrega, data, chave)</code>,
+<code>(autor, data, chave)</code> e <code>(ficha, data, chave)</code>.
+Isso permite abrir diretamente a linha original e paginar cada lista sem
+varrer o livro. A atualização do índice pode avançar em lotes a partir
+da última posição confirmada de cada ciclo. Fixe uma versão do SQLite
+que inclua a correção do <strong>WAL-reset</strong>, como 3.51.3 ou
+posterior. <a
+href="https://github.com/rusqlite/rusqlite#notes-on-building-rusqlite-and-libsqlite3-sys">rusqlite</a>
+· <a href="https://www.sqlite.org/queryplanner.html">Planejador de
+consultas do SQLite</a> · <a
+href="https://www.sqlite.org/wal.html#the_wal_reset_bug">Correção do
+WAL-reset</a></p>
+<p>Se o SQLite ficar acima da meta medida, compare <strong>LMDB</strong>
+para as mesmas consultas e <strong>redb</strong> se Rust puro pesar na
+escolha. Ambos permitem busca por faixa, mas a aplicação terá de manter
+as chaves dos índices secundários. <strong>Tantivy</strong> entra quando
+houver busca por palavras, frases ou relevância. <a
+href="https://www.symas.com/lmdb.php">LMDB</a> · <a
+href="https://docs.rs/crate/redb/latest">redb</a> · <a
+href="https://docs.rs/crate/tantivy/latest">Tantivy</a></p>
+<p><strong>Sequenciador — um comando Rust chamado por todas as IAs e
+ferramentas, sem servidor.</strong> Use uma trava exclusiva do sistema
+operacional em um arquivo de trava estável. Sob a mesma trava, confira o
+fim do livro, determine o próximo número, acrescente a linha completa
+com o hash encadeado e sincronize o arquivo. Só devolva o número de 12
+dígitos depois que a sincronização tiver sucesso. No Mac, use a variante
+apropriada de sincronização forte, <code>F_FULLFSYNC</code>, para a
+confirmação durável. Todos os escritores precisam passar pelo mesmo
+comando. <a
+href="https://doc.rust-lang.org/std/fs/struct.File.html#method.lock">Travas
+de arquivo em Rust</a> · <a
+href="https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html">Manual
+da Apple sobre sincronização</a></p>
+<p>Uma chave de pedido gravada na própria linha resolve a repetição de
+uma chamada. Se o processo cair após gravar e antes de responder, a nova
+chamada encontra a linha, confirma sua persistência e devolve o mesmo
+número. Se o fim do livro estiver incompleto ou inválido, preserve os
+bytes e suspenda novas gravações até a recuperação autorizada. Assumi
+<strong>numeração por livro de ciclo</strong>. Se o número for global, a
+trava e a apuração do último número precisam abranger a passagem entre
+ciclos.</p>
+<h2 id="3-o-que-nunca-deve-ir-para-o-banco">3. O que nunca deve ir para
+o banco</h2>
+<ul>
+<li>A única cópia de qualquer registro, conversa, entrega, ficha, anexo,
+decisão, aprovação ou evento de auditoria.</li>
+<li>O único registro do último número emitido, de uma reserva de número
+ou da associação entre pedido e número.</li>
+<li>Chaves privadas, tokens, credenciais e conteúdo privado que as
+consultas do índice não precisam ler.</li>
+</ul>
+<p>Em <code>hbn/</code> ficam os originais, os números atribuídos e a
+cadeia de hashes. No índice ficam <strong>projeções
+reconstruíveis</strong> como chaves, datas, identificadores, posições e
+um marcador de até onde cada livro foi indexado. O teste dessa fronteira
+é reconstruir a base em um arquivo novo e obter os mesmos resultados a
+partir de <code>hbn/</code>.</p>
+<h2 id="4-teste-simples-no-macbook">4. Teste simples no MacBook</h2>
+<p><strong>Primeiro, rode o comparativo publicado</strong> em uma pasta
+de teste da versão ativa. Ele compila o benchmark do redb e suas
+dependências, sem compilar o Credenciamento. A primeira execução baixa
+dependências e pode levar mais tempo por causa do RocksDB em C++. Use
+Rust e as ferramentas de compilação do Xcode com Clang/libclang. <a
+href="https://github.com/cberner/redb/blob/v3.1.0/crates/redb-bench/benches/lmdb_benchmark.rs">Código
+do benchmark v3.1.0</a> · <a
+href="https://docs.rs/crate/rocksdb/latest/source/README.md">Requisitos
+do binding RocksDB</a></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--branch</span> v3.1.0 https://github.com/cberner/redb.git redb-bench-local</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> redb-bench-local</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> bench <span class="at">-p</span> redb-bench <span class="at">--bench</span> lmdb_benchmark</span></code></pre></div>
+<p><strong>Depois, meça o caminho do useHBN em um protótipo
+separado.</strong> Use um livro sintético de <strong>100 mil
+linhas</strong>, com os mesmos campos e tamanhos aproximados dos
+registros reais. Rode a mesma lista de buscas por chave e a mesma
+primeira página por data, fio, entrega, autor e ficha em SQLite e LMDB.
+Meça o tempo de reconstrução e a latência <strong>p50 e p95</strong> — a
+mediana e o tempo dentro do qual 95% das operações terminam. Registre
+separadamente a primeira execução e as repetições com cache
+aquecido.</p>
+<p>Para o sequenciador, dispare <strong>8 processos com 100 pedidos
+cada</strong> contra o mesmo livro de teste. Meça o tempo até a resposta
+<strong>com sincronização habilitada</strong>. Confira 800 pedidos
+distintos, 800 números únicos e a ordem no arquivo. Repita um pedido já
+gravado e mate um processo de teste entre gravação e resposta para
+verificar a retomada. Isso testa concorrência e interrupção do processo.
+A resistência a corte de energia requer um ensaio separado.</p>
+<p>Os volumes acima são parâmetros propostos para o teste. Os tempos da
+tabela são publicados pelas fontes citadas. <strong>O teste ainda não
+foi executado no MacBook.</strong></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

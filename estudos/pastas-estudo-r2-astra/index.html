@@ -1,0 +1,3985 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Estudo aprofundado r2: chaves, conversas e entregas · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Estudo aprofundado r2: chaves, conversas e entregas</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="usehbn--estudos-de-arquitetura-da-estrutura-de-pastas-r2">useHBN
+— Estudos de arquitetura da estrutura de pastas r2</h1>
+<p><strong>Parecer técnico para deliberação do titular · LIVRO
+1104</strong></p>
+<p>Este estudo considera as decisões e os princípios apresentados na
+solicitação. Não consultei nem alterei arquivos do projeto. As
+referências externas servem exclusivamente para conferir especificações
+técnicas de interoperabilidade.</p>
+<p>A r2 apresentada ao final é uma proposta para aprovação humana.</p>
+<hr />
+<h1 id="1-conclusão-executiva">1. Conclusão executiva</h1>
+<p>Minha recomendação é adotar uma arquitetura que separe quatro
+responsabilidades.</p>
+<table>
+<thead>
+<tr>
+<th>Responsabilidade</th>
+<th>Solução recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificar cada registro</td>
+<td>ULID gerado localmente</td>
+</tr>
+<tr>
+<td>Determinar a ordem oficial</td>
+<td>Número sequencial do livro-razão</td>
+</tr>
+<tr>
+<td>Localizar fisicamente os registros</td>
+<td>Pastas previsíveis e nomes legíveis</td>
+</tr>
+<tr>
+<td>Demonstrar integridade e autoria</td>
+<td>Elos de conferência, manifestos, provas, recibos e selo do
+titular</td>
+</tr>
+</tbody>
+</table>
+<p>Essa separação resolve grande parte da divergência entre Astra e
+Gemini.</p>
+<p>Astra está correta ao defender uma sequência oficial inequívoca.
+Gemini está correta ao defender que a produção de registros possa
+ocorrer independentemente de um serviço central.</p>
+<p>As duas propriedades podem coexistir.</p>
+<h2 id="síntese-das-recomendações">Síntese das recomendações</h2>
+<table>
+<thead>
+<tr>
+<th>Estudo</th>
+<th>Recomendação r2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Chaves</td>
+<td>ULID de 26 caracteres com aleatoriedade independente</td>
+</tr>
+<tr>
+<td>1. Numeração</td>
+<td>Sequencial de 12 dígitos dentro do livro de cada ciclo</td>
+</tr>
+<tr>
+<td>1. Nome de arquivo</td>
+<td>Até <strong>76 caracteres</strong></td>
+</tr>
+<tr>
+<td>1. Caminho relativo</td>
+<td>Até <strong>144 caracteres</strong>, incluindo
+<code>hbn/</code></td>
+</tr>
+<tr>
+<td>1. Caminho absoluto</td>
+<td>Até <strong>240 caracteres</strong>, como perfil de
+portabilidade</td>
+</tr>
+<tr>
+<td>2. Conversas</td>
+<td>Ano, mês, dia e subdivisão determinística para grandes volumes</td>
+</tr>
+<tr>
+<td>3. Entregas</td>
+<td>Unidade por entrega, com manifesto e índices por múltiplos
+critérios</td>
+</tr>
+<tr>
+<td>Preservação</td>
+<td>Exúvia por ciclo, autocontida e verificável</td>
+</tr>
+<tr>
+<td>Retomada</td>
+<td>Índices reconstruíveis a partir dos registros preservados</td>
+</tr>
+<tr>
+<td>Controle</td>
+<td>Decisões, autorizações e selos permanecem humanos</td>
+</tr>
+</tbody>
+</table>
+<p>A ideia central é que uma pessoa, daqui a décadas, consiga abrir um
+projeto, compreender sua história e conferir suas evidências mesmo que
+todas as IAs e ferramentas originais tenham desaparecido.</p>
+<hr />
+<h1 id="estudo-1--chaves-e-nomes-para-qualquer-dispositivo">ESTUDO 1 —
+Chaves e nomes para qualquer dispositivo</h1>
+<h2 id="11-o-problema-fundamental">1.1. O problema fundamental</h2>
+<p>Considere a seguinte situação hipotética.</p>
+<table>
+<thead>
+<tr>
+<th>Produtor</th>
+<th>Localização</th>
+<th>Conectividade</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IA A</td>
+<td>Computador do titular</td>
+<td>Online</td>
+<td>Registra uma pergunta</td>
+</tr>
+<tr>
+<td>IA B</td>
+<td>Servidor remoto</td>
+<td>Online</td>
+<td>Produz uma prova</td>
+</tr>
+<tr>
+<td>IA C</td>
+<td>Notebook</td>
+<td>Offline</td>
+<td>Registra uma análise</td>
+</tr>
+<tr>
+<td>Microsserviço D</td>
+<td>Servidor de testes</td>
+<td>Online</td>
+<td>Registra um resultado</td>
+</tr>
+<tr>
+<td>Titular</td>
+<td>Celular</td>
+<td>Offline</td>
+<td>Registra uma decisão</td>
+</tr>
+</tbody>
+</table>
+<p>Todos podem produzir registros no mesmo segundo. Alguns podem
+sincronizar somente dias depois.</p>
+<p>A arquitetura precisa responder a cinco perguntas diferentes.</p>
+<ol type="1">
+<li>Como garantir que dois registros não recebam a mesma
+identidade?</li>
+<li>Como produzir registros sem conexão?</li>
+<li>Como descobrir quando cada registro foi produzido?</li>
+<li>Como estabelecer uma ordem oficial depois da sincronização?</li>
+<li>Como preservar a identidade original depois da incorporação ao
+livro?</li>
+</ol>
+<p>Um único contador não resolve satisfatoriamente todas essas
+necessidades.</p>
+<h2 id="12-comparação-das-alternativas">1.2. Comparação das
+alternativas</h2>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th style="text-align: right;">Tamanho da chave</th>
+<th>Unicidade</th>
+<th>Ordenação</th>
+<th>Offline</th>
+<th>Leitura humana</th>
+<th>Complexidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequencial central</td>
+<td style="text-align: right;">12</td>
+<td>Determinística sob controle central</td>
+<td>Excelente</td>
+<td>Ruim</td>
+<td>Excelente</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Relógio + <code>mmmrr</code></td>
+<td style="text-align: right;">5 adicionais à data</td>
+<td>Fraca em concorrência</td>
+<td>Boa por horário</td>
+<td>Excelente</td>
+<td>Boa</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>UUIDv7</td>
+<td style="text-align: right;">36</td>
+<td>Muito alta</td>
+<td>Temporal aproximada</td>
+<td>Excelente</td>
+<td>Regular</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>ULID</td>
+<td style="text-align: right;">26</td>
+<td>Muito alta</td>
+<td>Temporal aproximada</td>
+<td>Excelente</td>
+<td>Boa</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>Snowflake</td>
+<td style="text-align: right;">Até 19 em decimal na variante de 63
+bits</td>
+<td>Determinística sob condições</td>
+<td>Muito boa</td>
+<td>Condicional</td>
+<td>Regular</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Nó + contador local</td>
+<td style="text-align: right;">Variável</td>
+<td>Determinística sob condições</td>
+<td>Local</td>
+<td>Excelente</td>
+<td>Boa</td>
+<td>Média/alta</td>
+</tr>
+<tr>
+<td>SHA-256 do conteúdo</td>
+<td style="text-align: right;">64 em hexadecimal</td>
+<td>Identifica conteúdo</td>
+<td>Nenhuma ordem temporal própria</td>
+<td>Excelente</td>
+<td>Ruim</td>
+<td>Baixa/média</td>
+</tr>
+</tbody>
+</table>
+<p>As tecnologias com componentes aleatórios oferecem unicidade
+probabilística. As determinísticas dependem da manutenção correta de
+determinadas condições operacionais.</p>
+<h3 id="comportamento-diante-de-relógios-errados">Comportamento diante
+de relógios errados</h3>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Relógio atrasado ou adiantado</th>
+<th>Relógio voltando no tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequencial central</td>
+<td>Não interfere na sequência</td>
+<td>Não interfere na sequência</td>
+</tr>
+<tr>
+<td><code>mmmrr</code></td>
+<td>Ordem incorreta</td>
+<td>Aumenta o risco de repetição</td>
+</tr>
+<tr>
+<td>UUIDv7 aleatório</td>
+<td>Ordem incorreta</td>
+<td>Mantém elevada resistência a colisões</td>
+</tr>
+<tr>
+<td>ULID aleatório</td>
+<td>Ordem incorreta</td>
+<td>Mantém elevada resistência a colisões</td>
+</tr>
+<tr>
+<td>Snowflake</td>
+<td>Ordem incorreta</td>
+<td>Pode repetir identificadores ou interromper a geração</td>
+</tr>
+<tr>
+<td>Nó + contador</td>
+<td>Sem efeito na identidade</td>
+<td>Sem efeito se o contador estiver preservado</td>
+</tr>
+<tr>
+<td>Hash de conteúdo</td>
+<td>Sem efeito</td>
+<td>Sem efeito</td>
+</tr>
+</tbody>
+</table>
+<p>Essa distinção é fundamental para um projeto auditável. A hora
+declarada por um dispositivo não pode definir sozinha a ordem oficial
+das decisões.</p>
+<hr />
+<h2 id="13-alternativa-a--número-sequencial-central">1.3. Alternativa A
+— Número sequencial central</h2>
+<p>Proposta original da Astra, adaptada para letras minúsculas.</p>
+<pre class="text"><code>20261221t143508z-000000000123-astra-review.md</code></pre>
+<h3 id="vantagens">Vantagens</h3>
+<ul>
+<li>Excelente leitura humana.</li>
+<li>Ordenação simples.</li>
+<li>Identificação imediata do número do livro.</li>
+<li>Facilidade para conferir lacunas e duplicações.</li>
+<li>Implementação simples quando existe um único gravador
+autorizado.</li>
+</ul>
+<p>Doze algarismos permitem numerar de <code>000000000001</code> até
+<code>999999999999</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Volume diário</th>
+<th style="text-align: right;">Tempo aproximado para esgotar a
+sequência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">274 milhões de anos</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2,74 milhões de anos</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">27.379 anos</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">2.738 anos</td>
+</tr>
+</tbody>
+</table>
+<p>A capacidade numérica é mais que suficiente para os volumes
+estudados.</p>
+<h3 id="desvantagens">Desvantagens</h3>
+<ul>
+<li>Exige coordenação para distribuir números.</li>
+<li>Um dispositivo offline não conhece o próximo número disponível.</li>
+<li>Reservar faixas para cada produtor cria lacunas, desperdício e
+complexidade.</li>
+<li>A sincronização tardia pode exigir renomear arquivos.</li>
+<li>Renomeações podem invalidar referências anteriores.</li>
+</ul>
+<h3 id="parecer">Parecer</h3>
+<p><strong>Aprovar como sequência oficial do livro-razão.</strong></p>
+<p>O contador funciona especialmente bem no momento em que um registro é
+incorporado ao livro.</p>
+<p>Para a identidade inicial de arquivos produzidos por máquinas
+independentes, sua dependência de coordenação é inconveniente.</p>
+<hr />
+<h2
+id="14-alternativa-b--relógio-milissegundos-e-dois-caracteres-base36">1.4.
+Alternativa B — Relógio, milissegundos e dois caracteres base36</h2>
+<p>Proposta original da Gemini.</p>
+<pre class="text"><code>20261221t143508z-123k7-gemini-review.md</code></pre>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20261221t143508z</code></td>
+<td>Data e hora UTC</td>
+</tr>
+<tr>
+<td><code>123</code></td>
+<td>Milissegundo</td>
+</tr>
+<tr>
+<td><code>k7</code></td>
+<td>Desempate em base36</td>
+</tr>
+<tr>
+<td><code>gemini</code></td>
+<td>Autor</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Assunto</td>
+</tr>
+</tbody>
+</table>
+<p>Dois caracteres base36 oferecem:</p>
+<p><strong>36² = 1.296 combinações por milissegundo.</strong></p>
+<p>À primeira vista, parece suficiente. O problema aparece quando vários
+produtores escolhem combinações independentemente.</p>
+<h3 id="probabilidade-de-colisão">Probabilidade de colisão</h3>
+<p>Considerando sorteios uniformes e independentes dentro do mesmo
+milissegundo.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros no mesmo milissegundo</th>
+<th style="text-align: right;">Probabilidade de pelo menos uma colisão
+da chave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0,077%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3,42%</td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">50,56%</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">61,61%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98,02%</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.297</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>O cálculo utiliza a probabilidade de todos os sorteios serem
+distintos.</p>
+<p>[ P(\text{colisão}) =
+1-\prod_{i=0}^{n-1}\left(1-\frac{i}{1296}\right) ]</p>
+<p>A probabilidade refere-se à chave temporal com desempate. Autores e
+assuntos diferentes podem evitar que o nome completo coincida, mas não
+restauram a unicidade daquela chave.</p>
+<p>Também existem problemas práticos.</p>
+<ul>
+<li>Máquinas virtuais podem ser clonadas.</li>
+<li>Relógios podem apresentar resolução inferior a um milissegundo.</li>
+<li>Importações em lote podem produzir muitos registros com a mesma
+hora.</li>
+<li>Uma IA pode produzir centenas de eventos em uma operação
+automatizada.</li>
+</ul>
+<h3 id="parecer-1">Parecer</h3>
+<p><strong>Rejeitar como identificador universal do useHBN.</strong></p>
+<p>A simplicidade da data legível merece ser preservada. O espaço de
+desempate precisa ser substancialmente maior.</p>
+<hr />
+<h2 id="15-alternativa-c--uuidv7">1.5. Alternativa C — UUIDv7</h2>
+<p>O UUIDv7 é especificado pelo <a
+href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7">RFC
+9562</a>.</p>
+<p>Exemplo de representação.</p>
+<pre class="text"><code>01941f29-7c00-7a12-8b34-123456789abc</code></pre>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th style="text-align: right;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho binário</td>
+<td style="text-align: right;">128 bits</td>
+</tr>
+<tr>
+<td>Representação textual convencional</td>
+<td style="text-align: right;">36 caracteres</td>
+</tr>
+<tr>
+<td>Componente de tempo</td>
+<td style="text-align: right;">48 bits</td>
+</tr>
+<tr>
+<td>Espaço restante para aleatoriedade ou ordenação adicional</td>
+<td style="text-align: right;">74 bits</td>
+</tr>
+<tr>
+<td>Serviço central</td>
+<td style="text-align: right;">Dispensável</td>
+</tr>
+<tr>
+<td>Padrão formal publicado em RFC</td>
+<td style="text-align: right;">Sim</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vantagens-1">Vantagens</h3>
+<ul>
+<li>Especificação formal internacional.</li>
+<li>Boa interoperabilidade.</li>
+<li>Bibliotecas disponíveis em diferentes linguagens.</li>
+<li>Independência de cadastro prévio de máquinas.</li>
+<li>Ordenação temporal aproximada.</li>
+<li>Adequado para bancos de dados e serviços distribuídos.</li>
+</ul>
+<h3 id="desvantagens-1">Desvantagens</h3>
+<ul>
+<li>Ocupa 36 caracteres na representação convencional.</li>
+<li>Tem legibilidade limitada em listas de arquivos.</li>
+<li>A data de produção não fica imediatamente evidente para o
+humano.</li>
+<li>A ordem temporal pode divergir da ordem real dos
+acontecimentos.</li>
+</ul>
+<h3 id="parecer-2">Parecer</h3>
+<p><strong>Excelente alternativa técnica.</strong></p>
+<p>Se o objetivo dominante do useHBN fosse integrar sistemas
+empresariais com uma identificação padronizada por RFC, UUIDv7 seria
+minha primeira opção.</p>
+<p>No sistema de pastas, o custo de dez caracteres adicionais em cada
+chave pesa na decisão.</p>
+<hr />
+<h2 id="16-alternativa-d--ulid">1.6. Alternativa D — ULID</h2>
+<p>O ULID possui uma <a
+href="https://github.com/ulid/spec">especificação aberta</a> e utiliza
+uma representação compacta em base32.</p>
+<p>Exemplo em minúsculas.</p>
+<pre class="text"><code>01macge5evtsv4rrffq69g5fav</code></pre>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Caracteres</th>
+<th style="text-align: right;">Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo em milissegundos</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Aleatoriedade</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">128</td>
+</tr>
+</tbody>
+</table>
+<p>O primeiro caractere possui restrição própria para que a
+representação permaneça dentro de 128 bits.</p>
+<p>O alfabeto adotado elimina letras que costumam gerar confusão
+visual.</p>
+<pre class="text"><code>0123456789abcdefghjkmnpqrstvwxyz</code></pre>
+<p>Não utiliza <code>i</code>, <code>l</code>, <code>o</code> ou
+<code>u</code>.</p>
+<h3 id="capacidade-de-geração-simultânea">Capacidade de geração
+simultânea</h3>
+<p>O campo aleatório oferece:</p>
+<p>[ 2^{80} \approx 1,21 \times 10^{24} ]</p>
+<p>combinações por milissegundo.</p>
+<p>Considerando aleatoriedade independente de boa qualidade.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros no mesmo milissegundo</th>
+<th style="text-align: right;">Probabilidade aproximada de colisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4,1 × 10⁻²¹</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">4,1 × 10⁻¹⁹</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">4,1 × 10⁻¹⁵</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">4,1 × 10⁻¹³</td>
+</tr>
+</tbody>
+</table>
+<p>Esses valores são estimativas matemáticas, condicionadas ao
+funcionamento correto do gerador aleatório.</p>
+<h3 id="vantagens-2">Vantagens</h3>
+<ul>
+<li>Compacto.</li>
+<li>Ordenável por comparação textual.</li>
+<li>Gerável offline.</li>
+<li>Independente de servidor central.</li>
+<li>Não exige reservar identificadores de máquinas.</li>
+<li>Pode permanecer igual durante toda a existência do registro.</li>
+<li>Economiza dez caracteres em relação ao UUIDv7 convencional.</li>
+</ul>
+<h3 id="desvantagens-2">Desvantagens</h3>
+<ul>
+<li>Sua especificação não possui o mesmo estatuto formal de um RFC.</li>
+<li>Exige uma implementação validada.</li>
+<li>A ordenação entre máquinas depende da qualidade dos relógios.</li>
+<li>Não demonstra autoria.</li>
+<li>Não demonstra integridade do conteúdo.</li>
+</ul>
+<h3 id="parecer-3">Parecer</h3>
+<p><strong>Recomendo ULID como identificador universal dos objetos da
+r2.</strong></p>
+<p>A representação canônica do useHBN seria sempre em minúsculas.</p>
+<p>Para este perfil distribuído, recomendo os 80 bits aleatórios
+independentes, obtidos do gerador seguro do sistema operacional,
+evitando depender de um contador monotônico compartilhado entre
+instâncias.</p>
+<hr />
+<h2 id="17-alternativa-e--snowflake">1.7. Alternativa E — Snowflake</h2>
+<p>Snowflake é uma família de identificadores distribuídos que combinam
+tempo, identidade do nó e sequência local.</p>
+<p>Uma <a href="https://github.com/bwmarrin/snowflake">implementação
+clássica documentada</a> utiliza a seguinte distribuição.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th style="text-align: right;">Bits</th>
+<th style="text-align: right;">Capacidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Não utilizado</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">Aproximadamente 69,7 anos</td>
+</tr>
+<tr>
+<td>Nó</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.024 nós</td>
+</tr>
+<tr>
+<td>Sequência</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4.096 registros por nó por
+milissegundo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vantagens-3">Vantagens</h3>
+<ul>
+<li>Identificadores numéricos compactos.</li>
+<li>Ótimo desempenho.</li>
+<li>Possibilidade de determinar o nó gerador.</li>
+<li>Unicidade determinística se todas as condições forem cumpridas.</li>
+</ul>
+<h3 id="desvantagens-3">Desvantagens</h3>
+<ul>
+<li>Exige distribuição inequívoca dos identificadores dos nós.</li>
+<li>Clonar uma máquina pode duplicar a identidade de geração.</li>
+<li>Relógios retrocedendo exigem tratamento específico.</li>
+<li>Mudanças de infraestrutura complicam o gerenciamento.</li>
+<li>A época inicial e o esgotamento temporal precisam ser
+administrados.</li>
+<li>A troca de dispositivos por pessoas comuns exige cuidados
+adicionais.</li>
+</ul>
+<h3 id="parecer-4">Parecer</h3>
+<p>É uma boa solução para infraestrutura controlada de larga escala.</p>
+<p>Para um protocolo destinado a pessoas, celulares, máquinas
+independentes e ambientes preservados durante décadas, sua administração
+introduz dependências operacionais excessivas.</p>
+<hr />
+<h2 id="18-alternativa-f--identificador-do-nó-ou-serviço-no-nome">1.8.
+Alternativa F — Identificador do nó ou serviço no nome</h2>
+<p>Exemplo.</p>
+<pre class="text"><code>20261221t143508z-node0042-0000012345-review.md</code></pre>
+<p>A identidade resulta da combinação entre um nó previamente
+individualizado e um contador local persistente.</p>
+<h3 id="vantagens-4">Vantagens</h3>
+<ul>
+<li>Funciona offline.</li>
+<li>Permite reconhecer a origem técnica.</li>
+<li>Dispensa aleatoriedade por registro, se o cadastro for
+rigoroso.</li>
+<li>Suporta investigação de falhas por máquina.</li>
+</ul>
+<h3 id="desvantagens-4">Desvantagens</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Consequência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restauração de backup antigo</td>
+<td>O contador pode retroceder</td>
+</tr>
+<tr>
+<td>Clonagem de máquina virtual</td>
+<td>Dois produtores podem utilizar o mesmo nó</td>
+</tr>
+<tr>
+<td>Reinstalação</td>
+<td>Pode haver perda da identidade</td>
+</tr>
+<tr>
+<td>Cadastro central indisponível</td>
+<td>Dificulta criar novos nós</td>
+</tr>
+<tr>
+<td>Troca de infraestrutura</td>
+<td>Pode exigir reorganização administrativa</td>
+</tr>
+<tr>
+<td>Nome do serviço alterado</td>
+<td>Pode confundir a interpretação histórica</td>
+</tr>
+</tbody>
+</table>
+<p>Existe ainda uma questão conceitual.</p>
+<p>O autor, o serviço e o dispositivo são entidades diferentes.</p>
+<p>Uma pessoa pode trabalhar em cinco dispositivos. Uma IA pode ser
+executada por diversos serviços. Um mesmo dispositivo pode atender
+várias pessoas.</p>
+<h3 id="parecer-5">Parecer</h3>
+<p><strong>Registrar o identificador do nó como metadado obrigatório de
+origem.</strong></p>
+<p>Evitaria colocá-lo no nome de todos os arquivos. Isso economiza
+espaço e permite separar a identidade humana da infraestrutura
+utilizada.</p>
+<hr />
+<h2 id="19-alternativa-g--hash-do-conteúdo">1.9. Alternativa G — Hash do
+conteúdo</h2>
+<p>Um resumo SHA-256 em hexadecimal ocupa 64 caracteres.</p>
+<pre class="text"><code>&lt;64-caracteres-hexadecimais&gt;.json</code></pre>
+<h3 id="vantagens-5">Vantagens</h3>
+<ul>
+<li>Permite conferir se os bytes foram alterados.</li>
+<li>Facilita identificar conteúdos idênticos.</li>
+<li>Útil para preservação e deduplicação.</li>
+<li>Independente da hora e da máquina.</li>
+<li>Pode ser recalculado posteriormente.</li>
+</ul>
+<h3 id="desvantagens-5">Desvantagens</h3>
+<ul>
+<li>Não oferece ordenação temporal.</li>
+<li>Tem baixa legibilidade.</li>
+<li>Ocupa muito espaço.</li>
+<li>Uma alteração no conteúdo modifica o identificador.</li>
+<li>Registros de acontecimentos diferentes podem ter conteúdo
+idêntico.</li>
+</ul>
+<p>Considere duas respostas humanas distintas contendo apenas a
+palavra:</p>
+<pre class="text"><code>Aprovado.</code></pre>
+<p>O conteúdo pode ser idêntico. As decisões podem pertencer a fichas,
+momentos, versões e autorizações completamente diferentes.</p>
+<h3 id="parecer-6">Parecer</h3>
+<p><strong>Usar o hash para conferir o conteúdo e compor as evidências
+de integridade.</strong></p>
+<p>A identidade do acontecimento deve permanecer independente dos bytes
+que ele contém.</p>
+<hr />
+<h1 id="110-arquitetura-recomendada-para-os-microsserviços">1.10.
+Arquitetura recomendada para os microsserviços</h1>
+<p>Proponho distinguir seis identificadores.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Função</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project_id</code></td>
+<td>Identidade permanente do projeto</td>
+<td>ULID</td>
+</tr>
+<tr>
+<td><code>cycle_id</code></td>
+<td>Identidade do ciclo</td>
+<td>ULID</td>
+</tr>
+<tr>
+<td><code>node_id</code></td>
+<td>Identidade da instalação produtora</td>
+<td>ULID</td>
+</tr>
+<tr>
+<td><code>record_id</code></td>
+<td>Identidade permanente do registro</td>
+<td>ULID</td>
+</tr>
+<tr>
+<td><code>ledger_no</code></td>
+<td>Ordem oficial dentro do ciclo</td>
+<td><code>000000000123</code></td>
+</tr>
+<tr>
+<td><code>content_hash</code></td>
+<td>Conferência do conteúdo</td>
+<td>SHA-256 completo</td>
+</tr>
+</tbody>
+</table>
+<p>Outros objetos, como fichas, ordens, fios e entregas, também podem
+receber ULIDs próprios.</p>
+<p>Nenhum desses identificadores interfere na numeração inviolável das
+versões do aplicativo.</p>
+<h2 id="como-cada-microsserviço-recebe-seu-identificador">Como cada
+microsserviço recebe seu identificador</h2>
+<h3 id="primeira-execução">Primeira execução</h3>
+<ol type="1">
+<li>A instalação gera localmente um <code>node_id</code> ULID.</li>
+<li>Registra sua identificação técnica e finalidade.</li>
+<li>Mantém essa identidade em armazenamento persistente.</li>
+<li>Solicita reconhecimento conforme as regras humanas do projeto.</li>
+<li>O reconhecimento fica registrado no livro.</li>
+</ol>
+<p>O nó pode gerar material offline antes do reconhecimento, mas esse
+material permanece pendente de admissão.</p>
+<p>A geração de uma identidade nunca concede autoridade para decidir,
+aprovar ou selar.</p>
+<h3 id="exemplo-de-cadastro-de-nó">Exemplo de cadastro de nó</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;node_id&quot;</span><span class="fu">:</span> <span class="st">&quot;01macge5ev5k9p3d2y1mr8t7bq&quot;</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;service&quot;</span><span class="fu">:</span> <span class="st">&quot;test-runner&quot;</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;created_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-21T14:35:08.123Z&quot;</span><span class="fu">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;pending&quot;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>O exemplo é ilustrativo.</p>
+<h3 id="regras-de-continuidade">Regras de continuidade</h3>
+<table>
+<thead>
+<tr>
+<th>Ocorrência</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reinício normal</td>
+<td>Preserva o <code>node_id</code></td>
+</tr>
+<tr>
+<td>Nova instalação independente</td>
+<td>Gera novo <code>node_id</code></td>
+</tr>
+<tr>
+<td>Clone que funcionará simultaneamente</td>
+<td>Recebe identidade própria antes de produzir oficialmente</td>
+</tr>
+<tr>
+<td>Restauração de backup</td>
+<td>Confere a identidade e a existência de instâncias concorrentes</td>
+</tr>
+<tr>
+<td>Perda da identidade local</td>
+<td>Gera nova identidade e documenta a substituição</td>
+</tr>
+<tr>
+<td>Desativação do serviço</td>
+<td>Preserva o histórico do nó</td>
+</tr>
+</tbody>
+</table>
+<p>O <code>node_id</code> permite investigar a origem. A unicidade do
+registro continua baseada em seu próprio ULID.</p>
+<hr />
+<h2 id="111-produção-offline-e-reconciliação-pelo-livro">1.11. Produção
+offline e reconciliação pelo livro</h2>
+<h3 id="fluxo-recomendado">Fluxo recomendado</h3>
+<pre class="text"><code>human / ai / service
+         |
+         v
+    local creation
+         |
+         v
+    pending record
+         |
+         v
+   synchronization
+         |
+         v
+      validation
+         |
+         v
+   ledger admission
+         |
+         v
+      official record
+         |
+         v
+    cycle sealing</code></pre>
+<h3 id="exemplo-realista-de-sincronização">Exemplo realista de
+sincronização</h3>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Produção UTC</th>
+<th>Sincronização UTC</th>
+<th style="text-align: right;">Número oficial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>10h00</td>
+<td>10h01</td>
+<td style="text-align: right;">101</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10h02</td>
+<td>10h03</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td>C, produzido offline</td>
+<td>09h45</td>
+<td>11h30</td>
+<td style="text-align: right;">103</td>
+</tr>
+</tbody>
+</table>
+<p>O evento C mantém a hora originalmente declarada, mesmo sendo
+admitido depois dos eventos A e B.</p>
+<p>O livro preserva as duas informações.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created_at</code></td>
+<td>Hora declarada pelo produtor</td>
+</tr>
+<tr>
+<td><code>received_at</code></td>
+<td>Hora de recebimento pelo mecanismo de admissão</td>
+</tr>
+<tr>
+<td><code>ledger_no</code></td>
+<td>Ordem oficial de incorporação</td>
+</tr>
+<tr>
+<td><code>parent_ids</code></td>
+<td>Registros anteriores dos quais o evento depende</td>
+</tr>
+<tr>
+<td><code>clock_status</code></td>
+<td>Situação conhecida do relógio do produtor</td>
+</tr>
+</tbody>
+</table>
+<p>Isso permite distinguir tempo, causalidade e ordem oficial.</p>
+<h3 id="regras-de-reconciliação">Regras de reconciliação</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador novo e registro válido</td>
+<td>Incorporar conforme as autorizações aplicáveis</td>
+</tr>
+<tr>
+<td>Mesmo identificador e mesmos bytes</td>
+<td>Reconhecer a repetição sem duplicar o acontecimento</td>
+</tr>
+<tr>
+<td>Mesmo identificador e conteúdo diferente</td>
+<td>Preservar ambos em quarentena e interromper a admissão
+conflitante</td>
+</tr>
+<tr>
+<td>Identificadores diferentes e conteúdo igual</td>
+<td>Preservar os dois acontecimentos</td>
+</tr>
+<tr>
+<td>Dependência ainda ausente</td>
+<td>Manter pendente</td>
+</tr>
+<tr>
+<td>Relógio suspeito</td>
+<td>Preservar a hora declarada e registrar a divergência</td>
+</tr>
+<tr>
+<td>Decisões humanas incompatíveis</td>
+<td>Encaminhar ao titular</td>
+</tr>
+<tr>
+<td>Registro recebido após o selo do ciclo</td>
+<td>Preservar a chegada tardia e submetê-la à decisão humana, sem
+reabrir ou reescrever o ciclo selado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="como-evitar-dois-livros-oficiais-concorrentes">Como evitar dois
+livros oficiais concorrentes</h3>
+<p>O livro de cada ciclo precisa de <strong>uma única autoridade lógica
+de publicação da sequência</strong>.</p>
+<p>Essa função pode ser exercida por um gravador único ou por uma
+implementação distribuída que assegure a serialização das admissões.</p>
+<p>Para a implementação inicial, recomendo um gravador exclusivo por
+ciclo, com recuperação testada após interrupções.</p>
+<p>Os produtores permanecem livres para gerar registros offline.</p>
+<p>A confirmação de incorporação oficial depende do gravador
+autorizado.</p>
+<p>Em caso de indisponibilidade, os produtores continuam acumulando
+material pendente. Nenhum deles assume unilateralmente a autoridade do
+livro.</p>
+<hr />
+<h1 id="112-limites-físicos-e-portabilidade-mundial">1.12. Limites
+físicos e portabilidade mundial</h1>
+<h2 id="não-existe-um-máximo-universal-absoluto">Não existe um máximo
+universal absoluto</h2>
+<p>O comprimento permitido depende de várias camadas.</p>
+<ul>
+<li>Sistema de arquivos.</li>
+<li>Sistema operacional.</li>
+<li>API utilizada.</li>
+<li>Aplicativo.</li>
+<li>Cliente de sincronização.</li>
+<li>Formato de compactação.</li>
+<li>Diretório onde o projeto foi instalado.</li>
+<li>Quantidade de arquivos por pasta.</li>
+</ul>
+<p>Um padrão mundial precisa estabelecer um <strong>perfil conservador
+de interoperabilidade</strong> e declarar suas condições.</p>
+<h2 id="comparação-por-ambiente">Comparação por ambiente</h2>
+<table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Limite ou comportamento relevante</th>
+<th>Consequência para o useHBN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows tradicional</td>
+<td><code>MAX_PATH</code> de 260, incluindo terminador</td>
+<td>Controlar o caminho absoluto</td>
+</tr>
+<tr>
+<td>Windows, criação de diretórios</td>
+<td>APIs tradicionais podem exigir margem equivalente a 12
+caracteres</td>
+<td>Evitar chegar próximo de 260</td>
+</tr>
+<tr>
+<td>NTFS</td>
+<td>Até 255 caracteres por componente</td>
+<td>76 oferece ampla margem</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Limites usuais das interfaces Darwin de 255 por componente e 1.024
+no caminho</td>
+<td>ASCII simplifica compatibilidade</td>
+</tr>
+<tr>
+<td>Linux/ext4</td>
+<td>255 bytes por nome</td>
+<td>ASCII torna previsível a contagem</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Interfaces Linux/Bionic com <code>NAME_MAX</code> 255 e
+<code>PATH_MAX</code> 4.096</td>
+<td>Provedores de documentos podem impor outras condições</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>Interfaces Darwin e diretórios internos dos aplicativos</td>
+<td>O prefixo interno pode ser longo</td>
+</tr>
+<tr>
+<td>FAT32</td>
+<td>255 caracteres por nome e arquivos individuais menores que 4
+GiB</td>
+<td>Controlar tamanho e quantidade de entradas</td>
+</tr>
+<tr>
+<td>exFAT</td>
+<td>255 caracteres por nome</td>
+<td>Adequado ao perfil proposto</td>
+</tr>
+<tr>
+<td>OneDrive/SharePoint</td>
+<td>400 caracteres no caminho decodificado em nuvem</td>
+<td>Conferir também o prefixo remoto</td>
+</tr>
+<tr>
+<td>Git para Windows</td>
+<td>Pode sofrer limitações tradicionais do Windows</td>
+<td>Evitar depender de configurações especiais</td>
+</tr>
+<tr>
+<td>TAR USTAR</td>
+<td>Nome de até 100 bytes e prefixo de até 155 bytes</td>
+<td>Manter o último componente abaixo de 100</td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>Campo de tamanho de nome com 2 bytes</td>
+<td>O aplicativo de extração continua sendo limitador</td>
+</tr>
+<tr>
+<td>Terminal de 80 colunas</td>
+<td>Limitação de apresentação</td>
+<td>Nome de 76 deixa pequena margem visual</td>
+</tr>
+</tbody>
+</table>
+<p>Referências técnicas para os limites de sistemas de arquivos e
+caminhos:</p>
+<ul>
+<li><a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation">Microsoft
+— Maximum Path Length Limitation</a> e <a
+href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison/">comparação
+de sistemas de arquivos</a>.</li>
+<li><a
+href="https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/syslimits.h">Apple
+— limites de caminhos no XNU</a>, <a
+href="https://docs.kernel.org/filesystems/ext4/directory.html">Linux —
+diretórios ext4</a> e <a
+href="https://android.googlesource.com/platform/bionic/%2B/701bec2/libc/kernel/common/linux/limits.h">Android
+— limites do Bionic</a>.</li>
+<li><a
+href="https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits">Microsoft
+— caminhos do OneDrive</a> e <a
+href="https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md">Git
+for Windows — caminhos longos</a>.</li>
+<li><a href="https://www.gnu.org/software/tar/manual/tar.pdf">GNU Tar —
+formatos de arquivo</a> e <a
+href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT">PKWARE
+— especificação ZIP</a>.</li>
+</ul>
+<h2 id="tetos-recomendados-para-a-r2">Tetos recomendados para a r2</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th style="text-align: right;">Máximo proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nome de pasta fixa do padrão</td>
+<td style="text-align: right;">16 caracteres</td>
+</tr>
+<tr>
+<td>Pasta identificadora de objeto</td>
+<td style="text-align: right;">26 caracteres</td>
+</tr>
+<tr>
+<td>Nome completo do arquivo, incluindo extensão</td>
+<td style="text-align: right;"><strong>76 caracteres</strong></td>
+</tr>
+<tr>
+<td>Caminho relativo a partir de <code>hbn/</code></td>
+<td style="text-align: right;"><strong>144 caracteres</strong></td>
+</tr>
+<tr>
+<td>Prefixo disponível até <code>hbn/</code>, excluindo
+<code>hbn/</code></td>
+<td style="text-align: right;"><strong>96 caracteres</strong></td>
+</tr>
+<tr>
+<td>Caminho absoluto completo</td>
+<td style="text-align: right;"><strong>240 caracteres</strong></td>
+</tr>
+<tr>
+<td>Margem diante dos 260 tradicionais</td>
+<td style="text-align: right;">20 posições</td>
+</tr>
+<tr>
+<td>Tamanho recomendado de volume individual para transporte</td>
+<td style="text-align: right;">2 GiB</td>
+</tr>
+</tbody>
+</table>
+<p>O prefixo de 96 inclui a unidade, os diretórios anteriores e o
+separador imediatamente anterior a <code>hbn</code>.</p>
+<pre class="text"><code>96 + 144 = 240</code></pre>
+<p>Em Windows, a verificação do caminho absoluto deve considerar as
+unidades UTF-16 utilizadas pelas interfaces correspondentes. Dentro da
+árvore padronizada, cada caractere ASCII ocupa uma unidade UTF-16 e um
+byte UTF-8.</p>
+<p>O caminho externo ao projeto pode conter caracteres Unicode e deve
+ser contado conforme o ambiente.</p>
+<h3 id="por-que-76-caracteres">Por que 76 caracteres?</h3>
+<table>
+<thead>
+<tr>
+<th>Alternativa</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48</td>
+<td>Muito restritiva para preservar identidade, data e assunto</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Possível, com perda de espaço para descrição</td>
+</tr>
+<tr>
+<td><strong>76</strong></td>
+<td>Bom equilíbrio entre informação e leitura</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Ocupa uma linha inteira de terminal tradicional</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Encosta no limite do componente USTAR</td>
+</tr>
+<tr>
+<td>128</td>
+<td>Aceitável em vários sistemas modernos, menos confortável em
+portabilidade</td>
+</tr>
+</tbody>
+</table>
+<p>Um terminal de 40 colunas continuará precisando de uma apresentação
+resumida. O protocolo pode oferecer uma visualização curta sem renomear
+arquivos.</p>
+<h2 id="preflight-obrigatório">Preflight obrigatório</h2>
+<p>Antes de criar, clonar, restaurar, compactar ou sincronizar um
+projeto, o instrumento de conferência deve verificar o caminho
+resultante.</p>
+<p>Se o projeto estiver instalado em uma árvore externa excessivamente
+longa, a operação deve informar o excesso e permitir escolher uma
+localização mais curta.</p>
+<p>Um protocolo não consegue reservar espaço dentro de um caminho
+externo que ele não controla.</p>
+<hr />
+<h1 id="113-formato-final-exato-do-nome-de-arquivo">1.13. Formato final
+exato do nome de arquivo</h1>
+<p>Recomendo o seguinte formato para arquivos individuais de
+acontecimentos.</p>
+<pre class="text"><code>yyyymmddthhmmssz-ulid-author-subject.ext</code></pre>
+<p>Exemplo.</p>
+<pre class="text"><code>20261221t143508z-01macge5evtsv4rrffq69g5fav-astra-review.md</code></pre>
+<h3 id="orçamento-de-caracteres">Orçamento de caracteres</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th style="text-align: right;">Mínimo</th>
+<th style="text-align: right;">Máximo</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data e hora UTC</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td><code>yyyymmddthhmmssz</code></td>
+</tr>
+<tr>
+<td>Separador</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td>ULID</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">26</td>
+<td>Base32 canônica minúscula</td>
+</tr>
+<tr>
+<td>Separador</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td>Autor</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td>Letras minúsculas e números</td>
+</tr>
+<tr>
+<td>Separador</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td>Assunto</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td>Letras minúsculas, números e hífens internos</td>
+</tr>
+<tr>
+<td>Ponto</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>.</code></td>
+</tr>
+<tr>
+<td>Extensão</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td>Letras minúsculas e números</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>49</strong></td>
+<td style="text-align: right;"><strong>76</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A soma máxima é:</p>
+<pre class="text"><code>16 + 1 + 26 + 1 + 8 + 1 + 16 + 1 + 6 = 76</code></pre>
+<h3 id="por-que-repetir-a-data-se-ela-já-está-no-ulid">Por que repetir a
+data se ela já está no ULID?</h3>
+<p>É uma redundância deliberada em favor de P13 e P14.</p>
+<p>Um humano consegue observar a data sem instalar programa algum. Uma
+ferramenta pode conferir se a parte temporal do ULID corresponde à data
+declarada no nome.</p>
+<p>A precisão dos milissegundos permanece no ULID e nos metadados.</p>
+<h3 id="exemplos-válidos">Exemplos válidos</h3>
+<pre class="text"><code>20261221t143508z-01macge5evtsv4rrffq69g5fav-astra-review.md
+20261221t143508z-01macge5ev5k9p3d2y1mr8t7bq-gemini-answer.json
+20261221t143508z-01macge5evdbhw09x4yh83a9ws-human-decision.md</code></pre>
+<p>Os autores são exemplos de códigos curtos. Cada projeto deve manter
+um cadastro que permita resolver o código para a identidade histórica
+correspondente.</p>
+<p>O nome completo e a qualificação do autor ficam nos metadados.</p>
+<h3 id="expressão-regular-do-nome">Expressão regular do nome</h3>
+<pre class="regex"><code>^[0-9]{8}t[0-9]{6}z-[0-7][0-9abcdefghjkmnpqrstvwxyz]{25}-[a-z0-9]{1,8}-[a-z0-9](?:[a-z0-9-]{0,14}[a-z0-9])?\.[a-z0-9]{1,6}$</code></pre>
+<h3 id="expressão-regular-do-ulid">Expressão regular do ULID</h3>
+<pre class="regex"><code>^[0-7][0-9abcdefghjkmnpqrstvwxyz]{25}$</code></pre>
+<h3 id="expressão-regular-do-número-do-livro">Expressão regular do
+número do livro</h3>
+<pre class="regex"><code>^[0-9]{12}$</code></pre>
+<p>O valor <code>000000000000</code> fica reservado e não representa uma
+admissão oficial.</p>
+<h3 id="validações-complementares">Validações complementares</h3>
+<p>Uma expressão regular não é suficiente para validar todas as
+regras.</p>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20260230</code></td>
+<td>Rejeitar data inexistente</td>
+</tr>
+<tr>
+<td>Hora superior a 23</td>
+<td>Rejeitar</td>
+</tr>
+<tr>
+<td>Minuto superior a 59</td>
+<td>Rejeitar</td>
+</tr>
+<tr>
+<td>Divergência entre data e ULID</td>
+<td>Impedir admissão automática</td>
+</tr>
+<tr>
+<td>Autor desconhecido</td>
+<td>Manter pendente</td>
+</tr>
+<tr>
+<td>Assunto com dois hífens consecutivos</td>
+<td>Rejeitar</td>
+</tr>
+<tr>
+<td>Extensão fora do catálogo permitido</td>
+<td>Submeter à validação do formato</td>
+</tr>
+<tr>
+<td>Caminho superior ao orçamento</td>
+<td>Impedir a operação incompatível</td>
+</tr>
+<tr>
+<td>Identificador já existente</td>
+<td>Aplicar reconciliação</td>
+</tr>
+<tr>
+<td>Caracteres maiúsculos</td>
+<td>Rejeitar</td>
+</tr>
+</tbody>
+</table>
+<p>O padrão de tempo do nome utiliza <code>t</code> e <code>z</code>
+minúsculos para respeitar a decisão do titular. Os conteúdos
+estruturados podem registrar a forma UTC convencional com <code>T</code>
+e <code>Z</code>.</p>
+<h3 id="nomes-reservados">Nomes reservados</h3>
+<p>Devem ser proibidos como componentes de caminho, inclusive quando
+acompanhados de extensão.</p>
+<pre class="text"><code>con
+prn
+aux
+nul
+com1 ... com9
+lpt1 ... lpt9</code></pre>
+<p>Também devem ser rejeitados espaços finais, pontos finais, caminhos
+absolutos internos, <code>.</code> e <code>..</code> como componentes e
+separadores incorporados aos campos.</p>
+<p>Essas regras evitam incompatibilidades documentadas pela <a
+href="https://learn.microsoft.com/en-us/windows/desktop/FileIO/naming-a-file">Microsoft
+para nomes de arquivos e diretórios</a>.</p>
+<hr />
+<h2 id="114-nem-todo-arquivo-precisa-ter-76-caracteres">1.14. Nem todo
+arquivo precisa ter 76 caracteres</h2>
+<p>Uma distinção importante para a simplicidade do padrão.</p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Nome recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro individual de acontecimento</td>
+<td>Data, ULID, autor e assunto</td>
+</tr>
+<tr>
+<td>Manifesto de uma entrega</td>
+<td><code>manifest.json</code></td>
+</tr>
+<tr>
+<td>Recibo de uma entrega</td>
+<td><code>receipt.json</code></td>
+</tr>
+<tr>
+<td>Selo de um ciclo</td>
+<td><code>seal.json</code></td>
+</tr>
+<tr>
+<td>Identificação do projeto</td>
+<td><code>project.json</code></td>
+</tr>
+<tr>
+<td>Orientação de leitura</td>
+<td><code>readme.md</code></td>
+</tr>
+<tr>
+<td>Segmento do livro</td>
+<td><code>000000000001.jsonl</code></td>
+</tr>
+<tr>
+<td>Índice reconstruível</td>
+<td><code>decisions.jsonl</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quando uma pasta já identifica inequivocamente o objeto, repetir toda
+a identificação no manifesto interno aumenta o tamanho sem proporcionar
+benefício proporcional.</p>
+<hr />
+<h1 id="estudo-2--partição-das-conversas">ESTUDO 2 — Partição das
+conversas</h1>
+<h2 id="21-premissa">2.1. Premissa</h2>
+<p>Perguntas, respostas, esclarecimentos, decisões e eventuais correções
+pertencem à mesma história.</p>
+<p>A estrutura deve permitir acompanhar essa história sem obrigar a
+pessoa a procurar em árvores separadas por tipo de mensagem.</p>
+<p>Recomendo que cada acontecimento contenha, quando aplicável:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record_id</code></td>
+<td>Identificar a mensagem ou decisão</td>
+</tr>
+<tr>
+<td><code>thread_id</code></td>
+<td>Identificar o fio da conversa</td>
+</tr>
+<tr>
+<td><code>parent_ids</code></td>
+<td>Indicar quais registros motivaram o acontecimento</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Pergunta, resposta, decisão ou outro tipo</td>
+</tr>
+<tr>
+<td><code>author_id</code></td>
+<td>Identificar o participante</td>
+</tr>
+<tr>
+<td><code>cycle_id</code></td>
+<td>Relacionar ao ciclo</td>
+</tr>
+<tr>
+<td><code>ticket_id</code></td>
+<td>Relacionar à ficha</td>
+</tr>
+<tr>
+<td><code>order_id</code></td>
+<td>Relacionar à ordem de trabalho</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Indicar a produção</td>
+</tr>
+<tr>
+<td><code>ledger_no</code></td>
+<td>Referência oficial, resolvida pelo livro ou índice</td>
+</tr>
+</tbody>
+</table>
+<p>A relação entre os registros permanece válida mesmo quando um fio
+atravessa dias, meses ou ciclos.</p>
+<h2 id="22-volumes-considerados">2.2. Volumes considerados</h2>
+<p>Para comparação, adoto meses de 30 dias e anos de 365 dias.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros por dia</th>
+<th style="text-align: right;">Por mês</th>
+<th style="text-align: right;">Por ano</th>
+<th style="text-align: right;">Em dez anos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">3.650</td>
+<td style="text-align: right;">36.500</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">30.000</td>
+<td style="text-align: right;">365.000</td>
+<td style="text-align: right;">3.650.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3.000.000</td>
+<td style="text-align: right;">36.500.000</td>
+<td style="text-align: right;">365.000.000</td>
+</tr>
+</tbody>
+</table>
+<p>Essas são simulações de dimensionamento. Não representam volumes
+conhecidos da fábrica.</p>
+<hr />
+<h2 id="23-proposta-a--sem-partição-com-índice">2.3. Proposta A — Sem
+partição, com índice</h2>
+<pre class="text"><code>conversations/
+    &lt;record&gt;.json
+    &lt;record&gt;.json
+    &lt;record&gt;.json</code></pre>
+<h3 id="vantagens-6">Vantagens</h3>
+<ul>
+<li>Estrutura mínima.</li>
+<li>Poucas regras.</li>
+<li>Fácil de implementar.</li>
+<li>Boa experiência inicial em projetos pequenos.</li>
+<li>Pesquisa eficiente quando existe um índice adequado.</li>
+</ul>
+<h3 id="desvantagens-6">Desvantagens</h3>
+<ul>
+<li>Uma única pasta cresce indefinidamente.</li>
+<li>A navegação manual torna-se progressivamente pior.</li>
+<li>Há risco elevado de lentidão em sincronização e listagem.</li>
+<li>A perda do índice pode exigir uma varredura enorme.</li>
+<li>A preservação por períodos exige selecionar os arquivos
+novamente.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Volume diário</th>
+<th style="text-align: right;">Arquivos na mesma pasta depois de um
+ano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3.650</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">365.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">36.500.000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parecer:</strong> adequada a protótipos e pequenos conjuntos.
+Insuficiente como padrão mundial de crescimento indefinido.</p>
+<hr />
+<h2 id="24-proposta-b--blocos-de-1000-números-do-livro">2.4. Proposta B
+— Blocos de 1.000 números do livro</h2>
+<p>Proposta da Astra.</p>
+<pre class="text"><code>conversations/
+    000000000/
+    000000001/
+    000000002/</code></pre>
+<p>Regra matemática proposta:</p>
+<p>[ bloco = \left\lfloor\frac{ledger_no-1}{1000}\right\rfloor ]</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Número do livro</th>
+<th>Bloco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>000000000</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td><code>000000000</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.001</td>
+<td><code>000000001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.000</td>
+<td><code>000000001</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2.001</td>
+<td><code>000000002</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quando a numeração reinicia por ciclo, o caminho precisa incluir
+também a identidade do ciclo.</p>
+<h3 id="vantagens-7">Vantagens</h3>
+<ul>
+<li>Limite previsível de arquivos por bloco.</li>
+<li>Excelente associação com o livro.</li>
+<li>Auditoria sequencial simples.</li>
+<li>Facilita fechamento e preservação de intervalos.</li>
+<li>Evita depender da hora do dispositivo para escolher a pasta.</li>
+</ul>
+<h3 id="desvantagens-7">Desvantagens</h3>
+<ul>
+<li>Um humano precisa conhecer a numeração para localizar o
+arquivo.</li>
+<li>A posição definitiva depende da admissão oficial.</li>
+<li>Registros offline podem precisar ser movidos.</li>
+<li>Um fio pode atravessar muitos blocos.</li>
+<li>A sequência de pastas também pode crescer excessivamente.</li>
+</ul>
+<h3 id="comportamento-por-volume">Comportamento por volume</h3>
+<p>Considerando que todos os números avaliados correspondam a
+conversas.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th>Blocos produzidos</th>
+<th style="text-align: right;">Blocos/ano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Um a cada 100 dias</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td>Um por dia</td>
+<td style="text-align: right;">365</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td>Cem por dia</td>
+<td style="text-align: right;">36.500</td>
+</tr>
+</tbody>
+</table>
+<p>Se o livro contiver outras categorias de registros, os blocos poderão
+ter menos de mil arquivos de conversa.</p>
+<p><strong>Parecer:</strong> excelente técnica para segmentar
+fisicamente o livro-razão. Menos conveniente como endereço primário de
+conversas produzidas offline.</p>
+<hr />
+<h2 id="25-proposta-c--por-mês">2.5. Proposta C — Por mês</h2>
+<p>Proposta da Gemini.</p>
+<pre class="text"><code>conversations/
+    2026-11/
+    2026-12/
+    2027-01/</code></pre>
+<h3 id="vantagens-8">Vantagens</h3>
+<ul>
+<li>Leitura imediata.</li>
+<li>Fácil localização aproximada de uma decisão.</li>
+<li>Baixa profundidade de pastas.</li>
+<li>Produção independente.</li>
+<li>Boa organização cronológica.</li>
+<li>Empacotamento mensal intuitivo.</li>
+</ul>
+<h3 id="desvantagens-8">Desvantagens</h3>
+<ul>
+<li>O tamanho de uma pasta depende diretamente do volume.</li>
+<li>Meses podem conter milhões de arquivos.</li>
+<li>Decisões relacionadas podem atravessar meses.</li>
+<li>Relógios incorretos podem selecionar o mês errado.</li>
+<li>Operações de sincronização podem ficar pesadas.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th style="text-align: right;">Arquivos por pasta mensal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">30.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3.000.000</td>
+</tr>
+</tbody>
+</table>
+<p>A proposta funciona muito bem para projetos humanos pequenos.
+Apresenta fragilidade para uma fábrica automatizada de alto volume.</p>
+<p><strong>Parecer:</strong> manter a navegação cronológica da Gemini,
+acrescentando subdivisões que suportem crescimento.</p>
+<hr />
+<h2 id="26-proposta-d--por-ciclo">2.6. Proposta D — Por ciclo</h2>
+<pre class="text"><code>conversations/
+    &lt;cycle-id&gt;/
+        &lt;record&gt;.json</code></pre>
+<h3 id="vantagens-9">Vantagens</h3>
+<ul>
+<li>Alinhamento com o livro e o selo.</li>
+<li>Excelente delimitação para exúvia.</li>
+<li>Facilita explicar o que pertence a cada ciclo.</li>
+<li>Permite transportar ciclos completos.</li>
+<li>Favorece auditorias delimitadas.</li>
+</ul>
+<h3 id="desvantagens-9">Desvantagens</h3>
+<ul>
+<li>O tamanho depende da duração do ciclo.</li>
+<li>Um ciclo longo pode concentrar muitos arquivos.</li>
+<li>Um fio pode continuar depois da mudança de ciclo.</li>
+<li>O identificador do ciclo pode não ser intuitivo para o humano.</li>
+<li>Um dispositivo offline pode desconhecer o encerramento do
+ciclo.</li>
+</ul>
+<h3 id="simulação-de-um-ciclo-de-30-dias">Simulação de um ciclo de 30
+dias</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th style="text-align: right;">Arquivos no ciclo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">30.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3.000.000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parecer:</strong> a melhor unidade lógica de preservação e
+fechamento. Necessita de outra forma de subdivisão física quando houver
+grande volume.</p>
+<hr />
+<h2 id="27-proposta-e--por-conversa-ou-fio">2.7. Proposta E — Por
+conversa ou fio</h2>
+<pre class="text"><code>conversations/
+    &lt;thread-id&gt;/
+        &lt;record&gt;.json
+        &lt;record&gt;.json</code></pre>
+<h3 id="vantagens-10">Vantagens</h3>
+<ul>
+<li>Perguntas e respostas ficam fisicamente próximas.</li>
+<li>Excelente para reconstruir o contexto.</li>
+<li>Leitura natural para uma IA.</li>
+<li>Fácil exportação de uma conversa.</li>
+<li>Facilita retomar decisões sem os autores originais.</li>
+</ul>
+<h3 id="desvantagens-10">Desvantagens</h3>
+<ul>
+<li>Um fio pode crescer indefinidamente.</li>
+<li>Decisões podem relacionar vários fios.</li>
+<li>A pasta principal pode acumular milhões de fios.</li>
+<li>A escolha do fio pode ser ambígua.</li>
+<li>Preservar ciclos exige separar partes de conversas ainda
+abertas.</li>
+</ul>
+<h3 id="simulação">Simulação</h3>
+<p>Considerando uma média hipotética de 20 registros por fio.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th style="text-align: right;">Novos fios equivalentes por dia</th>
+<th style="text-align: right;">Fios equivalentes por ano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">183</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">18.250</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">1.825.000</td>
+</tr>
+</tbody>
+</table>
+<p>O problema dos arquivos excessivos pode simplesmente migrar para a
+quantidade de diretórios.</p>
+<p><strong>Parecer:</strong> excelente modelo lógico de consulta.
+Recomendo um índice obrigatório por fio, mesmo que os registros tenham
+outra localização física.</p>
+<hr />
+<h2 id="28-proposta-f--ano-mês-e-dia">2.8. Proposta F — Ano, mês e
+dia</h2>
+<pre class="text"><code>conversations/
+    2026/
+        12/
+            21/
+                &lt;record&gt;.json</code></pre>
+<h3 id="vantagens-11">Vantagens</h3>
+<ul>
+<li>Muito fácil de compreender.</li>
+<li>Caminho diretamente calculável a partir da data.</li>
+<li>Criação offline.</li>
+<li>Organização naturalmente previsível.</li>
+<li>Distribuição regular ao longo do tempo.</li>
+<li>Preservação diária, mensal ou anual simples.</li>
+</ul>
+<h3 id="desvantagens-11">Desvantagens</h3>
+<ul>
+<li>Mais níveis de diretório.</li>
+<li>Grandes volumes diários continuam sendo um problema.</li>
+<li>Um fio atravessa várias pastas.</li>
+<li>Erros de relógio afetam a localização física.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th style="text-align: right;">Arquivos por pasta diária</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">100.000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parecer:</strong> melhor base cronológica entre as
+alternativas estudadas, desde que exista uma subdivisão adicional para
+os grandes volumes.</p>
+<hr />
+<h1 id="29-proposta-g--ano-mês-dia-e-subdivisão-determinística">2.9.
+Proposta G — Ano, mês, dia e subdivisão determinística</h1>
+<p>Minha recomendação para a r2.</p>
+<pre class="text"><code>conversations/
+    2026/
+        12/
+            21/
+                00/
+                01/
+                02/
+                ...
+                63/</code></pre>
+<p>Cada subdivisão recebe uma parte dos registros daquele dia.</p>
+<p>A regra é calculada a partir dos seis últimos bits aleatórios do
+ULID.</p>
+<pre class="text"><code>bucket = ulid_value mod 64</code></pre>
+<p>O resultado é escrito com dois algarismos decimais, de
+<code>00</code> a <code>63</code>.</p>
+<p>Exemplo:</p>
+<pre class="text"><code>01macge5evtsv4rrffq69g5fav</code></pre>
+<p>Resultado da subdivisão:</p>
+<pre class="text"><code>27</code></pre>
+<p>Caminho correspondente:</p>
+<pre class="text"><code>hbn/conversations/2026/12/21/27/</code></pre>
+<h3 id="por-que-64-subdivisões">Por que 64 subdivisões?</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Subdivisões</th>
+<th style="text-align: right;">Média de arquivos com 100.000
+registros/dia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100.000</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.500</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6.250</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3.125</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;"><strong>1.562,5</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">781,25</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">390,63</td>
+</tr>
+</tbody>
+</table>
+<p>O número 64 mantém uma quantidade administrável de diretórios e uma
+distribuição razoável mesmo em dias muito movimentados.</p>
+<p>Como referência operacional, o <a
+href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits">GitHub
+recomenda limitar a largura dos diretórios a 3.000 entradas</a>.
+Trata-se de uma recomendação de desempenho daquela plataforma, sem
+representar um limite universal do Git.</p>
+<h3 id="comportamento-esperado">Comportamento esperado</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Registros/dia</th>
+<th style="text-align: right;">Média por subdivisão</th>
+<th style="text-align: right;">Diretórios efetivamente necessários</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,16</td>
+<td style="text-align: right;">Até 10</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">15,63</td>
+<td style="text-align: right;">Até 64</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">1.562,50</td>
+<td style="text-align: right;">Até 64</td>
+</tr>
+</tbody>
+</table>
+<p>As pastas são criadas sob demanda. Um projeto com dez acontecimentos
+não precisa criar 64 diretórios vazios.</p>
+<p>A distribuição é estatística. Não existe garantia matemática de que
+cada subdivisão ficará abaixo de determinado número de arquivos.</p>
+<h3 id="por-que-utilizar-a-parte-final-do-ulid">Por que utilizar a parte
+final do ULID?</h3>
+<p>Os primeiros caracteres representam o tempo. Registros próximos
+tendem a compartilhar esse prefixo.</p>
+<p>A parte aleatória permite distribuir registros simultâneos entre
+diferentes pastas, sem consultar um servidor.</p>
+<h3 id="vantagem-importante">Vantagem importante</h3>
+<p>O endereço pode ser calculado integralmente pelo produtor no instante
+de criação.</p>
+<p>Um registro offline mantém a mesma identidade e o mesmo endereço
+quando é sincronizado, desde que seus dados temporais estejam
+válidos.</p>
+<hr />
+<h2 id="210-o-problema-específico-do-fat32">2.10. O problema específico
+do FAT32</h2>
+<p>Esse ponto merece atenção porque uma estrutura mundial não pode
+considerar apenas o tamanho individual do nome.</p>
+<p>A especificação FAT32 estabelece um limite de 65.536 entradas de
+diretório. Nomes longos utilizam entradas adicionais para representar
+seus caracteres. A <a
+href="https://www.ercankoclar.com/wp-content/uploads/2017/11/Microsoft-Extensible-Firmware-Initiative-FAT32-File-System-Specification-ANA-KAYNAK.pdf">especificação
+FAT32 da Microsoft</a> documenta o limite estrutural, e a <a
+href="https://github.com/torvalds/linux/blob/master/fs/fat/dir.c">implementação
+Linux do FAT</a> evidencia os blocos de 13 caracteres dos nomes
+longos.</p>
+<p>Um nome de 76 caracteres pode consumir:</p>
+<ul>
+<li>Seis entradas de nome longo.</li>
+<li>Uma entrada de nome curto associada.</li>
+<li>Sete entradas no total.</li>
+</ul>
+<p>Uma aproximação do teto resultante seria:</p>
+<p>[ 65536 \div 7 \approx 9362 ]</p>
+<p>O valor efetivo depende das demais entradas e do comportamento da
+implementação.</p>
+<p>Isso torna fisicamente problemática uma pasta com 30.000 nomes
+longos, mesmo que cada arquivo individual respeite o comprimento
+máximo.</p>
+<p>A subdivisão proposta reduz consideravelmente esse risco.</p>
+<hr />
+<h1 id="211-comparação-geral-das-sete-alternativas">2.11. Comparação
+geral das sete alternativas</h1>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Humano encontrar decisão</th>
+<th>IA recuperar contexto</th>
+<th>Git e sincronização</th>
+<th>Exúvia e Glacier</th>
+<th>Offline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sem partição</td>
+<td>Ruim em escala</td>
+<td>Boa com índice</td>
+<td>Ruim em escala</td>
+<td>Regular</td>
+<td>Excelente</td>
+</tr>
+<tr>
+<td>Blocos de 1.000</td>
+<td>Boa com número</td>
+<td>Boa</td>
+<td>Muito boa por bloco</td>
+<td>Excelente</td>
+<td>Fraca antes da admissão</td>
+</tr>
+<tr>
+<td>Mês</td>
+<td>Excelente</td>
+<td>Boa</td>
+<td>Fraca em alto volume</td>
+<td>Muito boa</td>
+<td>Excelente</td>
+</tr>
+<tr>
+<td>Ciclo</td>
+<td>Boa</td>
+<td>Muito boa</td>
+<td>Depende do tamanho</td>
+<td>Excelente</td>
+<td>Condicional</td>
+</tr>
+<tr>
+<td>Fio</td>
+<td>Excelente com fio conhecido</td>
+<td>Excelente</td>
+<td>Depende do número de fios</td>
+<td>Regular</td>
+<td>Muito boa</td>
+</tr>
+<tr>
+<td>Ano/mês/dia</td>
+<td>Excelente</td>
+<td>Boa</td>
+<td>Boa até certo volume</td>
+<td>Muito boa</td>
+<td>Excelente</td>
+</tr>
+<tr>
+<td><strong>Ano/mês/dia/64</strong></td>
+<td><strong>Boa com índice</strong></td>
+<td><strong>Excelente com índice</strong></td>
+<td><strong>Muito boa por pasta</strong></td>
+<td><strong>Muito boa</strong></td>
+<td><strong>Excelente</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitação-que-nenhuma-partição-resolve-sozinha">Limitação que
+nenhuma partição resolve sozinha</h2>
+<p>Com 100.000 registros por dia, o projeto acumularia 36,5 milhões de
+arquivos por ano.</p>
+<p>Mesmo divididos em pastas pequenas, sincronizar ou manter todos esses
+arquivos permanentemente em uma única cópia operacional seria
+oneroso.</p>
+<p>Recomendo três camadas.</p>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Conteúdo</th>
+<th>Disponibilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trabalho ativo</td>
+<td>Registros necessários ao trabalho corrente</td>
+<td>Imediata</td>
+</tr>
+<tr>
+<td>Histórico consultável</td>
+<td>Índices, manifestos, recibos, selos e referências</td>
+<td>Imediata</td>
+</tr>
+<tr>
+<td>Preservação</td>
+<td>Exúvias completas e verificadas</td>
+<td>Recuperável conforme a política de preservação</td>
+</tr>
+</tbody>
+</table>
+<p>A retirada de qualquer material da camada ativa exige autorização,
+preservação conferida e recuperação testada, respeitando P1 e P6.</p>
+<hr />
+<h1 id="212-como-manter-perguntas-respostas-e-decisões-juntas">2.12.
+Como manter perguntas, respostas e decisões juntas</h1>
+<p>A proximidade lógica deve ser garantida por um índice de fios.</p>
+<pre class="text"><code>indexes/
+    threads/
+    decisions/
+    authors/
+    dates/
+    tickets/</code></pre>
+<p>Exemplo conceitual de reconstrução.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Ordem no fio</th>
+<th>Tipo</th>
+<th>Autor</th>
+<th>Relação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Pergunta</td>
+<td>Titular</td>
+<td>Início</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Resposta</td>
+<td>IA A</td>
+<td>Responde à pergunta 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Resposta</td>
+<td>IA B</td>
+<td>Responde à pergunta 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Esclarecimento</td>
+<td>Titular</td>
+<td>Refere-se às respostas 2 e 3</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Decisão</td>
+<td>Titular</td>
+<td>Resolve a questão</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Recibo</td>
+<td>Sistema</td>
+<td>Registra a incorporação autorizada</td>
+</tr>
+</tbody>
+</table>
+<p>Um índice por fio deve oferecer a leitura conjunta desse conjunto,
+independentemente das datas físicas.</p>
+<h3 id="como-o-humano-encontraria-uma-decisão">Como o humano encontraria
+uma decisão</h3>
+<table>
+<thead>
+<tr>
+<th>Informação conhecida</th>
+<th>Caminho de consulta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conhece a data</td>
+<td><code>conversations/</code> ou índice de datas</td>
+</tr>
+<tr>
+<td>Conhece uma palavra do assunto</td>
+<td>Índice de decisões</td>
+</tr>
+<tr>
+<td>Conhece a ficha</td>
+<td>Índice de fichas</td>
+</tr>
+<tr>
+<td>Conhece o fio</td>
+<td>Índice de fios</td>
+</tr>
+<tr>
+<td>Conhece a entrega</td>
+<td>Manifesto da entrega</td>
+</tr>
+<tr>
+<td>Conhece o número do livro</td>
+<td>Livro do ciclo</td>
+</tr>
+<tr>
+<td>Conhece o autor</td>
+<td>Índice de autores</td>
+</tr>
+<tr>
+<td>Conhece apenas o ciclo antigo</td>
+<td>Manifesto da exúvia</td>
+</tr>
+</tbody>
+</table>
+<p>Os índices são derivados e reconstruíveis. Sua perda não deve
+destruir o histórico nem alterar a autoridade do livro.</p>
+<hr />
+<h1 id="estudo-3--organização-das-entregas-das-ias">ESTUDO 3 —
+Organização das entregas das IAs</h1>
+<h2 id="31-o-que-constitui-uma-entrega">3.1. O que constitui uma
+entrega</h2>
+<p>Uma entrega auditável precisa responder, no mínimo:</p>
+<ol type="1">
+<li>O que foi solicitado?</li>
+<li>Qual regra justificou a solicitação?</li>
+<li>Qual ficha definiu o resultado esperado?</li>
+<li>Quais pessoas e IAs participaram?</li>
+<li>O que foi produzido?</li>
+<li>Qual código ou alteração corresponde ao resultado?</li>
+<li>Quais testes foram executados?</li>
+<li>Quais provas demonstram o resultado?</li>
+<li>Como se realiza a volta?</li>
+<li>Quem conferiu e quem autorizou?</li>
+<li>Qual recibo identifica a conclusão?</li>
+</ol>
+<p>A organização deve refletir a corrente P2.</p>
+<pre class="text"><code>rule
+  |
+  v
+ticket
+  |
+  v
+code
+  |
+  v
+tests
+  |
+  v
+evidence
+  |
+  v
+receipt</code></pre>
+<p>Uma entrega pode reunir contribuições de várias IAs e pessoas. O
+responsável pela geração de um arquivo não determina sozinho a unidade
+da entrega.</p>
+<hr />
+<h2 id="32-proposta-a--uma-pasta-por-entrega">3.2. Proposta A — Uma
+pasta por entrega</h2>
+<p>Proposta da Astra.</p>
+<pre class="text"><code>deliveries/
+    &lt;delivery-id&gt;/
+        manifest.json
+        artifacts/
+        tests/
+        evidence/
+        rollback/
+        receipt.json</code></pre>
+<h3 id="vantagens-12">Vantagens</h3>
+<ul>
+<li>Unidade de auditoria evidente.</li>
+<li>Excelente correspondência com P2.</li>
+<li>Permite contribuições de várias IAs.</li>
+<li>Facilita exportação para auditor externo.</li>
+<li>Permite preservar a entrega completa.</li>
+<li>Favorece P14.</li>
+<li>Permite verificar a presença ou ausência de elementos
+esperados.</li>
+</ul>
+<h3 id="desvantagens-12">Desvantagens</h3>
+<ul>
+<li>Muitos diretórios em projetos grandes.</li>
+<li>Identificadores isolados são pouco intuitivos.</li>
+<li>Encontrar entregas por autor, papel ou data exige índices.</li>
+<li>A duplicação de artefatos precisa ser controlada.</li>
+</ul>
+<h3 id="parecer-7">Parecer</h3>
+<p><strong>Melhor unidade física e documental para representar o
+resultado de um trabalho.</strong></p>
+<p>Precisa de índices e de uma distribuição física adequada ao
+crescimento.</p>
+<hr />
+<h2 id="33-proposta-b--por-papel-e-mês">3.3. Proposta B — Por papel e
+mês</h2>
+<p>Proposta da Gemini.</p>
+<pre class="text"><code>deliveries/
+    architect/
+        2026-12/
+    developer/
+        2026-12/
+    reviewer/
+        2026-12/
+    tester/
+        2026-12/</code></pre>
+<h3 id="vantagens-13">Vantagens</h3>
+<ul>
+<li>Fácil interpretação pelos participantes.</li>
+<li>Permite acompanhar produção por função.</li>
+<li>Boa organização cronológica.</li>
+<li>Facilita localizar contribuições de um papel específico.</li>
+<li>Pode auxiliar na avaliação de capacidade operacional.</li>
+</ul>
+<h3 id="desvantagens-13">Desvantagens</h3>
+<p>Uma mesma entrega pode envolver:</p>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Contribuição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquitetura</td>
+<td>Desenho da solução</td>
+</tr>
+<tr>
+<td>Desenvolvimento</td>
+<td>Código</td>
+</tr>
+<tr>
+<td>Revisão</td>
+<td>Parecer independente</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Evidências</td>
+</tr>
+<tr>
+<td>Titular</td>
+<td>Autorização</td>
+</tr>
+</tbody>
+</table>
+<p>Os documentos de uma única corrente P2 ficariam espalhados em cinco
+locais.</p>
+<p>Outras limitações:</p>
+<ul>
+<li>Papéis mudam com a organização.</li>
+<li>Uma IA pode exercer diferentes papéis.</li>
+<li>Uma entrega pode atravessar meses.</li>
+<li>O auditor precisa reconstruir a unidade do trabalho.</li>
+<li>A exúvia precisa reunir materiais distribuídos.</li>
+</ul>
+<h3 id="parecer-8">Parecer</h3>
+<p>Excelente modelo de consulta administrativa. Recomendo representá-lo
+por índice.</p>
+<p>A localização física da entrega deve sobreviver à reorganização das
+equipes e à substituição das IAs.</p>
+<hr />
+<h2 id="34-proposta-c--por-ordem-de-trabalho">3.4. Proposta C — Por
+ordem de trabalho</h2>
+<pre class="text"><code>deliveries/
+    &lt;order-id&gt;/
+        &lt;delivery-id&gt;/
+            manifest.json
+            artifacts/
+            evidence/
+            receipt.json</code></pre>
+<h3 id="vantagens-14">Vantagens</h3>
+<ul>
+<li>Relacionamento direto com o trabalho solicitado.</li>
+<li>Facilita acompanhar escopo e execução.</li>
+<li>Permite várias entregas para uma mesma ordem.</li>
+<li>Favorece a conferência do que foi autorizado.</li>
+<li>Boa organização para gestão operacional.</li>
+</ul>
+<h3 id="desvantagens-14">Desvantagens</h3>
+<ul>
+<li>Uma entrega pode atender mais de uma ordem.</li>
+<li>Uma ordem pode ser desmembrada.</li>
+<li>Mudanças de escopo podem dificultar a classificação.</li>
+<li>A localização depende da permanência da estrutura
+administrativa.</li>
+<li>Aumenta a profundidade do caminho.</li>
+</ul>
+<h3 id="parecer-9">Parecer</h3>
+<p>Boa opção para sistemas em que cada entrega pertence obrigatoriamente
+a uma única ordem.</p>
+<p>Para um protocolo geral, prefiro relacionar entregas e ordens por
+referências explícitas.</p>
+<hr />
+<h2 id="35-proposta-d--por-ficha-ou-funcionalidade">3.5. Proposta D —
+Por ficha ou funcionalidade</h2>
+<pre class="text"><code>deliveries/
+    &lt;ticket-id&gt;/
+        &lt;delivery-id&gt;/
+            manifest.json
+            artifacts/
+            tests/
+            evidence/
+            receipt.json</code></pre>
+<h3 id="vantagens-15">Vantagens</h3>
+<ul>
+<li>Correspondência imediata com a ficha de P2.</li>
+<li>Facilita acompanhar uma funcionalidade ao longo do tempo.</li>
+<li>Permite investigar regressões.</li>
+<li>Ajuda a identificar entregas anteriores relacionadas.</li>
+<li>Favorece a organização de manutenção.</li>
+</ul>
+<h3 id="desvantagens-15">Desvantagens</h3>
+<ul>
+<li>Uma entrega pode modificar várias funcionalidades.</li>
+<li>Algumas atividades são transversais.</li>
+<li>Uma ficha pode ser substituída ou desmembrada.</li>
+<li>A identificação funcional pode evoluir.</li>
+<li>Existe risco de duplicação de entregas em diferentes fichas.</li>
+</ul>
+<h3 id="parecer-10">Parecer</h3>
+<p>Muito útil como forma de pesquisa e apresentação do histórico
+funcional.</p>
+<p>A classificação por ficha deve admitir relações de muitos para
+muitos.</p>
+<hr />
+<h2 id="36-proposta-e--híbrida-com-unidade-por-entrega-e-índices">3.6.
+Proposta E — Híbrida, com unidade por entrega e índices</h2>
+<p>Minha recomendação.</p>
+<pre class="text"><code>deliveries/
+    2026/
+        12/
+            21/
+                27/
+                    &lt;delivery-id&gt;/
+                        manifest.json
+                        artifacts/
+                        tests/
+                        evidence/
+                        reviews/
+                        rollback/
+                        receipt.json</code></pre>
+<p>E, separadamente:</p>
+<pre class="text"><code>indexes/
+    deliveries/
+    orders/
+    tickets/
+    authors/
+    roles/
+    cycles/
+    dates/</code></pre>
+<p>A entrega possui um endereço físico único.</p>
+<p>Pode ser localizada por diversas perspectivas.</p>
+<table>
+<thead>
+<tr>
+<th>Necessidade</th>
+<th>Origem da consulta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todas as entregas de uma IA</td>
+<td><code>indexes/authors/</code></td>
+</tr>
+<tr>
+<td>Todas as entregas de revisores</td>
+<td><code>indexes/roles/</code></td>
+</tr>
+<tr>
+<td>Entregas de determinada ficha</td>
+<td><code>indexes/tickets/</code></td>
+</tr>
+<tr>
+<td>Entregas de determinada ordem</td>
+<td><code>indexes/orders/</code></td>
+</tr>
+<tr>
+<td>Entregas de um período</td>
+<td><code>indexes/dates/</code></td>
+</tr>
+<tr>
+<td>Entregas de um ciclo</td>
+<td><code>indexes/cycles/</code></td>
+</tr>
+<tr>
+<td>Uma entrega específica</td>
+<td><code>indexes/deliveries/</code></td>
+</tr>
+</tbody>
+</table>
+<p>O endereço permanente utiliza a data de criação da entrega e a
+subdivisão calculada pelo seu próprio ULID.</p>
+<p>A data de aprovação e a data do recibo permanecem no histórico e
+podem ser posteriores.</p>
+<hr />
+<h1 id="37-comparação-das-cinco-propostas">3.7. Comparação das cinco
+propostas</h1>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Corrente P2</th>
+<th>Retomada P14</th>
+<th>Várias IAs</th>
+<th>Auditoria externa</th>
+<th>Exúvia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Por entrega</td>
+<td>Excelente</td>
+<td>Muito boa</td>
+<td>Excelente</td>
+<td>Excelente</td>
+<td>Excelente</td>
+</tr>
+<tr>
+<td>Por papel e mês</td>
+<td>Fraca</td>
+<td>Regular</td>
+<td>Fragmentada</td>
+<td>Trabalhosa</td>
+<td>Trabalhosa</td>
+</tr>
+<tr>
+<td>Por ordem</td>
+<td>Muito boa</td>
+<td>Boa</td>
+<td>Muito boa</td>
+<td>Muito boa</td>
+<td>Boa</td>
+</tr>
+<tr>
+<td>Por ficha</td>
+<td>Muito boa</td>
+<td>Muito boa</td>
+<td>Muito boa</td>
+<td>Boa</td>
+<td>Boa</td>
+</tr>
+<tr>
+<td><strong>Híbrida com índice</strong></td>
+<td><strong>Excelente</strong></td>
+<td><strong>Excelente</strong></td>
+<td><strong>Excelente</strong></td>
+<td><strong>Excelente</strong></td>
+<td><strong>Excelente</strong></td>
+</tr>
+</tbody>
+</table>
+<p>O modelo híbrido custa mais na construção dos índices, mas concentra
+a documentação da entrega e simplifica as consultas posteriores.</p>
+<h2 id="38-manifesto-mínimo-da-entrega">3.8. Manifesto mínimo da
+entrega</h2>
+<p>Proponho que o <code>manifest.json</code> seja o ponto de entrada da
+auditoria.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Obrigação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delivery_id</code></td>
+<td>Identidade permanente</td>
+</tr>
+<tr>
+<td><code>project_id</code></td>
+<td>Projeto</td>
+</tr>
+<tr>
+<td><code>cycle_id</code></td>
+<td>Ciclo de origem</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Hora de criação em UTC</td>
+</tr>
+<tr>
+<td><code>rule_ids</code></td>
+<td>Regras que fundamentam o trabalho</td>
+</tr>
+<tr>
+<td><code>ticket_ids</code></td>
+<td>Fichas relacionadas</td>
+</tr>
+<tr>
+<td><code>order_ids</code></td>
+<td>Ordens relacionadas</td>
+</tr>
+<tr>
+<td><code>decision_ids</code></td>
+<td>Decisões humanas pertinentes</td>
+</tr>
+<tr>
+<td><code>contributors</code></td>
+<td>Identidades e papéis dos participantes</td>
+</tr>
+<tr>
+<td><code>code_refs</code></td>
+<td>Referências verificáveis ao código</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>Relação de artefatos e respectivas digitais</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>Testes e respectivos resultados</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>Evidências verificáveis</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td>Revisões e responsáveis</td>
+</tr>
+<tr>
+<td><code>rollback</code></td>
+<td>Procedimento e prova da volta</td>
+</tr>
+<tr>
+<td><code>receipt_ref</code></td>
+<td>Identidade ou localização do recibo</td>
+</tr>
+<tr>
+<td><code>schema_version</code></td>
+<td>Versão do formato documental</td>
+</tr>
+</tbody>
+</table>
+<p>O campo <code>schema_version</code> identifica o formato do
+documento.</p>
+<p>Ele permanece completamente separado do mecanismo inviolável de
+versões do aplicativo.</p>
+<h3 id="integridade-do-manifesto">Integridade do manifesto</h3>
+<p>Para evitar referências circulares:</p>
+<ol type="1">
+<li>O manifesto identifica os artefatos e suas digitais.</li>
+<li>O manifesto é finalizado e preservado.</li>
+<li>O recibo referencia a digital do manifesto finalizado.</li>
+<li>O livro incorpora as referências ao manifesto e ao recibo.</li>
+<li>O selo do ciclo cobre o estado final do livro conforme o
+procedimento autorizado pelo titular.</li>
+</ol>
+<p>O manifesto pode declarar o endereço previsto de
+<code>receipt.json</code> sem precisar incorporar antecipadamente a
+digital de um recibo que ainda será emitido.</p>
+<h3 id="alterações-posteriores">Alterações posteriores</h3>
+<p>Uma entrega encerrada não deve ter seu manifesto reescrito
+silenciosamente.</p>
+<p>Uma correção posterior constitui uma nova ocorrência vinculada ao
+histórico anterior, sujeita às regras humanas aplicáveis.</p>
+<hr />
+<h1 id="39-verificação-do-orçamento-de-caminho-da-entrega">3.9.
+Verificação do orçamento de caminho da entrega</h1>
+<p>Este é um dos caminhos mais exigentes da proposta.</p>
+<pre class="text"><code>hbn/deliveries/2026/12/21/27/01macge5evtsv4rrffq69g5fav/artifacts/</code></pre>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Caracteres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hbn/</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>deliveries/</code></td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><code>2026/</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>12/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>21/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>27/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ULID da entrega e <code>/</code></td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td><code>artifacts/</code></td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Nome máximo do arquivo</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td><strong>Total relativo</strong></td>
+<td style="text-align: right;"><strong>142</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Resultado:</p>
+<pre class="text"><code>96 + 142 = 238</code></pre>
+<p>O caminho examinado fica dentro dos limites de 144 caracteres
+relativos e 240 absolutos.</p>
+<h3 id="caminho-de-conversa">Caminho de conversa</h3>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th style="text-align: right;">Caracteres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hbn/</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>conversations/</code></td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><code>2026/</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>12/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>21/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>27/</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Nome máximo do arquivo</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td><strong>Total relativo</strong></td>
+<td style="text-align: right;"><strong>108</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Isso deixa uma margem considerável para conversas.</p>
+<h3 id="restrição-importante">Restrição importante</h3>
+<p>Dentro de <code>artifacts/</code>, <code>tests/</code> ou
+<code>evidence/</code>, não se deve presumir que exista espaço para
+novas árvores arbitrariamente profundas.</p>
+<p>Quando for necessário preservar uma árvore externa extensa,
+recomenda-se armazenar um pacote aberto verificável, acompanhado da
+relação entre nomes originais, conteúdo e referências.</p>
+<p>Os nomes internos desse pacote também devem ser avaliados para
+garantir a futura extração no ambiente suportado.</p>
+<hr />
+<h1 id="4-livro-razão-preservação-e-exúvia">4. Livro-razão, preservação
+e exúvia</h1>
+<h2 id="41-um-livro-lógico-por-ciclo">4.1. Um livro lógico por
+ciclo</h2>
+<p>A proposta preserva a decisão do LIVRO 1104.</p>
+<pre class="text"><code>cycles/
+    &lt;cycle-id&gt;/
+        manifest.json
+        ledger/
+            000000000001.jsonl
+            000000001001.jsonl
+            000000002001.jsonl
+        seal.json</code></pre>
+<p>Cada arquivo representa um segmento físico do mesmo livro lógico.</p>
+<table>
+<thead>
+<tr>
+<th>Segmento</th>
+<th>Admissões</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>000000000001.jsonl</code></td>
+<td>1 a 1.000</td>
+</tr>
+<tr>
+<td><code>000000001001.jsonl</code></td>
+<td>1.001 a 2.000</td>
+</tr>
+<tr>
+<td><code>000000002001.jsonl</code></td>
+<td>2.001 a 3.000</td>
+</tr>
+</tbody>
+</table>
+<p>O nome identifica o primeiro número do segmento.</p>
+<p>O último segmento pode estar incompleto.</p>
+<h3 id="regras">Regras</h3>
+<ul>
+<li>A numeração continua entre os segmentos.</li>
+<li>O elo de conferência continua entre os segmentos.</li>
+<li>Segmentos concluídos permanecem imutáveis.</li>
+<li>O segmento em utilização recebe apenas acréscimos completos.</li>
+<li>O selo se refere ao livro lógico inteiro.</li>
+<li>O mecanismo precisa detectar gravações interrompidas.</li>
+<li>A recuperação deve preservar os vestígios de falhas e seguir
+procedimento testado.</li>
+<li>Nenhum segmento possui autorização própria para substituir o selo do
+titular.</li>
+</ul>
+<p>Dessa forma, a ideia dos blocos de mil da Astra é aproveitada onde
+oferece maior benefício.</p>
+<p>Em ciclos excepcionalmente grandes, os segmentos podem ser
+subdivididos em diretórios numéricos adicionais, definidos por uma regra
+fixa do formato, para evitar que o próprio diretório
+<code>ledger/</code> exceda os limites operacionais.</p>
+<h2 id="42-o-que-deve-conter-uma-exúvia">4.2. O que deve conter uma
+exúvia</h2>
+<p>Para este estudo, trato a exúvia como o pacote preservado de um ciclo
+encerrado, capaz de sustentar sua futura reconstrução.</p>
+<pre class="text"><code>archive/
+    &lt;cycle-id&gt;/
+        manifest.json
+        inventory.jsonl
+        volumes/
+            000001.tar
+            000002.tar
+        checksums.txt
+        seal.json
+        restore.md</code></pre>
+<p>O conjunto preservado deve abranger:</p>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Livro completo</td>
+<td>Conferir a história oficial</td>
+</tr>
+<tr>
+<td>Selo do titular</td>
+<td>Conferir o encerramento</td>
+</tr>
+<tr>
+<td>Conversas do ciclo</td>
+<td>Recuperar o raciocínio e as decisões</td>
+</tr>
+<tr>
+<td>Regras e fichas aplicáveis</td>
+<td>Entender o fundamento</td>
+</tr>
+<tr>
+<td>Ordens</td>
+<td>Entender o trabalho autorizado</td>
+</tr>
+<tr>
+<td>Entregas</td>
+<td>Conferir resultados</td>
+</tr>
+<tr>
+<td>Código ou material necessário à reconstrução</td>
+<td>Permitir retomada</td>
+</tr>
+<tr>
+<td>Testes e evidências</td>
+<td>Conferir o resultado</td>
+</tr>
+<tr>
+<td>Procedimentos de volta</td>
+<td>Atender P6</td>
+</tr>
+<tr>
+<td>Cadastro histórico de identidades</td>
+<td>Entender autoria e origem</td>
+</tr>
+<tr>
+<td>Esquemas dos formatos</td>
+<td>Interpretar documentos futuramente</td>
+</tr>
+<tr>
+<td>Inventário e digitais</td>
+<td>Detectar perda ou alteração</td>
+</tr>
+<tr>
+<td>Instruções de recuperação</td>
+<td>Viabilizar P14</td>
+</tr>
+</tbody>
+</table>
+<p>Referências externas indispensáveis precisam ser materializadas na
+exúvia ou incluídas como dependências preservadas e verificavelmente
+recuperáveis.</p>
+<p>Um endereço de internet isolado não garante recuperação futura.</p>
+<h2 id="43-glacier-e-deep-freeze">4.3. Glacier e Deep Freeze</h2>
+<p>Para armazenamento frio, recomendo agrupar registros em volumes
+fechados.</p>
+<p>A documentação do <a
+href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html">Amazon
+S3 Glacier Deep Archive</a> informa uma sobrecarga adicional de 40 KB de
+metadados por objeto e duração mínima de armazenamento de 180 dias nessa
+classe. A recuperação também exige uma operação específica.</p>
+<p>Guardar milhões de arquivos pequenos individualmente pode aumentar
+substancialmente a sobrecarga.</p>
+<h3 id="exemplo-hipotético">Exemplo hipotético</h3>
+<table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th style="text-align: right;">Objetos armazenados</th>
+<th style="text-align: right;">Sobrecarga de metadados aproximada nessa
+classe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um milhão de arquivos individuais</td>
+<td style="text-align: right;">1.000.000</td>
+<td style="text-align: right;">40 GB</td>
+</tr>
+<tr>
+<td>Mil volumes agrupados</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">40 MB</td>
+</tr>
+<tr>
+<td>Cem volumes agrupados</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4 MB</td>
+</tr>
+</tbody>
+</table>
+<p>A quantidade adequada de volumes depende do tamanho real dos dados e
+da frequência de recuperação.</p>
+<h3 id="perfil-de-transporte-recomendado">Perfil de transporte
+recomendado</h3>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Proposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formato</td>
+<td>TAR aberto, com perfil documentado</td>
+</tr>
+<tr>
+<td>Compressão</td>
+<td>Opcional, com algoritmo aberto e documentado</td>
+</tr>
+<tr>
+<td>Volume individual</td>
+<td>Até 2 GiB</td>
+</tr>
+<tr>
+<td>Inventário</td>
+<td>JSON Lines</td>
+</tr>
+<tr>
+<td>Conferência</td>
+<td>SHA-256 completo por volume e por objeto</td>
+</tr>
+<tr>
+<td>Recuperação</td>
+<td>Documentada e testada</td>
+</tr>
+<tr>
+<td>Selo</td>
+<td>Referência verificável ao selo do ciclo</td>
+</tr>
+</tbody>
+</table>
+<p>O limite de 2 GiB é uma escolha conservadora de transporte para a r2.
+Mantém margem em relação ao FAT32 e facilita a movimentação de volumes
+independentes.</p>
+<p>Arquivos individuais maiores precisam de segmentação documentada com
+reconstrução e conferência dos bytes originais.</p>
+<p>O protocolo não deve depender comercialmente de um único provedor de
+armazenamento frio.</p>
+<hr />
+<h1 id="5-tabela-resumo-para-decisão-do-titular">5. Tabela-resumo para
+decisão do titular</h1>
+<table>
+<thead>
+<tr>
+<th>Questão</th>
+<th>Astra</th>
+<th>Gemini</th>
+<th>Recomendação r2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidade inicial</td>
+<td>Número do livro</td>
+<td>Milissegundo e base36</td>
+<td><strong>ULID de 26 caracteres</strong></td>
+</tr>
+<tr>
+<td>Ordem oficial</td>
+<td>Sequencial central</td>
+<td>Temporal</td>
+<td><strong>12 dígitos por ciclo</strong></td>
+</tr>
+<tr>
+<td>Produção offline</td>
+<td>Difícil</td>
+<td>Boa</td>
+<td><strong>Independente, com admissão posterior</strong></td>
+</tr>
+<tr>
+<td>Identidade do serviço</td>
+<td>Dependente da infraestrutura</td>
+<td>Descentralizada</td>
+<td><strong>ULID do nó nos metadados</strong></td>
+</tr>
+<tr>
+<td>Nome do arquivo</td>
+<td>Data e sequência</td>
+<td>Data e desempate</td>
+<td><strong>Data, ULID, autor e assunto</strong></td>
+</tr>
+<tr>
+<td>Teto do nome</td>
+<td>A definir</td>
+<td>A definir</td>
+<td><strong>76 caracteres</strong></td>
+</tr>
+<tr>
+<td>Teto relativo</td>
+<td>A definir</td>
+<td>A definir</td>
+<td><strong>144 caracteres</strong></td>
+</tr>
+<tr>
+<td>Teto absoluto</td>
+<td>A definir</td>
+<td>A definir</td>
+<td><strong>240 caracteres</strong></td>
+</tr>
+<tr>
+<td>Conversas</td>
+<td>Blocos de mil</td>
+<td>Mês</td>
+<td><strong>Ano/mês/dia/00–63</strong></td>
+</tr>
+<tr>
+<td>Recuperação de contexto</td>
+<td>Livro</td>
+<td>Cronologia</td>
+<td><strong>Índice por fio e relações explícitas</strong></td>
+</tr>
+<tr>
+<td>Partição do livro</td>
+<td>Blocos de mil</td>
+<td>—</td>
+<td><strong>Segmentos de até mil admissões</strong></td>
+</tr>
+<tr>
+<td>Organização de entregas</td>
+<td>Por entrega</td>
+<td>Papel e mês</td>
+<td><strong>Por entrega, com índices</strong></td>
+</tr>
+<tr>
+<td>Consulta por papel</td>
+<td>Secundária</td>
+<td>Física</td>
+<td><strong>Índice reconstruível</strong></td>
+</tr>
+<tr>
+<td>Exúvia</td>
+<td>Favorecida por blocos</td>
+<td>Favorecida por tempo</td>
+<td><strong>Pacote verificável por ciclo</strong></td>
+</tr>
+<tr>
+<td>Controle humano</td>
+<td>Preservado</td>
+<td>Preservado</td>
+<td><strong>Autorizações e selo exclusivos conforme as regras
+humanas</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="6-árvore-completa-proposta--r2">6. Árvore completa proposta —
+r2</h1>
+<p>Os nomes abaixo são os nomes finais que proponho para a
+deliberação.</p>
+<p>Os elementos entre <code>&lt; &gt;</code> representam valores
+variáveis. Esses sinais não fazem parte dos nomes gravados.</p>
+<p>A árvore abrange a área do protocolo <code>hbn/</code>. O
+código-fonte e os demais diretórios próprios de cada aplicação
+permanecem organizados conforme a tecnologia do projeto.</p>
+<pre class="text"><code>hbn/
+├── readme.md
+├── project.json
+├── format.json
+│
+├── rules/
+│   ├── principles/
+│   ├── policies/
+│   └── procedures/
+│
+├── registry/
+│   ├── actors/
+│   ├── nodes/
+│   └── roles/
+│
+├── cycles/
+│   └── &lt;cycle-id&gt;/
+│       ├── manifest.json
+│       ├── ledger/
+│       │   └── 000000000001.jsonl
+│       └── seal.json
+│
+├── conversations/
+│   └── &lt;yyyy&gt;/
+│       └── &lt;mm&gt;/
+│           └── &lt;dd&gt;/
+│               └── &lt;bucket&gt;/
+│                   └── &lt;record&gt;.json
+│
+├── tickets/
+│   └── &lt;ticket-id&gt;/
+│       ├── manifest.json
+│       └── revisions/
+│
+├── orders/
+│   └── &lt;order-id&gt;/
+│       ├── manifest.json
+│       └── revisions/
+│
+├── deliveries/
+│   └── &lt;yyyy&gt;/
+│       └── &lt;mm&gt;/
+│           └── &lt;dd&gt;/
+│               └── &lt;bucket&gt;/
+│                   └── &lt;delivery-id&gt;/
+│                       ├── manifest.json
+│                       ├── artifacts/
+│                       ├── tests/
+│                       ├── evidence/
+│                       ├── reviews/
+│                       ├── rollback/
+│                       └── receipt.json
+│
+├── indexes/
+│   ├── records/
+│   ├── threads/
+│   ├── decisions/
+│   ├── authors/
+│   ├── roles/
+│   ├── dates/
+│   ├── cycles/
+│   ├── tickets/
+│   ├── orders/
+│   └── deliveries/
+│
+├── schemas/
+│   ├── record.json
+│   ├── ledger.json
+│   ├── ticket.json
+│   ├── order.json
+│   ├── delivery.json
+│   ├── receipt.json
+│   └── archive.json
+│
+├── pending/
+│   └── &lt;node-id&gt;/
+│
+├── quarantine/
+│   └── &lt;case-id&gt;/
+│
+├── archive/
+│   └── &lt;cycle-id&gt;/
+│       ├── manifest.json
+│       ├── inventory.jsonl
+│       ├── volumes/
+│       │   └── 000001.tar
+│       ├── checksums.txt
+│       ├── seal.json
+│       └── restore.md
+│
+└── recovery/
+    ├── procedures/
+    └── trials/</code></pre>
+<h2 id="61-o-que-cada-pasta-guarda">6.1. O que cada pasta guarda</h2>
+<table>
+<thead>
+<tr>
+<th>Pasta</th>
+<th>Conteúdo</th>
+<th>Princípios atendidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rules/</code></td>
+<td>Princípios, regras e procedimentos aplicáveis</td>
+<td>P2, P5, P14</td>
+</tr>
+<tr>
+<td><code>registry/</code></td>
+<td>Identidades históricas, nós e papéis</td>
+<td>P5, P14</td>
+</tr>
+<tr>
+<td><code>cycles/</code></td>
+<td>Livros, manifestos de ciclo e selos</td>
+<td>P1, P5, P14</td>
+</tr>
+<tr>
+<td><code>conversations/</code></td>
+<td>Perguntas, respostas, esclarecimentos e decisões</td>
+<td>P5, P13, P14</td>
+</tr>
+<tr>
+<td><code>tickets/</code></td>
+<td>Fichas, requisitos e critérios de aceitação</td>
+<td>P2</td>
+</tr>
+<tr>
+<td><code>orders/</code></td>
+<td>Trabalho solicitado e autorizações relacionadas</td>
+<td>P2, P5</td>
+</tr>
+<tr>
+<td><code>deliveries/</code></td>
+<td>Resultados, artefatos, testes, provas e recibos</td>
+<td>P2, P6, P14</td>
+</tr>
+<tr>
+<td><code>indexes/</code></td>
+<td>Consultas reconstruíveis</td>
+<td>P13, P14</td>
+</tr>
+<tr>
+<td><code>schemas/</code></td>
+<td>Definições abertas dos formatos</td>
+<td>P8, P14</td>
+</tr>
+<tr>
+<td><code>pending/</code></td>
+<td>Material aguardando sincronização ou admissão</td>
+<td>P1, P5</td>
+</tr>
+<tr>
+<td><code>quarantine/</code></td>
+<td>Divergências e conflitos preservados</td>
+<td>P1, P5</td>
+</tr>
+<tr>
+<td><code>archive/</code></td>
+<td>Exúvias completas e inventários de preservação</td>
+<td>P1, P14</td>
+</tr>
+<tr>
+<td><code>recovery/</code></td>
+<td>Procedimentos e resultados dos testes de recuperação</td>
+<td>P6, P14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-arquivos-da-raiz">6.2. Arquivos da raiz</h2>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>readme.md</code></td>
+<td>Explicar a estrutura, a leitura e a retomada do projeto</td>
+</tr>
+<tr>
+<td><code>project.json</code></td>
+<td>Identificar permanentemente o projeto e suas referências de
+governança</td>
+</tr>
+<tr>
+<td><code>format.json</code></td>
+<td>Declarar o perfil estrutural, formatos, limites e regras de
+interpretação</td>
+</tr>
+</tbody>
+</table>
+<h2 id="63-regras-de-crescimento-da-árvore">6.3. Regras de crescimento
+da árvore</h2>
+<p>A árvore representa a estrutura lógica. Algumas áreas também precisam
+de distribuição quando crescerem.</p>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Regra proposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversas</td>
+<td>Data UTC e subdivisão de seis bits</td>
+</tr>
+<tr>
+<td>Entregas</td>
+<td>Data UTC e subdivisão de seis bits</td>
+</tr>
+<tr>
+<td>Fichas e ordens</td>
+<td>Subdivisão determinística pelo ULID para projetos volumosos</td>
+</tr>
+<tr>
+<td>Livro</td>
+<td>Segmentos de até 1.000 admissões</td>
+</tr>
+<tr>
+<td>Índices</td>
+<td>Segmentos reconstruíveis, divididos por período ou chave</td>
+</tr>
+<tr>
+<td>Exúvia</td>
+<td>Ciclo e volumes numerados</td>
+</tr>
+<tr>
+<td>Pendências</td>
+<td>Nó de origem e endereço relativo do registro</td>
+</tr>
+<tr>
+<td>Quarentena</td>
+<td>Caso individual com inventário do conflito</td>
+</tr>
+</tbody>
+</table>
+<p>Para uma especificação normativa definitiva, a subdivisão de fichas,
+ordens e livros grandes deve ser fixada antecipadamente no
+<code>format.json</code>, evitando que diferentes implementações
+escolham endereços incompatíveis ou precisem mover registros
+históricos.</p>
+<h2 id="64-o-que-deliberadamente-ficou-fora">6.4. O que deliberadamente
+ficou fora</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasta principal por nome de IA</td>
+<td>As ferramentas podem desaparecer ou mudar</td>
+</tr>
+<tr>
+<td>Pasta principal por empresa fornecedora</td>
+<td>Evita dependência comercial</td>
+</tr>
+<tr>
+<td>Pasta principal por linguagem</td>
+<td>O protocolo deve servir a qualquer tecnologia</td>
+</tr>
+<tr>
+<td>Pastas separadas para perguntas e respostas</td>
+<td>Fragmentariam os fios</td>
+</tr>
+<tr>
+<td>Contador de versão do aplicativo dentro da identificação
+documental</td>
+<td>São responsabilidades independentes</td>
+</tr>
+<tr>
+<td>Chaves privadas</td>
+<td>Não pertencem à árvore documental proposta</td>
+</tr>
+<tr>
+<td>Cópias permanentes dos índices como única fonte</td>
+<td>A recuperação deve ser possível sem eles</td>
+</tr>
+<tr>
+<td>Material automaticamente público</td>
+<td>Publicação exige escopo e autorização próprios</td>
+</tr>
+</tbody>
+</table>
+<p>A visibilidade da pasta <code>hbn/</code> diz respeito à sua
+localização no projeto. Não concede publicidade ao seu conteúdo.</p>
+<hr />
+<h1 id="7-o-que-um-projeto-cria-no-primeiro-dia">7. O que um projeto
+cria no primeiro dia</h1>
+<p>Um padrão mundial precisa ser simples para começar.</p>
+<p>Não recomendo criar antecipadamente todos os diretórios da árvore
+completa.</p>
+<h2 id="71-estrutura-inicial-mínima">7.1. Estrutura inicial mínima</h2>
+<pre class="text"><code>hbn/
+├── readme.md
+├── project.json
+├── format.json
+├── rules/
+│   └── principles/
+├── registry/
+│   ├── actors/
+│   └── nodes/
+├── cycles/
+│   └── &lt;cycle-id&gt;/
+│       ├── manifest.json
+│       └── ledger/
+│           └── 000000000001.jsonl
+└── schemas/</code></pre>
+<p>Os diretórios iniciais armazenam os respectivos documentos
+efetivamente definidos.</p>
+<p>O arquivo <code>seal.json</code> somente passa a existir quando o
+titular realizar o encerramento autorizado.</p>
+<h2 id="72-criação-sob-demanda">7.2. Criação sob demanda</h2>
+<table>
+<thead>
+<tr>
+<th>Primeiro acontecimento</th>
+<th>Pasta criada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primeira pergunta ou decisão</td>
+<td><code>conversations/</code></td>
+</tr>
+<tr>
+<td>Primeira ficha</td>
+<td><code>tickets/</code></td>
+</tr>
+<tr>
+<td>Primeira ordem</td>
+<td><code>orders/</code></td>
+</tr>
+<tr>
+<td>Primeira entrega</td>
+<td><code>deliveries/</code></td>
+</tr>
+<tr>
+<td>Primeira consulta indexada</td>
+<td><code>indexes/</code></td>
+</tr>
+<tr>
+<td>Primeira produção pendente</td>
+<td><code>pending/</code></td>
+</tr>
+<tr>
+<td>Primeiro conflito</td>
+<td><code>quarantine/</code></td>
+</tr>
+<tr>
+<td>Primeiro procedimento ou teste de recuperação</td>
+<td><code>recovery/</code></td>
+</tr>
+<tr>
+<td>Primeira exúvia autorizada</td>
+<td><code>archive/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-primeiros-registros-do-livro">7.3. Primeiros registros do
+livro</h2>
+<p>Sugestão de sequência conceitual para um projeto recém-iniciado.</p>
+<table>
+<thead>
+<tr>
+<th>Número ilustrativo</th>
+<th>Acontecimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>000000000001</code></td>
+<td>Abertura humana do projeto e do ciclo</td>
+</tr>
+<tr>
+<td><code>000000000002</code></td>
+<td>Registro do perfil de formato adotado</td>
+</tr>
+<tr>
+<td><code>000000000003</code></td>
+<td>Registro das regras aplicáveis</td>
+</tr>
+<tr>
+<td><code>000000000004</code></td>
+<td>Reconhecimento das identidades iniciais</td>
+</tr>
+<tr>
+<td><code>000000000005</code></td>
+<td>Registro da primeira atividade autorizada</td>
+</tr>
+</tbody>
+</table>
+<p>Essa sequência é ilustrativa. A admissão efetiva deve refletir os
+acontecimentos reais, sem fabricar registros para preencher números.</p>
+<hr />
+<h1 id="8-riscos-remanescentes">8. Riscos remanescentes</h1>
+<p>Nenhuma escolha de estrutura elimina todos os riscos
+operacionais.</p>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Gravidade</th>
+<th>Tratamento recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dois gravadores oficiais concorrentes</td>
+<td>Crítica</td>
+<td>Exclusividade lógica e recuperação testada</td>
+</tr>
+<tr>
+<td>Colisão ou defeito na geração de ULID</td>
+<td>Alta</td>
+<td>Gerador seguro, validação e quarentena</td>
+</tr>
+<tr>
+<td>Relógio adulterado ou incorreto</td>
+<td>Alta</td>
+<td>Separar criação, recepção, causalidade e ordem oficial</td>
+</tr>
+<tr>
+<td>Clonagem de nó</td>
+<td>Alta</td>
+<td>Cadastro histórico e reconhecimento de nova instância</td>
+</tr>
+<tr>
+<td>Edição de registros admitidos</td>
+<td>Crítica</td>
+<td>Preservação, conferência e detecção de divergências</td>
+</tr>
+<tr>
+<td>Perda do índice</td>
+<td>Média</td>
+<td>Reconstrução a partir das fontes</td>
+</tr>
+<tr>
+<td>Milhões de arquivos no Git</td>
+<td>Alta</td>
+<td>Delimitação do conjunto ativo e preservação por ciclo</td>
+</tr>
+<tr>
+<td>Caminho externo muito longo</td>
+<td>Média</td>
+<td>Verificação prévia do caminho absoluto</td>
+</tr>
+<tr>
+<td>Incompatibilidade com provedores móveis</td>
+<td>Média</td>
+<td>Testes reais de importação, exportação e restauração</td>
+</tr>
+<tr>
+<td>Arquivos maiores que o FAT32</td>
+<td>Alta</td>
+<td>Volumes segmentados verificáveis</td>
+</tr>
+<tr>
+<td>Dependências ausentes na exúvia</td>
+<td>Crítica</td>
+<td>Inventário completo e restauração independente</td>
+</tr>
+<tr>
+<td>Indisponibilidade do armazenamento frio</td>
+<td>Alta</td>
+<td>Redundância e testes periódicos</td>
+</tr>
+<tr>
+<td>Divulgação de conversas privadas</td>
+<td>Crítica</td>
+<td>Controle de acesso e publicação humana explícita</td>
+</tr>
+<tr>
+<td>Perda da capacidade de verificar selos antigos</td>
+<td>Crítica</td>
+<td>Preservar especificações, material público de verificação e
+procedimentos autorizados</td>
+</tr>
+<tr>
+<td>Confusão com a versão do aplicativo</td>
+<td>Crítica</td>
+<td>Separação absoluta entre os mecanismos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="9-testes-necessários-antes-de-chamar-a-r2-de-padrão-mundial">9.
+Testes necessários antes de chamar a r2 de padrão mundial</h1>
+<p>A proposta tem fundamentação técnica, mas ainda precisa de
+homologação prática.</p>
+<h2 id="91-matriz-de-interoperabilidade">9.1. Matriz de
+interoperabilidade</h2>
+<table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Teste de aceitação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows com configuração tradicional</td>
+<td>Criar, copiar, clonar e restaurar caminhos máximos</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Copiar e restaurar com conferência integral</td>
+</tr>
+<tr>
+<td>Linux/ext4</td>
+<td>Produzir e recuperar grandes volumes</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Importar, exportar e verificar registros</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>Importar, exportar e verificar registros</td>
+</tr>
+<tr>
+<td>FAT32</td>
+<td>Copiar nomes máximos, múltiplos volumes e diretórios numerosos</td>
+</tr>
+<tr>
+<td>exFAT</td>
+<td>Transportar e restaurar uma exúvia</td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>Compactar e restaurar sem alteração dos nomes e bytes</td>
+</tr>
+<tr>
+<td>TAR</td>
+<td>Conferir a preservação dos caminhos</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Clonar, consultar histórico e verificar desempenho</td>
+</tr>
+<tr>
+<td>Nuvem</td>
+<td>Sincronizar, detectar conflitos e restaurar</td>
+</tr>
+<tr>
+<td>Terminal de 80 colunas</td>
+<td>Ler nomes completos e navegar</td>
+</tr>
+<tr>
+<td>Terminal de 40 colunas</td>
+<td>Utilizar consulta resumida sem perder a identidade</td>
+</tr>
+</tbody>
+</table>
+<h2 id="92-testes-de-concorrência">9.2. Testes de concorrência</h2>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Resultado exigido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cem produtores simultâneos</td>
+<td>Nenhuma sobrescrita silenciosa</td>
+</tr>
+<tr>
+<td>Dez máquinas offline</td>
+<td>Preservação das identidades após sincronização</td>
+</tr>
+<tr>
+<td>Cem mil registros em um dia</td>
+<td>Distribuição e recuperação conferidas</td>
+</tr>
+<tr>
+<td>Registros produzidos no mesmo milissegundo</td>
+<td>Identidades distintas ou conflito detectado</td>
+</tr>
+<tr>
+<td>Relógio retrocedendo</td>
+<td>Registro preservado e divergência identificada</td>
+</tr>
+<tr>
+<td>Mesmo registro recebido repetidamente</td>
+<td>Uma única admissão do acontecimento</td>
+</tr>
+<tr>
+<td>Mesmo identificador com conteúdo divergente</td>
+<td>Quarentena, sem perda</td>
+</tr>
+<tr>
+<td>Interrupção durante gravação do livro</td>
+<td>Recuperação conferida</td>
+</tr>
+<tr>
+<td>Registro tardio de ciclo selado</td>
+<td>Selo anterior integralmente preservado</td>
+</tr>
+<tr>
+<td>Divergência de decisões humanas</td>
+<td>Nenhuma resolução automática de autoridade</td>
+</tr>
+</tbody>
+</table>
+<h2 id="93-teste-definitivo-de-p14">9.3. Teste definitivo de P14</h2>
+<p>Este seria, em minha avaliação, o teste mais importante.</p>
+<p>Entregar uma exúvia a uma equipe independente que:</p>
+<ul>
+<li>Não participou do projeto.</li>
+<li>Não conhece os autores originais.</li>
+<li>Não possui o software original de organização.</li>
+<li>Não depende dos serviços online utilizados na produção.</li>
+</ul>
+<p>A equipe deve conseguir:</p>
+<ol type="1">
+<li>Identificar o projeto e o ciclo.</li>
+<li>Localizar as decisões humanas.</li>
+<li>Reconstruir uma conversa.</li>
+<li>Encontrar uma regra e a ficha correspondente.</li>
+<li>Percorrer a corrente P2.</li>
+<li>Conferir uma entrega.</li>
+<li>Verificar o livro e o selo pelos procedimentos preservados.</li>
+<li>Recuperar os artefatos necessários.</li>
+<li>Demonstrar a volta testada.</li>
+<li>Reconstruir os índices desaparecidos.</li>
+</ol>
+<p>Enquanto isso não for demonstrado, a retomada independente permanece
+uma propriedade pretendida da arquitetura.</p>
+<hr />
+<h1 id="10-parecer-final-ao-titular">10. Parecer final ao titular</h1>
+<p>Das três divergências entre Astra e Gemini, recomendo preservar as
+seguintes contribuições.</p>
+<table>
+<thead>
+<tr>
+<th>Origem</th>
+<th>Contribuição incorporada à r2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astra</td>
+<td>Sequência oficial de 12 dígitos</td>
+</tr>
+<tr>
+<td>Astra</td>
+<td>Segmentação do livro em blocos de mil</td>
+</tr>
+<tr>
+<td>Astra</td>
+<td>Unidade documental por entrega</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Geração independente pelos produtores</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Organização cronológica legível</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Consulta por papel e período</td>
+</tr>
+<tr>
+<td>Síntese r2</td>
+<td>ULID distribuído, subdivisões determinísticas e índices
+reconstruíveis</td>
+</tr>
+</tbody>
+</table>
+<p>Minha recomendação é submeter à aprovação do titular sete decisões
+normativas.</p>
+<ol type="1">
+<li><strong>ULID de 26 caracteres</strong> como identidade permanente
+dos registros e objetos.</li>
+<li><strong>Livro sequencial de 12 dígitos por ciclo</strong>, com
+segmentos físicos de até mil admissões.</li>
+<li><strong>Limites de 76, 144 e 240 caracteres</strong> para nome,
+caminho relativo e caminho absoluto.</li>
+<li><strong>Conversas por ano, mês, dia e subdivisão de 00 a
+63</strong>, mantendo perguntas, respostas e decisões na mesma
+coleção.</li>
+<li><strong>Entregas autocontidas por identidade</strong>, com
+manifesto, provas, revisões, volta e recibo.</li>
+<li><strong>Índices reconstruíveis</strong>, permitindo várias formas de
+consulta sem duplicar a autoridade documental.</li>
+<li><strong>Exúvia verificável por ciclo</strong>, com inventário
+completo e recuperação independente testada.</li>
+</ol>
+<p>A numeração inviolável de versões do aplicativo permanece
+integralmente preservada. A geração distribuída de documentos não
+concede qualquer competência de decisão, aprovação, encerramento ou
+publicação às IAs.</p>
+<p><strong>O princípio de arquitetura que proponho para orientar toda a
+r2 é que qualquer máquina possa produzir um registro, qualquer pessoa
+autorizada possa conferir sua história e somente a autoridade humana
+competente possa decidir seu valor oficial.</strong></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

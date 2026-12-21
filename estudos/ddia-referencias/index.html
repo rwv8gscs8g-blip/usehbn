@@ -1,0 +1,837 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Os artigos citados no livro e suas lições · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Os artigos citados no livro e suas lições</h1><p><em>Codex (OpenAI), com fontes · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p>A proposta principal é manter <strong>um sequenciador e uma ordem
+oficial por ciclo</strong>. Uma IA offline pode guardar uma proposta no
+<code>spool/</code>. A proposta entra no Livro Razão quando o
+sequenciador valida o pedido, atribui uma posição e confirma a gravação
+durável. O nome do arquivo ajuda a localizar o material. O SQLite ajuda
+a consultá-lo. A posição no livro determina a ordem oficial.</p>
+<p>Selecionei <strong>39 referências</strong> das bibliografias públicas
+das duas edições. Nos casos de Howard Chu, Knossos e Certificate
+Transparency, deixei também material original dos próprios autores ou do
+projeto, pois a busca não abriu a apresentação ou o artigo listado. A
+entrega é uma pesquisa e uma proposta de validação. Nenhum teste foi
+executado no sequenciador. <a href="https://dataintensive.net/">Site
+oficial do DDIA</a> · <a
+href="https://github.com/ept/ddia-references">Bibliografia da primeira
+edição</a> · <a
+href="https://github.com/ept/ddia2-references">Bibliografia da segunda
+edição</a></p>
+<h2 id="1-armazenamento">1. Armazenamento</h2>
+<p><strong>1. Justin Sheehy e David Smith. <em>Bitcask: A Log-Structured
+Hash Table for Fast Key/Value Data</em>. Basho Technologies, abril de
+2010.</strong> O Bitcask acrescenta dados ao fim do arquivo e usa um
+índice para encontrar rapidamente as entradas. O índice pode ser
+reconstruído a partir dos próprios dados. <strong>Lição para o
+useHBN.</strong> Apague o <code>cache/</code> em uma cópia de teste e
+prove que o livro sozinho recupera as posições, os recibos e as chaves
+de idempotência. Aproveite a ideia de reconstrução e preserve todas as
+versões históricas dos eventos. <a
+href="https://raw.githubusercontent.com/basho/bitcask/develop/doc/bitcask-intro.pdf">Original
+da Basho</a></p>
+<p><strong>2. Patrick O’Neil, Edward Cheng, Dieter Gawlick e Elizabeth
+O’Neil. <em>The Log-Structured Merge-Tree (LSM-Tree)</em>. Acta
+Informatica 33(4), 351–385, 1996.</strong> Uma LSM acumula alterações e
+as incorpora em lotes a estruturas ordenadas. Isso reduz o custo de
+certas escritas, com custos próprios de leitura e reorganização.
+<strong>Lição.</strong> Se um índice baseado em LSM entrar na
+comparação, meça a latência durante a compactação, a leitura por faixa e
+a reconstrução completa. Limite a compactação ao índice derivado. <a
+href="https://dsf.berkeley.edu/cs286/papers/lsm-acta1996.pdf">Original
+em acesso livre na UC Berkeley</a></p>
+<p><strong>3. Douglas Comer. <em>The Ubiquitous B-Tree</em>. ACM
+Computing Surveys 11(2), 121–137, junho de 1979.</strong> A B-tree
+mantém chaves ordenadas em uma árvore balanceada. Suas variantes
+permitem combinar consultas pontuais com percursos por faixa.
+<strong>Lição.</strong> Compare no SQLite a busca por chave de
+idempotência e a leitura de intervalos de posições. Use as duas
+consultas na mesma carga, com leitores ativos durante as gravações. <a
+href="https://users.cs.utah.edu/~pandey/courses/cs6530/fall22/papers/trees/p121-comer.pdf">Original
+em acesso livre na Universidade de Utah</a></p>
+<p><strong>4. Mendel Rosenblum e John K. Ousterhout. <em>The Design and
+Implementation of a Log-Structured File System</em>. ACM Transactions on
+Computer Systems 10(1), 26–52, fevereiro de 1992.</strong> O sistema
+grava mudanças sequencialmente e usa pontos de controle para ajudar na
+recuperação. A limpeza de segmentos recupera espaço quando parte dos
+dados já perdeu utilidade para o sistema de arquivos.
+<strong>Lição.</strong> Se o livro precisar de segmentos, feche cada
+segmento com um manifesto e teste a recuperação na passagem para o
+seguinte. Toda entrada histórica segue recuperável após o arquivamento.
+<a
+href="https://web.stanford.edu/~ouster/cgi-bin/papers/lfs.pdf">Original
+no site de Ousterhout em Stanford</a></p>
+<p><strong>5. Howard Chu. <em>LDAP at Lightning Speed</em>. Build Stuff
+’14, novembro de 2014.</strong> Chu apresenta o LMDB no contexto do
+OpenLDAP. O projeto combina acesso por memória mapeada, árvore ordenada
+e atualização por cópia de páginas, permitindo leituras de uma visão
+estável enquanto há escrita. <strong>Lição.</strong> Compare SQLite,
+LMDB e redb com o mesmo contrato de reconstrução. Inclua leitores
+demorados, crescimento do arquivo, reinício e tempo para voltar a servir
+consultas. <a
+href="https://github.com/ept/ddia-references/blob/master/chapter-03-refs.md#chapter-3-references">Palestra
+citada na bibliografia</a> · <a
+href="https://www.openldap.org/pub/hyc/20111010LDAPCon-MDB.html">Trabalho
+original de Chu no OpenLDAP</a></p>
+<p><strong>6. Thanumalayan Sankaranarayana Pillai, Vijay Chidambaram,
+Ramnatthan Alagappan, Samer Al-Kiswany, Andrea C. Arpaci-Dusseau e Remzi
+H. Arpaci-Dusseau. <em>All File Systems Are Not Created Equal: On the
+Complexity of Crafting Crash-Consistent Applications</em>. USENIX OSDI,
+2014.</strong> O comportamento após uma queda depende tanto da sequência
+de operações do aplicativo quanto das garantias do sistema de arquivos.
+Testar apenas o caminho normal deixa passar estados que só aparecem
+durante a recuperação. <strong>Lição.</strong> Teste cada combinação
+suportada de sistema de arquivos e armazenamento. Inclua a criação do
+livro, a publicação de arquivos do <code>spool/</code> e a troca de
+segmentos, verificando a persistência dos arquivos e de seus nomes. <a
+href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">Original
+na USENIX</a></p>
+<p><strong>7. Anthony Rebello, Yuvraj Patel, Ramnatthan Alagappan,
+Andrea C. Arpaci-Dusseau e Remzi H. Arpaci-Dusseau. <em>Can Applications
+Recover from fsync Failures?</em> USENIX ATC, 753–767, 2020.</strong>
+Uma falha em <code>fsync</code> pode deixar o aplicativo sem saber o que
+chegou ao armazenamento. Os autores observaram estratégias de
+recuperação que ainda permitiam perda ou corrupção.
+<strong>Lição.</strong> Diante desse erro, suspenda novas confirmações
+do ciclo, preserve a evidência e recupere a partir de um prefixo
+verificado. Injete erro de E/S, disco cheio e gravação parcial. <a
+href="https://www.usenix.org/conference/atc20/presentation/rebello">Original
+na USENIX</a></p>
+<h2 id="2-codificação-e-evolução-de-esquema">2. Codificação e evolução
+de esquema</h2>
+<p><strong>8. Francis Galiegue, Kris Zyp e Gary Court. <em>JSON Schema:
+Core Definitions and Terminology</em>. IETF Internet-Draft
+<code>draft-zyp-json-schema-04</code>, 2013.</strong> O documento define
+a base para descrever a estrutura de documentos JSON e referenciar seus
+esquemas. A validação estrutural resolve uma parte do contrato entre
+produtores e leitores. <strong>Lição.</strong> Grave
+<code>schema_version</code> no registro e preserve os esquemas em
+<code>specs/</code>. Faça cada cliente validar os mesmos exemplos e
+teste separadamente regras como autorização vigente e chave repetida com
+conteúdo diferente. <a
+href="https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04">Documento
+original no IETF</a></p>
+<p><strong>9. Apache Software Foundation. <em>Apache Avro 1.7.7
+Specification</em>. Julho de 2014.</strong> O Avro diferencia o esquema
+com que um dado foi gravado do esquema usado para lê-lo. A especificação
+define como resolver diferenças, inclusive campos ausentes e valores
+padrão. <strong>Lição.</strong> Aplique essa distinção ao JSON Lines.
+Preserve os bytes originais e transforme os dados na leitura. Teste
+leitor novo com registro antigo e leitor antigo com registro novo,
+incluindo campos obrigatórios e conflitos de tipo. <a
+href="https://avro.apache.org/docs/1.7.7/spec.html">Especificação
+oficial</a></p>
+<p><strong>10. Martin Kleppmann. <em>Schema Evolution in Avro, Protocol
+Buffers and Thrift</em>. 5 de dezembro de 2012.</strong> Os formatos
+carregam diferentes informações nos bytes e, por isso, aceitam
+diferentes mudanças de esquema. Uma mudança aparentemente simples, como
+renomear um campo, pode ter efeitos distintos sobre a compatibilidade.
+<strong>Lição.</strong> Especifique o comportamento para campo
+desconhecido, ausente ou <code>null</code>, tipo alterado e número fora
+da faixa. Faça implementações independentes verificar a mesma sequência
+de bytes do livro. <a
+href="https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html">Original
+no site do autor</a></p>
+<h2 id="3-replicação-e-líder-único">3. Replicação e líder único</h2>
+<p><strong>11. Robbert van Renesse e Fred B. Schneider. <em>Chain
+Replication for Supporting High Throughput and Availability</em>. USENIX
+OSDI, 2004.</strong> As escritas entram numa ponta da cadeia e avançam
+pelas réplicas. A outra ponta tem um papel específico para servir
+leituras sobre o estado confirmado. <strong>Lição.</strong> Para cada
+cópia do ciclo, exponha a última posição confirmada e verificada. Um
+guardião que leia uma cópia atrasada deve conseguir informar exatamente
+até onde conferiu. <a
+href="https://www.usenix.org/legacy/events/osdi04/tech/full_papers/renesse/renesse_html/">Original
+na USENIX</a></p>
+<p><strong>12. Barbara H. Liskov e James Cowling. <em>Viewstamped
+Replication Revisited</em>. MIT-CSAIL-TR-2012-021, julho de
+2012.</strong> Um primário ordena as operações, e uma troca de primário
+exige regras próprias para preservar as operações já confirmadas. O
+protocolo trata também de recuperar réplicas e reconhecer pedidos
+repetidos. <strong>Lição.</strong> Se houver promoção de uma cópia para
+escritora, verifique seu prefixo antes da promoção e impeça o escritor
+anterior de voltar a confirmar. Teste a troca com pedidos em trânsito.
+<a
+href="https://dspace.mit.edu/entities/publication/80846d94-fcd3-40e6-87fb-8d91fe99a5d1">Relatório
+original no MIT</a></p>
+<p><strong>13. Martin Kleppmann, Adam Wiggins, Peter van Hardenberg e
+Mark McGranaghan. <em>Local-First Software: You Own Your Data, in Spite
+of the Cloud</em>. ACM Onward!, 2019.</strong> O trabalho defende que as
+pessoas possam acessar e trabalhar com seus dados localmente, inclusive
+offline. A colaboração entre cópias exige regras para conciliar mudanças
+quando elas voltam a se comunicar. <strong>Lição.</strong> Permita que
+as IAs preparem e guardem propostas offline. Na reconexão, revalide as
+propostas contra as regras do ciclo e encaminhe conflitos de decisão ao
+titular. <a
+href="https://www.inkandswitch.com/essay/local-first/">Original dos
+autores</a></p>
+<h2 id="4-particionamento">4. Particionamento</h2>
+<p><strong>14. Fay Chang, Jeffrey Dean, Sanjay Ghemawat, Wilson C.
+Hsieh, Deborah A. Wallach, Mike Burrows, Tushar Chandra, Andrew Fikes e
+Robert E. Gruber. <em>Bigtable: A Distributed Storage System for
+Structured Data</em>. USENIX OSDI, 2006.</strong> O Bigtable divide
+dados em faixas de chaves ordenadas. A escolha das chaves determina o
+que fica próximo e onde a carga se concentra. <strong>Lição.</strong>
+Use o ciclo como unidade de ordem e reconstrução. Meça se um ciclo
+movimentado ou um diretório de entrada concentra a carga antes de
+decidir subdividi-lo. <a
+href="https://www.usenix.org/legacy/event/osdi06/tech/chang/chang_html/index.html">Original
+na USENIX</a></p>
+<p><strong>15. David Karger, Eric Lehman, Tom Leighton, Rina Panigrahy,
+Matthew Levine e Daniel Lewin. <em>Consistent Hashing and Random Trees:
+Distributed Caching Protocols for Relieving Hot Spots on the World Wide
+Web</em>. ACM STOC, 654–663, 1997.</strong> O trabalho distribui chaves
+de modo a limitar a mudança de destino quando o conjunto de servidores
+muda. Também trata da concentração de pedidos em itens muito populares.
+<strong>Lição.</strong> Se o cache for distribuído, meça quanto precisa
+ser reconstruído quando um nó entra ou sai. Mantenha o identificador do
+ciclo e a posição oficial estáveis durante a redistribuição. <a
+href="https://people.csail.mit.edu/karger/Papers/web.pdf">Original no
+site de Karger no MIT</a></p>
+<p><strong>16. Giuseppe DeCandia, Deniz Hastorun, Madan Jampani,
+Gunavardhan Kakulapati, Avinash Lakshman, Alex Pilchin, Swaminathan
+Sivasubramanian, Peter Vosshall e Werner Vogels. <em>Dynamo: Amazon’s
+Highly Available Key-Value Store</em>. ACM SOSP, 2007.</strong> O Dynamo
+mantém operações disponíveis em cenários nos quais diferentes versões
+podem surgir. A aplicação participa da resolução desses conflitos.
+<strong>Lição.</strong> Preserve propostas concorrentes no
+<code>spool/</code> até a decisão. Reconcilie o conteúdo com regras
+explícitas e registre a decisão humana quando for necessária. A data
+mais recente, por si só, é insuficiente para escolher uma versão. <a
+href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">Original
+no site de Vogels</a></p>
+<h2 id="5-transações-e-isolamento">5. Transações e isolamento</h2>
+<p><strong>17. Hal Berenson, Philip A. Bernstein, Jim N. Gray, Jim
+Melton, Elizabeth O’Neil e Patrick O’Neil. <em>A Critique of ANSI SQL
+Isolation Levels</em>. ACM SIGMOD, 1995.</strong> O artigo mostra que as
+anomalias descritas pelo padrão da época eram insuficientes para
+caracterizar todos os níveis de isolamento. Em <em>snapshot
+isolation</em>, duas operações podem ler visões válidas e gravar itens
+distintos, mas juntas violar uma regra comum. <strong>Lição.</strong>
+Faça duas IAs tentar usar simultaneamente a mesma autorização de uso
+único. A decisão e a gravação precisam ser tratadas juntas, sob a mesma
+exclusão. <a
+href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf">Original
+na Microsoft Research</a></p>
+<p><strong>18. Dan R. K. Ports e Kevin Grittner. <em>Serializable
+Snapshot Isolation in PostgreSQL</em>. Proceedings of the VLDB Endowment
+5(12), 1850–1861, 2012.</strong> O PostgreSQL usa dependências entre
+transações para detectar combinações de operações que poderiam violar a
+serializabilidade. Quando necessário, uma transação é abortada para que
+o resultado corresponda a alguma execução em série.
+<strong>Lição.</strong> No sequenciador de escritor único, implemente o
+efeito mais direto: releia a regra relevante sob a trava antes de
+confirmar. Vincule a nova tentativa à chave original. <a
+href="https://www.vldb.org/pvldb/vol5/p1850_danrkports_vldb2012.pdf">Original
+na VLDB</a></p>
+<p><strong>19. Kyle Kingsbury e Peter Alvaro. <em>Elle: Inferring
+Isolation Anomalies from Experimental Observations</em>. Proceedings of
+the VLDB Endowment 14(3), 268–280, 2020.</strong> O Elle usa valores
+observados em testes para inferir dependências entre transações. Um
+histórico incompatível pode ser explicado pela combinação de operações
+que produziu a anomalia. <strong>Lição.</strong> Dê identificadores
+únicos às operações de teste e preserve o histórico que falhou. Use um
+verificador de regras do useHBN para invariantes próprias, como uma
+autorização de uso único. <a
+href="https://www.vldb.org/pvldb/vol14/p268-alvaro.pdf">Original na
+VLDB</a></p>
+<h2 id="6-relógios-travas-e-falhas-distribuídas">6. Relógios, travas e
+falhas distribuídas</h2>
+<p><strong>20. Leslie Lamport. <em>Time, Clocks, and the Ordering of
+Events in a Distributed System</em>. Communications of the ACM 21(7),
+558–565, julho de 1978.</strong> O artigo define quando um evento pode
+ter influenciado outro. Relógios lógicos ajudam a ordenar esses eventos,
+enquanto eventos independentes podem admitir mais de uma ordem
+compatível. <strong>Lição.</strong> Guarde referências explícitas a
+eventos antecedentes e atribua a posição oficial no sequenciador. Teste
+uma proposta dependente que chega antes da proposta da qual depende. <a
+href="https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/">Original
+na Microsoft Research</a></p>
+<p><strong>21. Ulrich Windl, David Dalton, Marc Martinec e Dale R.
+Worley. <em>The NTP FAQ and HOWTO</em>. Projeto NTP, novembro de
+2006.</strong> O documento explica como o NTP estima e corrige
+diferenças de relógio. O relógio civil pode sofrer ajustes, e máquinas
+desconectadas podem divergir. <strong>Lição.</strong> Use UTC como
+informação de contexto. Teste relógio adiantado, atrasado e voltando
+durante uma gravação, além de colisões no mesmo milissegundo e
+esgotamento de <code>seq2</code>. <a
+href="https://www.ntp.org/ntpfaq/">Documento oficial do NTP</a></p>
+<p><strong>22. Sandeep S. Kulkarni, Murat Demirbas, Deepak Madeppa,
+Bharadwaj Avva e Marcelo Leone. <em>Logical Physical Clocks</em>.
+OPODIS, 2014.</strong> O relógio lógico híbrido combina informação do
+relógio físico com um contador lógico. Ao propagar essa informação entre
+participantes, ele preserva relações de precedência causal e mantém a
+marca próxima da hora física. <strong>Lição.</strong> Considere HLC se
+surgir uma necessidade concreta de correlacionar eventos entre nós ou
+ciclos. Mantenha a posição por ciclo como autoridade e teste mensagens
+atrasadas com relógios divergentes. <a
+href="https://cse.buffalo.edu/~demirbas/publications/hlc.pdf">Original
+no site de Demirbas na Universidade de Buffalo</a></p>
+<p><strong>23. Mike Burrows. <em>The Chubby Lock Service for
+Loosely-Coupled Distributed Systems</em>. USENIX OSDI, 335–350,
+2006.</strong> Um antigo detentor da trava pode voltar de uma pausa ou
+ter pedidos atrasados ainda em trânsito. O Chubby fornece um
+identificador que inclui a geração da trava e que o destinatário pode
+validar. <strong>Lição.</strong> Em uma máquina, mantenha a trava sobre
+um objeto estável e restrinja a escrita ao sequenciador. Se houver troca
+entre máquinas, faça o próprio destino do append rejeitar gerações
+antigas. Esse é o papel do <em>fencing token</em>. <a
+href="https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/">Original
+na USENIX</a></p>
+<p><strong>24. Leslie Lamport, Robert Shostak e Marshall Pease. <em>The
+Byzantine Generals Problem</em>. ACM Transactions on Programming
+Languages and Systems 4(3), 382–401, julho de 1982.</strong> Uma falha
+bizantina permite que um participante envie informações incompatíveis,
+inclusive a destinatários diferentes. As garantias de acordo dependem do
+modelo de falhas e do que cada participante consegue autenticar.
+<strong>Lição.</strong> Trate propostas das IAs como entradas a validar
+e faça o guardião comparar pontos de controle obtidos por vias
+independentes. Um escritor único e seu guardião oferecem verificação,
+com garantias diferentes das de um protocolo de consenso bizantino. <a
+href="https://www.microsoft.com/en-us/research/publication/byzantine-generals-problem/">Original
+na Microsoft Research</a></p>
+<h2 id="7-consistência-consenso-e-ordem-total">7. Consistência, consenso
+e ordem total</h2>
+<p><strong>25. Maurice P. Herlihy e Jeannette M. Wing.
+<em>Linearizability: A Correctness Condition for Concurrent
+Objects</em>. ACM Transactions on Programming Languages and Systems
+12(3), 463–492, julho de 1990.</strong> Cada operação deve poder ser
+explicada como se tivesse ocorrido num instante entre o pedido e a
+resposta. Se A terminou antes de B começar, o histórico precisa
+respeitar essa precedência. <strong>Lição.</strong> Especifique
+<code>confirmar</code>, <code>consultar_recibo</code> e
+<code>ler_prefixo_confirmado</code> para um ciclo. Após o sucesso de A,
+uma nova leitura com garantia forte deve incluir A. <a
+href="https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf">Original
+no site de Herlihy em Brown</a></p>
+<p><strong>26. Leslie Lamport. <em>Paxos Made Simple</em>. ACM SIGACT
+News 32(4), 51–58, dezembro de 2001.</strong> O Paxos define como
+participantes podem escolher um valor preservando escolhas anteriores,
+mesmo após falhas e novas tentativas. Repetir o acordo para posições
+sucessivas permite construir uma sequência replicada.
+<strong>Lição.</strong> Use o artigo para decidir quando a topologia
+exige consenso. Se várias máquinas precisarem assumir a escrita
+automaticamente, adote um mecanismo estabelecido que preserve decisões
+já tomadas. <a
+href="https://www.microsoft.com/en-us/research/publication/paxos-made-simple/">Original
+na Microsoft Research</a></p>
+<p><strong>27. Diego Ongaro e John K. Ousterhout. <em>In Search of an
+Understandable Consensus Algorithm</em>. USENIX ATC, 2014.</strong> O
+Raft distingue eleição, replicação e confirmação de entradas. As regras
+de eleição e confirmação preservam o prefixo comprometido durante a
+troca de líder. <strong>Lição.</strong> Mantenha a solução local de
+escritor único enquanto ela atender ao requisito. Se o projeto adotar
+Raft, valide a troca de líder, a perda de quórum e a recuperação de
+membros atrasados. <a
+href="https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro">Original
+na USENIX</a></p>
+<p><strong>28. Flavio P. Junqueira, Benjamin C. Reed e Marco Serafini.
+<em>Zab: High-Performance Broadcast for Primary-Backup Systems</em>.
+IEEE/IFIP DSN, 2011.</strong> O Zab foi desenhado para transmitir
+atualizações de um primário aos demais participantes de forma ordenada.
+A recuperação antes da abertura de uma nova fase de escrita preserva a
+ordem das atualizações que dependem umas das outras.
+<strong>Lição.</strong> Em qualquer promoção futura, exija antes um
+prefixo válido e imutável. Simule a queda entre duas operações
+relacionadas e verifique que a segunda jamais fica confirmada sozinha.
+<a
+href="https://www.cs.cornell.edu/courses/cs6452/2012sp/papers/zab-ieee.pdf">Original
+em acesso livre na Cornell</a></p>
+<p><strong>29. Xavier Défago, André Schiper e Péter Urbán. <em>Total
+Order Broadcast and Multicast Algorithms: Taxonomy and Survey</em>. ACM
+Computing Surveys 36(4), 372–421, dezembro de 2004.</strong> Em difusão
+com ordem total, os participantes que entregam as mesmas mensagens
+concordam sobre sua ordem relativa. A revisão distingue essa propriedade
+de outras garantias, como acordo sobre a entrega e ausência de
+duplicatas. <strong>Lição.</strong> Compare entre guardiões o prefixo
+comum, posição por posição. Declare ordem total dentro do ciclo e
+declare separadamente as garantias de entrega e de repetição. <a
+href="https://dspace.jaist.ac.jp/dspace/handle/10119/4883?locale=en">Original
+no repositório acadêmico do JAIST</a></p>
+<p><strong>30. Kyle Kingsbury. <em>Computational Techniques in
+Knossos</em>. 17 de maio de 2014.</strong> O Knossos procura uma
+execução sequencial válida que explique um histórico de chamadas
+concorrentes e suas respostas. Isso permite verificar comportamentos que
+a simples contagem final perde, como uma leitura momentaneamente
+desatualizada. <strong>Lição.</strong> Modele a lista confirmada e o
+mapa de chaves do ciclo. Registre início, fim, resposta e chamadas de
+resultado desconhecido para poder repetir a verificação. <a
+href="https://aphyr.com/posts/314-computational-techniques-in-knossos">Artigo
+do autor citado na bibliografia</a> · <a
+href="https://github.com/jepsen-io/knossos">Repositório oficial do
+Knossos</a></p>
+<h2 id="8-lote-fluxo-integridade-e-auditoria">8. Lote, fluxo,
+integridade e auditoria</h2>
+<h3 id="lote-e-fluxo">Lote e fluxo</h3>
+<p><strong>31. Jeffrey Dean e Sanjay Ghemawat. <em>MapReduce: Simplified
+Data Processing on Large Clusters</em>. USENIX OSDI, 2004.</strong> O
+processamento em lote pode repetir tarefas após falhas e combinar seus
+resultados. A capacidade de repetir o cálculo depende de entradas bem
+definidas e de regras claras para publicar a saída.
+<strong>Lição.</strong> Reconstrua relatórios e cache a partir de um
+prefixo fixado. Compare a reconstrução integral com a incremental e
+publique o resultado somente após a verificação. <a
+href="https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/dean/dean_html/index.html">Original
+na USENIX</a></p>
+<p><strong>32. Jay Kreps. <em>The Log: What Every Software Engineer
+Should Know About Real-Time Data’s Unifying Abstraction</em>. LinkedIn
+Engineering, 16 de dezembro de 2013.</strong> Um log ordenado permite
+que vários leitores acompanhem mudanças e construam visões próprias a
+partir do mesmo histórico. Cada leitor pode retomar de uma posição
+conhecida. <strong>Lição.</strong> Faça SQLite, relatórios e guardião
+consumirem posições do livro. Mostre a posição até a qual cada visão foi
+atualizada. <a
+href="https://www.linkedin.com/blog/engineering/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying">Original
+no LinkedIn Engineering</a></p>
+<p><strong>33. Jay Kreps, Neha Narkhede e Jun Rao. <em>Kafka: A
+Distributed Messaging System for Log Processing</em>. NetDB,
+2011.</strong> O Kafka organiza mensagens em logs particionados. O
+consumidor pode retomar a leitura por posição, e a ordem é definida
+dentro de cada partição. <strong>Lição.</strong> Use
+<code>(ciclo, posição)</code> como cursor. Teste a reinicialização do
+consumidor entre aplicar um evento e salvar o cursor, de modo que a
+repetição produza o mesmo estado. <a
+href="https://cwiki.apache.org/confluence/download/attachments/27822226/Kafka-netdb-06-2011.pdf">Artigo
+original no projeto Apache Kafka</a></p>
+<p><strong>34. Martin Fowler. <em>Event Sourcing</em>. 12 de dezembro de
+2005.</strong> O estado pode ser reconstruído reaplicando o histórico de
+eventos que o produziram. Uma correção pode ser registrada como evento
+posterior, preservando a decisão anterior. <strong>Lição.</strong>
+Registre correção, revogação ou substituição com referência ao evento
+original. Distinga a reconstrução do estado da execução de efeitos
+externos, para que reler o livro jamais dispare novamente uma entrega.
+<a href="https://martinfowler.com/eaaDev/EventSourcing.html">Original no
+site do autor</a></p>
+<p><strong>35. Martin Kleppmann. <em>Bottled Water: Real-Time
+Integration of PostgreSQL and Kafka</em>. 23 de abril de 2015.</strong>
+O projeto combina uma cópia inicial com mudanças extraídas do log do
+PostgreSQL. A passagem da fotografia inicial para o fluxo precisa de um
+ponto de corte conhecido. <strong>Lição.</strong> Para exportar
+mudanças, fixe a posição <code>N</code>, exporte o estado correspondente
+e siga de <code>N+1</code>. Teste gravações concorrentes durante a
+transição. A captura de mudanças deve vir do livro. <a
+href="https://martin.kleppmann.com/2015/04/23/bottled-water-real-time-postgresql-kafka.html">Original
+no site do autor</a></p>
+<p><strong>36. Tyler Akidau, Robert Bradshaw, Craig Chambers, Slava
+Chernyak, Rafael J. Fernández-Moctezuma, Reuven Lax, Sam McVeety, Daniel
+Mills, Frances Perry, Eric Schmidt e Sam Whittle. <em>The Dataflow
+Model: A Practical Approach to Balancing Correctness, Latency, and Cost
+in Massive-Scale, Unbounded, Out-of-Order Data Processing</em>.
+Proceedings of the VLDB Endowment 8(12), 1792–1803, 2015.</strong> A
+hora em que um evento ocorreu pode diferir da hora em que ele foi
+processado. O modelo explicita como resultados evoluem quando chegam
+dados atrasados. <strong>Lição.</strong> Uma proposta offline pode
+atualizar um relatório sobre uma data anterior por meio de um novo
+evento. A posição oficial já registrada permanece estável. <a
+href="https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf">Original na
+VLDB</a></p>
+<h3 id="integridade-e-auditoria">Integridade e auditoria</h3>
+<p><strong>37. Jerome H. Saltzer, David P. Reed e David D. Clark.
+<em>End-to-End Arguments in System Design</em>. ACM Transactions on
+Computer Systems 2(4), 277–288, novembro de 1984.</strong> Algumas
+garantias só podem ser verificadas por quem conhece o resultado que o
+aplicativo precisava produzir. O transporte ou o armazenamento pode
+conferir seus próprios passos, enquanto o destinatário verifica a
+operação completa. <strong>Lição.</strong> Dê ao produtor um recibo
+verificável e faça o guardião conferir o conteúdo, a autorização e os
+artefatos referenciados, inclusive depois de restaurar o arquivo frio.
+<a
+href="https://groups.csail.mit.edu/ana/Publications/PubPDFs/End-to-End%20Arguments%20in%20System%20Design.pdf">Original
+no MIT</a></p>
+<p><strong>38. Ralph C. Merkle. <em>A Digital Signature Based on a
+Conventional Encryption Function</em>. CRYPTO ’87, anais publicados em
+1988, DOI <code>10.1007/3-540-48184-2_32</code>.</strong> O trabalho usa
+uma árvore de hashes cuja raiz compromete um conjunto de valores. Um
+caminho na árvore permite verificar um elemento específico a partir
+dessa raiz. <strong>Lição.</strong> Mantenha a cadeia de hashes para a
+leitura integral. Considere uma árvore de Merkle sobre posições
+ordenadas quando houver necessidade de provar a inclusão de um registro
+sem transferir o ciclo inteiro. <a
+href="https://people.eecs.berkeley.edu/~raluca/cs261-f15/readings/merkle.pdf">Original
+em acesso livre na UC Berkeley</a></p>
+<p><strong>39. Ben Laurie. <em>Certificate Transparency</em>. ACM Queue
+12(8), 10–19, agosto de 2014.</strong> O registro de transparência
+permite verificar que uma entrada integra um histórico e que um estado
+mais novo estende um estado anterior. Observadores que guardam e
+comparam pontos de controle conseguem verificar a continuidade entre
+cópias. <strong>Lição.</strong> Faça o selo comprometer o ciclo, a
+posição final e o hash daquele prefixo. Guarde pontos de controle
+assinados em custódias independentes, dentro das regras de acesso do
+titular. Teste a restauração de uma cópia antiga contra o selo mais
+recente conhecido. <a
+href="https://queue.acm.org/detail.cfm?id=2668154">Artigo na ACM
+Queue</a> · <a
+href="https://www.rfc-editor.org/rfc/rfc6962">Especificação original de
+CT no RFC 6962</a></p>
+<h2 id="onde-a-literatura-corrige-ou-delimita-o-desenho">Onde a
+literatura corrige ou delimita o desenho</h2>
+<ol type="1">
+<li><strong>O nome do arquivo serve à navegação. A posição serve à
+ordem.</strong> Preserve o formato de até 64 caracteres, mas defina o
+tratamento de colisões, estouro de <code>seq2</code>, tamanho em bytes e
+nomes equivalentes nos sistemas suportados. Grave no JSON Lines uma
+posição crescente atribuída pelo sequenciador e use
+<code>(ciclo, posição)</code> como referência oficial. Guarde
+separadamente o horário declarado pelo produtor e, se necessário, o
+horário de aceitação. Trabalhos 20–22, 25 e 36.</li>
+<li><strong>Aceitar offline e confirmar são compromissos
+distintos.</strong> A proposta offline só pode receber um recibo local
+após persistir no <code>spool/</code>. O recibo do livro vem depois da
+validação, do append e da sincronização bem-sucedida. Perder a resposta
+deixa o resultado desconhecido para o produtor. Ao reenviar a mesma
+chave, ele deve obter o mesmo recibo se a operação já estiver
+confirmada. A mesma chave com outro conteúdo deve produzir conflito
+explícito. Preserve também o ciclo de destino ao reenviar, inclusive se
+ele tiver sido selado no intervalo. Trabalhos 6–7, 12–13, 25 e 33.</li>
+<li><strong>A trava precisa cobrir a decisão inteira.</strong> Dentro da
+seção protegida, o sequenciador lê o estado relevante, verifica
+autorização e duplicidade, atribui posição e publica a confirmação
+durável. A trava protege os processos que seguem o mesmo mecanismo.
+Restrinja a escrita no livro à identidade do sequenciador e faça o
+guardião ler um prefixo confirmado. Uma pasta sincronizada entre
+máquinas precisa de coordenação adicional para continuar tendo um único
+escritor. Trabalhos 6, 17–18 e 23–28.</li>
+<li><strong>O livro precisa recuperar a idempotência sem
+SQLite.</strong> Grave na própria entrada a chave e a identidade do
+pedido, com informações suficientes para reconstruir o recibo. Use o
+índice somente até a posição que ele comprova ter processado. Após
+queda, reconstrua ou complete o índice antes de usá-lo para decidir uma
+nova gravação. Anexe ao livro referências verificáveis a
+<code>deliveries/</code> e faça a aplicação de efeitos externos ter suas
+próprias regras de repetição e reconciliação. Trabalhos 1, 7, 32–35 e
+37.</li>
+<li><strong>O selo precisa representar uma autorização
+verificável.</strong> Se “digital do titular” significa biometria,
+use-a, quando cabível, para autorizar localmente o uso da chave.
+Registre no selo uma assinatura verificável sobre um compromisso de
+formato definido, sem incluir dado biométrico. Guarde fora do disco do
+sequenciador o último selo conhecido. Uma cadeia válida até uma posição
+antiga, sozinha, deixa em aberto se o livro continuou depois dela.
+Trabalhos 24 e 37–39.</li>
+<li><strong>A durabilidade precisa declarar quais falhas cobre.</strong>
+O contrato local deve cobrir quedas e reinícios nas configurações
+testadas. Cobrir perda física do único disco exige uma cópia recuperável
+e verificada. Se a cópia for assíncrona, indique quais posições ela já
+protege. Antes de retirar o original para o Glacier, teste a
+restauração, confira o livro e as entregas e compare o ponto de controle
+com o que o titular conserva. Trabalhos 6–7, 11 e 37–39.</li>
+</ol>
+<h2 id="as-10-leituras-iniciais-em-ordem">As 10 leituras iniciais, em
+ordem</h2>
+<ol type="1">
+<li><strong>32. Kreps, <em>The Log</em>.</strong> Entender por que o
+livro pode sustentar várias visões reconstruíveis.</li>
+<li><strong>37. Saltzer, Reed e Clark, <em>End-to-End Arguments in
+System Design</em>.</strong> Definir o que o titular e o guardião
+precisam verificar.</li>
+<li><strong>25. Herlihy e Wing, <em>Linearizability</em>.</strong>
+Escrever o significado de uma confirmação e de uma leitura forte.</li>
+<li><strong>6. Pillai e coautores, <em>All File Systems Are Not Created
+Equal</em>.</strong> Projetar a recuperação depois de uma queda.</li>
+<li><strong>7. Rebello e coautores, <em>Can Applications Recover from
+fsync Failures?</em>.</strong> Definir a reação a erro de
+sincronização.</li>
+<li><strong>20. Lamport, <em>Time, Clocks, and the Ordering of
+Events</em>.</strong> Separar causalidade, hora civil e ordem
+oficial.</li>
+<li><strong>23. Burrows, <em>The Chubby Lock Service</em>.</strong>
+Entender o risco de um escritor antigo voltar e como a geração da trava
+é validada.</li>
+<li><strong>17. Berenson e coautores, <em>A Critique of ANSI SQL
+Isolation Levels</em>.</strong> Identificar as regras humanas que duas
+operações concorrentes poderiam violar.</li>
+<li><strong>39. Laurie, <em>Certificate Transparency</em>.</strong>
+Definir o que precisa sobreviver fora da cópia auditada.</li>
+<li><strong>30. Kingsbury, <em>Computational Techniques in
+Knossos</em>.</strong> Converter a especificação do sequenciador num
+verificador de históricos.</li>
+</ol>
+<h2 id="artigo--decisão-do-usehbn-que-ele-sustenta-ou-corrige">Artigo →
+decisão do useHBN que ele sustenta ou corrige</h2>
+<table>
+<thead>
+<tr>
+<th>Artigo</th>
+<th>Decisão sustentada ou corrigida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Bitcask</strong>, <strong>2 LSM</strong>, <strong>3
+Comer</strong>, <strong>5 Chu</strong></td>
+<td>Indexar para consultar, medir SQLite/LMDB/redb e reconstruir tudo a
+partir do livro. Restringir a compactação ao estado derivado.</td>
+</tr>
+<tr>
+<td><strong>4 Log-Structured File System</strong>, <strong>6
+Pillai</strong>, <strong>7 Rebello</strong></td>
+<td>Definir recuperação de cauda e publicação durável. Suspender
+confirmações quando a persistência ficar incerta.</td>
+</tr>
+<tr>
+<td><strong>8 JSON Schema</strong>, <strong>9 Avro</strong>, <strong>10
+Evolução de esquema</strong></td>
+<td>Versionar o formato e manter leitores compatíveis sem regravar os
+bytes do histórico.</td>
+</tr>
+<tr>
+<td><strong>11 Chain Replication</strong>, <strong>12 Viewstamped
+Replication</strong>, <strong>13 Local-First</strong></td>
+<td>Expor o atraso das cópias, preservar o prefixo numa promoção e
+aceitar propostas offline no <code>spool/</code>.</td>
+</tr>
+<tr>
+<td><strong>14 Bigtable</strong>, <strong>15 Consistent
+Hashing</strong>, <strong>16 Dynamo</strong></td>
+<td>Particionar por ciclo, redistribuir caches quando necessário e
+resolver conflitos antes de promover propostas a registros
+oficiais.</td>
+</tr>
+<tr>
+<td><strong>17 Berenson</strong>, <strong>18 SSI no PostgreSQL</strong>,
+<strong>19 Elle</strong></td>
+<td>Validar regras e gravar sob a mesma proteção. Testar concorrência
+pelas dependências observadas e pelas regras do domínio.</td>
+</tr>
+<tr>
+<td><strong>20 Lamport</strong>, <strong>21 NTP</strong>, <strong>22
+HLC</strong>, <strong>36 Dataflow</strong></td>
+<td>Usar posição oficial independente do relógio. Representar
+causalidade, atraso e datas de relatório explicitamente.</td>
+</tr>
+<tr>
+<td><strong>23 Chubby</strong>, <strong>24 Generais
+Bizantinos</strong></td>
+<td>Fazer o destino impor a autoridade de escrita e guardar evidência
+independente para comparar o que cada observador recebeu.</td>
+</tr>
+<tr>
+<td><strong>25 Linearizabilidade</strong>, <strong>26 Paxos</strong>,
+<strong>27 Raft</strong>, <strong>28 Zab</strong>, <strong>29 Ordem
+Total</strong>, <strong>30 Knossos</strong></td>
+<td>Garantir ordem por ciclo, especificar o que a API confirma e
+verificar históricos. Adotar consenso se passar a existir promoção
+automática entre máquinas.</td>
+</tr>
+<tr>
+<td><strong>31 MapReduce</strong>, <strong>32 The Log</strong>,
+<strong>33 Kafka</strong>, <strong>34 Event Sourcing</strong>,
+<strong>35 Bottled Water</strong></td>
+<td>Derivar estado por replay, usar cursores, corrigir por novo evento e
+unir exportação inicial ao fluxo sem lacuna.</td>
+</tr>
+<tr>
+<td><strong>37 End-to-End</strong>, <strong>38 Merkle</strong>,
+<strong>39 Certificate Transparency</strong></td>
+<td>Verificar o resultado completo, prover inclusão seletiva quando
+necessária e comprovar continuidade a partir de selos
+independentes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="testes-de-aceitação-do-livro-razão-e-do-sequenciador">Testes de
+aceitação do Livro Razão e do sequenciador</h2>
+<p>Use um teste no estilo Jepsen a partir das interfaces reais. Cada
+produtor mantém uma trilha de teste independente com a chave, o conteúdo
+enviado, o início e o fim da chamada e a resposta observada. Após a
+recuperação, um verificador independente compara essa trilha com o
+arquivo do livro. O modelo para cada ciclo é uma lista ordenada de
+registros confirmados e um mapa de chaves para recibos. Uma chamada sem
+resposta pode ter sido efetivada ou não. Reenvie a mesma chave e confira
+o resultado contra o livro. <a
+href="https://github.com/jepsen-io/knossos">Knossos</a> · <a
+href="https://www.vldb.org/pvldb/vol14/p268-alvaro.pdf">Elle</a></p>
+<table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Critério para passar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Escritores concorrentes</strong></td>
+<td>Toda chamada confirmada aparece uma vez. O ciclo tem posições únicas
+e consecutivas. Se A terminou antes de B começar e ambas inseriram
+entradas, a posição de A precede a de B.</td>
+</tr>
+<tr>
+<td><strong>2. Resposta perdida e repetição</strong></td>
+<td>Interrompa depois da gravação durável e antes de entregar o recibo.
+Reenvios concorrentes da mesma chave e conteúdo retornam a mesma posição
+e o mesmo recibo. A mesma chave com outro conteúdo gera conflito.</td>
+</tr>
+<tr>
+<td><strong>3. Queda em cada etapa</strong></td>
+<td>Interrompa antes, durante e depois do append, da sincronização, da
+resposta, da atualização do índice e da retirada da proposta do
+<code>spool/</code>. Após recuperação, todos os sucessos anteriores
+continuam no mesmo lugar. Nenhum leitor vê uma linha parcial como
+confirmada.</td>
+</tr>
+<tr>
+<td><strong>4. Falhas reais de persistência</strong></td>
+<td>Exercite escrita parcial, disco cheio, erro de E/S, falha de
+<code>fsync</code> e queda abrupta no armazenamento de teste. O ciclo
+suspende confirmações incertas e retoma apenas de um estado verificado.
+Inclua criação e rotação de arquivos.</td>
+</tr>
+<tr>
+<td><strong>5. Cauda incompleta e dano interno</strong></td>
+<td>Exercite uma última linha incompleta, uma linha inválida no meio e
+uma cauda de ciclo selado. A recuperação automática se limita à cauda
+comprovadamente não confirmada. Dano interno ou divergência de selo
+suspende a admissão e preserva evidência para investigação.</td>
+</tr>
+<tr>
+<td><strong>6. Offline, relógio e nomes</strong></td>
+<td>Reenvie propostas atrasadas fora de ordem, com relógios divergentes,
+colisões de nome e esgotamento de <code>seq2</code>. Nenhum arquivo
+anterior é sobrescrito, nenhuma posição confirmada muda e as
+dependências explícitas seguem válidas.</td>
+</tr>
+<tr>
+<td><strong>7. Trava e escritor antigo</strong></td>
+<td>Pause um sequenciador com a trava, inicie outro processo e retome o
+primeiro em momentos distintos. Só o detentor válido confirma. Em uma
+topologia futura com promoção, o destino rejeita uma geração anterior
+mesmo depois de ela voltar a executar.</td>
+</tr>
+<tr>
+<td><strong>8. Regra humana concorrente</strong></td>
+<td>Duas IAs tentam consumir uma autorização de uso único enquanto o
+titular também pode revogá-la. O resultado corresponde a uma ordem
+válida. A regra nunca permite dois consumos nem aceita um consumo depois
+de uma revogação já efetiva naquele ciclo.</td>
+</tr>
+<tr>
+<td><strong>9. Leitura, cache e captura de mudanças</strong></td>
+<td>Leia durante gravações, apague o SQLite e reconstrua. Toda leitura
+forte inclui os sucessos anteriores à chamada. Toda visão derivada
+indica a posição alcançada. Uma fotografia em <code>N</code> seguida do
+fluxo a partir de <code>N+1</code> converge para a reconstrução
+integral.</td>
+</tr>
+<tr>
+<td><strong>10. Compatibilidade e replay</strong></td>
+<td>Clientes com versões diferentes processam casos de esquema antigo,
+novo, inválido e desconhecido conforme o contrato. A verificação dos
+bytes históricos dá o mesmo resultado em todos. Reconstruir o livro
+jamais executa novamente uma entrega externa.</td>
+</tr>
+<tr>
+<td><strong>11. Selo, cópias e Glacier</strong></td>
+<td>Restaure o ciclo com seus artefatos e compare o ponto de controle
+com uma cópia independente. A versão íntegra verifica. Alteração de
+conteúdo, ausência de arquivo referenciado, troca de posição e
+restauração anterior ao selo conhecido são detectadas.</td>
+</tr>
+<tr>
+<td><strong>12. Encerramento e reenvio tardio</strong></td>
+<td>Sele o ciclo enquanto propostas estão em trânsito. A operação já
+confirmada ainda devolve o recibo original. Uma proposta sem confirmação
+segue a regra de ciclo encerrado e só entra em outro ciclo por decisão
+explícita, com sua origem preservada.</td>
+</tr>
+</tbody>
+</table>
+<p>Esses testes verificam execuções observadas. Para sustentar a
+garantia geral, modele também as transições de gravação, confirmação,
+queda, recuperação e selagem. A propriedade central é que <strong>todo
+sucesso corresponde a uma única entrada durável e toda recuperação
+preserva a ordem e o conteúdo de todos os sucessos anteriores</strong>.
+Declare quais sistemas de arquivos, dispositivos e tipos de falha fazem
+parte dessa garantia. <a
+href="https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf">Linearizabilidade</a>
+· <a
+href="https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai">Consistência
+após queda</a> · <a href="https://jepsen.io/analyses#techniques">Método
+de testes do Jepsen</a></p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

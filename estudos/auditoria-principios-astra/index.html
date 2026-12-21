@@ -1,0 +1,1293 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Auditoria dos princípios P1–P14 · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Auditoria dos princípios P1–P14</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h2 id="1-veredito-geral">1. VEREDITO GERAL</h2>
+<p><strong>PRONTO COM AJUSTES</strong> — P1–P13 formam uma base coerente
+para a primeira versão do protocolo, mas ainda existem contradições
+operacionais e garantias declaradas que precisam se tornar
+verificáveis.</p>
+<h2 id="2-avaliação-por-princípio-p1-a-p13">2. AVALIAÇÃO POR PRINCÍPIO
+(P1 a P13)</h2>
+<p>A auditoria é documental, limitada ao material fornecido. Distingo a
+existência relatada de um mecanismo da comprovação independente de seu
+funcionamento. Como os registros da fábrica não foram apresentados, sua
+verificação independente é <strong>não avaliável com o
+material</strong>.</p>
+<h3 id="p1--preservar-antes-de-transformar">P1 — Preservar antes de
+transformar</h3>
+<ul>
+<li><strong>Coerência.</strong> “O original fica intocado” conflita com
+“apagar o original do computador de trabalho”. Também há divergência
+entre “nada é apagado ou movido” e “uma divergência bloqueia só aquela
+área”.</li>
+<li><strong>Texto.</strong> Definir original como conteúdo preservado e
+recuperável. Estabelecer formalmente a unidade de preservação e o que
+constitui uma área independente.</li>
+<li><strong>Trava.</strong> Exigir manifesto de arquivos, hashes,
+destino externo, conferência integral e aprovação específica antes da
+exclusão. Uma divergência bloqueia toda a unidade afetada.</li>
+<li><strong>Evidência.</strong> O episódio da série apagada justifica o
+princípio. As cinco áreas iguais e uma divergente sustentam a
+conferência, mas falta demonstrar a recuperação integral.</li>
+</ul>
+<h3 id="p2--documentar-antes-de-executar">P2 — Documentar antes de
+executar</h3>
+<ul>
+<li><strong>Coerência.</strong> “Só então [...] a versão ganha o seu
+número” contradiz a numeração inviolável por compilação. Também há
+tensão entre “nada avança” e o adiamento de falhas previsto em P4.</li>
+<li><strong>Texto.</strong> Separar autorização da compilação, consumo
+do número, auditoria e liberação. Definir objetivamente mudança não
+trivial e aplicabilidade da prova matemática.</li>
+<li><strong>Trava.</strong> Registrar a ordem antes da alteração,
+vinculada ao estado inicial. O validador recusa execução fora do escopo
+e liberação com qualquer elo obrigatório ausente.</li>
+<li><strong>Evidência.</strong> Ordens, fichas e provas relatadas
+sustentam partes da corrente. A validação automática integral permanece
+pendente.</li>
+</ul>
+<h3 id="p3--testar-antes-de-refatorar">P3 — Testar antes de
+refatorar</h3>
+<ul>
+<li><strong>Coerência.</strong> “Testes ativos e verdes” precisa ser
+conciliado com P4. O gabarito cego e o gabarito de entrega do P2 são
+instrumentos diferentes.</li>
+<li><strong>Texto.</strong> Exigir a mesma suíte protegida antes e
+depois da refatoração. Delimitar a garantia Verus às propriedades
+formalizadas, sob as hipóteses declaradas.</li>
+<li><strong>Trava.</strong> Executar testes em ambiente separado, com
+suíte somente leitura e hash aprovado. Impedir alteração simultânea do
+código e do gabarito validado.</li>
+<li><strong>Evidência.</strong> A planilha oficial sustenta a existência
+de uma referência externa. Não demonstra isolamento técnico da IA nem
+equivalência completa entre sistemas.</li>
+</ul>
+<h3 id="p4--explicar-antes-de-automatizar">P4 — Explicar antes de
+automatizar</h3>
+<ul>
+<li><strong>Coerência.</strong> “Só destrava quando o teste passa”
+contradiz a decisão que permite adiar a correção mediante aprovação
+humana.</li>
+<li><strong>Texto.</strong> Separar encerramento do defeito e
+autorização de uma entrega com risco conhecido. P4 explica a automação,
+enquanto P13 verifica a compreensão da pessoa.</li>
+<li><strong>Trava.</strong> Exigir explicação anterior à implementação,
+vinculada à ficha. Falhas adiáveis exigem registro completo e
+assinatura, respeitando os bloqueios absolutos do P10.</li>
+<li><strong>Evidência.</strong> A triagem para 13.0.2 sustenta a prática
+de organização das falhas. Não comprova a trava nem a compreensão
+humana.</li>
+</ul>
+<h3 id="p5--humano-no-controle-por-padrão">P5 — Humano no controle por
+padrão</h3>
+<ul>
+<li><strong>Coerência.</strong> “A pessoa desempata” precisa conviver
+com “vale o veredito mais rigoroso”. A decisão humana não deve eliminar
+controles obrigatórios.</li>
+<li><strong>Texto.</strong> Preservar a declaração permanente.
+Esclarecer que o titular decide entre alternativas admissíveis e pode
+sempre interromper. Uniformizar “famílias de IA” e “fabricantes
+diferentes”.</li>
+<li><strong>Trava.</strong> Autorização individual vinculada ao ato,
+objeto, hash e estado anterior. Conferência obrigatória imediatamente
+antes da execução e consumo único da autorização.</li>
+<li><strong>Evidência.</strong> A assinatura e a recusa em bancada
+sustentam o mecanismo relatado. Permanecem abertas as três decisões da
+etapa 6 e o validador público.</li>
+</ul>
+<h3 id="p6--toda-evolução-deve-ser-reversível">P6 — Toda evolução deve
+ser reversível</h3>
+<ul>
+<li><strong>Coerência.</strong> “Toda mudança pode ser desfeita”
+contradiz os atos irreversíveis reconhecidos pelo próprio
+princípio.</li>
+<li><strong>Texto.</strong> Sugestão de redação operacional — “Toda
+evolução deve ter caminho de volta testado. Seus efeitos irreversíveis
+devem ser identificados previamente e reservados à pessoa.”</li>
+<li><strong>Trava.</strong> Executar restauração em ambiente isolado,
+comparar estado, dados e comportamento com a referência aprovada e
+produzir recibo.</li>
+<li><strong>Evidência.</strong> Cópias separadas e versões identificadas
+facilitam a recuperação. Não demonstram que ela funciona para todas as
+mudanças.</li>
+</ul>
+<h3 id="p7--nenhuma-tecnologia-fagocitada-perde-sua-identidade">P7 —
+Nenhuma tecnologia fagocitada perde sua identidade</h3>
+<ul>
+<li><strong>Coerência.</strong> A intenção abrange sistemas legados e
+aprendizado por observação. O texto proposto reduz parcialmente esse
+alcance à incorporação de elementos externos.</li>
+<li><strong>Texto.</strong> Manter “fagocitose” como termo definido do
+módulo e explicitar a diferença entre fonte original, comportamento
+observado e interpretação produzida pela IA.</li>
+<li><strong>Trava.</strong> Exigir ficha de origem para cada
+incorporação, com referência recuperável, hash, autoria, licença e
+registro da rodada de IA quando pertinente.</li>
+<li><strong>Evidência.</strong> Dependências locais verificadas
+sustentam a integridade dos componentes. Não comprovam a rastreabilidade
+de ideias, textos e decisões.</li>
+</ul>
+<h3 id="p8--o-protocolo-importa-mais-que-a-ferramenta">P8 — O protocolo
+importa mais que a ferramenta</h3>
+<ul>
+<li><strong>Coerência.</strong> Compatível com P12 se Rust continuar
+sendo a escolha de implementação e os formatos permanecerem
+independentes da linguagem.</li>
+<li><strong>Texto.</strong> Substituir “legíveis por qualquer programa”
+por “documentados de modo que programas independentes possam
+interpretá-los e verificá-los”.</li>
+<li><strong>Trava.</strong> Publicar esquemas, regras de interpretação,
+exemplos válidos e inválidos e exigir concordância entre dois
+verificadores independentes.</li>
+<li><strong>Evidência.</strong> O conferidor em outra linguagem é uma
+evidência pertinente de independência das assinaturas. A substituição
+integral da ferramenta ainda não foi demonstrada.</li>
+</ul>
+<h3 id="p9--frameworks-são-descartáveis-princípios-são-permanentes">P9 —
+Frameworks são descartáveis, princípios são permanentes</h3>
+<ul>
+<li><strong>Coerência.</strong> Sobrepõe-se ao P8. A palavra “votação”
+introduz um procedimento que o P5 não define.</li>
+<li><strong>Texto.</strong> Concentrar P9 na substituição planejada das
+dependências. Referenciar um único rito de emenda definido no P5 e
+retirar “votação” até existir decisão específica.</li>
+<li><strong>Trava.</strong> Exigir critério de saída na ficha de origem.
+Impedir mudança de princípio sem os pareceres, síntese, decisão humana,
+selo e preservação da redação anterior.</li>
+<li><strong>Evidência.</strong> A migração da planilha é um exemplo
+pertinente. A equivalência integral de regras, telas e dados é não
+avaliável com o material.</li>
+</ul>
+<h3 id="p10--segurança-e-não-regressão-valem-mais-que-velocidade">P10 —
+Segurança e não regressão valem mais que velocidade</h3>
+<ul>
+<li><strong>Coerência.</strong> “Um controle de segurança violado
+bloqueia a entrega” precisa limitar expressamente a aceitação humana de
+riscos prevista na etapa 6.</li>
+<li><strong>Texto.</strong> Classificar controles obrigatórios e riscos
+residuais admissíveis. Definir o significado de auditoria externa e
+evitar a promessa genérica de ausência de regressões.</li>
+<li><strong>Trava.</strong> Somente o validador pode emitir o estado
+oficial de validado, mediante recibos válidos. Testes mínimos e
+controles obrigatórios nunca podem ser dispensados.</li>
+<li><strong>Evidência.</strong> A interrupção por falta de espaço
+demonstra uma proteção concreta. Não demonstra todos os controles de
+segurança.</li>
+</ul>
+<h3 id="p11--minimalismo-de-cadeia">P11 — Minimalismo de cadeia</h3>
+<ul>
+<li><strong>Coerência.</strong> Complementa P7 e P9. “Dependência sem
+ganho claro sai” também deve respeitar preservação, testes e
+reversibilidade.</li>
+<li><strong>Texto.</strong> Definir ganho por comparação com uma
+alternativa, considerando manutenção, desempenho, quantidade de
+componentes e capacidade de substituição.</li>
+<li><strong>Trava.</strong> Comparar automaticamente a árvore completa
+de dependências com a aprovada. Qualquer inclusão ou alteração exige
+avaliação documentada e aprovação humana.</li>
+<li><strong>Evidência.</strong> A conferência anterior à reserva do
+número sustenta o controle de alterações. Não comprova a avaliação do
+benefício.</li>
+</ul>
+<h3 id="p12--substrato-sólido">P12 — Substrato Sólido</h3>
+<ul>
+<li><strong>Coerência.</strong> “Todos os módulos [...] são escritos em
+linguagem compilada” contradiz a situação admitida na etapa 4. O ganho
+de desempenho isolado é insuficiente diante de P8 e P10.</li>
+<li><strong>Texto.</strong> Apresentar os 100% como meta decidida.
+Exigir estabilidade, manutenção, verificabilidade, portabilidade e
+segurança na escolha da linguagem.</li>
+<li><strong>Trava.</strong> Inventário de módulos, compilador
+identificado e conferido, testes de compatibilidade e comprovante de
+validação por módulo.</li>
+<li><strong>Evidência.</strong> A fábrica em Rust sustenta a escolha
+atual. A estabilidade por décadas e as afirmações sobre Rattle são não
+avaliáveis com o material.</li>
+</ul>
+<h3 id="p13--a-ia-traduz-a-linguagem-para-a-pessoa">P13 — A IA traduz a
+linguagem para a pessoa</h3>
+<ul>
+<li><strong>Coerência.</strong> “O operador humano é fluente em qualquer
+linguagem que sua IA fala” é uma aspiração. O próprio titular relata
+dificuldade de compreensão.</li>
+<li><strong>Texto.</strong> Estabelecer que a preferência tecnológica da
+IA permanece subordinada ao controle humano, à segurança e à capacidade
+de explicar os resultados.</li>
+<li><strong>Trava.</strong> Bloquear pedidos de aprovação sem tradução
+vinculada às evidências, revisão independente e registro do teste de
+compreensão.</li>
+<li><strong>Evidência.</strong> Conduzir a fábrica em português
+demonstra viabilidade operacional. A compreensão efetiva das
+consequências de cada decisão continua sem demonstração.</li>
+</ul>
+<h2 id="3-como-alcançar-a-fila">3. COMO ALCANÇAR A FILA</h2>
+<p>Recomendo construir primeiro uma corrente pequena, completa e
+verificável, aplicada a uma única funcionalidade. Depois ampliar sua
+cobertura.</p>
+<p>O primeiro objetivo deve ser demonstrar que o protocolo consegue
+<strong>recusar uma entrega incorreta e aceitar uma entrega correta
+pelos motivos documentados</strong>.</p>
+<h3 id="correções-imediatas-na-fila">Correções imediatas na fila</h3>
+<ul>
+<li>O roadmap identifica incorretamente o gabarito cego como
+<strong>P3-3</strong>. O item correto é <strong>P3-4</strong>. P3-3
+corresponde à transformação de descobertas do modo Livre em testes.</li>
+<li>P2-3, P2-4, P3-5, P3-6 e P4-3 precisam aparecer explicitamente na
+sequência de construção.</li>
+<li>P5 precisa de um bloco próprio de implementação, mantendo intacta
+sua declaração permanente.</li>
+<li>G-1 deve começar com a primeira página conferível, sem esperar a
+conclusão do site.</li>
+<li>Os três itens do P14 devem permanecer identificados como propostas
+até a conclusão do rito.</li>
+<li>“Na linha do roadmap” deve ser um marcador de prioridade, separado
+dos estados de execução.</li>
+</ul>
+<h3 id="ordem-recomendada-de-construção">Ordem recomendada de
+construção</h3>
+<p>Cada bloco abaixo indica a menor demonstração aceitável. Um piloto
+aprovado comprova somente o escopo efetivamente exercitado.</p>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Bloco e itens</th>
+<th>Depende de</th>
+<th>Menor passo verificável para considerar feito</th>
+<th>Risco principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Formatos abertos</strong> — P8-2, P2-2</td>
+<td>—</td>
+<td>Publicar os esquemas de decisão, ficha, recibo e manifesto. Validar
+um exemplo correto e rejeitar exemplos incompletos.</td>
+<td>Formatos excessivamente complexos.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Validador mínimo em Rust</strong> — P8-1, P8-3, P12-2</td>
+<td>1</td>
+<td>Dois programas independentes aceitam e recusam os mesmos registros
+de referência, incluindo registros adulterados.</td>
+<td>Ambos reproduzirem o mesmo erro de especificação.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Controle humano e selo</strong> — P5, P1-2</td>
+<td>1–2</td>
+<td>Selar um texto, impedir escrita direta pela IA e recusar autorização
+ausente, reutilizada ou vinculada a outro conteúdo.</td>
+<td>Confundir assinatura com proteção de escrita.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Preservação</strong> — P1-1, P1-3, P1-4</td>
+<td>1–3</td>
+<td>Copiar uma pasta externamente, detectar divergência, bloquear
+exclusão, restaurar e registrar política de guarda assinada. Demonstrar
+o aviso de cópia atrasada.</td>
+<td>Backup existente e inutilizável.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Entregas e documentação</strong> — P2-3 a P2-7</td>
+<td>1–3</td>
+<td>Registrar uma ordem anterior à execução, receber entrega por IA,
+associá-la à cópia viva, aplicar gabarito e emitir os três tipos de
+aviso. Exercitar redução de escopo aprovada.</td>
+<td>Registro retrospectivo apresentado como prévio.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Origem e cadeia mínima</strong> — P7-1 a P7-3, P9-1, P11-1 a
+P11-3</td>
+<td>1–3, 5</td>
+<td>Incorporar uma dependência aprovada, gerar relatório das peças
+introduzidas e rejeitar outra sem origem. Registrar também uma ideia de
+IA.</td>
+<td>Avaliação econômica meramente formal.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Testes protegidos</strong> — P3-1, P3-4 a P3-6, P10-3</td>
+<td>2, 5</td>
+<td>Executar uma suíte protegida antes e depois da alteração, com
+gabarito cego, perfil escolhido e resultado Verus registrado quando
+aplicável.</td>
+<td>Testes aprovados que representam uma regra errada.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Corrente completa e bloqueios</strong> — P2-1, P4-2, P4-3,
+P10-1, P10-2</td>
+<td>3, 5–7</td>
+<td>Validar uma funcionalidade completa. Remover cada elo separadamente
+e comprovar a recusa. Exercitar falha obrigatória e risco residual
+aprovado.</td>
+<td>Aprovação humana usada para encobrir controle obrigatório
+ausente.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Volta comprovada</strong> — P6-1 a P6-3</td>
+<td>4, 7–8</td>
+<td>Restaurar versão anterior, arquivos e configurações em ambiente
+isolado, conferir dados e testes e preservar o histórico
+inviolável.</td>
+<td>Recuperar o programa e perder dados posteriores.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Tradução e compreensão</strong> — P13-1 a P13-3</td>
+<td>5, 7–8</td>
+<td>Traduzir uma funcionalidade, obter revisão de outro fabricante e
+demonstrar que uma explicação incorreta interrompe a aprovação.</td>
+<td>Concordância entre IAs sem entendimento humano.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Mapa de testes</strong> — P3-2, P3-3, P4-1</td>
+<td>7, 10</td>
+<td>Executar o mesmo cenário nos cinco modos. Transformar uma descoberta
+do modo Livre em teste automatizado protegido.</td>
+<td>Interface sofisticada com pouca cobertura real.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Rito de emenda e versão honesta</strong> — P9-2, P9-3,
+G-1</td>
+<td>1–3, 5, 8</td>
+<td>Conferir uma página contra o repositório, rejeitar divergência e
+demonstrar que o ciclo semanal não altera princípios.</td>
+<td>Confundir melhoria editorial com alteração normativa.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Base compilada</strong> — P12-1, P12-2, P12-3</td>
+<td>6–11</td>
+<td>Migrar um módulo, demonstrar equivalência, desempenho, manutenção e
+volta. Repetir até atingir todo o inventário.</td>
+<td>Reescrita prematura de componentes funcionais.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Tecnologia candidata</strong> — P12-4</td>
+<td>13</td>
+<td>Confirmar a documentação da candidata e comparar um módulo isolado
+com Rust sob critérios previamente aprovados.</td>
+<td>Decisão baseada em promessa experimental.</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Continuidade comunitária</strong> — propostas do P14</td>
+<td>10, 12 e rito concluído</td>
+<td>Uma pessoa nova retoma uma tarefa usando apenas a documentação.
+Publicar guia de manutenção e conferir equivalência da tradução
+inglesa.</td>
+<td>Dependência permanente do titular original.</td>
+</tr>
+</tbody>
+</table>
+<p>O bloco 12 pode começar em paralelo com os primeiros blocos, pela
+publicação dos formatos e pela correção das páginas. Sua conclusão
+depende das travas anteriores.</p>
+<h3 id="regras-transversais-de-construção">Regras transversais de
+construção</h3>
+<ol type="1">
+<li><strong>Numeração inviolável desde o primeiro bloco.</strong> Cada
+compilação consome o próximo número, mediante autorização humana
+correspondente e vínculo ao hash do código. Falha, interrupção ou
+rejeição conservam o número consumido.</li>
+<li><strong>Uma única cópia viva por série.</strong> Cópias de trabalho
+são derivadas identificadas, com integração controlada. A restauração
+não cria outra cópia viva concorrente.</li>
+<li><strong>Controle humano durante a transição.</strong> Enquanto uma
+trava estiver em construção, declarar sua ausência e manter os controles
+já existentes.</li>
+<li><strong>Cada bloco deve demonstrar a recusa.</strong> Um exemplo
+bem-sucedido é insuficiente para comprovar um mecanismo de
+proteção.</li>
+</ol>
+<h2 id="4-padrões-propostos">4. PADRÕES PROPOSTOS</h2>
+<p>Recomendo um conjunto pequeno de formatos em texto aberto, com campos
+em português, codificação UTF-8, esquemas versionados e exemplos
+públicos. JSON pode atender aos registros estruturados e Markdown aos
+textos explicativos.</p>
+<p>A comunidade deve conseguir ler os registros sem a ferramenta oficial
+e conferir sua integridade com um programa independente.</p>
+<h3 id="a-registro-de-decisão-aprovação-e-recibo">(a) Registro de
+decisão, aprovação e recibo</h3>
+<h4 id="registro-de-decisão-e-aprovação">Registro de decisão e
+aprovação</h4>
+<table>
+<thead>
+<tr>
+<th>Campo mínimo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador e versão do formato</td>
+<td>Identificar o registro e suas regras de leitura.</td>
+</tr>
+<tr>
+<td>Data, hora e sequência</td>
+<td>Estabelecer a ordem dos acontecimentos.</td>
+</tr>
+<tr>
+<td>Projeto, série e número, quando existente</td>
+<td>Delimitar o contexto.</td>
+</tr>
+<tr>
+<td>Tipo de ato</td>
+<td>Identificar exatamente o que será autorizado.</td>
+</tr>
+<tr>
+<td>Titular e identificador da chave</td>
+<td>Identificar a pessoa responsável.</td>
+</tr>
+<tr>
+<td>Objeto e hash</td>
+<td>Vincular a decisão ao conteúdo exato.</td>
+</tr>
+<tr>
+<td>Estado anterior e registro precedente</td>
+<td>Demonstrar continuidade do histórico.</td>
+</tr>
+<tr>
+<td>Intenção, escopo e consequência</td>
+<td>Explicar a decisão em linguagem humana.</td>
+</tr>
+<tr>
+<td>Critérios e evidências exigidos</td>
+<td>Determinar as condições para executar.</td>
+</tr>
+<tr>
+<td>Decisão e justificativa</td>
+<td>Aprovar, recusar ou solicitar revisão.</td>
+</tr>
+<tr>
+<td>Identificador único da autorização</td>
+<td>Impedir reutilização.</td>
+</tr>
+<tr>
+<td>Assinatura e identificação do algoritmo</td>
+<td>Permitir conferência independente.</td>
+</tr>
+</tbody>
+</table>
+<p>A digital desbloqueia a chave da pessoa. O registro deve guardar a
+assinatura e os dados necessários à conferência, sem armazenar a
+impressão digital.</p>
+<p>O resultado da execução deve gerar um novo registro relacionado à
+decisão. A decisão original permanece intacta.</p>
+<p><strong>Conferência automática:</strong> validar formato, assinatura,
+integridade, sequência, objeto, estado anterior, autorização ainda
+disponível e correspondência com a ação solicitada. A execução e o
+consumo da autorização devem ser controlados como uma única
+operação.</p>
+<h4 id="recibo-de-entrega">Recibo de entrega</h4>
+<p>Campos mínimos:</p>
+<ul>
+<li>Identificador, projeto, série e número consumido.</li>
+<li>Hash do código e identificação do artefato produzido.</li>
+<li>Ordem de trabalho e regras aplicáveis.</li>
+<li>Fichas entregues e escopo adiado.</li>
+<li>Manifesto de dependências e ferramentas utilizadas.</li>
+<li>Identificação e resultado das suítes de teste.</li>
+<li>Propriedades verificadas formalmente e respectivas limitações.</li>
+<li>Resultado do teste de volta.</li>
+<li>Pareceres das duas IAs, fabricantes e veredito consolidado.</li>
+<li>Riscos residuais expressamente aceitos.</li>
+<li>Referências às aprovações humanas correspondentes.</li>
+<li>Estado final, hash do recibo e assinatura aplicável.</li>
+</ul>
+<p><strong>Conferência automática:</strong> recalcular os hashes,
+resolver todas as referências e conferir que as evidências pertencem ao
+mesmo conteúdo. Uma alteração posterior invalida a correspondência e
+exige nova avaliação.</p>
+<p>Para evitar uma referência circular, o recibo técnico reúne as provas
+da entrega. A aprovação final referencia esse recibo. O registro de
+liberação reúne ambos.</p>
+<h3 id="b-ficha-de-origem--p7-p9-e-p11">(b) Ficha de origem — P7, P9 e
+P11</h3>
+<p>Uma ficha única deve atender aos três princípios.</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Campos mínimos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificação</td>
+<td>Nome, tipo, versão, origem recuperável e hash.</td>
+</tr>
+<tr>
+<td>Autoria</td>
+<td>Autor, organização ou IA proponente, fabricante e rodada.</td>
+</tr>
+<tr>
+<td>Condições de uso</td>
+<td>Licença, restrições conhecidas e referência documental.</td>
+</tr>
+<tr>
+<td>Intenção</td>
+<td>Problema resolvido e motivo da escolha.</td>
+</tr>
+<tr>
+<td>Alternativas</td>
+<td>Alternativa considerada e motivo da rejeição.</td>
+</tr>
+<tr>
+<td>Cadeia</td>
+<td>Dependências diretas e indiretas introduzidas.</td>
+</tr>
+<tr>
+<td>Ganho</td>
+<td>Indicador, situação anterior, resultado esperado e medição.</td>
+</tr>
+<tr>
+<td>Saída</td>
+<td>O que fazer se a tecnologia desaparecer e como conferir a
+substituição.</td>
+</tr>
+<tr>
+<td>Aprovação</td>
+<td>Decisão humana vinculada ao conteúdo da ficha.</td>
+</tr>
+</tbody>
+</table>
+<p>Para uma ideia, o hash identifica o texto preservado da proposta.
+Para uma biblioteca, identifica o material incorporado.</p>
+<p><strong>Conferência automática:</strong> comparar a ficha com o
+inventário real, identificar componentes sem origem, alterações
+inesperadas e aprovações incompatíveis. Campos condicionais devem seguir
+regras publicadas de aplicabilidade.</p>
+<p>A avaliação do ganho continua humana. O sistema pode demonstrar, por
+exemplo, que uma solução reduz determinado tempo de processamento e
+introduz determinada quantidade de componentes. Cabe à pessoa avaliar se
+o benefício justifica o custo.</p>
+<h3 id="c-critério-de-feito-com-prova">(c) Critério de “feito com
+prova”</h3>
+<p>Um item somente recebe esse estado quando cumprir integralmente os
+requisitos aplicáveis.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Intenção e critério de sucesso
+registrados antes da execução.</label></li>
+<li><label><input type="checkbox" />Entrega identificada por conteúdo e
+versão.</label></li>
+<li><label><input type="checkbox" />Teste positivo que demonstra o
+comportamento esperado.</label></li>
+<li><label><input type="checkbox" />Teste negativo que demonstra a
+recusa esperada.</label></li>
+<li><label><input type="checkbox" />Testes mínimos aprovados e controles
+obrigatórios íntegros.</label></li>
+<li><label><input type="checkbox" />Prova formal quando exigida pela
+regra de aplicabilidade.</label></li>
+<li><label><input type="checkbox" />Preservação e teste de volta
+correspondentes ao tipo de mudança.</label></li>
+<li><label><input type="checkbox" />Auditoria de duas IAs de fabricantes
+diferentes.</label></li>
+<li><label><input type="checkbox" />Tratamento documentado das
+divergências e riscos admissíveis.</label></li>
+<li><label><input type="checkbox" />Tradução compreensível e decisão
+humana quando exigidas.</label></li>
+<li><label><input type="checkbox" />Recibo verificável e registro no
+Livro-Razão.</label></li>
+</ul>
+<p><strong>Conferência automática:</strong> o estado é calculado pelo
+validador com base nas evidências. A IA não pode atribuí-lo
+diretamente.</p>
+<p>Sugiro ainda distinguir três dimensões independentes na página
+pública.</p>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Estados possíveis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisão normativa</td>
+<td>Em validação, decidido, superado</td>
+</tr>
+<tr>
+<td>Implementação</td>
+<td>Proposto, em construção, feito com prova</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>Relatada, disponível para auditoria restrita, publicamente
+reproduzível</td>
+</tr>
+</tbody>
+</table>
+<p>Isso resolve a ambiguidade atual de um princípio decidido cuja
+proteção ainda está em construção.</p>
+<h3 id="d-teste-de-volta--p6">(d) Teste de volta — P6</h3>
+<p><strong>Procedimento mínimo por versão</strong></p>
+<ol type="1">
+<li>Identificar a versão aprovada anterior e seu manifesto.</li>
+<li>Registrar o estado inicial dos arquivos, configurações e dados
+relevantes.</li>
+<li>Aplicar a evolução em ambiente isolado.</li>
+<li>Executar o procedimento documentado de restauração.</li>
+<li>Comparar os arquivos restaurados com os hashes anteriores.</li>
+<li>Conferir a integridade dos dados e executar os testes funcionais de
+referência.</li>
+<li>Registrar duração, divergências encontradas, resultado e
+recibo.</li>
+</ol>
+<p>Para mudanças que envolvam dados produzidos depois da atualização, o
+procedimento deve demonstrar como esses dados serão preservados ou
+reconciliados.</p>
+<p><strong>Conferência automática:</strong> aprovar somente quando todos
+os critérios previamente definidos forem satisfeitos. Uma divergência
+sem tratamento registrado bloqueia a aprovação.</p>
+<p>A volta operacional jamais retrocede o contador de versões, apaga
+decisões ou reutiliza números. Qualquer recompilação consome o próximo
+número.</p>
+<h3 id="e-gabarito-por-ia-a-cada-entrega--p2-e-p3">(e) Gabarito por IA a
+cada entrega — P2 e P3</h3>
+<p>O protocolo precisa distinguir dois gabaritos.</p>
+<table>
+<thead>
+<tr>
+<th>Gabarito</th>
+<th>O que estabelece</th>
+<th>Como proteger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De entrega</td>
+<td>O que cada IA deve produzir, respeitar e comprovar.</td>
+<td>Lista de obrigações definida antes da tarefa.</td>
+</tr>
+<tr>
+<td>De comportamento</td>
+<td>Qual resultado o sistema deve apresentar para cada entrada.</td>
+<td>Elaboração independente, sem acesso ao código implementado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Campos do gabarito de entrega</strong></p>
+<ul>
+<li>IA, fabricante, identificação da rodada e função.</li>
+<li>Ordem de trabalho e estado inicial autorizado.</li>
+<li>Arquivos permitidos e áreas protegidas.</li>
+<li>Entregáveis obrigatórios.</li>
+<li>Testes, provas e documentos exigidos.</li>
+<li>Operações proibidas e condições de parada.</li>
+<li>Resultado de cada conferência e evidência correspondente.</li>
+</ul>
+<p><strong>Campos do gabarito de comportamento</strong></p>
+<ul>
+<li>Regra e ficha de referência.</li>
+<li>Condições iniciais e entradas.</li>
+<li>Resultado esperado, mensagens, alterações de estado e efeitos
+proibidos.</li>
+<li>Fonte utilizada para determinar o resultado.</li>
+<li>Identificação da IA autora e hash do gabarito aprovado.</li>
+</ul>
+<p><strong>Conferência automática:</strong> limitar tecnicamente o
+ambiente da IA autora do gabarito aos materiais autorizados, registrar
+os acessos e selar o resultado antes da comparação com a
+implementação.</p>
+<p>Uma declaração da própria IA dizendo que não viu o código é
+insuficiente como prova de isolamento.</p>
+<h3 id="f-tradução-compreensível-e-teste-de-compreensão--p13">(f)
+Tradução compreensível e teste de compreensão — P13</h3>
+<p>Toda decisão deve apresentar, em português simples:</p>
+<ol type="1">
+<li>O que existe hoje?</li>
+<li>O que vai mudar?</li>
+<li>Por que a mudança foi proposta?</li>
+<li>Quem será afetado?</li>
+<li>O que poderá dar errado?</li>
+<li>O que poderá ser desfeito?</li>
+<li>O que será irreversível?</li>
+<li>Qual evidência sustenta a recomendação?</li>
+<li>O que acontece se a pessoa recusar?</li>
+</ol>
+<p><strong>Teste de compreensão</strong></p>
+<p>A pessoa explica com as próprias palavras o que está aprovando. A
+explicação é comparada com os fatos essenciais da ficha, especialmente o
+objeto, o efeito, o risco e a irreversibilidade.</p>
+<p>Uma IA de outro fabricante revisa a tradução e aponta omissões ou
+divergências. Havendo dúvida relevante, o sistema apresenta nova
+explicação antes de solicitar a assinatura.</p>
+<p><strong>Conferência automática:</strong> verificar presença das
+informações, correspondência com os dados estruturados do recibo,
+revisão independente, resposta humana e resolução registrada das
+divergências.</p>
+<p>A compreensão efetiva é parcialmente subjetiva. Nenhum programa deve
+declarar que conhece o estado mental do titular. A trava comprova que o
+processo de compreensão foi realizado e que não existem divergências
+obrigatórias pendentes.</p>
+<h3 id="g-correspondência-com-o-github--versão-honesta">(g)
+Correspondência com o GitHub — versão honesta</h3>
+<p>Cada página decidida deve possuir uma identificação verificável no
+repositório.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Exemplo de conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>Revisão normativa</td>
+<td>Primeira versão aprovada</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Decidido</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>20/12/2026</td>
+</tr>
+<tr>
+<td>Arquivo de origem</td>
+<td>Caminho do documento no repositório</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Identificador exato da revisão</td>
+</tr>
+<tr>
+<td>Hash do conteúdo</td>
+<td>Conferência do texto normativo</td>
+</tr>
+<tr>
+<td>Registro de aprovação</td>
+<td>Referência à decisão assinada</td>
+</tr>
+<tr>
+<td>Implementação</td>
+<td>Itens concluídos e pendentes</td>
+</tr>
+<tr>
+<td>Evidências</td>
+<td>Referências e condições de acesso</td>
+</tr>
+<tr>
+<td>Histórico</td>
+<td>Revisões anteriores e respectivas decisões</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caminho mais simples:</strong> gerar as páginas do site
+diretamente dos documentos versionados no repositório.</p>
+<p>Antes de publicar, o processo automático deve:</p>
+<ol type="1">
+<li>Conferir o documento e a aprovação correspondente.</li>
+<li>Gerar a página a partir daquela revisão.</li>
+<li>Comparar o conteúdo normativo publicado com o conteúdo
+aprovado.</li>
+<li>Conferir os estados dos itens da fila contra os recibos.</li>
+<li>Recusar a publicação em caso de divergência.</li>
+<li>Exigir a autorização humana para tornar o resultado público.</li>
+</ol>
+<p>O site continua sendo o ponto único de leitura para a comunidade. O
+repositório conserva a fonte versionada e o histórico verificável.</p>
+<p>Código antigo deve permanecer identificado como histórico ou legado
+enquanto estiver nessa condição. A versão honesta precisa retratar a
+situação real de implementação.</p>
+<h2 id="5-p14--parecer-do-rito-de-emenda">5. P14 — PARECER DO RITO DE
+EMENDA</h2>
+<h3 id="a-veredito">(a) Veredito</h3>
+<p><strong>APROVO COM AJUSTES.</strong></p>
+<p>O P14 merece existir como princípio porque introduz uma obrigação que
+os demais ainda não estabelecem integralmente. Uma comunidade futura
+deve conseguir compreender, manter e continuar o protocolo sem depender
+das pessoas e tecnologias que o criaram.</p>
+<p>Este parecer é favorável à incorporação. A conclusão formal do rito
+continua dependente dos demais requisitos.</p>
+<h3 id="b-avaliação-da-redação-a">(b) Avaliação da redação A</h3>
+<blockquote>
+<p>“Durar além das pessoas e das tecnologias, e fazer o bem.”</p>
+</blockquote>
+<p>A redação é curta, memorável e preserva a intenção do titular.
+Entretanto, “durar” pode significar apenas continuar existindo, enquanto
+a intenção registrada exige utilidade, compreensão e manutenção
+comunitária.</p>
+<p>Recomendo conservar a frase original como título e acrescentar uma
+declaração normativa.</p>
+<p><strong>P14 — Durar além das pessoas e das tecnologias, e fazer o
+bem</strong></p>
+<blockquote>
+<p>O protocolo deve permanecer compreensível, verificável e mantido pela
+comunidade humana, mesmo quando mudarem as pessoas e as tecnologias. Sua
+evolução deve servir ao bem das pessoas, preservar o controle humano e
+permitir que benefícios, riscos e consequências sejam examinados.</p>
+</blockquote>
+<p>Essa formulação preserva a intenção original e oferece elementos
+concretos para avaliação.</p>
+<h3 id="c-fazer-o-bem-é-verificável">(c) “Fazer o bem” é
+verificável?</h3>
+<p><strong>Parcialmente.</strong> Fazer o bem é uma norma de orientação
+ética. Sua realização integral não pode ser certificada por um
+validador.</p>
+<p>É possível verificar obrigações concretas derivadas dessa
+orientação.</p>
+<table>
+<thead>
+<tr>
+<th>Compromisso</th>
+<th>Critério verificável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proteger as pessoas</td>
+<td>Identificar pessoas afetadas, riscos e medidas de proteção.</td>
+</tr>
+<tr>
+<td>Manter o controle humano</td>
+<td>Demonstrar que atos reservados são recusados sem aprovação
+válida.</td>
+</tr>
+<tr>
+<td>Dar clareza</td>
+<td>Demonstrar compreensão das consequências antes da decisão.</td>
+</tr>
+<tr>
+<td>Preservar a memória</td>
+<td>Recuperar decisões e artefatos anteriores.</td>
+</tr>
+<tr>
+<td>Permitir continuidade</td>
+<td>Uma pessoa nova consegue retomar uma tarefa documentada.</td>
+</tr>
+<tr>
+<td>Evitar dependência exclusiva</td>
+<td>Um segundo programa consegue conferir os registros.</td>
+</tr>
+<tr>
+<td>Permitir correção de danos</td>
+<td>Registrar ocorrências, providências, responsáveis e resultados.</td>
+</tr>
+<tr>
+<td>Examinar benefícios</td>
+<td>Comparar o benefício pretendido com o resultado observado.</td>
+</tr>
+</tbody>
+</table>
+<p>Recomendo acrescentar quatro perguntas às fichas de mudanças
+relevantes.</p>
+<ul>
+<li>Quem será beneficiado?</li>
+<li>Quem poderá ser prejudicado?</li>
+<li>Como saberemos se o benefício aconteceu?</li>
+<li>Como corrigiremos um efeito indesejado?</li>
+</ul>
+<p>O validador pode exigir respostas, evidências e decisões. O juízo
+ético permanece humano.</p>
+<h3 id="d-incidentes-reais-e-requisito-histórico-de-dois-incidentes">(d)
+Incidentes reais e requisito histórico de dois incidentes</h3>
+<p>Há motivação histórica suficiente para considerar o P14 seriamente. O
+grau de documentação dos episódios varia.</p>
+<table>
+<thead>
+<tr>
+<th>Episódio</th>
+<th>Relação com P14</th>
+<th>Força da evidência fornecida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Série apagada antes da conferência, exigindo horas de
+reconstrução</td>
+<td>Continuidade e sobrevivência da memória do projeto.</td>
+<td>Incidente concreto relatado no P1.</td>
+</tr>
+<tr>
+<td>IAs se perdendo entre textos e versões</td>
+<td>Continuidade do conhecimento e necessidade de uma referência
+única.</td>
+<td>Relatado no enunciado, sem registro individual apresentado.</td>
+</tr>
+<tr>
+<td>Exúvias malfeitas que destruíram material</td>
+<td>Preservação do conhecimento durante transições.</td>
+<td>Relatado no enunciado, sem detalhamento suficiente para identificar
+ocorrências distintas.</td>
+</tr>
+<tr>
+<td>Titular não compreendendo parte do código produzido</td>
+<td>Dependência de conhecimento técnico intermediado por IA.</td>
+<td>Limitação atual reconhecida em P13.</td>
+</tr>
+<tr>
+<td>Interrupção dos testes por falta de espaço</td>
+<td>Resiliência operacional diante de limitações materiais.</td>
+<td>Incidente datado no P10, com relação indireta ao P14.</td>
+</tr>
+<tr>
+<td>Dependência de uma pessoa ou ferramenta específica</td>
+<td>Risco de descontinuidade institucional.</td>
+<td>Risco identificado. Ocorrência concreta de interrupção por essa
+causa é não avaliável com o material.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parecer sobre a regra antiga:</strong> existem pelo menos
+dois episódios candidatos com relação direta ao princípio. Entretanto, o
+atendimento documental definitivo à exigência de dois incidentes reais
+independentes é <strong>não avaliável com o material</strong>.</p>
+<p>Recomendo registrar formalmente:</p>
+<ol type="1">
+<li>O apagamento anterior à conclusão da conferência.</li>
+<li>Um episódio específico de perda de orientação entre versões ou de
+destruição de material durante uma exúvia.</li>
+</ol>
+<p>Cada registro deve informar contexto, ocorrência, consequência,
+evidência disponível e obrigação do P14 que teria reduzido o dano.</p>
+<p>É necessário confirmar que os dois registros correspondem a
+acontecimentos distintos. A mesma ocorrência descrita de duas maneiras
+não deve contar duas vezes.</p>
+<h3 id="e-sobreposição-com-os-demais-princípios">(e) Sobreposição com os
+demais princípios</h3>
+<table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Responsabilidade própria</th>
+<th>Contribuição específica do P14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Preservar os artefatos.</td>
+<td>Garantir que pessoas futuras consigam recuperar e utilizar o
+conhecimento preservado.</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Reservar decisões de risco ao humano.</td>
+<td>Permitir continuidade da responsabilidade humana entre gerações de
+responsáveis autorizados.</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Garantir independência das ferramentas.</td>
+<td>Demonstrar que o projeto continua operável após a substituição
+tecnológica.</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>Tornar a decisão compreensível para o operador atual.</td>
+<td>Tornar o protocolo compreensível para quem nunca participou de sua
+criação.</td>
+</tr>
+</tbody>
+</table>
+<p>O risco maior é transformar o P14 em uma repetição genérica dos
+demais princípios. Seu teste característico deve ser a <strong>retomada
+independente por outra pessoa</strong>.</p>
+<h3 id="demonstração-proposta-para-o-p14">Demonstração proposta para o
+P14</h3>
+<p>Uma pessoa que nunca participou do projeto recebe apenas a
+documentação publicada e deve conseguir:</p>
+<ol type="1">
+<li>Explicar a finalidade do protocolo.</li>
+<li>Identificar os princípios vigentes e as propostas pendentes.</li>
+<li>Encontrar a origem de uma decisão.</li>
+<li>Conferir um recibo de demonstração com uma ferramenta
+independente.</li>
+<li>Identificar uma entrega propositalmente incompleta.</li>
+<li>Explicar como propor uma melhoria sem alterar um princípio
+indevidamente.</li>
+<li>Retomar uma tarefa reversível em ambiente de demonstração.</li>
+</ol>
+<p>A pessoa não recebe orientação dos autores durante o exercício. As
+dificuldades são registradas e transformadas em melhorias
+documentais.</p>
+<p>O princípio precisa contemplar também a sucessão autorizada da
+responsabilidade humana. A troca de titular deve possuir procedimento
+próprio, auditável e previamente definido, preservando o histórico e as
+aprovações anteriores.</p>
+<h3 id="situação-do-rito-de-emenda">Situação do rito de emenda</h3>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Situação desta auditoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intenção do titular</td>
+<td>Apresentada</td>
+</tr>
+<tr>
+<td>Redação candidata</td>
+<td>Apresentada, com ajuste recomendado</td>
+</tr>
+<tr>
+<td>Primeiro parecer de IA</td>
+<td>Favorável com ajustes neste documento</td>
+</tr>
+<tr>
+<td>Parecer de outro fabricante</td>
+<td>Não avaliável com o material</td>
+</tr>
+<tr>
+<td>Dois incidentes independentes documentados</td>
+<td>Pendente de comprovação</td>
+</tr>
+<tr>
+<td>Síntese dos pareceres</td>
+<td>Pendente</td>
+</tr>
+<tr>
+<td>Decisão final do titular após a síntese</td>
+<td>Pendente</td>
+</tr>
+<tr>
+<td>Registro definitivo de auditoria e selo</td>
+<td>Pendente</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O P14 deve permanecer “Em validação” até a conclusão do
+rito.</strong></p>
+<h2 id="6-riscos-e-contradições-gerais">6. RISCOS E CONTRADIÇÕES
+GERAIS</h2>
+<p>Em ordem decrescente de gravidade.</p>
+<table>
+<thead>
+<tr>
+<th>Prioridade</th>
+<th>Risco</th>
+<th>Correção recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 — Crítico</strong></td>
+<td>P2 atribui o número à liberação, enquanto a fábrica o consome na
+compilação.</td>
+<td>Documentar uma máquina de estados que preserve todo número
+consumido, inclusive em falhas e rejeições.</td>
+</tr>
+<tr>
+<td><strong>2 — Crítico</strong></td>
+<td>P4 e P10 permitem interpretações diferentes sobre a possibilidade de
+liberar uma versão com teste falhando.</td>
+<td>Classificar controles obrigatórios e riscos residuais admissíveis
+antes da execução.</td>
+</tr>
+<tr>
+<td><strong>3 — Crítico</strong></td>
+<td>A assinatura pode ser interpretada como mecanismo suficiente para
+impedir alterações.</td>
+<td>Combinar assinatura, permissões de escrita, áreas protegidas,
+conferência de conteúdo e autorização de uso único.</td>
+</tr>
+<tr>
+<td><strong>4 — Crítico</strong></td>
+<td>Uma aprovação humana pode ocorrer sem compreensão suficiente do
+impacto.</td>
+<td>Tornar obrigatória a tradução conferida antes de solicitar a
+digital.</td>
+</tr>
+<tr>
+<td><strong>5 — Alto</strong></td>
+<td>Não existe demonstração sistemática de recuperação do estado
+anterior, especialmente fora do código.</td>
+<td>Exigir teste de volta com dados, configurações e arquivos em
+ambiente isolado.</td>
+</tr>
+<tr>
+<td><strong>6 — Alto</strong></td>
+<td>As IAs ainda participam da conferência de obrigações que deveriam
+ser objetivas e podem alterar testes em suas cópias.</td>
+<td>Separar ambientes, proteger gabaritos e transferir decisões
+mecânicas ao validador.</td>
+</tr>
+<tr>
+<td><strong>7 — Alto</strong></td>
+<td>O site concentra a versão vigente, enquanto o GitHub ainda contém
+implementações divergentes. As etapas de rastreabilidade estão
+amplamente pendentes.</td>
+<td>Implantar G-1 desde o início e inventariar o destino dos
+conhecimentos anteriores.</td>
+</tr>
+<tr>
+<td><strong>8 — Alto</strong></td>
+<td>“Prova matemática”, “todos os casos” e “o sistema nasce certo” podem
+transmitir uma garantia superior à demonstrada.</td>
+<td>Declarar propriedades provadas, hipóteses, limites, cobertura e
+componentes fora da prova.</td>
+</tr>
+<tr>
+<td><strong>9 — Alto</strong></td>
+<td>O rito de emenda apresenta diferenças de terminologia e requisitos
+entre P5, P9 e a regra histórica dos incidentes.</td>
+<td>Manter um único rito normativo versionado, incluindo os requisitos
+para princípio novo.</td>
+</tr>
+<tr>
+<td><strong>10 — Relevante</strong></td>
+<td>P12 apresenta uma meta futura como situação presente e menciona
+tecnologia experimental sem evidência anexada.</td>
+<td>Separar realidade atual, padrão aprovado, meta de migração e
+pesquisa tecnológica.</td>
+</tr>
+</tbody>
+</table>
+<p>Há ainda um limite comum a praticamente todas as páginas. A expressão
+“a prova está nos registros da fábrica” informa onde procurar, mas ainda
+não permite que a comunidade reproduza a conferência.</p>
+<p>Recomendo publicar conjuntos de demonstração com dados fictícios,
+registros verificáveis e casos de recusa. A fábrica pode preservar seus
+dados sensíveis e, ao mesmo tempo, demonstrar o funcionamento dos
+mecanismos do protocolo.</p>
+<h2 id="7-três-ações-prioritárias">7. TRÊS AÇÕES PRIORITÁRIAS</h2>
+<h3 id="1-eliminar-as-ambiguidades-normativas-que-afetam-a-segurança">1.
+Eliminar as ambiguidades normativas que afetam a segurança</h3>
+<p>Consolidar em um documento curto as relações entre P1, P2, P3, P4,
+P5, P6 e P10.</p>
+<p>O documento deve estabelecer a numeração por compilação, as condições
+de bloqueio, os limites da aceitação de riscos, a autoridade humana, a
+preservação e a reversão.</p>
+<p><strong>Feito com prova:</strong> apresentar casos concretos de
+conflito e demonstrar que, para cada um, existe uma única decisão
+operacional compatível com os princípios. Submeter as mudanças
+normativas ao rito aplicável.</p>
+<h3
+id="2-construir-o-primeiro-validador-público-independente-em-rust">2.
+Construir o primeiro validador público independente em Rust</h3>
+<p>Começar pelos formatos abertos, pela ficha, pelo registro de
+aprovação e pelo recibo. Utilizar uma funcionalidade pequena como
+demonstração completa.</p>
+<p><strong>Feito com prova:</strong> dois programas independentes
+conferem a mesma entrega e recusam, pelos motivos previstos, assinatura
+inválida, autorização reutilizada, arquivo divergente, teste obrigatório
+ausente, auditoria incompleta e corrente documental interrompida.</p>
+<h3
+id="3-demonstrar-o-protocolo-completo-em-uma-entrega-real-e-reproduzível">3.
+Demonstrar o protocolo completo em uma entrega real e reproduzível</h3>
+<p>Escolher uma funcionalidade delimitada da fábrica e percorrer
+preservação, documentação, implementação, testes protegidos, prova
+aplicável, auditorias, tradução, decisão humana, liberação e
+restauração.</p>
+<p>Publicar uma demonstração reproduzível, com material autorizado e sem
+exposição de dados sensíveis. Utilizar essa demonstração também no
+primeiro teste de retomada do P14.</p>
+<p><strong>Feito com prova:</strong> uma pessoa que não participou da
+implementação consegue conferir a entrega, explicar a decisão,
+identificar uma irregularidade introduzida no exemplo e demonstrar o
+caminho de volta.</p>
+<hr />
+<p><strong>Conclusão do auditor:</strong> o useHBN já possui uma
+identidade própria e uma base prática relevante. Sua próxima prioridade
+deve ser transformar as decisões aprovadas em mecanismos que qualquer
+pessoa autorizada consiga conferir independentemente. A maior
+contribuição do P14 será exigir que essa capacidade sobreviva aos
+próprios criadores do protocolo.</p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

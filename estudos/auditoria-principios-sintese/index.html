@@ -1,0 +1,149 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Síntese das auditorias dos princípios · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Síntese das auditorias dos princípios</h1><p><em>Opus (Anthropic) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="síntese-das-auditorias-dos-princípios--21122026">Síntese das
+auditorias dos princípios — 21/12/2026</h1>
+<p>Auditores: Astra (gpt-6.3-astra, OpenAI) e Gemini
+(gemini-4-carbon-high, Google). Prompt e vereditos integrais nesta
+pasta.</p>
+<h2 id="vereditos">Vereditos</h2>
+<ul>
+<li>P1–P13: ambos PRONTO COM AJUSTES.</li>
+<li>P14: ambos APROVO COM AJUSTES.</li>
+</ul>
+<h2 id="convergências-os-dois-apontam">Convergências (os dois
+apontam)</h2>
+<ol type="1">
+<li>P2 diz que a versão "ganha o número" na liberação; a regra é queimar
+na compilação (inclusive em falha). Corrigir.</li>
+<li>P4 (adiar teste que falha com aprovação) e P10 (aceitar risco) abrem
+brecha contra "nenhuma versão sai sem os testes mínimos". Separar:
+testes mínimos e controles de segurança nunca são dispensáveis; só
+riscos residuais classificados podem ser aceitos pelo titular.</li>
+<li>P6 "toda mudança pode ser desfeita" contradiz os atos irreversíveis;
+falta volta de dados e esquemas. Reescrever: caminho de volta testado;
+efeitos irreversíveis identificados antes e reservados à pessoa; volta
+nunca reutiliza número.</li>
+<li>P9 fala em "votação" sem definição; rito de emenda deve existir num
+único lugar.</li>
+<li>P12 afirma no presente "100% compilado"; deve ser meta decidida.
+Rattle só como pesquisa, com critério de maturidade.</li>
+<li>Fila: o gabarito cego é P3-4 (não P3-3). Faltam itens: trava contra
+a IA editar testes; abertura de provas com dados fictícios; P5 sem
+itens.</li>
+<li>P1: contradição entre "nada é apagado" e "divergência bloqueia só a
+área".</li>
+<li>Provas estão só na fábrica privada: publicar conjuntos de
+demonstração com dados fictícios.</li>
+<li>Separar estados: decisão (em validação/decidido/superado) ×
+implementação (proposto/em construção/feito com prova) × evidência.</li>
+<li>Primeiro passo: formatos abertos + validador mínimo em Rust +
+segundo verificador independente; provar recusa de entrega errada numa
+funcionalidade.</li>
+</ol>
+<h2 id="p14">P14</h2>
+<ul>
+<li>Manter a frase do titular como lema e acrescentar uma regra
+operacional.</li>
+<li>"Fazer o bem" é orientação ética, não trava; há partes verificáveis
+(quem ganha, quem pode perder, como saberemos, como corrigir).</li>
+<li>Lacuna nova apontada pelos dois: sucessão do titular e custódia da
+chave (dependência de uma única pessoa e uma única digital).</li>
+<li>Incidentes: apagamento da série antes da conferência (registrado no
+P1) e o desalinhamento entre versões/IAs perdidas; registrar
+formalmente.</li>
+</ul>
+<h2 id="divergências">Divergências</h2>
+<ul>
+<li>Gemini pede fechar as três perguntas abertas do P5 e esclarecer a
+revisão anual; Astra só pede uniformizar termos. Vale o mais rigoroso:
+levar ao titular.</li>
+</ul>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

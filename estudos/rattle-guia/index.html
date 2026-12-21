@@ -1,0 +1,2476 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Guia de domínio da Rattle · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Guia de domínio da Rattle</h1><p><em>Astra (OpenAI) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h1 id="guia-de-domínio--rattle-e-antt">GUIA DE DOMÍNIO — Rattle e
+AnTT</h1>
+<p><strong>Avaliação para uma futura migração da fábrica Rust do
+useHBN</strong><br />
+Base documental local de dezembro de 2026 · Credenciamento</p>
+<h2 id="parecer-executivo">Parecer executivo</h2>
+<p>Minha recomendação é <strong>manter Rust como linguagem de produção e
+iniciar o domínio experimental de Rattle e AnTT</strong>.</p>
+<p>Rattle oferece algo particularmente interessante para o
+Credenciamento. Permite transformar regras de negócio em obrigações
+matemáticas que a implementação precisa satisfazer para receber um
+veredito de verificação.</p>
+<p>Entretanto, há quatro impedimentos importantes para uma migração
+imediata.</p>
+<ul>
+<li>O próprio fabricante desaconselha o uso em produção.</li>
+<li>Rattle suporta exclusivamente Linux x86-64.</li>
+<li>Existem falhas conhecidas na infraestrutura de verificação.</li>
+<li>O custo real de desenvolvimento, compilação e manutenção das provas
+ainda precisa ser medido no projeto.</li>
+</ul>
+<p><strong>O ensaio do rodízio é um excelente ponto de partida.</strong>
+A leitura revelou uma lacuna importante no contrato de elegibilidade e
+algumas incompatibilidades entre o rascunho e a linguagem
+documentada.</p>
+<p>Este guia resulta exclusivamente da leitura dos arquivos. Não
+compilei, não executei programas, não alterei arquivos e não interferi
+nos ensaios da outra sessão.</p>
+<h3 id="convenção-das-fontes">Convenção das fontes</h3>
+<p>Para facilitar a consulta, utilizarei os seguintes identificadores ao
+longo do guia. Todos os caminhos são relativos à pasta atual.</p>
+<table>
+<thead>
+<tr>
+<th>Identificador</th>
+<th>Arquivo oficial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[R1]</strong></td>
+<td><a href="rattle/README.md">rattle/README.md</a></td>
+</tr>
+<tr>
+<td><strong>[R2]</strong></td>
+<td><a href="rattle/rattle/README.md">rattle/rattle/README.md</a></td>
+</tr>
+<tr>
+<td><strong>[G]</strong></td>
+<td><a
+href="rattle/rattle/docs/GUIDE.md">rattle/rattle/docs/GUIDE.md</a></td>
+</tr>
+<tr>
+<td><strong>[REF]</strong></td>
+<td><a
+href="rattle/rattle/docs/REFERENCE.md">rattle/rattle/docs/REFERENCE.md</a></td>
+</tr>
+<tr>
+<td><strong>[SR]</strong></td>
+<td><a
+href="rattle/skills/rattle/SKILL.md">rattle/skills/rattle/SKILL.md</a></td>
+</tr>
+<tr>
+<td><strong>[SA]</strong></td>
+<td><a
+href="rattle/skills/antt/SKILL.md">rattle/skills/antt/SKILL.md</a></td>
+</tr>
+<tr>
+<td><strong>[ER]</strong></td>
+<td><a
+href="rattle/skills/rattle/references/errors.md">rattle/skills/rattle/references/errors.md</a></td>
+</tr>
+<tr>
+<td><strong>[LE]</strong></td>
+<td><a
+href="rattle/skills/rattle/references/lemmas.md">rattle/skills/rattle/references/lemmas.md</a></td>
+</tr>
+<tr>
+<td><strong>[LG]</strong></td>
+<td><a
+href="rattle/skills/rattle/references/large.md">rattle/skills/rattle/references/large.md</a></td>
+</tr>
+<tr>
+<td><strong>[A1]</strong></td>
+<td><a href="rattle/antt/README.md">rattle/antt/README.md</a></td>
+</tr>
+<tr>
+<td><strong>[A2]</strong></td>
+<td><a
+href="rattle/antt/docs/overview.md">rattle/antt/docs/overview.md</a></td>
+</tr>
+<tr>
+<td><strong>[AP]</strong></td>
+<td><a
+href="rattle/antt/docs/primer.md">rattle/antt/docs/primer.md</a></td>
+</tr>
+<tr>
+<td><strong>[TM]</strong></td>
+<td><a
+href="rattle/rattle/docs/THREAT_MODEL.md">rattle/rattle/docs/THREAT_MODEL.md</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="1-o-que-são-rattle-e-antt">1. O que são Rattle e AnTT</h1>
+<h2 id="em-10-linhas">Em 10 linhas</h2>
+<ol type="1">
+<li>Rattle é uma linguagem de programação de sistemas desenvolvida pela
+Anthropic, com sintaxe inspirada em Rust.</li>
+<li>Incorpora tipos dependentes e mecanismos de verificação
+matemática.</li>
+<li>Conserva conceitos familiares de Rust, como propriedade,
+empréstimos, estruturas, enumerações e traits.</li>
+<li>Permite declarar matematicamente o comportamento esperado de cada
+função.</li>
+<li>Essas declarações recebem o nome de contratos.</li>
+<li>AnTT é o assistente de provas utilizado para escrever e verificar
+esses contratos.</li>
+<li>O compilador transforma o código em obrigações de prova.</li>
+<li>Algumas obrigações são resolvidas automaticamente, enquanto outras
+exigem demonstrações complementares.</li>
+<li>O backend verificado pode transportar as garantias até os bytes do
+executável, dentro das hipóteses documentadas.</li>
+<li>Ambos estão em prévia de pesquisa, sem manutenção ativa e com
+limitações conhecidas.</li>
+</ol>
+<p><strong>Fontes:</strong> [R1], seções <em>Overview</em> e
+<em>Security considerations</em>. [R2], <em>How it works</em>. [A1],
+introdução e <em>Trusted base</em>.</p>
+<h2 id="11-o-fluxo-de-trabalho">1.1. O fluxo de trabalho</h2>
+<pre class="text"><code>REGRA DE NEGÓCIO
+        ↓
+Especificação matemática — AnTT
+        ↓
+Código executável — Rattle
+        ↓
+Contratos requires / ensures
+        ↓
+Obrigações de prova geradas pelo compilador
+        ↓
+Provas automáticas e manuais — AnTT
+        ↓
+Build verificado — Bazel
+        ↓
+Executável Linux x86-64
+        ↓
+Testes funcionais e validação independente</code></pre>
+<p>O fabricante explica que a verificação ocorre sobre a representação
+intermediária MIR. A tradução do código-fonte para essa representação
+ainda faz parte da base em que precisamos confiar.</p>
+<p><strong>Fontes:</strong> [R1], <em>Overview</em>. [G],
+<em>Proofs</em>. [TM], <em>What is trusted</em>.</p>
+<h2 id="12-organização-de-um-projeto">1.2. Organização de um
+projeto</h2>
+<table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/lib.rt</code></td>
+<td>Código da biblioteca e seus contratos</td>
+</tr>
+<tr>
+<td><code>src/main.rt</code></td>
+<td>Entrada de um programa executável</td>
+</tr>
+<tr>
+<td><code>specs/Lib.antt</code></td>
+<td>Definições matemáticas utilizadas pelos contratos</td>
+</tr>
+<tr>
+<td><code>proofs/Lib.antt</code></td>
+<td>Provas e tática automática padrão</td>
+</tr>
+<tr>
+<td><code>proofs/Invariants.antt</code></td>
+<td>Invariantes e medidas de término</td>
+</tr>
+<tr>
+<td><code>lemmas/</code></td>
+<td>Demonstrações reutilizáveis por outros componentes</td>
+</tr>
+<tr>
+<td><code>BUILD.bazel</code></td>
+<td>Configuração da compilação e verificação</td>
+</tr>
+</tbody>
+</table>
+<p>Essa separação é interessante para a fábrica porque permite revisar a
+regra matemática independentemente da implementação escolhida.</p>
+<p><strong>Fontes:</strong> [G], <em>Setting up a crate</em>. [REF],
+<em>A crate</em>.</p>
+<h2 id="13-comandos-oficiais">1.3. Comandos oficiais</h2>
+<p>Os comandos abaixo são transcritos da documentação. Não foram
+executados nesta sessão.</p>
+<h3 id="preparação-do-antt">Preparação do AnTT</h3>
+<p>Na pasta <code>rattle/antt/</code>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> build <span class="at">--release</span> <span class="at">-p</span> antt <span class="at">-p</span> antt-core</span></code></pre></div>
+<p>O primeiro programa é o verificador principal. O segundo permite uma
+reverificação utilizando o núcleo alternativo.</p>
+<p><strong>Fonte:</strong> [A1], <em>Getting started</em> e <em>Trusted
+base</em>.</p>
+<h3 id="preparação-do-compilador-rattle">Preparação do compilador
+Rattle</h3>
+<p>Na pasta <code>rattle/rattle/</code>, em ambiente compatível:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> ../antt <span class="kw">&amp;&amp;</span> <span class="ex">rustup</span> target add x86_64-unknown-linux-musl<span class="kw">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./bootstrap.sh</span></span></code></pre></div>
+<p>O resultado esperado é <code>build/rattle</code>.</p>
+<p>Para reconstruir a partir de um compilador existente:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./bootstrap.sh</span> build/rattle</span></code></pre></div>
+<p><strong>Fonte:</strong> [R2], <em>Building from source</em>.</p>
+<h3 id="desenvolvimento-de-uma-prova-antt-independente">Desenvolvimento
+de uma prova AnTT independente</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> check <span class="at">--allow-holes</span> src/Foo.antt</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> info src/Foo.antt:12:7</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> type src/Foo.antt NAME</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> nf src/Foo.antt NAME</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> check src</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>antt check --allow-holes</code></td>
+<td>Trabalhar com provas incompletas</td>
+</tr>
+<tr>
+<td><code>antt info</code></td>
+<td>Consultar uma obrigação ou um símbolo</td>
+</tr>
+<tr>
+<td><code>antt type</code></td>
+<td>Descobrir o tipo de uma definição</td>
+</tr>
+<tr>
+<td><code>antt nf</code></td>
+<td>Avaliar uma definição em sua forma normal</td>
+</tr>
+<tr>
+<td><code>antt check src</code></td>
+<td>Verificar o projeto completo</td>
+</tr>
+</tbody>
+</table>
+<p>O AnTT independente utiliza <code>antt-project.json</code>. Dentro de
+um projeto Rattle, a integração ocorre por Bazel.</p>
+<p><strong>Fontes:</strong> [SA], <em>Project and loop</em>. [AP],
+<em>The five commands</em> e §2.</p>
+<h3 id="desenvolvimento-em-rattle">Desenvolvimento em Rattle</h3>
+<p>A partir da raiz do módulo Bazel:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bazel</span> run //PACKAGE:NAME.dev</span></code></pre></div>
+<p>Para restringir a verificação durante o desenvolvimento:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bazel</span> run //PACKAGE:NAME.dev <span class="at">--</span> <span class="at">--only</span> PREFIX</span></code></pre></div>
+<p><code>PACKAGE</code>, <code>NAME</code> e <code>PREFIX</code>
+representam os nomes correspondentes ao projeto.</p>
+<p>Exemplo real de build completo fornecido pelo fabricante:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bazel</span> build //examples/exprc/cli</span></code></pre></div>
+<p>Exemplo real de execução de testes:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bazel</span> test //tests/runner/stack:stack_test</span></code></pre></div>
+<p><strong>Atenção:</strong> <code>.dev</code> serve para
+desenvolvimento incremental. O veredito exige o build normal
+bem-sucedido, com as provas habilitadas e as exceções examinadas.</p>
+<p><strong>Fontes:</strong> [SR], <em>The loop</em>. [REF], <em>A
+crate</em>. [R2], <em>Getting started</em>. <a
+href="rattle/rattle/examples/exprc/README.md">Exemplo oficial
+exprc</a>.</p>
+<h2 id="14-como-interpretar-o-resultado">1.4. Como interpretar o
+resultado</h2>
+<table>
+<thead>
+<tr>
+<th>Resultado do AnTT</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Aceito, conforme as opções utilizadas</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Recusado por erro ou trabalho incompleto</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Comando ou entrada incorreta</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Verificação inconclusiva, por limite ou problema interno</td>
+</tr>
+</tbody>
+</table>
+<p>Uma prova que recebeu o código <code>3</code> permanece pendente.</p>
+<p>No Rattle, a existência de um executável antigo também não demonstra
+que a compilação atual passou. A documentação orienta verificar o
+resultado do Bazel.</p>
+<p><strong>Fontes:</strong> [AP], §2.5. [REF], <em>A crate</em>.</p>
+<hr />
+<h1 id="2-diferenças-essenciais-em-relação-ao-rust">2. Diferenças
+essenciais em relação ao Rust</h1>
+<h2 id="21-o-que-uma-ia-precisa-desaprender-e-aprender">2.1. O que uma
+IA precisa desaprender e aprender</h2>
+<table>
+<thead>
+<tr>
+<th>Assunto</th>
+<th>Rust habitual</th>
+<th>Rattle padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propriedade</td>
+<td>Um proprietário por valor</td>
+<td>Mesmo princípio</td>
+</tr>
+<tr>
+<td>Empréstimos</td>
+<td><code>&amp;</code> e <code>&amp;mut</code></td>
+<td>Mesmo princípio, associado às provas</td>
+</tr>
+<tr>
+<td>Descarte</td>
+<td>Valores normalmente podem sair de escopo</td>
+<td>Tipos lineares por padrão</td>
+</tr>
+<tr>
+<td>Acesso por índice</td>
+<td>Pode realizar verificação durante a execução</td>
+<td>Exige prova de que o índice é válido</td>
+</tr>
+<tr>
+<td>Aritmética</td>
+<td>Comportamento depende da operação e configuração</td>
+<td>Operadores comuns geram obrigações contra estouro</td>
+</tr>
+<tr>
+<td>Conversão <code>as</code></td>
+<td>Pode perder informação</td>
+<td>Exige prova de que o valor cabe</td>
+</tr>
+<tr>
+<td>Divisão</td>
+<td>Pode falhar em execução</td>
+<td>Exige prova das condições de validade</td>
+</tr>
+<tr>
+<td>Contratos</td>
+<td>Dependem de mecanismos adicionais</td>
+<td>Parte da linguagem</td>
+</tr>
+<tr>
+<td>Laços</td>
+<td>Invariantes geralmente implícitos</td>
+<td>Invariantes explícitos para demonstrar propriedades</td>
+</tr>
+<tr>
+<td>Término</td>
+<td>Geralmente não demonstrado</td>
+<td>Pode ser exigido por <code>#[total]</code></td>
+</tr>
+<tr>
+<td>Código <code>unsafe</code></td>
+<td>Responsabilidade manual do programador</td>
+<td>Continua sujeito à verificação</td>
+</tr>
+<tr>
+<td>Compilação</td>
+<td>Ecossistema Cargo</td>
+<td>Fluxo oficial baseado em Bazel</td>
+</tr>
+<tr>
+<td>Plataformas</td>
+<td>Ecossistema multiplataforma</td>
+<td>Exclusivamente Linux x86-64</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fontes:</strong> [G], <em>The language</em>,
+<em>Contracts</em> e <em>What is missing</em>. [SR], <em>Rust habits
+that fail</em>. [R1], <em>Open questions</em>.</p>
+<h2 id="22-tipos-lineares-e-memória">2.2. Tipos lineares e memória</h2>
+<p>Rattle possui três comportamentos principais para os valores.</p>
+<table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>Precisa ser consumido exatamente uma vez</td>
+</tr>
+<tr>
+<td><code>Drop</code></td>
+<td>Pode sair de escopo e ser descartado</td>
+</tr>
+<tr>
+<td><code>Copy</code></td>
+<td>Pode ser duplicado e descartado</td>
+</tr>
+</tbody>
+</table>
+<p>Exemplo oficial:</p>
+<pre class="rattle"><code>#[derive(Drop)]
+struct Pause {
+    is_over: bool,
+}</code></pre>
+<p>Uma função genérica que descarta valores pode precisar da restrição
+<code>T: Drop</code>.</p>
+<p>Isso abre uma possibilidade interessante para o Credenciamento.
+Poderíamos modelar determinadas autorizações como valores que precisam
+ser consumidos explicitamente.</p>
+<p>A própria documentação alerta que linearidade, isoladamente, não
+elimina todas as possibilidades de vazamento de memória.</p>
+<p><strong>Fonte:</strong> [G], <em>Types are linear unless they
+implement Drop</em>.</p>
+<h2 id="23-como-os-tipos-aparecem-nas-provas">2.3. Como os tipos
+aparecem nas provas</h2>
+<p>A IA precisa trabalhar simultaneamente com o valor computacional e
+sua representação matemática.</p>
+<table>
+<thead>
+<tr>
+<th>Código Rattle</th>
+<th>Representação em AnTT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>u8</code>, <code>u32</code>, <code>u64</code>,
+<code>usize</code></td>
+<td><code>ℕ</code></td>
+</tr>
+<tr>
+<td><code>i32</code></td>
+<td><code>ℤ</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>Bool</code></td>
+</tr>
+<tr>
+<td><code>Vec&lt;T&gt;</code></td>
+<td><code>List T</code></td>
+</tr>
+<tr>
+<td><code>[T; N]</code></td>
+<td><code>List T</code></td>
+</tr>
+<tr>
+<td><code>Box&lt;T&gt;</code></td>
+<td><code>T</code></td>
+</tr>
+<tr>
+<td><code>x: &amp;T</code></td>
+<td><code>x.now</code></td>
+</tr>
+<tr>
+<td><code>x: &amp;mut T</code></td>
+<td><code>x.old</code> e <code>x.new</code></td>
+</tr>
+<tr>
+<td><code>f64</code></td>
+<td><code>Float</code></td>
+</tr>
+</tbody>
+</table>
+<p>Em AnTT, a subtração entre naturais para em zero. Portanto, usar uma
+expressão matemática de saldo sem demonstrar previamente que a dedução é
+válida pode esconder um problema de especificação.</p>
+<p><strong>Fontes:</strong> [SR], <em>How clauses see values</em>. [SA],
+<em>Two kinds of ℕ</em>.</p>
+<h2 id="24-contratos-requires-e-ensures">2.4. Contratos
+<code>requires</code> e <code>ensures</code></h2>
+<p>Este é o mecanismo central para o projeto.</p>
+<p>Exemplo oficial:</p>
+<pre class="rattle"><code>#[total]
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</code></pre>
+<table>
+<thead>
+<tr>
+<th>Declaração</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires { P }</code></td>
+<td>Quem chama a função precisa demonstrar P</td>
+</tr>
+<tr>
+<td><code>ensures { Q }</code></td>
+<td>Se a função retornar, Q precisa ser verdadeiro</td>
+</tr>
+<tr>
+<td><code>#[never_panics]</code></td>
+<td>A função não entra em pânico</td>
+</tr>
+<tr>
+<td><code>#[total]</code></td>
+<td>Exige término nas condições documentadas e ausência de pânico</td>
+</tr>
+<tr>
+<td><code>#[partial]</code></td>
+<td>Permite abrir mão da exigência de totalidade da crate</td>
+</tr>
+<tr>
+<td><code>#[unconfined]</code></td>
+<td>Permite efeitos de entrada e saída mais amplos</td>
+</tr>
+</tbody>
+</table>
+<p>Os contratos não são executados em tempo de execução.</p>
+<p>Isso tem uma consequência fundamental para o Credenciamento. Dados
+recebidos de uma API, formulário ou arquivo continuam precisando de
+validação antes de serem entregues a uma função que exige uma
+pré-condição.</p>
+<p><strong>Fonte:</strong> [G], <em>Contracts</em>.</p>
+<h3 id="estado-anterior-e-estado-posterior">Estado anterior e estado
+posterior</h3>
+<p>O exemplo oficial de inclusão em um vetor é:</p>
+<pre class="rattle"><code>pub fn push(&amp;mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }</code></pre>
+<p>Em português, o vetor posterior contém exatamente o vetor anterior
+seguido pelo novo elemento.</p>
+<p>Essa é a mesma família de propriedade necessária para o rodízio.</p>
+<p><strong>Fonte:</strong> [G], <em>Contracts</em>.</p>
+<h2 id="25-invariantes-de-laço">2.5. Invariantes de laço</h2>
+<p>Um invariante é uma afirmação que precisa continuar verdadeira
+durante todas as iterações.</p>
+<p>Uma medida de término é um número que diminui a cada iteração.</p>
+<p>Para um laço que percorre uma fila, normalmente precisamos
+demonstrar:</p>
+<ol type="1">
+<li>Que o índice permanece dentro dos limites.</li>
+<li>Que o tamanho da fila se mantém.</li>
+<li>Que a parte já processada está correta.</li>
+<li>Que a parte ainda não processada conserva os dados esperados.</li>
+<li>Que a quantidade de trabalho restante diminui.</li>
+</ol>
+<p>Em código total, um <code>while</code> ou <code>loop</code> precisa
+de medida de término. Um <code>for</code> normalmente já oferece a
+estrutura necessária.</p>
+<p>Uma dificuldade particular está nos nomes das referências mutáveis
+dentro dos invariantes.</p>
+<table>
+<thead>
+<tr>
+<th>Expressão</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>now.v.old</code></td>
+<td>Valor atual durante a iteração</td>
+</tr>
+<tr>
+<td><code>now.args.v.old</code></td>
+<td>Valor original na entrada da função</td>
+</tr>
+<tr>
+<td><code>now.v.new</code></td>
+<td>Valor final associado ao empréstimo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fontes:</strong> [SR], <em>Invariants</em>. [REF], <em>A
+loop</em>. <a
+href="rattle/rattle/tests/programs/vec/app/proofs/Invariants.antt">Exemplo
+oficial de invariantes</a>.</p>
+<h2 id="26-o-mínimo-que-a-ia-precisa-dominar-em-antt">2.6. O mínimo que
+a IA precisa dominar em AnTT</h2>
+<table>
+<thead>
+<tr>
+<th>Notação</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ℕ</code></td>
+<td>Número natural</td>
+</tr>
+<tr>
+<td><code>ℤ</code></td>
+<td>Número inteiro</td>
+</tr>
+<tr>
+<td><code>≡</code></td>
+<td>Igualdade</td>
+</tr>
+<tr>
+<td><code>≢</code></td>
+<td>Desigualdade</td>
+</tr>
+<tr>
+<td><code>×</code></td>
+<td>Conjunção ou produto</td>
+</tr>
+<tr>
+<td><code>⊎</code></td>
+<td>Alternativas</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>Implicação ou função</td>
+</tr>
+<tr>
+<td><code>refl</code></td>
+<td>Igualdade por cálculo direto</td>
+</tr>
+<tr>
+<td><code>rw</code></td>
+<td>Reescrita</td>
+</tr>
+<tr>
+<td><code>simp</code></td>
+<td>Simplificação com lemas indicados</td>
+</tr>
+<tr>
+<td><code>omega</code></td>
+<td>Raciocínio aritmético</td>
+</tr>
+<tr>
+<td><code>grind</code></td>
+<td>Combinação de aritmética, igualdades e casos</td>
+</tr>
+<tr>
+<td><code>grind_qf</code></td>
+<td>Raciocínio sem quantificadores</td>
+</tr>
+<tr>
+<td><code>elim</code></td>
+<td>Análise de casos</td>
+</tr>
+<tr>
+<td><code>ap</code></td>
+<td>Transporte de uma igualdade por uma função</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nenhuma das táticas automáticas faz indução sozinha.</strong>
+Para demonstrar propriedades gerais de listas, a IA precisa saber
+dividir a demonstração em casos e utilizar a hipótese recursiva.</p>
+<p><strong>Fonte:</strong> [SA], <em>A worked file</em>, <em>Which
+tactic</em> e <em>Habits to drop</em>.</p>
+<h2 id="27-roda-no-macbook-arm">2.7. Roda no MacBook ARM?</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Linux x86-64</th>
+<th>macOS ARM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compilador Rattle</td>
+<td>Suportado</td>
+<td>Sem suporte oficial</td>
+</tr>
+<tr>
+<td>Executável produzido por Rattle</td>
+<td>Suportado</td>
+<td>Sem alvo nativo</td>
+</tr>
+<tr>
+<td>AnTT independente</td>
+<td>Plataforma de referência</td>
+<td>A documentação informa que compila em macOS, sem testes
+suficientes</td>
+</tr>
+<tr>
+<td>Cache oficial do AnTT</td>
+<td>Disponível</td>
+<td>Indisponível segundo a documentação</td>
+</tr>
+<tr>
+<td>Monitoramento de memória do AnTT</td>
+<td>Disponível</td>
+<td>Indisponível segundo a documentação</td>
+</tr>
+<tr>
+<td>Núcleo alternativo provado do AnTT</td>
+<td>Disponível</td>
+<td>Indisponível segundo a documentação</td>
+</tr>
+</tbody>
+</table>
+<p>O documento mais esclarecedor é [A2], <em>What a verdict rests
+on</em>, linha 57. Ele restringe o respaldo aos vereditos obtidos em
+Linux x86-64 com verificações de estouro habilitadas.</p>
+<p>A documentação não oferece garantia específica para Apple
+Silicon.</p>
+<p><strong>Conclusão prática:</strong> o MacBook pode participar do
+estudo e da escrita das especificações. Para estabelecer o ambiente
+oficial de verificação, a fábrica precisará de Linux x86-64
+compatível.</p>
+<p>O suporte oficial mediante emulação em Apple Silicon é <strong>não
+documentado</strong>.</p>
+<p><strong>Fontes:</strong> [R2], <em>Limitations</em> e <em>Getting
+started</em>. [A1], <em>Getting started</em>. [A2], <em>What a verdict
+rests on</em>.</p>
+<hr />
+<h1 id="3-os-15-erros-mais-comuns-e-como-resolvê-los">3. Os 15 erros
+mais comuns e como resolvê-los</h1>
+<p>A relação abaixo reúne os erros destacados pelas duas skills e pela
+referência de mensagens. A documentação não apresenta estatísticas de
+frequência para uma classificação conjunta dos 15 itens.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Nº</th>
+<th>Erro</th>
+<th>Como resolver</th>
+<th>Fonte e seção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Esquecer as importações do AnTT</td>
+<td>Importar explicitamente tipos, operadores, construtores e lemas. Um
+arquivo AnTT começa sem essas importações.</td>
+<td>[SR], <em>A whole crate</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Escrever Rust dentro de uma cláusula AnTT</td>
+<td>Usar <code>length xs.now</code> e <code>f a b</code>, seguindo a
+sintaxe funcional.</td>
+<td>[ER], <em>Messages and open goals</em>, entrada <em>Rust habits in a
+clause</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Misturar números naturais diferentes</td>
+<td>Escolher <code>Prim.Native.Nat</code> e os lemas de
+<code>native</code> quando trabalhar com os contratos usuais de
+Rattle.</td>
+<td>[SA], <em>Two kinds of ℕ</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Confundir booleano com proposição</td>
+<td>Escrever <code>b ≡ true</code> quando a intenção for declarar que o
+booleano é verdadeiro.</td>
+<td>[SR], <em>How clauses see values</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Usar uma referência sem indicar seu valor</td>
+<td>Aplicar <code>.now</code> para referências compartilhadas e
+<code>.old</code> ou <code>.new</code> para mutáveis.</td>
+<td>[ER], entrada <code>RefValue</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Deixar um valor linear sair de escopo</td>
+<td>Consumir o valor ou declarar adequadamente <code>Drop</code>,
+<code>Copy</code> ou <code>T: Drop</code>.</td>
+<td>[G], <em>Types are linear unless they implement Drop</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Presumir que índices e operações aritméticas são automaticamente
+seguros</td>
+<td>Demonstrar limites, ausência de estouro e condições de divisão e
+conversão.</td>
+<td>[G], <em>Operators need proofs</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Escrever invariantes insuficientes</td>
+<td>Declarar explicitamente limites, tamanhos, partes processadas e
+propriedades que precisam sobreviver ao laço.</td>
+<td>[SR], <em>Invariants</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Esquecer a medida de término</td>
+<td>Informar uma quantidade estritamente decrescente, como o tamanho
+restante.</td>
+<td>[REF], <em>A loop</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Tornar a especificação opaca sem perceber</td>
+<td>Usar <code>abbrev pub</code>, <code>unfolding</code> ou lemas que
+exponham a propriedade necessária.</td>
+<td>[SA], <em>Definitions are shut</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Esperar que <code>auto</code> conheça todas as propriedades de
+listas</td>
+<td>Importar lemas específicos, como <code>append_assoc</code>,
+<code>lengths</code>, <code>elements</code> ou
+<code>drop_next</code>.</td>
+<td>[ER], primeira entrada. [LE], <code>native.List</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Esperar que <code>grind</code> faça indução</td>
+<td>Provar um lema por casos e fornecer explicitamente a chamada
+recursiva.</td>
+<td>[SR], <em>Answering goals</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Inventar nomes de metas geradas</td>
+<td>Copiar os nomes exibidos pelo compilador e usar rótulos nos laços e
+cláusulas.</td>
+<td>[SR], <em>The loop</em> e <em>Answering goals</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Interpretar limite de recursos como prova falsa</td>
+<td>Dividir a função, reduzir expansões e criar lemas menores.</td>
+<td>[SA], <em>At a limit</em>. [LG], item 7</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Receber veredito favorável para uma regra incompleta</td>
+<td>Examinar todos os resultados e estados, evitar pré-condições
+impossíveis e introduzir defeitos deliberados para verificar se são
+rejeitados.</td>
+<td>[ER], entrada <em>no error, and a verdict for wrong code</em>. [TM],
+<em>Known holes</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="o-erro-mais-perigoso-para-o-usehbn">O erro mais perigoso para o
+useHBN</h3>
+<p>É o de número 15.</p>
+<p>Uma IA pode produzir um programa que satisfaz rigorosamente uma
+especificação insuficiente.</p>
+<p>Por exemplo, se o contrato exigir somente que a empresa retornada
+seja apta, uma implementação que escolha sempre a última empresa apta
+poderá satisfazer o contrato e violar a regra administrativa.</p>
+<p>Esse problema já aparece no ensaio atual.</p>
+<hr />
+<h1 id="4-limites-atuais-declarados-pelo-fabricante">4. Limites atuais
+declarados pelo fabricante</h1>
+<p>Nesta seção separo as declarações documentadas das recomendações que
+farei posteriormente.</p>
+<h2 id="41-maturidade-e-segurança">4.1. Maturidade e segurança</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Situação declarada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estágio</td>
+<td>Prévia de pesquisa</td>
+</tr>
+<tr>
+<td>Manutenção</td>
+<td>Sem manutenção ativa</td>
+</tr>
+<tr>
+<td>Contribuições</td>
+<td>Não estão sendo aceitas</td>
+</tr>
+<tr>
+<td>Auditoria de segurança</td>
+<td>Rattle não possui auditoria de segurança que permita recomendá-lo
+para implantação</td>
+</tr>
+<tr>
+<td>Produção</td>
+<td>Fabricante desaconselha o uso</td>
+</tr>
+<tr>
+<td>Falhas conhecidas</td>
+<td>Existem em Rattle e AnTT</td>
+</tr>
+<tr>
+<td>Compatibilidade futura da linguagem</td>
+<td>Não documentado</td>
+</tr>
+<tr>
+<td>Calendário de versão estável</td>
+<td>Não documentado</td>
+</tr>
+<tr>
+<td>Política de suporte de longo prazo</td>
+<td>Não documentado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fontes:</strong> [R1], aviso inicial e <em>Security
+considerations</em>. [A1], introdução. [TM], <em>Known holes</em> e
+<em>Testing</em>.</p>
+<p>O fabricante relata testes, comparações com compiladores
+independentes e avaliações realizadas por agentes de IA. Esses trabalhos
+encontraram dezenas de problemas, alguns ainda abertos. A avaliação
+descrita não cobriu integralmente o AnTT e o modelo da máquina.</p>
+<h2 id="42-o-que-a-verificação-ainda-exige-que-seja-confiável">4.2. O
+que a verificação ainda exige que seja confiável</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Limitação declarada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>A tradução do código-fonte para MIR precisa ser considerada
+correta</td>
+</tr>
+<tr>
+<td>Compilador executável</td>
+<td>O executável final do próprio compilador não é integralmente
+verificado</td>
+</tr>
+<tr>
+<td>AnTT</td>
+<td>O núcleo principal, o elaborador e outras partes integram a base de
+confiança</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Resultados antigos ou inconsistentes podem comprometer a
+verificação</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>A correspondência entre modelo matemático e máquina real é
+testada</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Existem hipóteses sobre o comportamento do sistema operacional</td>
+</tr>
+<tr>
+<td>Bazel</td>
+<td>As regras e os mecanismos de construção integram a base de
+confiança</td>
+</tr>
+<tr>
+<td>Contratos</td>
+<td>Precisam expressar corretamente a intenção humana</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fontes:</strong> [TM], <em>What is trusted</em> e <em>Known
+bugs in the front end</em>. [A1], <em>Trusted base</em>.</p>
+<p>O AnTT possui um segundo núcleo, mais lento, com uma demonstração de
+determinadas propriedades de consistência. A documentação informa que
+essa demonstração ainda não foi publicada e não cobre todo o código ao
+redor do núcleo.</p>
+<p><strong>Fonte:</strong> [A1], <em>Trusted base</em>, nota 5. [A2],
+introdução.</p>
+<h2 id="43-biblioteca-padrão-e-ecossistema">4.3. Biblioteca padrão e
+ecossistema</h2>
+<p>O fabricante declara as seguintes ausências ou limitações.</p>
+<ul>
+<li>Biblioteca padrão incompleta.</li>
+<li>Ausência de diversos métodos menos comuns.</li>
+<li>Impossibilidade de iniciar processos pela biblioteca padrão.</li>
+<li>Cobertura parcial de chamadas do Linux.</li>
+<li>Ausência de <code>mmap</code> e <code>io_uring</code> nessa
+interface.</li>
+<li>Ausência de macros procedurais.</li>
+<li>Ausência de scripts de build equivalentes aos de Rust.</li>
+<li>Ausência de gerenciador próprio de pacotes e registro público.</li>
+<li>Contratos funcionais ainda ausentes em grande parte da
+biblioteca.</li>
+<li>Restrições em algumas construções de tipos e representação de
+dados.</li>
+<li>Informações de depuração incompletas.</li>
+</ul>
+<p>A biblioteca existente inclui, entre outros recursos,
+<code>String</code>, <code>Arc</code>, operações de arquivos, entrada e
+saída, threads e mecanismos de sincronização.</p>
+<p><strong>Fontes:</strong> [G], <em>What is missing</em>. [R1],
+<em>Open questions</em>. <a
+href="rattle/rattle/library/std/README.md">Biblioteca padrão</a>,
+introdução e <em>What isn't proved</em>.</p>
+<h2 id="44-o-que-uma-prova-ainda-não-garante">4.4. O que uma prova ainda
+não garante</h2>
+<p>Mesmo um programa verificado pode:</p>
+<ul>
+<li>Esgotar a pilha.</li>
+<li>Esgotar a memória.</li>
+<li>Abortar por falta de recursos.</li>
+<li>Depender de hipóteses externas incorretas.</li>
+<li>Ter comportamento funcional diferente da intenção humana quando o
+contrato estiver incompleto.</li>
+</ul>
+<p>Também estão fora das garantias gerais documentadas:</p>
+<ul>
+<li>Tempo máximo de execução.</li>
+<li>Consumo máximo de memória.</li>
+<li>Propriedades relativas a canais laterais.</li>
+<li>Progresso geral de sistemas distribuídos.</li>
+<li>Persistência efetiva dos dados no disco.</li>
+<li>Verificação completa de executáveis que utilizem código
+estrangeiro.</li>
+</ul>
+<p>A interface com C merece atenção especial. O contrato de uma função
+estrangeira é tratado como um axioma. Isso limita o alcance da
+demonstração e amplia a base de confiança.</p>
+<p><strong>Fontes:</strong> [TM], <em>What a verified build
+guarantees</em> e <em>With foreign code</em>. [R1], <em>Open
+questions</em>.</p>
+<h2 id="45-limites-do-mecanismo-de-provas">4.5. Limites do mecanismo de
+provas</h2>
+<p>A skill oficial do AnTT informa um limite padrão de <strong>50
+milhões de passos por declaração</strong>.</p>
+<p>No uso independente existem opções para investigar e, em determinadas
+condições, elevar limites. Na integração Rattle, a skill informa que
+esse limite de passos não pode ser elevado da mesma maneira.</p>
+<p>Funções muito grandes podem precisar ser divididas. O fabricante
+também reconhece que, para determinadas funções válidas, o compilador
+ainda pode gerar uma prova que falha na verificação.</p>
+<p><strong>Fontes:</strong> [SA], <em>At a limit</em> e <em>Project and
+loop</em>. [G], <em>What is missing</em>. [LG], item 7.</p>
+<hr />
+<h1 id="5-tempo-de-compilação-e-verificação">5. Tempo de compilação e
+verificação</h1>
+<h2 id="51-o-que-a-anthropic-realmente-afirma">5.1. O que a Anthropic
+realmente afirma</h2>
+<p>É fundamental distinguir metas de engenharia, tempos relatados e
+resultados efetivamente medidos no Credenciamento.</p>
+<table>
+<thead>
+<tr>
+<th>Operação ou característica</th>
+<th style="text-align: right;">Informação oficial</th>
+<th>Natureza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build de desenvolvimento comparado com Rust</td>
+<td style="text-align: right;">10 vezes mais rápido</td>
+<td>Meta</td>
+</tr>
+<tr>
+<td>Alteração incremental até um binário</td>
+<td style="text-align: right;">Menos de 100 ms</td>
+<td>Meta</td>
+</tr>
+<tr>
+<td>Construção inicial do compilador Rattle</td>
+<td style="text-align: right;">4 a 6 horas</td>
+<td>Estimativa documentada em 12 núcleos</td>
+</tr>
+<tr>
+<td>Memória para construção inicial</td>
+<td style="text-align: right;">32 GiB</td>
+<td>Requisito documentado</td>
+</tr>
+<tr>
+<td>Reconstrução a partir de compilador existente</td>
+<td style="text-align: right;">Aproximadamente 45 minutos</td>
+<td>Estimativa documentada</td>
+</tr>
+<tr>
+<td>Primeira verificação da lógica e biblioteca padrão</td>
+<td style="text-align: right;">Aproximadamente 5 minutos</td>
+<td>Estimativa em 12 núcleos</td>
+</tr>
+<tr>
+<td>Construção do AnTT</td>
+<td style="text-align: right;">Aproximadamente 15 minutos</td>
+<td>Estimativa documentada</td>
+</tr>
+<tr>
+<td>Memória para construir AnTT</td>
+<td style="text-align: right;">9 GiB</td>
+<td>Estimativa documentada</td>
+</tr>
+<tr>
+<td>Verificação incremental de uma crate pequena</td>
+<td style="text-align: right;">Alguns segundos</td>
+<td>Informação da skill</td>
+</tr>
+<tr>
+<td>Verificação de tradução de quase toda a Mathlib</td>
+<td style="text-align: right;">Aproximadamente 6 minutos</td>
+<td>Resultado preliminar em 16 núcleos</td>
+</tr>
+<tr>
+<td>Compilação verificada do rodízio</td>
+<td style="text-align: right;">Não documentado</td>
+<td>Precisa de medição</td>
+</tr>
+<tr>
+<td>Comparação direta com o Rust do Credenciamento</td>
+<td style="text-align: right;">Não documentado</td>
+<td>Precisa de medição</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fontes:</strong> [R1], <em>Fast compilation</em>. [R2],
+<em>Getting started</em> e <em>Building from source</em>. [A1],
+<em>Scale</em> e <em>Getting started</em>. [SR], <em>The loop</em>.</p>
+<p>A documentação do AnTT também menciona uma versão anterior, não
+publicada, que verificou aproximadamente 52 mil declarações da lógica do
+Rattle em menos de um minuto, utilizando oito trabalhos paralelos e um
+núcleo antigo.</p>
+<p>Esse resultado possui limitações explícitas de versão e não deve ser
+extrapolado para o compilador atual.</p>
+<p><strong>Fonte:</strong> [A2], introdução.</p>
+<h2 id="52-os-diferentes-tempos-que-precisam-ser-separados">5.2. Os
+diferentes tempos que precisam ser separados</h2>
+<table>
+<thead>
+<tr>
+<th>Modalidade</th>
+<th>O que está sendo medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bootstrap</td>
+<td>Construção das próprias ferramentas</td>
+</tr>
+<tr>
+<td>Build inicial</td>
+<td>Preparação do projeto e dependências</td>
+</tr>
+<tr>
+<td>Build limpo</td>
+<td>Construção integral da aplicação</td>
+</tr>
+<tr>
+<td>Build incremental</td>
+<td>Reconstrução após uma alteração</td>
+</tr>
+<tr>
+<td>Verificação incremental</td>
+<td>Reavaliação das obrigações afetadas</td>
+</tr>
+<tr>
+<td>Build verificado</td>
+<td>Construção acompanhada das provas exigidas</td>
+</tr>
+<tr>
+<td>Execução</td>
+<td>Desempenho do programa produzido</td>
+</tr>
+<tr>
+<td>Engenharia de provas</td>
+<td>Trabalho necessário para escrever e corrigir demonstrações</td>
+</tr>
+</tbody>
+</table>
+<p>O Rattle permite builds sem provas por meio de:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rattle</span> build <span class="at">--unproved</span></span></code></pre></div>
+<p>A documentação também registra <code>--incremental</code> e
+<code>--watch</code>.</p>
+<p>O fabricante alerta expressamente que uma compilação sem provas perde
+as garantias, inclusive as relacionadas à memória.</p>
+<p>Além disso, o build normal volta a verificar integralmente uma crate
+editada. O modo <code>.dev</code> faz a verificação incremental e não
+produz o mesmo veredito.</p>
+<p><strong>Fontes:</strong> [G], <em>Setting up a crate</em>. [REF],
+<em>A crate</em>. [R2], <em>Building without proofs</em>.</p>
+<h2 id="53-protocolo-de-comparação-justa-com-rust">5.3. Protocolo de
+comparação justa com Rust</h2>
+<p>O protocolo a seguir é minha proposta para a fábrica. Nenhuma dessas
+medições foi executada nesta sessão.</p>
+<h3 id="etapa-1--congelar-o-ambiente">Etapa 1 — Congelar o ambiente</h3>
+<p>Utilizar a mesma máquina Linux x86-64 para os dois projetos.</p>
+<p>Registrar:</p>
+<ul>
+<li>Processador e quantidade de núcleos.</li>
+<li>Memória disponível.</li>
+<li>Sistema operacional.</li>
+<li>Versões das ferramentas.</li>
+<li>Revisão exata dos códigos.</li>
+<li>Configurações de otimização.</li>
+<li>Estado dos caches.</li>
+<li>Quantidade de trabalhos paralelos.</li>
+</ul>
+<p>Comparar Rust executado diretamente no MacBook com Rattle executado
+em outra máquina introduziria fatores externos difíceis de separar.</p>
+<h3 id="etapa-2--igualar-a-regra-funcional">Etapa 2 — Igualar a regra
+funcional</h3>
+<p>As implementações precisam receber o mesmo conjunto de entradas e
+produzir os mesmos resultados.</p>
+<p>O rodízio deverá incluir, no mínimo:</p>
+<ul>
+<li>Fila vazia.</li>
+<li>Uma empresa.</li>
+<li>Primeira posição.</li>
+<li>Posição intermediária.</li>
+<li>Última posição.</li>
+<li>Posição inválida.</li>
+<li>Identificadores repetidos.</li>
+<li>Todas aptas.</li>
+<li>Nenhuma apta.</li>
+<li>Múltiplas empresas aptas.</li>
+<li>Sequências de aceites.</li>
+</ul>
+<p>O tratamento da posição inválida precisa ser uniformizado antes da
+comparação.</p>
+<h3 id="etapa-3--criar-grupos-de-medição">Etapa 3 — Criar grupos de
+medição</h3>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Medição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Rust em desenvolvimento</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Rust otimizado</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Rust com todos os controles de qualidade adotados pela fábrica</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Rattle sem provas, exclusivamente como referência experimental</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Rattle com verificação incremental</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Rattle com build integral verificado</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Rattle otimizado com provas</td>
+</tr>
+<tr>
+<td>H</td>
+<td>AnTT independente verificando exclusivamente os teoremas
+matemáticos</td>
+</tr>
+</tbody>
+</table>
+<p>O grupo D não deve ser considerado candidato à produção.</p>
+<h3 id="etapa-4--repetir-alterações-controladas">Etapa 4 — Repetir
+alterações controladas</h3>
+<p>Medir separadamente:</p>
+<ol type="1">
+<li>Primeiro build com caches vazios.</li>
+<li>Build sem alteração.</li>
+<li>Alteração de uma constante.</li>
+<li>Alteração no corpo de uma função.</li>
+<li>Alteração de uma assinatura.</li>
+<li>Alteração de um contrato.</li>
+<li>Alteração de um lema compartilhado.</li>
+<li>Alteração de um invariante.</li>
+<li>Introdução de uma falha conhecida.</li>
+<li>Correção da falha.</li>
+</ol>
+<p>Proponho pelo menos 30 repetições para operações curtas e cinco para
+operações custosas, publicando a quantidade efetivamente realizada.</p>
+<h3 id="etapa-5--registrar-as-métricas">Etapa 5 — Registrar as
+métricas</h3>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Unidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo total decorrido</td>
+<td>ms ou s</td>
+</tr>
+<tr>
+<td>Tempo de CPU</td>
+<td>s</td>
+</tr>
+<tr>
+<td>Pico de memória</td>
+<td>MiB</td>
+</tr>
+<tr>
+<td>Espaço de cache</td>
+<td>MiB</td>
+</tr>
+<tr>
+<td>Tamanho do binário</td>
+<td>bytes</td>
+</tr>
+<tr>
+<td>Tempo de verificação</td>
+<td>ms ou s</td>
+</tr>
+<tr>
+<td>Obrigações de prova</td>
+<td>quantidade</td>
+</tr>
+<tr>
+<td>Obrigações resolvidas automaticamente</td>
+<td>percentual</td>
+</tr>
+<tr>
+<td>Lemas escritos manualmente</td>
+<td>quantidade</td>
+</tr>
+<tr>
+<td>Tentativas até o primeiro veredito</td>
+<td>quantidade</td>
+</tr>
+<tr>
+<td>Tempo humano de desenvolvimento</td>
+<td>minutos</td>
+</tr>
+<tr>
+<td>Defeitos deliberados detectados</td>
+<td>percentual</td>
+</tr>
+</tbody>
+</table>
+<p>Publicar mediana, percentil 95, mínimo e máximo, quando houver
+amostra suficiente.</p>
+<p>O AnTT possui um comando documentado para obtenção de informações
+detalhadas:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">antt</span> report FILE</span></code></pre></div>
+<p>A referência explica como examinar passos de elaboração, passos do
+núcleo, memória e tempo por declaração.</p>
+<p><strong>Fontes:</strong> [AP], <em>The five commands</em>. <a
+href="rattle/antt/docs/slow-checks.md">Diagnóstico de verificações
+lentas</a>, <em>Four looks</em>.</p>
+<h3 id="etapa-6--calcular-o-custo-total-de-engenharia">Etapa 6 —
+Calcular o custo total de engenharia</h3>
+<p>Minha recomendação é usar a seguinte métrica adicional:</p>
+<pre class="text"><code>Custo total =
+    tempo de implementação
+  + tempo de especificação
+  + tempo de escrita das provas
+  + tempo de compilação
+  + tempo de verificação
+  + tempo de correção
+  + tempo de revisão independente</code></pre>
+<p>Precisamos ainda medir o custo de alterar uma regra já provada.</p>
+<p>Uma tecnologia pode compilar rapidamente e exigir muito trabalho para
+manter suas demonstrações depois de uma mudança administrativa.</p>
+<p><strong>Parecer sobre velocidade:</strong> a documentação disponível
+não permite concluir que Rattle já seja dez vezes mais rápida que Rust
+em um projeto verificado do porte do Credenciamento.</p>
+<hr />
+<h1 id="6-avaliação-do-ensaio-de-rodízio">6. Avaliação do ensaio de
+rodízio</h1>
+<h2 id="61-arquivos-examinados">6.1. Arquivos examinados</h2>
+<table>
+<thead>
+<tr>
+<th>Ensaio</th>
+<th>Arquivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust</td>
+<td><a href="ensaio-rust-rodizio/Cargo.toml">Cargo.toml</a> e <a
+href="ensaio-rust-rodizio/src/lib.rs">src/lib.rs</a></td>
+</tr>
+<tr>
+<td>Rattle</td>
+<td><a href="ensaio-rattle-rodizio/LEIA-ME.md">LEIA-ME.md</a>, <a
+href="ensaio-rattle-rodizio/BUILD.bazel">BUILD.bazel</a> e <a
+href="ensaio-rattle-rodizio/src/lib.rt">src/lib.rt</a></td>
+</tr>
+<tr>
+<td>Especificação Rattle</td>
+<td><a
+href="ensaio-rattle-rodizio/specs/Lib.antt">specs/Lib.antt</a></td>
+</tr>
+<tr>
+<td>Provas Rattle</td>
+<td><a href="ensaio-rattle-rodizio/proofs/Lib.antt">proofs/Lib.antt</a>
+e <a
+href="ensaio-rattle-rodizio/proofs/Invariants.antt">proofs/Invariants.antt</a></td>
+</tr>
+<tr>
+<td>AnTT independente</td>
+<td><a
+href="ensaio-antt-rodizio/antt-project.json">antt-project.json</a> e <a
+href="ensaio-antt-rodizio/src/Lib.antt">src/Lib.antt</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-a-regra-matemática-correta">6.2. A regra matemática
+correta</h2>
+<p>Considere uma fila dividida em três partes:</p>
+<pre class="text"><code>Fila original = A + [E] + B</code></pre>
+<p>Onde:</p>
+<ul>
+<li><code>A</code> contém as empresas anteriores à escolhida.</li>
+<li><code>E</code> é a empresa escolhida.</li>
+<li><code>B</code> contém as empresas posteriores.</li>
+</ul>
+<p>O resultado esperado é:</p>
+<pre class="text"><code>Fila posterior = A + B + [E]</code></pre>
+<p>Exemplo:</p>
+<pre class="text"><code>Antes       [10, 20, 30, 40]
+Escolhida        20
+Depois      [10, 30, 40, 20]</code></pre>
+<p>Essa igualdade de listas expressa simultaneamente:</p>
+<ul>
+<li>A escolhida foi para o fim.</li>
+<li>O tamanho foi preservado.</li>
+<li>As demais ocorrências foram preservadas.</li>
+<li>Nenhuma ocorrência foi acrescentada.</li>
+<li>A ordem relativa das demais empresas foi preservada.</li>
+</ul>
+<p>Essa é a propriedade que considero central para a aprovação do
+exercício.</p>
+<h2 id="63-avaliação-do-rust">6.3. Avaliação do Rust</h2>
+<p>O ensaio Rust possui uma implementação de referência nos testes que
+remove o elemento da posição escolhida e o acrescenta ao final.</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode rust"><code class="sourceCode rust"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> e <span class="op">=</span> v<span class="op">.</span>remove(posicao)<span class="op">;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>v<span class="op">.</span>push(e)<span class="op">;</span></span></code></pre></div>
+<p>A implementação principal utiliza deslocamento dos elementos dentro
+da própria fila.</p>
+<p>A leitura mostra coerência entre os dois algoritmos para posições
+válidas.</p>
+<h3 id="pontos-positivos">Pontos positivos</h3>
+<ul>
+<li>Trata explicitamente posição inválida.</li>
+<li>Testa fila vazia.</li>
+<li>Testa primeira e última posição.</li>
+<li>Testa a primeira empresa apta.</li>
+<li>Testa ausência de empresas aptas.</li>
+<li>Compara o resultado com implementação de referência.</li>
+<li>Verifica uma volta completa do rodízio.</li>
+</ul>
+<h3 id="limitação-importante-da-cobertura">Limitação importante da
+cobertura</h3>
+<p>O teste denominado <code>varredura_exaustiva_ate_7</code> realiza 28
+combinações de tamanho e posição, utilizando uma fila-base específica
+para cada tamanho.</p>
+<p>Ele percorre todas as posições dessas filas-base. A cobertura não
+inclui todas as combinações possíveis de valores, duplicidades ou
+distribuições de elegibilidade.</p>
+<p>Também utiliza um filtro por valor para retirar a escolhida na
+comparação das demais. Com identificadores repetidos, esse filtro
+retiraria todas as ocorrências iguais.</p>
+<p><strong>Avaliação:</strong> boa referência funcional para iniciar a
+comparação. A cobertura finita ainda permite ampliar os casos negativos
+e os casos com duplicidades.</p>
+<p><strong>Fonte:</strong> <a
+href="ensaio-rust-rodizio/src/lib.rs">Rust, src/lib.rs</a>, linhas
+12–31, 37–43 e 45–122.</p>
+<h2 id="64-avaliação-da-especificação-antt-independente">6.4. Avaliação
+da especificação AnTT independente</h2>
+<p>O arquivo apresenta uma definição recursiva da operação de
+aceite:</p>
+<pre class="antt"><code>aceitar : List ℕ → ℕ → List ℕ
+aceitar [] i = []
+aceitar (x ∷ xs) zero = junta xs (x ∷ [])
+aceitar (x ∷ xs) (suc i) = x ∷ aceitar xs i</code></pre>
+<p>A interpretação matemática está correta.</p>
+<p>Quando a posição é zero, a primeira empresa vai para o fim. Quando a
+posição é maior, a primeira empresa é mantida e a operação continua
+sobre o restante.</p>
+<p>Essa estrutura preserva a ordem relativa das demais empresas.</p>
+<p><strong>Fonte:</strong> <a
+href="ensaio-antt-rodizio/src/Lib.antt">AnTT, src/Lib.antt</a>, linhas
+17–22.</p>
+<h3 id="o-que-os-teoremas-existentes-declaram">O que os teoremas
+existentes declaram</h3>
+<table>
+<thead>
+<tr>
+<th>Teorema</th>
+<th>Propriedade declarada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tam-junta-um</code></td>
+<td>Acrescentar uma empresa aumenta o tamanho em uma unidade</td>
+</tr>
+<tr>
+<td><code>tamanho-preservado</code></td>
+<td>O aceite conserva o comprimento</td>
+</tr>
+<tr>
+<td><code>ultimo-junta-um</code></td>
+<td>O elemento acrescentado fica no final</td>
+</tr>
+<tr>
+<td><code>escolhida-no-fim</code></td>
+<td>A empresa da posição válida escolhida termina no fim</td>
+</tr>
+<tr>
+<td><code>exemplo</code></td>
+<td>A transformação específica de quatro empresas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fonte:</strong> <a
+href="ensaio-antt-rodizio/src/Lib.antt">AnTT, src/Lib.antt</a>, linhas
+24–66.</p>
+<h3 id="a-principal-lacuna-matemática">A principal lacuna
+matemática</h3>
+<p>O comentário do primeiro teorema associa a preservação do tamanho à
+ideia de que ninguém desaparece ou entra.</p>
+<p>Essa conclusão é forte demais para o enunciado daquele teorema.</p>
+<p>Considere uma implementação defeituosa:</p>
+<pre class="text"><code>Entrada              [10, 20, 30, 40]
+Escolhida            20
+
+Resultado esperado   [10, 30, 40, 20]
+Resultado defeituoso [10, 10, 40, 20]</code></pre>
+<p>O resultado defeituoso conserva o tamanho e mantém a escolhida no
+fim.</p>
+<p>Mesmo assim, a empresa 30 desapareceu e a empresa 10 foi
+duplicada.</p>
+<p>Outro exemplo:</p>
+<pre class="text"><code>Resultado defeituoso [40, 30, 10, 20]</code></pre>
+<p>Neste caso, conservamos tamanho, empresas e escolhida no fim, mas
+alteramos a ordem relativa das demais.</p>
+<p><strong>Portanto, os dois teoremas centrais existentes são
+insuficientes para caracterizar integralmente a regra.</strong></p>
+<p>A definição recursiva expressa a transformação desejada. Ainda falta
+um teorema geral que declare explicitamente a igualdade com a fila
+original sem a posição escolhida, seguida pela empresa escolhida.</p>
+<p>A biblioteca oficial oferece lemas de <code>take</code>,
+<code>drop</code>, <code>length</code> e acesso a elementos que podem
+ajudar nessa demonstração.</p>
+<p><strong>Fonte:</strong> [LE], seção <code>native.List</code>.</p>
+<p>Outra questão é que o ensaio independente utiliza
+<code>std.Nat</code>, enquanto o rascunho Rattle utiliza
+<code>Prim.Native.Nat</code>. Ambos podem representar naturais, mas
+possuem definições e mecanismos de cálculo diferentes. A integração
+exigirá compatibilização.</p>
+<p><strong>Fonte:</strong> [SA], <em>Two kinds of ℕ</em>.</p>
+<p>Não executei o verificador e, portanto, não certifico a aceitação
+desses teoremas pela máquina.</p>
+<h2 id="65-avaliação-do-contrato-rattle-de-aceite">6.5. Avaliação do
+contrato Rattle de aceite</h2>
+<p>O contrato atual é:</p>
+<pre class="rattle"><code>#[total]
+pub fn aceitar(fila: &amp;mut [u32], posicao: usize)
+    requires { posicao &lt; length fila.old }
+    ensures { (e : ℕ) → specs.IsAt fila.old posicao e
+              → fila.new ≡ specs.remove_at fila.old posicao ++ [ e ] }</code></pre>
+<p><strong>Fonte:</strong> <a
+href="ensaio-rattle-rodizio/src/lib.rt">Rattle, src/lib.rt</a>, linhas
+7–11.</p>
+<h3 id="parecer-sobre-a-intenção-do-contrato">Parecer sobre a intenção
+do contrato</h3>
+<p><strong>A intenção matemática está correta e é suficientemente forte
+para o deslocamento da ocorrência escolhida</strong>, desde que
+<code>IsAt</code> e <code>remove_at</code> tenham as definições corretas
+e que a relação <code>IsAt</code> identifique efetivamente o elemento de
+toda posição válida.</p>
+<p>A igualdade da lista inteira preserva a ordem das demais
+empresas.</p>
+<p>Esse contrato é mais expressivo, para essa finalidade, que os dois
+teoremas isolados de tamanho e última posição do ensaio AnTT
+independente.</p>
+<h3 id="problemas-concretos-encontrados-no-rascunho">Problemas concretos
+encontrados no rascunho</h3>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Evidência</th>
+<th>Orientação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>specs.IsAt</code> não está definido nem exportado na
+especificação local</td>
+<td><code>specs/Lib.antt</code></td>
+<td>Definir ou importar e exportar a relação apropriada</td>
+</tr>
+<tr>
+<td>Uso de <code>def pub remove_at</code></td>
+<td>Linha 8 da especificação</td>
+<td>Conferir a forma documentada <code>abbrev pub</code></td>
+</tr>
+<tr>
+<td><code>suc</code> aparece sem importação</td>
+<td>Linha 11 da especificação</td>
+<td>Importar o construtor nativo</td>
+</tr>
+<tr>
+<td>Uso do padrão numérico <code>0</code></td>
+<td>Linha 10 da especificação</td>
+<td>Utilizar o padrão documentado <code>zero</code></td>
+</tr>
+<tr>
+<td>Invariantes escritos somente em comentários</td>
+<td><code>proofs/Invariants.antt</code></td>
+<td>Formalizar os registros de invariantes e medidas</td>
+</tr>
+<tr>
+<td>Apenas a tática automática está declarada</td>
+<td><code>proofs/Lib.antt</code></td>
+<td>Resolver as obrigações restantes mediante lemas e provas</td>
+</tr>
+<tr>
+<td>Configuração externa do módulo Bazel ausente na pasta do ensaio</td>
+<td>Existe <code>BUILD.bazel</code>, sem <code>MODULE.bazel</code>
+local</td>
+<td>Conferir a integração com um módulo Bazel configurado</td>
+</tr>
+</tbody>
+</table>
+<p>Esses apontamentos decorrem da comparação estática com a
+documentação. Não representam mensagens produzidas por uma
+compilação.</p>
+<p>O exemplo oficial de <code>IsAt</code> encontra-se em:</p>
+<ul>
+<li><a
+href="rattle/rattle/tests/programs/vec/vec/specs/Elements.antt">tests/programs/vec/vec/specs/Elements.antt</a>,
+linhas 12–13.</li>
+<li><a
+href="rattle/rattle/tests/programs/vec/vec/specs/Lib.antt">tests/programs/vec/vec/specs/Lib.antt</a>,
+exportação da definição.</li>
+</ul>
+<p>No exemplo, <code>IsAt</code> é definido como uma relação entre a
+lista, o índice e o valor encontrado por <code>get_elem?</code>.</p>
+<p><strong>Fontes adicionais:</strong> [SA], <em>Habits to drop</em>.
+[SR], <em>A whole crate</em>. [REF], <em>A crate</em>. <a
+href="rattle/rattle/tests/outside/MODULE.bazel">Exemplo oficial de
+módulo externo</a>.</p>
+<h3 id="por-que-isat-merece-revisão-humana">Por que <code>IsAt</code>
+merece revisão humana</h3>
+<p>O contrato possui a forma lógica:</p>
+<pre class="text"><code>Para todo e,
+se e está na posição escolhida,
+então a fila posterior é a transformação esperada.</code></pre>
+<p>Se uma definição defeituosa de <code>IsAt</code> jamais reconhecesse
+qualquer elemento, essa implicação poderia ser satisfeita sem exigir a
+transformação desejada.</p>
+<p>Por isso, a relação precisa garantir a identificação correta do
+elemento para toda posição válida. Também convém demonstrar existência e
+unicidade nessa condição.</p>
+<h2 id="66-avaliação-dos-invariantes-do-aceite">6.6. Avaliação dos
+invariantes do aceite</h2>
+<p>O arquivo <code>proofs/Invariants.antt</code> contém uma descrição em
+português coerente com o algoritmo de deslocamento.</p>
+<p>Formalmente, considerando <code>p</code> como posição escolhida,
+<code>i</code> como índice atual e <code>n</code> como tamanho, proponho
+conservar as seguintes propriedades:</p>
+<table>
+<thead>
+<tr>
+<th>Região</th>
+<th>Propriedade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes de <code>p</code></td>
+<td>Elementos iguais aos da fila original</td>
+</tr>
+<tr>
+<td>De <code>p</code> até antes de <code>i</code></td>
+<td>Elementos iguais aos originais da posição seguinte</td>
+</tr>
+<tr>
+<td>De <code>i</code> até o final</td>
+<td>Elementos ainda iguais aos originais</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>Permanece <code>n</code></td>
+</tr>
+<tr>
+<td>Índices</td>
+<td><code>p ≤ i &lt; n</code></td>
+</tr>
+<tr>
+<td>Empresa guardada</td>
+<td>Continua igual à empresa original da posição <code>p</code></td>
+</tr>
+<tr>
+<td>Medida</td>
+<td><code>n - i</code> diminui a cada iteração</td>
+</tr>
+</tbody>
+</table>
+<p>O comentário do arquivo de implementação utiliza uma descrição menos
+precisa sobre a fronteira em <code>i</code>. A formulação com intervalos
+acima corresponde ao comentário mais preciso de
+<code>Invariants.antt</code>.</p>
+<p>Quando o laço termina, falta escrever a empresa escolhida na última
+posição. Essa escrita conclui a transformação.</p>
+<p><strong>Fontes:</strong> <a
+href="ensaio-rattle-rodizio/src/lib.rt">Rattle, src/lib.rt</a>, linhas
+13–22. <a
+href="ensaio-rattle-rodizio/proofs/Invariants.antt">Invariants.antt</a>.
+[SR], <em>Invariants</em>.</p>
+<h2 id="67-a-falha-mais-importante-está-em-proximo_elegivel">6.7. A
+falha mais importante está em <code>proximo_elegivel</code></h2>
+<p>O contrato atual declara:</p>
+<pre class="rattle"><code>requires { length apta ≡ length fila.now }
+ensures { (p : ℕ) → result ≡ Some p
+          → (p &lt; length fila.now) × specs.IsAt apta.now p true }</code></pre>
+<p><strong>Fonte:</strong> <a
+href="ensaio-rattle-rodizio/src/lib.rt">Rattle, src/lib.rt</a>, linhas
+25–38.</p>
+<p>Existem dois problemas distintos.</p>
+<h3 id="problema-de-representação">Problema de representação</h3>
+<p><code>apta</code> é uma referência compartilhada
+<code>&amp;[bool]</code>.</p>
+<p>A documentação orienta acessar seu valor por <code>apta.now</code>.
+Portanto, a pré-condição precisa ser revista quanto ao uso de
+<code>length apta</code>.</p>
+<p><strong>Fonte:</strong> [SR], <em>How clauses see values</em>. [ER],
+entrada <code>RefValue</code>.</p>
+<h3 id="problema-de-regra-de-negócio">Problema de regra de negócio</h3>
+<p>O contrato garante somente que, se uma posição for devolvida, ela
+será válida e apta.</p>
+<p>Ele deixa de garantir:</p>
+<ul>
+<li>Que a empresa devolvida é a primeira apta.</li>
+<li>Que todas as posições anteriores são inaptas.</li>
+<li>Que <code>None</code> significa ausência de empresas aptas.</li>
+<li>Que uma empresa obrigatoriamente será encontrada quando existir
+alguma apta.</li>
+</ul>
+<p>Exemplo:</p>
+<pre class="text"><code>Fila          [10, 20, 30, 40]
+Aptidão       [ F,  V,  F,  V]
+
+Resposta correta       posição 1
+Resposta indevida      posição 3
+Outra resposta indevida     None</code></pre>
+<p>As três respostas são compatíveis com a parte funcional do contrato
+atual, supondo corrigidas as definições e referências.</p>
+<h3 id="contrato-matemático-recomendado">Contrato matemático
+recomendado</h3>
+<p>Em português, a especificação completa deveria exigir:</p>
+<p><strong>Quando o resultado for uma posição
+<code>p</code>:</strong></p>
+<ol type="1">
+<li>A posição pertence à fila.</li>
+<li>A empresa nessa posição está apta.</li>
+<li>Toda empresa anterior a essa posição está inapta.</li>
+</ol>
+<p><strong>Quando o resultado for <code>None</code>:</strong></p>
+<ol type="1">
+<li>Todas as empresas da fila estão inaptas.</li>
+</ol>
+<p>A skill oficial apresenta um exemplo particularmente útil, a função
+<code>find</code>, que separa as condições de sucesso e ausência por
+meio de cláusulas nomeadas <code>hit</code> e <code>miss</code>.</p>
+<p><strong>Fonte:</strong> [SR], <em>A whole crate</em>, exemplo
+<code>find</code>.</p>
+<h2 id="68-divergências-entre-os-três-ensaios">6.8. Divergências entre
+os três ensaios</h2>
+<table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Rust</th>
+<th>AnTT independente</th>
+<th>Rattle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move a escolhida para o fim</td>
+<td>Implementado</td>
+<td>Definido e enunciado</td>
+<td>Contrato pretendido</td>
+</tr>
+<tr>
+<td>Preserva a ordem das demais</td>
+<td>Implementado e testado em casos</td>
+<td>Presente na definição, sem teorema geral específico</td>
+<td>Expressa pela igualdade de listas, após correções</td>
+</tr>
+<tr>
+<td>Preserva o comprimento</td>
+<td>Testado</td>
+<td>Teorema declarado</td>
+<td>Consequência esperada do contrato</td>
+</tr>
+<tr>
+<td>Posição inválida</td>
+<td>Retorna erro</td>
+<td>Mantém a fila</td>
+<td>Excluída pelo <code>requires</code></td>
+</tr>
+<tr>
+<td>Primeira empresa apta</td>
+<td>Implementada</td>
+<td>Ausente</td>
+<td>Implementação presente, contrato incompleto</td>
+</tr>
+<tr>
+<td>Nenhuma empresa apta</td>
+<td>Retorna <code>None</code></td>
+<td>Ausente</td>
+<td>Contrato incompleto</td>
+</tr>
+<tr>
+<td>Volta completa</td>
+<td>Teste presente</td>
+<td>Ausente</td>
+<td>Ausente</td>
+</tr>
+<tr>
+<td>Relação entre seleção e aceite</td>
+<td>Exercitada em teste</td>
+<td>Ausente</td>
+<td>Sem contrato conjunto</td>
+</tr>
+<tr>
+<td>Verificação por máquina nesta sessão</td>
+<td>Não executada</td>
+<td>Não executada</td>
+<td>Não executada</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="69-o-que-a-especificação-ainda-não-garante-para-o-credenciamento">6.9.
+O que a especificação ainda não garante para o Credenciamento</h2>
+<p>Mesmo depois de corrigir o núcleo matemático do rodízio, continuarão
+abertas questões de domínio.</p>
+<ul>
+<li>Identidade única e válida da empresa.</li>
+<li>Correspondência entre a empresa e sua aptidão.</li>
+<li>Pertencimento à atividade correta.</li>
+<li>Atualidade da fila entre convocação e aceite.</li>
+<li>Impossibilidade de aceitar uma empresa diferente da convocada.</li>
+<li>Tratamento de recusa, suspensão e desistência.</li>
+<li>Proteção contra dois aceites simultâneos.</li>
+<li>Impossibilidade de processar duas vezes o mesmo aceite.</li>
+<li>Persistência da operação.</li>
+<li>Registro de autoria, data e justificativa.</li>
+<li>Preservação do histórico.</li>
+<li>Justiça do rodízio ao longo de várias operações.</li>
+</ul>
+<p>São lacunas de escopo identificadas pela leitura dos três ensaios. As
+regras administrativas correspondentes precisariam ser definidas e
+aprovadas pelo projeto.</p>
+<p><strong>Veredito do ensaio:</strong> a transformação elementar está
+bem concebida. O contrato de seleção precisa ser fortalecido, a
+especificação Rattle precisa ser corrigida e as provas precisam ser
+formalizadas e verificadas antes de qualquer alegação de domínio
+integral da regra.</p>
+<hr />
+<h1 id="7-plano-de-estudo-em-cinco-exercícios-progressivos">7. Plano de
+estudo em cinco exercícios progressivos</h1>
+<p>Os exercícios abaixo são propostas para a fábrica. Não representam
+funcionalidades já implementadas ou comprovadas no Credenciamento.</p>
+<h2 id="exercício-1--rodízio-de-empresas">Exercício 1 — Rodízio de
+empresas</h2>
+<p><strong>Dificuldade:</strong> inicial a intermediária.</p>
+<p><strong>Objetivo:</strong> dominar listas, índices, referências
+mutáveis, igualdade de sequências, invariantes e indução.</p>
+<h3 id="propriedades-a-demonstrar">Propriedades a demonstrar</h3>
+<ul>
+<li>A empresa escolhida termina no fim.</li>
+<li>A ordem das demais é preservada.</li>
+<li>Nenhuma ocorrência desaparece ou é criada.</li>
+<li>A seleção retorna a primeira apta.</li>
+<li>A ausência de resultado corresponde à ausência de aptas.</li>
+<li>Uma volta completa, sob condições fixas de aptidão, devolve a fila
+original.</li>
+</ul>
+<h3 id="critério-de-pronto">Critério de pronto</h3>
+<ul>
+<li>Especificação integral revisada.</li>
+<li>Teoremas aceitos pelo AnTT.</li>
+<li>Implementação Rattle com veredito completo.</li>
+<li>Comparação funcional com a referência Rust.</li>
+<li>Rejeição de versões defeituosas que troquem a ordem, dupliquem uma
+empresa ou selecionem uma apta posterior.</li>
+</ul>
+<p><strong>Importância:</strong> protege diretamente a ordem de
+convocação.</p>
+<p><strong>Material:</strong> [SR], exemplos <code>small</code> e
+<code>find</code>. [LE], <code>native.List</code>. [G],
+<em>Proofs</em>.</p>
+<hr />
+<h2 id="exercício-2--saldo-de-medição">Exercício 2 — Saldo de
+medição</h2>
+<p><strong>Dificuldade:</strong> intermediária.</p>
+<p><strong>Objetivo:</strong> dominar aritmética, condições de validade,
+limites dos tipos e conservação de valores.</p>
+<p>Modelo didático inicial:</p>
+<pre class="text"><code>Saldo posterior = Saldo anterior − Medição aceita</code></pre>
+<h3 id="propriedades-a-demonstrar-1">Propriedades a demonstrar</h3>
+<ul>
+<li>Uma medição aceita nunca excede o saldo disponível.</li>
+<li>O saldo permanece dentro dos limites definidos.</li>
+<li>A operação conserva o valor total.</li>
+<li>Uma rejeição preserva o estado anterior.</li>
+<li>Nenhuma operação aritmética sofre estouro.</li>
+<li>As regras de unidade e arredondamento são explícitas.</li>
+</ul>
+<p>Minha sugestão inicial é utilizar unidades inteiras da menor precisão
+aprovada pelo projeto.</p>
+<h3 id="critério-de-pronto-1">Critério de pronto</h3>
+<p>Demonstrar os casos de saldo zero, desconto integral, desconto
+parcial, excesso de medição e limites numéricos.</p>
+<p>Uma implementação que aceite uma dedução superior ao saldo deverá
+falhar na verificação da propriedade correspondente.</p>
+<p><strong>Importância:</strong> evita inconsistências quantitativas e
+financeiras provocadas por regras aritméticas incompletas.</p>
+<p><strong>Material:</strong> [G], <em>Operators need proofs</em>. [SA],
+<em>Two kinds of ℕ</em> e <em>Which tactic</em>.</p>
+<hr />
+<h2 id="exercício-3--numeração-inviolável">Exercício 3 — Numeração
+inviolável</h2>
+<p><strong>Dificuldade:</strong> intermediária a avançada.</p>
+<p><strong>Objetivo:</strong> modelar estados persistentes, unicidade,
+monotonicidade e histórico.</p>
+<h3 id="propriedades-a-demonstrar-2">Propriedades a demonstrar</h3>
+<ul>
+<li>Um número atribuído não é reutilizado.</li>
+<li>Uma nova emissão válida avança a sequência conforme a regra
+aprovada.</li>
+<li>Um cancelamento conserva o registro histórico.</li>
+<li>Uma operação rejeitada preserva a sequência.</li>
+<li>O limite numérico é tratado explicitamente.</li>
+<li>Operações repetidas com a mesma identidade têm comportamento
+definido.</li>
+</ul>
+<h3 id="critério-de-pronto-2">Critério de pronto</h3>
+<p>Demonstrar essas propriedades para sequências arbitrárias de
+operações válidas sobre o modelo matemático.</p>
+<p>Complementar com testes independentes de concorrência, recuperação e
+persistência da implementação real.</p>
+<p><strong>Importância:</strong> protege a rastreabilidade dos
+documentos administrativos.</p>
+<p><strong>Material:</strong> [G], <em>Invariants and models</em> e
+<em>Threads</em>. [TM], <em>What a verified build guarantees</em>.</p>
+<p><strong>Limite:</strong> demonstrar a unicidade no modelo de estado
+em memória ainda deixa pendente a garantia de unicidade no banco de
+dados e entre processos concorrentes.</p>
+<hr />
+<h2 id="exercício-4--recibo-com-hash">Exercício 4 — Recibo com hash</h2>
+<p><strong>Dificuldade:</strong> avançada.</p>
+<p><strong>Objetivo:</strong> dominar a representação determinística de
+documentos e a integração controlada com mecanismos de integridade
+estabelecidos.</p>
+<h3 id="propriedades-a-demonstrar-3">Propriedades a demonstrar</h3>
+<ul>
+<li>Os campos obrigatórios estão presentes.</li>
+<li>A ordem e o formato de serialização estão definidos.</li>
+<li>O mesmo conteúdo válido produz a mesma sequência de bytes.</li>
+<li>O recibo referencia exatamente o conteúdo aprovado.</li>
+<li>A verificação de integridade compara o conteúdo correto com o
+registro correspondente.</li>
+<li>Os resultados de erro são tratados explicitamente.</li>
+</ul>
+<h3 id="critério-de-pronto-3">Critério de pronto</h3>
+<ul>
+<li>Especificação inequívoca dos bytes do recibo.</li>
+<li>Comparação com uma implementação independente e consolidada.</li>
+<li>Testes com alterações controladas em campos relevantes.</li>
+<li>Identificação explícita de qualquer biblioteca externa e respectiva
+base de confiança.</li>
+</ul>
+<p><strong>Importância:</strong> permite demonstrar a correspondência
+entre o documento aprovado e o recibo emitido.</p>
+<p>A disponibilidade de uma API oficial Rattle para hash adequada ao
+recibo do Credenciamento é <strong>não documentada nos materiais
+consultados</strong>.</p>
+<p>A garantia matemática sobre a formação dos bytes deve ser distinguida
+das hipóteses de segurança do mecanismo criptográfico utilizado e da
+autenticidade do emissor.</p>
+<p><strong>Material:</strong> [LE], operações sobre listas e bits. [TM],
+<em>With foreign code</em>. [G], <em>What is missing</em>.</p>
+<hr />
+<h2 id="exercício-5--máquina-de-estados-de-aprovação">Exercício 5 —
+Máquina de estados de aprovação</h2>
+<p><strong>Dificuldade:</strong> avançada.</p>
+<p><strong>Objetivo:</strong> combinar tipos, modelos, contratos,
+transições de estado e demonstrações sobre sequências de eventos.</p>
+<p>Exemplo didático de fluxo, sujeito à validação das regras reais:</p>
+<pre class="text"><code>Rascunho
+    ↓
+Submetido
+    ↓
+Em análise
+    ├──→ Devolvido para correção
+    ├──→ Rejeitado
+    └──→ Aprovado
+             ↓
+           Emitido</code></pre>
+<h3 id="propriedades-a-demonstrar-4">Propriedades a demonstrar</h3>
+<ul>
+<li>Nenhuma emissão ocorre sem aprovação prévia.</li>
+<li>Apenas transições autorizadas são aceitas.</li>
+<li>Uma operação inválida conserva o estado anterior.</li>
+<li>Toda aprovação está vinculada à versão examinada.</li>
+<li>Uma alteração posterior segue a política aprovada de revisão.</li>
+<li>O histórico permanece coerente.</li>
+<li>A separação de responsabilidades é preservada conforme a regra
+definida.</li>
+</ul>
+<h3 id="critério-de-pronto-4">Critério de pronto</h3>
+<p>Demonstrar que nenhuma sequência permitida de eventos alcança um
+estado proibido.</p>
+<p>Introduzir deliberadamente transições indevidas e confirmar que as
+verificações correspondentes falham.</p>
+<p><strong>Importância:</strong> aproxima o estudo formal do fluxo
+completo de responsabilidade e controle humano do Credenciamento.</p>
+<p><strong>Material:</strong> [G], <em>Contracts</em> e <em>Invariants
+and models</em>. [SA], <em>A worked file</em>. <a
+href="rattle/rattle/examples/exprc/README.md">Exemplo oficial exprc</a>,
+<em>The Top-Level Theorem</em>.</p>
+<hr />
+<h2 id="sequência-de-aprendizagem-recomendada">Sequência de aprendizagem
+recomendada</h2>
+<table>
+<thead>
+<tr>
+<th>Exercício</th>
+<th>Competência principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Rodízio</td>
+<td>Listas, indução e ordem</td>
+</tr>
+<tr>
+<td>2. Saldo</td>
+<td>Aritmética e conservação</td>
+</tr>
+<tr>
+<td>3. Numeração</td>
+<td>Invariantes de estado e unicidade</td>
+</tr>
+<tr>
+<td>4. Recibo</td>
+<td>Correspondência entre dados e representação</td>
+</tr>
+<tr>
+<td>5. Aprovação</td>
+<td>Composição de regras e transições</td>
+</tr>
+</tbody>
+</table>
+<p>Para cada exercício, eu utilizaria três entregas independentes:</p>
+<ol type="1">
+<li>Especificação em português revisável por uma pessoa.</li>
+<li>Modelo matemático em AnTT.</li>
+<li>Implementação Rattle verificada e comparada com Rust.</li>
+</ol>
+<hr />
+<h1 id="8-recomendação-para-uma-futura-migração-da-fábrica">8.
+Recomendação para uma futura migração da fábrica</h1>
+<h2 id="81-critérios-objetivos-de-candidatura">8.1. Critérios objetivos
+de candidatura</h2>
+<p>Os critérios abaixo são minha proposta de avaliação para o useHBN. Os
+limites numéricos são sugestões de aceitação do projeto e não
+compromissos da Anthropic.</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Evidência necessária</th>
+<th>Situação atual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uso em produção</td>
+<td>Fabricante retirar a contraindicação ou existir sustentação
+independente tecnicamente suficiente</td>
+<td>🔴 Impedido</td>
+</tr>
+<tr>
+<td>Manutenção</td>
+<td>Responsável identificável por correções e evolução</td>
+<td>🔴 Impedido na distribuição atual</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Avaliação independente da cadeia de verificação</td>
+<td>🔴 Pendente</td>
+</tr>
+<tr>
+<td>Plataforma</td>
+<td>Ambiente oficial reproduzível ou suporte nativo à plataforma
+exigida</td>
+<td>🟡 Linux disponível como alternativa de estudo</td>
+</tr>
+<tr>
+<td>Estabilidade</td>
+<td>Política de versões e compatibilidade conhecida</td>
+<td>🔴 Não documentada</td>
+</tr>
+<tr>
+<td>Biblioteca</td>
+<td>Cobertura das dependências críticas do Credenciamento</td>
+<td>🟡 Incompleta</td>
+</tr>
+<tr>
+<td>Rodízio</td>
+<td>Contratos completos e provas aceitas</td>
+<td>🟡 Em estudo</td>
+</tr>
+<tr>
+<td>Cinco exercícios</td>
+<td>Todos os exercícios verificados</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Defeitos deliberados</td>
+<td>Rejeição de 100% dos defeitos críticos previstos no plano</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Equivalência com Rust</td>
+<td>Nenhuma divergência sem explicação nos casos aprovados</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Provas de produção</td>
+<td>Nenhuma exclusão ou hipótese adicional sem revisão explícita</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Desempenho</td>
+<td>Comparação reproduzível de compilação e execução</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Manutenção das provas</td>
+<td>Alterações normais de regra dentro do orçamento aprovado</td>
+<td>⚪ Pendente</td>
+</tr>
+<tr>
+<td>Reversibilidade</td>
+<td>Retorno comprovado à versão Rust</td>
+<td>⚪ Pendente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="82-metas-iniciais-de-desempenho-sugeridas">8.2. Metas iniciais
+de desempenho sugeridas</h2>
+<p>Para decidir se vale a pena avançar do laboratório para um piloto,
+proponho começar com os seguintes limites.</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th style="text-align: right;">Meta experimental proposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verificação incremental de função pequena, percentil 95</td>
+<td style="text-align: right;">Até 5 segundos</td>
+</tr>
+<tr>
+<td>Build verificado da unidade de negócio, com dependências
+preparadas</td>
+<td style="text-align: right;">Até 60 segundos</td>
+</tr>
+<tr>
+<td>Tempo de execução frente ao Rust otimizado</td>
+<td style="text-align: right;">Até 20% de perda</td>
+</tr>
+<tr>
+<td>Consumo de memória frente ao Rust</td>
+<td style="text-align: right;">Até 25% de aumento</td>
+</tr>
+<tr>
+<td>Defeitos críticos deliberados detectados</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Divergências funcionais sem explicação</td>
+<td style="text-align: right;">Zero</td>
+</tr>
+<tr>
+<td>Obrigações de prova abertas na entrega</td>
+<td style="text-align: right;">Zero</td>
+</tr>
+<tr>
+<td>Exclusões de prova de regras críticas</td>
+<td style="text-align: right;">Zero</td>
+</tr>
+<tr>
+<td>Axiomas adicionais sem autorização</td>
+<td style="text-align: right;">Zero</td>
+</tr>
+</tbody>
+</table>
+<p>Esses valores devem ser calibrados depois da primeira rodada de
+medições, considerando o tamanho real das unidades de negócio.</p>
+<h2 id="83-estratégia-de-evolução">8.3. Estratégia de evolução</h2>
+<h3 id="fase-1--domínio-experimental">Fase 1 — Domínio experimental</h3>
+<p><strong>Recomendo iniciar agora.</strong></p>
+<ul>
+<li>Manter o produto atual em Rust.</li>
+<li>Estudar AnTT independentemente.</li>
+<li>Completar a especificação do rodízio.</li>
+<li>Identificar lacunas mediante contraexemplos.</li>
+<li>Preparar futuramente um ambiente Linux x86-64 para verificação.</li>
+</ul>
+<h3 id="fase-2--laboratório-verificável">Fase 2 — Laboratório
+verificável</h3>
+<ul>
+<li>Concluir os cinco exercícios.</li>
+<li>Registrar os contratos aprovados.</li>
+<li>Criar implementações de referência independentes.</li>
+<li>Medir o custo total de desenvolvimento.</li>
+<li>Avaliar alterações nas regras de negócio.</li>
+<li>Realizar revisão independente das especificações.</li>
+</ul>
+<h3 id="fase-3--piloto-isolado">Fase 3 — Piloto isolado</h3>
+<p>Somente após superar os impedimentos de maturidade e confiança.</p>
+<p>Escolher uma unidade de negócio pura, com poucas dependências
+externas e resultados determinísticos. Executar as implementações em
+paralelo com dados sintéticos e comparar seus resultados.</p>
+<h3 id="fase-4--decisão-de-migração">Fase 4 — Decisão de migração</h3>
+<p>Considerar a substituição progressiva de componentes somente depois
+de demonstradas:</p>
+<ul>
+<li>Correção funcional.</li>
+<li>Sustentabilidade da cadeia de ferramentas.</li>
+<li>Compatibilidade operacional.</li>
+<li>Desempenho aceitável.</li>
+<li>Capacidade de manutenção.</li>
+<li>Reversibilidade.</li>
+<li>Aprovação humana e revisão independente.</li>
+</ul>
+<p>A adoção incremental dentro de um conjunto existente de crates Rust
+permanece uma questão aberta reconhecida pelo próprio fabricante.</p>
+<p><strong>Fonte:</strong> [R1], <em>Open questions</em>, item
+<em>Incremental adoption</em>.</p>
+<h2 id="84-o-que-a-fábrica-pode-aproveitar-imediatamente">8.4. O que a
+fábrica pode aproveitar imediatamente</h2>
+<p>Mesmo que Rattle nunca alcance maturidade suficiente para substituir
+Rust, o estudo já oferece um método de engenharia aproveitável.</p>
+<table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>Aplicação imediata na fábrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Especificação anterior ao código</td>
+<td>Formalizar a regra antes da implementação</td>
+</tr>
+<tr>
+<td>Pré-condições explícitas</td>
+<td>Registrar quais entradas são válidas</td>
+</tr>
+<tr>
+<td>Pós-condições explícitas</td>
+<td>Definir exatamente o resultado esperado</td>
+</tr>
+<tr>
+<td>Invariantes</td>
+<td>Registrar o que jamais pode deixar de valer</td>
+</tr>
+<tr>
+<td>Lemas</td>
+<td>Reutilizar propriedades demonstradas</td>
+</tr>
+<tr>
+<td>Contraexemplos</td>
+<td>Procurar implementações erradas que ainda satisfaçam a
+especificação</td>
+</tr>
+<tr>
+<td>Testes de mutação</td>
+<td>Confirmar que os controles detectam defeitos</td>
+</tr>
+<tr>
+<td>Base de confiança</td>
+<td>Identificar dependências e hipóteses externas</td>
+</tr>
+<tr>
+<td>Revisão da especificação</td>
+<td>Manter a decisão de negócio sob controle humano</td>
+</tr>
+</tbody>
+</table>
+<p>Essas práticas são coerentes com as orientações da própria skill
+oficial, especialmente [LG], itens 1, 3, 5, 7 e 12.</p>
+<hr />
+<h1 id="conclusão">Conclusão</h1>
+<table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estudar Rattle</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td>Estudar AnTT</td>
+<td><strong>Sim, prioritariamente</strong></td>
+</tr>
+<tr>
+<td>Continuar o ensaio do rodízio</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td>Preparar laboratório Linux x86-64</td>
+<td><strong>Sim, em etapa autorizada</strong></td>
+</tr>
+<tr>
+<td>Substituir Rust atualmente</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Utilizar Rattle em produção atualmente</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Incorporar especificações matemáticas ao método da fábrica</td>
+<td><strong>Sim</strong></td>
+</tr>
+</tbody>
+</table>
+<p>O maior ganho potencial para o useHBN está na capacidade de exigir
+que uma IA apresente, juntamente com sua implementação, uma demonstração
+verificável de que cumpriu a regra aprovada.</p>
+<p>O ensaio do rodízio já ilustra por que isso importa. A implementação
+de seleção procura a primeira empresa apta, mas seu contrato permite
+resultados que violam essa intenção. Um verificador matemático só poderá
+exigir aquilo que estiver efetivamente declarado.</p>
+<p><strong>A competência estratégica da fábrica será saber especificar,
+demonstrar e revisar a regra correta.</strong> Rattle e AnTT são
+candidatos promissores para desenvolver essa competência.</p>
+<hr />
+<p><strong>Registro da entrega:</strong> versão ativa e BOOT conferidos
+por leitura. Documentação, skills, referências, exemplos, biblioteca e
+arquivos-fonte dos três ensaios examinados. Nenhum arquivo gravado ou
+alterado. Nenhum programa compilado, executado ou verificado por máquina
+nesta sessão. Nenhum registro Git ou publicação realizado.</p>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

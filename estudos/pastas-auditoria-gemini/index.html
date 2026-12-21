@@ -1,0 +1,1086 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Auditoria da proposta r1 · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Auditoria da proposta r1</h1><p><em>Gemini (Google) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><h2 id="1-veredito">1. VEREDITO</h2>
+<p><strong>PRONTO COM AJUSTES</strong> — A espinha dorsal da r1 (pasta
+única visível, livro-razão como âncora de ordem, isolamento por papel e
+exúvia criptograficamente encadeada ao Glacier) é sólida, mas exige
+ajustes estruturais antes da decisão: desempate sub-segundo atômico nos
+nomes, particionamento temporal raso para escala diária, alinhamento sem
+duplicidade à corrente P2, trava técnica de leitura/escrita no nível do
+sistema operacional e vocabulário canônico único em inglês para
+viabilizar adoção mundial.</p>
+<p><em>(Escopo avaliável: auditoria baseada estritamente no texto da r1.
+Não são avaliáveis aqui — por não constarem no texto — a mecânica
+interna do módulo Passagem de bastão citado em 3.2, o formato exato já
+decidido das linhas/assinaturas do módulo Livro-razão, o conteúdo das 6
+subpastas omitidas das 28 de <code>.hbn/</code> no Credenciamento e a
+taxa diária de escrita atual da fábrica além dos totais acumulados de
+359 mensagens e 1.103 entradas).</em></p>
+<hr />
+<h2 id="2-padrão-de-data-e-nome">2. PADRÃO DE DATA E NOME</h2>
+<h3 id="21-avaliação-das-alternativas-em-escala-global">2.1 Avaliação
+das alternativas em escala global</h3>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Ordem cronológica global (fusos/horário de verão)</th>
+<th>Ordem intra-segundo (milhares/dia)</th>
+<th>Criação paralela sem trava central</th>
+<th>Legibilidade humana (P13/P14)</th>
+<th>Segurança multiplataforma (Win/macOS/Linux)</th>
+<th>Diagnóstico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A (r1)</strong>
+<code>AAAAMMDDTHHMMSSZ-autor-assunto</code></td>
+<td>Sim (UTC)</td>
+<td><strong>Falha</strong> (ordena por
+<code>autor</code>/<code>assunto</code> dentro do mesmo segundo;
+<code>-2</code> falha)</td>
+<td><strong>Falha</strong> (corrida TOCTOU no <code>-2</code>,
+<code>-3</code>)</td>
+<td>Alta</td>
+<td>Boa (se ASCII restrito)</td>
+<td>Base certa, insuficiente em rajadas paralelas</td>
+</tr>
+<tr>
+<td><strong>B</strong> <code>AAAAMMDD-HHMMSS-...</code> (local)</td>
+<td><strong>Falha</strong> (ambíguo entre países e volta 1h no fim do
+horário de verão)</td>
+<td>Falha</td>
+<td>Falha</td>
+<td>Alta</td>
+<td>Boa</td>
+<td>Rejeitada para padrão mundial</td>
+</tr>
+<tr>
+<td><strong>C</strong> Com milissegundos puros</td>
+<td>Sim</td>
+<td>Parcial (empata no mesmo <code>ms</code> em máquinas multicore)</td>
+<td>Parcial</td>
+<td>Média-Alta</td>
+<td>Cuidado: ISO exige separador decimal; evitar <code>.</code> extra no
+tronco</td>
+<td>Útil se combinada com sufixo atômico curto</td>
+</tr>
+<tr>
+<td><strong>D</strong> ULID puro (<code>01JFM...</code>)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Nula</strong> (viola P13 em <code>ls</code>)</td>
+<td>Alta</td>
+<td>Rejeitada como prefixo único</td>
+</tr>
+<tr>
+<td><strong>E</strong> Sequencial do livro
+(<code>000123-...</code>)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Falha</strong> (exige lock global no livro antes de criar
+qualquer arquivo)</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Inviável para rascunhos e entregas paralelas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Duas falhas técnicas críticas da regra de colisão
+<code>-2</code>, <code>-3</code> proposta na r1:</strong></p>
+<ol type="1">
+<li><strong>Quebra de ordenação ASCII</strong>: em
+<code>20261221T043000Z-opus-teste.md</code> vs
+<code>20261221T043000Z-opus-teste-2.md</code>, o caractere
+<code>-</code> (ASCII <code>45</code>) vem <strong>antes</strong> de
+<code>.</code> (ASCII <code>46</code>). Logo, <code>teste-10.md</code>
+&lt; <code>teste-2.md</code> &lt; <code>teste.md</code> — a listagem
+inverte a ordem real.</li>
+<li><strong>Embaralhamento intra-segundo sem colisão</strong>: se
+<code>opus</code> gera 3 arquivos no mesmo segundo (<code>.100s</code>
+<code>testar</code>, <code>.400s</code> <code>assinar</code>,
+<code>.800s</code> <code>empacotar</code>), não há colisão de nome, mas
+<code>ls</code> ordena alfabeticamente (<code>assinar</code> →
+<code>empacotar</code> → <code>testar</code>), destruindo a sequência
+causal. Além disso, dois processos verificando existência
+simultaneamente sofrem condição de corrida (<em>TOCTOU</em>).</li>
+</ol>
+<h3
+id="22-restrições-reais-de-sistemas-de-arquivos-windows-ntfs-macos-apfs-linux-ext4xfs">2.2
+Restrições reais de sistemas de arquivos (Windows NTFS, macOS APFS,
+Linux ext4/XFS)</h3>
+<ul>
+<li><strong>Caixa (Case-insensitivity)</strong>: Windows e macOS
+(padrão) tratam <code>Arquivo.md</code> e <code>arquivo.md</code> como o
+mesmo arquivo; Linux trata como dois. Repositórios Git quebram entre SOs
+se houver variação de caixa.</li>
+<li><strong>Normalização Unicode (NFC vs NFD)</strong>: macOS decompõe
+acentos em bytes diferentes do Linux/Windows (<code>ç</code> →
+<code>c</code> + <code>\u0327</code>), corrompendo comparações de hash
+de caminho no livro-razão e no Git.</li>
+<li><strong>Caracteres proibidos e nomes reservados
+(Win32/NTFS)</strong>: proibidos <code>&lt; &gt; : " / \ | ? *</code>,
+bytes <code>0x00–0x1F</code>, espaço ou ponto no fim do nome, e nomes
+reservados (<code>CON</code>, <code>PRN</code>, <code>AUX</code>,
+<code>NUL</code>, <code>COM1–9</code>, <code>LPT1–9</code>, mesmo com
+extensão).</li>
+<li><strong>Limites de tamanho</strong>: <code>NAME_MAX</code> é 255
+bytes no <code>ext4</code> (mas apenas <strong>143 bytes</strong> em
+diretórios Linux criptografados com
+<code>fscrypt</code>/<code>eCryptfs</code>), e <code>MAX_PATH</code>
+padrão corporativo no Windows ainda é <strong>260 caracteres</strong> (e
+100 bytes no cabeçalho POSIX <code>ustar</code> clássico).</li>
+</ul>
+<h3 id="23-formato-final-recomendado">2.3 Formato final recomendado</h3>
+<pre class="text"><code>AAAAMMDDTHHMMSSZ-mmmrr-&lt;autor&gt;-&lt;assunto&gt;.&lt;ext&gt;
+Exemplo: 20261221T043000Z-142a0-titular-decisao-p14.md</code></pre>
+<p><strong>Regras normativas exatas:</strong></p>
+<ol type="1">
+<li><strong>Campo 1 (<code>AAAAMMDDTHHMMSSZ</code>, 16 bytes)</strong>:
+UTC estrito em ISO 8601 básico válido (<code>T</code> e <code>Z</code>
+são as únicas letras maiúsculas permitidas em todo o nome). Fuso local
+vai dentro do arquivo e do <code>livro.jsonl</code>.</li>
+<li><strong>Campo 2 (<code>mmmrr</code>, 5 bytes)</strong>:
+<code>mmm</code> = milissegundo UTC (<code>000</code>–<code>999</code>);
+<code>rr</code> = 2 caracteres base36 minúsculos (<code>[0-9a-z]</code>,
+1.296 posições por milissegundo), iniciados por semente aleatória/ID de
+processo e incrementados monotonicamente no mesmo milissegundo. Na
+migração de legado sem <code>ms</code>, usar <code>00000</code>,
+<code>00001</code>…</li>
+<li><strong>Campo 3 (<code>&lt;autor&gt;</code>, 2 a 16 bytes)</strong>:
+regex <code>^[a-z][a-z0-9_]{1,15}$</code>, cadastrado em
+<code>roles/</code> (<code>papeis/</code>). <strong>Hífen proibido
+dentro de <code>&lt;autor&gt;</code></strong>: garante que os três
+primeiros <code>-</code> separem <code>data</code>,
+<code>desempate</code>, <code>autor</code> e <code>assunto</code> sem
+ambiguidade nem consulta externa (P14). Proibir nomes reservados do
+Windows (<code>con</code>, <code>prn</code>, <code>aux</code>,
+<code>nul</code>, <code>com1</code>..<code>9</code>,
+<code>lpt1</code>..<code>9</code>).</li>
+<li><strong>Campo 4 (<code>&lt;assunto&gt;</code>, 2 a 48
+bytes)</strong>: regex <code>^[a-z0-9]+(-[a-z0-9]+)*$</code>. Apenas
+ASCII 7-bit minúsculo, sem acentos, sem espaços, sem pontos
+internos.</li>
+<li><strong>Extensão (<code>.&lt;ext&gt;</code>, 2 a 12 bytes)</strong>:
+formatos abertos (P8), regex <code>^\.[a-z0-9]+(\.[a-z0-9]+)?$</code>
+(ex.: <code>.md</code>, <code>.jsonl</code>, <code>.tar.zst</code>,
+<code>.md.sig</code>).</li>
+<li><strong>Teto absoluto do nome</strong>: <strong>≤ 100 bytes</strong>
+(<code>16 + 1 + 5 + 1 + 16 + 1 + 48 + 12 = 100</code>), cabendo com
+folga em <code>MAX_PATH=260</code> do Windows, <code>ustar</code> e
+<code>fscrypt</code>.</li>
+<li><strong>Regra de colisão atômica</strong>: abrir arquivo sempre com
+<code>O_CREAT | O_EXCL</code> (<code>create_new(true)</code> em Rust).
+Se retornar <code>EEXIST</code> no mesmo <code>ms</code>, incrementar
+<code>rr</code> (<code>a0</code> → <code>a1</code>) e tentar novamente;
+se esgotar <code>zz</code>, aguardar o próximo milissegundo. Ordem
+canônica oficial permanece sendo o número sequencial no
+<code>livro.jsonl</code>.</li>
+</ol>
+<hr />
+<h2 id="3-estrutura-de-pastas">3. ESTRUTURA DE PASTAS</h2>
+<h3 id="31-avaliação-pasta-a-pasta-da-proposta-r1">3.1 Avaliação pasta a
+pasta da proposta r1</h3>
+<table>
+<thead>
+<tr>
+<th>Item na r1</th>
+<th>Avaliação</th>
+<th>Problema / Ajuste necessário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEIA-ME.md</code></td>
+<td><strong>Manter</strong> (<code>README.md</code>)</td>
+<td>Deve incluir receita curta (20 linhas) de verificação criptográfica
+independente sem a ferramenta original (P14).</td>
+</tr>
+<tr>
+<td><code>estado.md</code></td>
+<td><strong>Manter</strong> (<code>status.md</code>)</td>
+<td>Deve estampar na 1ª linha o nº e o <code>sha256</code> da última
+entrada do livro lida, evitando leitura silenciosa de estado
+defasado.</td>
+</tr>
+<tr>
+<td><code>livro/</code></td>
+<td><strong>Manter</strong> (<code>ledger/</code>)</td>
+<td><strong>Falta</strong> abrigar explicitamente o <em>documento de
+criação (gênese)</em> do ciclo (citado em 3.3, mas sem pasta definida na
+árvore de 3).</td>
+</tr>
+<tr>
+<td><code>conversas/</code></td>
+<td><strong>Ajustar</strong> (<code>talks/</code>)</td>
+<td>Função única correta, mas exige subnível raso <code>AAAA-MM/</code>
++ <code>INDEX.md</code> gerado para não degradar com milhares de
+arquivos.</td>
+</tr>
+<tr>
+<td><code>regras/</code></td>
+<td><strong>Dividir</strong> (<code>rules/</code> +
+<code>specs/</code>)</td>
+<td><strong>Mistura duas funções de P2</strong>: <em>regras</em> são
+leis duradouras do domínio/projeto; <em>fichas</em> são ordens de
+trabalho discretas. Devem ficar separadas.</td>
+</tr>
+<tr>
+<td><code>fila/</code></td>
+<td><strong>Sobra como pasta mutável</strong></td>
+<td>Manter estado mutável em arquivos de <code>fila/</code> duplica o
+livro-razão e cria risco de dessincronização. As ordens imutáveis ficam
+em <code>specs/</code> (<code>fichas/</code>) e o estado da fila é
+<strong>gerado</strong> em <code>status.md</code>
+(<code>estado.md</code>) a partir do livro.</td>
+</tr>
+<tr>
+<td><code>entregas/&lt;papel&gt;/</code></td>
+<td><strong>Ajustar</strong>
+(<code>deliveries/&lt;papel&gt;/</code>)</td>
+<td>Exige subnível <code>AAAA-MM/</code> e regra explícita: guarda
+manifestos, relatórios, patches e artefatos de protocolo — <strong>nunca
+cópia duplicada da árvore de código do produto</strong> (que vive no Git
+do projeto via worktree P6).</td>
+</tr>
+<tr>
+<td><code>recibos/</code></td>
+<td><strong>Ajustar</strong> (<code>receipts/</code>)</td>
+<td>Exige subnível <code>AAAA-MM/</code> (ou <code>AAAA-MM-DD/</code>
+acima de 1.000/dia). Todo recibo deve amarrar hashes de
+<code>regra</code>, <code>ficha</code>, <code>commit/entrega</code> e
+<code>prova</code> (P2).</td>
+</tr>
+<tr>
+<td><code>papeis/</code></td>
+<td><strong>Manter</strong> (<code>roles/</code>)</td>
+<td>Um arquivo declarativo por participante (estilo
+<code>/etc/sudoers.d/</code>), proibindo edição por IAs.</td>
+</tr>
+<tr>
+<td><code>rascunho/&lt;papel&gt;/</code></td>
+<td><strong>Ajustar</strong> (<code>scratch/&lt;papel&gt;/</code>)</td>
+<td>Exige <code>.gitignore</code> obrigatório bloqueando versionamento e
+exclusão explícita do pacote da exúvia.</td>
+</tr>
+<tr>
+<td><code>glacier/</code></td>
+<td><strong>Manter</strong> (<code>glacier/</code>)</td>
+<td>Guarda <code>index.jsonl</code> cumulativo (nunca os pacotes
+<code>.tar.zst</code>). Deve ser agnóstico de nuvem/fornecedor
+(P8/P14).</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td><strong>Completar</strong> (<code>config/</code>)</td>
+<td>Deve conter <code>protocol.toml</code>, <code>keys/</code> (chaves
+públicas ativas e históricas — nunca privadas) e <code>schemas/</code>
+(esquema aberto do livro/selo para P14). <strong>Retirar</strong>
+segredos reais do workspace (não depender apenas de lista de
+bloqueio).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O que faltou na r1:</strong></p>
+<ol type="1">
+<li>Pasta explícita do <strong>documento de criação do ciclo</strong> →
+deve morar em <code>ledger/</code> (<code>livro/</code>).</li>
+<li>Destino das <strong>fichas / ordens de trabalho (P2 e 3.2)</strong>
+separado das regras permanentes → <code>specs/</code>
+(<code>fichas/</code>), absorvendo a função de <code>fila/</code> sem
+mutação manual.</li>
+<li>Diretório <code>config/schemas/</code> e <code>config/keys/</code>
+para autossuficiência de auditoria em décadas (P14).</li>
+</ol>
+<h3
+id="32-comparação-com-fhs-30-xdg-e-convenções-de-repositóriosauditoria">3.2
+Comparação com FHS 3.0, XDG e convenções de repositórios/auditoria</h3>
+<table>
+<thead>
+<tr>
+<th>Função arquitetural</th>
+<th>Linux FHS 3.0</th>
+<th>XDG Base Dir</th>
+<th>Convenções Repo / Auditoria</th>
+<th>Proposta Final <code>hbn/</code> (EN canônico / <em>equivalente
+PT</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuração estática e esquemas</td>
+<td><code>/etc</code></td>
+<td><code>XDG_CONFIG_HOME</code></td>
+<td><code>.git/config</code>, JSON Schema</td>
+<td><code>hbn/config/</code> (<code>protocol.toml</code>,
+<code>keys/</code>, <code>schemas/</code>)</td>
+</tr>
+<tr>
+<td>Identidades e permissões (ACL)</td>
+<td><code>/etc/passwd</code>, <code>/etc/sudoers.d</code></td>
+<td>—</td>
+<td><code>CODEOWNERS</code>, OPA policies</td>
+<td><code>hbn/roles/</code> (<em><code>papeis/</code></em>)</td>
+</tr>
+<tr>
+<td>Leis e contratos normativos</td>
+<td><code>/usr/share</code> (imutável no ciclo)</td>
+<td><code>XDG_DATA_DIRS</code></td>
+<td><code>docs/adr/</code>, RFCs</td>
+<td><code>hbn/rules/</code> (<em><code>regras/</code></em>)</td>
+</tr>
+<tr>
+<td>Ordens de trabalho escopadas</td>
+<td><code>/var/spool</code> (entrada imutável)</td>
+<td><code>XDG_DATA_HOME</code></td>
+<td>Specs / Work Orders (P2)</td>
+<td><code>hbn/specs/</code> (<em><code>fichas/</code></em>)</td>
+</tr>
+<tr>
+<td>Registro imutável de auditoria</td>
+<td><code>/var/log/audit</code></td>
+<td><code>XDG_STATE_HOME</code></td>
+<td>Certificate Transparency, Sigstore</td>
+<td><code>hbn/ledger/</code> (<em><code>livro/</code></em>: gênese +
+<code>ledger.jsonl</code> + <code>seals/</code>)</td>
+</tr>
+<tr>
+<td>Deliberações humanas e IAs</td>
+<td><code>/var/mail</code> (Maildir imutável)</td>
+<td><code>XDG_DATA_HOME</code></td>
+<td>Mailing lists / RFC threads</td>
+<td><code>hbn/talks/AAAA-MM/</code>
+(<em><code>conversas/</code></em>)</td>
+</tr>
+<tr>
+<td>Área isolada por participante</td>
+<td><code>/home/&lt;user&gt;</code></td>
+<td>—</td>
+<td>Per-agent outbox</td>
+<td><code>hbn/deliveries/&lt;role&gt;/AAAA-MM/</code>
+(<em><code>entregas/</code></em>)</td>
+</tr>
+<tr>
+<td>Atestados e provas verificáveis</td>
+<td><code>/var/lib</code> (evidências)</td>
+<td><code>XDG_DATA_HOME</code></td>
+<td>SLSA / in-toto attestations</td>
+<td><code>hbn/receipts/AAAA-MM/</code>
+(<em><code>recibos/</code></em>)</td>
+</tr>
+<tr>
+<td>Catálogo de arquivo frio/profundo</td>
+<td><code>/var/backups</code> (catálogo)</td>
+<td>—</td>
+<td>OAIS Archival Info Package (AIP)</td>
+<td><code>hbn/glacier/index.jsonl</code></td>
+</tr>
+<tr>
+<td>Projeção gerada do estado vivo</td>
+<td><code>/proc</code>, <code>/run</code></td>
+<td><code>XDG_CACHE_HOME</code></td>
+<td>Materialized view (CQRS)</td>
+<td><code>hbn/status.md</code> (<em><code>estado.md</code></em>) +
+<code>talks/INDEX.md</code></td>
+</tr>
+<tr>
+<td>Trabalho temporário descartável</td>
+<td><code>/tmp</code></td>
+<td><code>XDG_RUNTIME_DIR</code></td>
+<td><code>.git/worktrees</code> temporário</td>
+<td><code>hbn/scratch/&lt;role&gt;/</code>
+(<em><code>rascunho/</code></em>, fora do Git e do Glacier)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-árvore-final-mínima-e-árvore-completa">3.3 Árvore final
+mínima e árvore completa</h3>
+<p><em>(Exibidas com os nomes globais recomendados na Pergunta 2 e
+equivalentes em português entre colchetes; apenas um idioma fixo existe
+no disco).</em></p>
+<p><strong>Árvore Mínima (projeto pequeno: 1 titular + 1 IA, ciclo
+1):</strong></p>
+<pre class="text"><code>hbn/
+  README.md                 # [LEIA-ME.md]
+  status.md                 # [estado.md] inclui fila ativa derivada do livro
+  config/
+    protocol.toml
+    keys/
+      titular.pub
+    schemas/
+      ledger-v1.schema.json
+  roles/                    # [papeis/]
+    titular.toml
+    opus.toml
+  ledger/                   # [livro/]
+    20261221T043000Z-000a0-titular-genesis-cycle-0001.md
+    20261221T043000Z-000a0-titular-genesis-cycle-0001.md.sig
+    ledger.jsonl
+    seals/
+  rules/                    # [regras/]
+  specs/                    # [fichas/]
+  talks/                    # [conversas/]
+    INDEX.md
+  deliveries/               # [entregas/]
+    opus/
+  receipts/                 # [recibos/]
+  glacier/
+    index.jsonl
+  scratch/                  # [rascunho/]
+    .gitignore
+    opus/</code></pre>
+<p><strong>Árvore Completa (escala corporativa: múltiplas IAs, múltiplos
+ciclos, milhares de eventos/dia):</strong></p>
+<pre class="text"><code>hbn/
+  README.md
+  status.md
+  config/
+    protocol.toml
+    keys/
+      titular-2026.pub
+      titular-2025-revoked.pub      # chaves históricas preservadas para validar selos antigos
+      hbn-gate.pub
+    schemas/
+      ledger-v1.schema.json
+      seal-v1.schema.json
+      glacier-v1.schema.json
+  roles/
+    titular.toml
+    opus.toml
+    codex.toml
+    astra.toml
+    gemini.toml
+  ledger/
+    20261221T043000Z-000a0-titular-genesis-cycle-0004.md
+    20261221T043000Z-000a0-titular-genesis-cycle-0004.md.sig
+    ledger.jsonl
+    seals/
+      20261221T235959Z-901a0-titular-seal-daily-0004-01.json
+      20261231T235959Z-999z9-titular-seal-close-0004.json
+  rules/
+    20261001T120000Z-010a0-titular-regra-calculo-saldo.md
+  specs/
+    20261221T050000Z-110b2-titular-ficha-0142-validacao-cpf.md
+  talks/
+    INDEX.md
+    2026-12/
+      20261221T043000Z-142a0-opus-t0042-ask-p14-redacao.md
+      20261221T044500Z-008b1-titular-t0042-ans-p14-redacao.md
+      20261221T044600Z-511c0-titular-t0042-dec-p14-redacao.md
+  deliveries/
+    opus/
+      2026-12/
+    codex/
+      2026-12/
+    gemini/
+      2026-12/
+  receipts/
+    2026-12/                        # (ou 2026-12-21/ em fábricas com &gt;1.000 recibos/dia)
+      20261221T060000Z-330c1-ferramenta-recibo-ficha-0142.json
+  glacier/
+    index.jsonl
+  scratch/
+    .gitignore
+    opus/
+    codex/
+    gemini/</code></pre>
+<hr />
+<h2 id="4-perguntas-e-respostas-na-mesma-pasta">4. PERGUNTAS E RESPOSTAS
+NA MESMA PASTA</h2>
+<h3 id="41-avaliação-e-risco-em-escala">4.1 Avaliação e risco em
+escala</h3>
+<ul>
+<li><strong>Acerto conceitual</strong>: manter pergunta, resposta e
+decisão juntas evita árvores temáticas subjetivas e preserva a leitura
+causal.</li>
+<li><strong>Risco real em pasta plana única</strong>:
+<ul>
+<li><strong>Degradação de SO e Git</strong>: acima de ~5.000–10.000
+arquivos no mesmo diretório, <code>readdir()</code>/<code>stat()</code>
+em IDEs, terminais e <code>git commit</code> (reescrita repetida de um
+único objeto <em>tree</em> gigante no Git) degradam severamente.</li>
+<li><strong>Explosão de contexto de IA</strong>: listar 30.000 nomes
+consome megabytes de janela de contexto apenas com <code>ls</code>.</li>
+<li><strong>Entrelaçamento de tópicos</strong>: quando 5 IAs fazem
+perguntas simultâneas, os arquivos deixam de ser vizinhos imediatos
+(<code>P1, P2, P3, R2, P4, R1</code>).</li>
+<li><strong>Perguntas esquecidas</strong>: numa lista plana gigante, uma
+pergunta aberta do <em>Entreviste-me</em> (P5) some visualmente em
+minutos sob novos arquivos.</li>
+</ul></li>
+</ul>
+<h3
+id="42-solução-sem-árvores-profundas-máximo-1-subnível-determinístico">4.2
+Solução sem árvores profundas (máximo 1 subnível determinístico)</h3>
+<ol type="1">
+<li><strong>Particionamento temporal raso de 1 único nível
+(<code>talks/AAAA-MM/</code>)</strong>:
+<ul>
+<li>O subdiretório é função pura dos 6 primeiros dígitos do arquivo
+(<code>202612...</code> → <code>2026-12/</code>). Zero decisão humana de
+categorização, máximo de 12 subpastas por ano, e qualquer pasta
+permanece na faixa saudável de centenas a poucos milhares de arquivos
+(conversas de alta frequência máquina-máquina não são deliberação:
+pertencem a <code>scratch/</code> ou <code>receipts/</code>).</li>
+</ul></li>
+<li><strong>Identificador fixo de tópico (<code>tNNNN</code>) + tipo
+(<code>ask</code> / <code>ans</code> / <code>dec</code>) no início do
+<code>&lt;assunto&gt;</code></strong>:
+<ul>
+<li>Formato do assunto:
+<code>&lt;topico_id&gt;-&lt;tipo&gt;-&lt;resumo&gt;</code> (ex.:
+<code>t0042-ask-p14-redacao</code>, <code>t0042-ans-p14-redacao</code>,
+<code>t0042-dec-p14-redacao</code>).</li>
+<li><code>ls talks/2026-12/</code> mostra a linha do tempo completa do
+mês; <code>ls talks/*/*-t0042-*</code> isola instantaneamente toda a
+conversa <code>t0042</code> em ordem cronológica mesmo se a resposta
+ocorrer na virada do mês.</li>
+</ul></li>
+<li><strong>Cabeçalho mínimo de 4 linhas dentro de cada
+arquivo</strong>:
+<ul>
+<li><code>topico: t0042</code>, <code>tipo: ask|ans|dec</code>,
+<code>responde_sha256: &lt;hash da pergunta&gt;</code> e
+<code>data_local: 2026-12-21T01:45:00-03:00</code>. Arquivos
+<strong>nunca são editados após criados</strong> (imutabilidade de hash
+no livro).</li>
+</ul></li>
+<li><strong>Índice gerado (<code>talks/INDEX.md</code>)</strong>:
+<ul>
+<li>Gerado automaticamente a partir do <code>ledger.jsonl</code>, com
+duas tabelas: <strong>(1) Perguntas Abertas aguardando o
+titular</strong> (garantindo P5 / Entreviste-me visível no topo) e
+<strong>(2) Tópicos do ciclo</strong> agrupando links
+<code>pergunta → resposta → decisão (linha do livro)</code>.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="5-leitura-e-escrita-das-ias">5. LEITURA E ESCRITA DAS IAs</h2>
+<h3 id="51-avaliação-das-regras-da-r1">5.1 Avaliação das regras da
+r1</h3>
+<ul>
+<li><strong>Falha 1</strong>: <em>"Hoje isso é regra escrita; a trava
+técnica entra na fila"</em> depende de obediência voluntária do modelo.
+Alucinação, script defeituoso ou <em>prompt injection</em> em arquivo
+lido permite à IA sobrescrever <code>livro.jsonl</code>, apagar a raiz
+ou forjar entregas de outro papel.</li>
+<li><strong>Falha 2</strong>: listar caminhos de segredos em
+<code>hbn/config/</code> enquanto os arquivos existem com permissão de
+leitura no mesmo disco funciona como um <strong>mapa de alvos</strong>
+caso o processo da IA tenha acesso ao VFS. Chaves privadas e segredos
+não podem existir no espaço de nomes visível pelo processo da IA.</li>
+<li><strong>Falha 3</strong>: exigir escrita no livro <em>"por meio da
+ferramenta"</em> não impede escrita direta se a IA rodar com o mesmo
+usuário do SO que é dono de <code>hbn/livro/</code>.</li>
+</ul>
+<h3
+id="52-arquitetura-de-trava-técnica-objetiva-e-simples-4-camadas-independentes">5.2
+Arquitetura de trava técnica objetiva e simples (4 camadas
+independentes)</h3>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Mecanismo técnico simples</th>
+<th>O que impede fisicamente (sem depender da IA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Identidade no SO (UID separado)</strong></td>
+<td><code>titular</code> e o serviço <code>hbn-gate</code> são donos
+(<code>0755</code>/<code>0644</code>) da raiz, do código vivo e de
+<code>hbn/{config,roles,ledger,rules,specs,talks,receipts,glacier}</code>.
+Cada IA roda sob usuário sem privilégio <code>hbn_&lt;papel&gt;</code>,
+dono apenas de <code>deliveries/&lt;papel&gt;/</code> e
+<code>scratch/&lt;papel&gt;/</code>.</td>
+<td>Qualquer <code>mkdir</code>, <code>rm</code> ou escrita na raiz do
+projeto, em <code>hbn/</code> ou na entrega de outra IA falha no kernel
+com <code>EACCES</code>.</td>
+</tr>
+<tr>
+<td><strong>2. Montagem <code>ro</code> + máscara de segredos (Sandbox
+VFS)</strong></td>
+<td>Wrapper de 20 linhas ao invocar a IA (<code>bwrap</code>/mount
+namespace no Linux; <code>sandbox-exec</code> Seatbelt ou container leve
+no macOS; WSL2/ACL restrita no Windows): monta projeto +
+<code>hbn/</code> em <strong>somente leitura (<code>ro</code>)</strong>,
+abre escrita (<code>rw</code>) <strong>apenas</strong> em
+<code>deliveries/&lt;papel&gt;/</code>,
+<code>scratch/&lt;papel&gt;/</code> e na <em>worktree</em> isolada da
+ficha ativa (P6), e monta <code>tmpfs</code>
+vazio/<code>/dev/null</code> sobre qualquer caminho sensível.</td>
+<td>Mesmo um binário arbitrário executado pela IA vê sistema de arquivos
+somente leitura (<code>EROFS</code>) fora da sua caixa e vê 0 bytes nos
+caminhos sensíveis.</td>
+</tr>
+<tr>
+<td><strong>3. Porta estreita (<code>hbn-gate</code>) para Livro e
+Conversas</strong></td>
+<td>A IA não tem permissão de escrita em <code>ledger/</code> nem
+<code>talks/</code>. Ela submete intenção via socket local / CLI
+<code>hbn-gate</code> (rodando sob UID <code>hbn_gate</code>). O gate
+consulta <code>roles/&lt;papel&gt;.toml</code>, valida formato/tamanho,
+gera carimbo UTC + hash encadeado sob <code>flock</code> exclusivo +
+<code>fsync</code> e grava.</td>
+<td>Impossível adulterar timestamps, pular elos do
+<code>ledger.jsonl</code>, falsificar <code>&lt;autor&gt;</code> ou
+corromper linhas por escrita paralela.</td>
+</tr>
+<tr>
+<td><strong>4. Verificador pré-aceite
+(<code>hbn verify</code>)</strong></td>
+<td>Antes de aceitar qualquer entrega ou mesclar a cópia P6: (a) confere
+<code>git status</code> limpo na árvore viva; (b) valida
+<code>git diff --name-only</code> da worktree contra os caminhos
+permitidos na <code>ficha</code> em <code>specs/</code>; (c) proíbe
+symlinks escapando de <code>deliveries/</code>; (d) recalcula toda a
+cadeia de hashes e assinaturas de <code>ledger/</code>.</td>
+<td>Mesmo em máquina sem sandbox de kernel, qualquer entrega fora de
+escopo é rejeitada automaticamente antes de tocar o código vivo
+(P5/P6).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-exúvia-glacier-e-deep-freeze">6. EXÚVIA, GLACIER E DEEP
+FREEZE</h2>
+<h3 id="61-avaliação-do-fluxo-proposto">6.1 Avaliação do fluxo
+proposto</h3>
+<ul>
+<li><strong>Acertos</strong>: selo criptográfico do ciclo fechado,
+conferência antes da limpeza local (P1) e encadeamento da linha 1 do
+livro novo ao selo final do livro antigo.</li>
+<li><strong>Lacunas que precisam ser fechadas na especificação</strong>:
+<ol type="1">
+<li><strong>Definir exatamente o que FICA vivo no disco após a
+exúvia</strong>: não basta apenas o documento de criação. Precisam
+permanecer vivos (e listados com <code>sha256</code> no documento de
+criação): <code>config/</code> (incluindo <strong>todas as chaves
+públicas históricas</strong> para validar ciclos passados),
+<code>roles/</code> ativos, <code>rules/</code> vigentes,
+<code>specs/</code> ainda abertas e <code>glacier/index.jsonl</code>
+<strong>cumulativo de todos os ciclos <code>1..N-1</code></strong>. Saem
+para o pacote do ciclo: <code>ledger/</code> fechado,
+<code>talks/</code>, <code>deliveries/</code>, <code>receipts/</code> e
+<code>specs/</code> concluídas. <code>scratch/</code> é apagado e nunca
+arquivado.</li>
+<li><strong>Definir "pacote externo conferido" (P1 + P6)</strong>:
+formato aberto determinístico <code>ciclo-NNNN.tar.zst</code> (POSIX PAX
++ Zstandard RFC 8878) + <code>MANIFESTO-SHA256.txt</code> + assinatura
+destacada <code>.sig</code>. "Conferido" deve exigir <strong>mínimo 2
+destinos independentes</strong> e <strong>releitura completa dos bytes
+remotos com recálculo de SHA-256 + extração de teste do
+manifesto</strong> antes de remover os arquivos locais.</li>
+<li><strong>Tensão entre "descarte" (3.3) e "Nada é apagado (P1)"
+(4)</strong>: qualquer expurgo futuro (ex.: exigência legal de retenção)
+jamais pode ser silencioso; exige ordem assinada pelo titular no livro e
+registro permanente de baixa em <code>glacier/index.jsonl</code>.</li>
+</ol></li>
+</ul>
+<h3 id="62-formato-mínimo-do-índice-do-glacier-hbnglacierindexjsonl">6.2
+Formato mínimo do índice do Glacier
+(<code>hbn/glacier/index.jsonl</code>)</h3>
+<p>Arquivo <code>.jsonl</code> <strong>só-cresce</strong> (cada
+arquivamento, migração para Deep Freeze ou conferência periódica
+acrescenta uma linha; nunca sobrescreve):</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;schema&quot;</span><span class="fu">:</span> <span class="st">&quot;usehbn.glacier.v1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;evento&quot;</span><span class="fu">:</span> <span class="st">&quot;ARQUIVAMENTO_CICLO&quot;</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;registrado_em_utc&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-31T23:59:59Z&quot;</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ciclo&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;versao_protocolo&quot;</span><span class="fu">:</span> <span class="st">&quot;versao_4_0_0&quot;</span><span class="fu">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;periodo_utc&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;inicio&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-10-01T00:00:00Z&quot;</span><span class="fu">,</span> <span class="dt">&quot;fim&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-31T23:58:10Z&quot;</span><span class="fu">},</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;entradas_livro&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;primeira&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span> <span class="dt">&quot;ultima&quot;</span><span class="fu">:</span> <span class="dv">14820</span><span class="fu">,</span> <span class="dt">&quot;sha256_livro&quot;</span><span class="fu">:</span> <span class="st">&quot;9f86d081...&quot;</span><span class="fu">},</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;selo_fechamento&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;arquivo&quot;</span><span class="fu">:</span> <span class="st">&quot;20261231T235810Z-012a0-titular-seal-close-0001.json&quot;</span><span class="fu">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;sha256_selo&quot;</span><span class="fu">:</span> <span class="st">&quot;4b227777...&quot;</span><span class="fu">,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;chave_publica_id&quot;</span><span class="fu">:</span> <span class="st">&quot;titular-2026&quot;</span><span class="fu">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;algoritmo&quot;</span><span class="fu">:</span> <span class="st">&quot;ed25519&quot;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;pacote&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;nome&quot;</span><span class="fu">:</span> <span class="st">&quot;usehbn-credenciamento-ciclo-0001.tar.zst&quot;</span><span class="fu">,</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;formato&quot;</span><span class="fu">:</span> <span class="st">&quot;pax+zstd&quot;</span><span class="fu">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">52428800</span><span class="fu">,</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;sha256_pacote&quot;</span><span class="fu">:</span> <span class="st">&quot;e3b0c442...&quot;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;destinos&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;camada&quot;</span><span class="fu">:</span> <span class="st">&quot;glacier&quot;</span><span class="fu">,</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uri&quot;</span><span class="fu">:</span> <span class="st">&quot;s3://cofre-hbn-org/credenciamento/ciclo-0001.tar.zst&quot;</span><span class="fu">,</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;conferido_por_releitura_utc&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-31T23:59:30Z&quot;</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;camada&quot;</span><span class="fu">:</span> <span class="st">&quot;deep_freeze&quot;</span><span class="fu">,</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;uri&quot;</span><span class="fu">:</span> <span class="st">&quot;vault://midia-offline-cofre-02/credenciamento/ciclo-0001.tar.zst&quot;</span><span class="fu">,</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;imutavel_worm_ate&quot;</span><span class="fu">:</span> <span class="st">&quot;2036-12-31&quot;</span><span class="fu">,</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;conferido_por_releitura_utc&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-31T23:59:50Z&quot;</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;politica_retencao&quot;</span><span class="fu">:</span> <span class="st">&quot;permanente&quot;</span><span class="fu">,</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;assinatura_titular&quot;</span><span class="fu">:</span> <span class="st">&quot;ed25519:7a91c0...&quot;</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3
+id="63-formato-mínimo-do-documento-de-criação-hbnledgertimestamp-titular-genesis-cycle-nnnnmd">6.3
+Formato mínimo do Documento de Criação
+(<code>hbn/ledger/&lt;timestamp&gt;-titular-genesis-cycle-NNNN.md</code>)</h3>
+<p>Legível por humanos com <code>cat</code> (P13/P14) e determinístico
+para máquinas, acompanhado de <code>.md.sig</code>:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">schema:</span><span class="co"> usehbn.genesis.v1</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">projeto:</span><span class="co"> credenciamento</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">versao_protocolo:</span><span class="co"> versao_4_0_0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">ciclo:</span><span class="co"> 2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="an">criado_em_utc:</span><span class="co"> 2027-01-01T00:05:00Z</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="an">criado_em_local:</span><span class="co"> 2026-12-31T21:05:00-03:00</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="an">titular_chave_id:</span><span class="co"> titular-2026</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="an">ciclo_anterior:</span><span class="co"> 1</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="an">sha256_selo_anterior:</span><span class="co"> 4b227777...</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="an">sha256_pacote_glacier_anterior:</span><span class="co"> e3b0c442...</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu"># Documento de Criação — Ciclo 2</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Elo com o Ciclo Anterior</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Selo de fechamento citado: <span class="in">`20261231T235810Z-012a0-titular-seal-close-0001.json`</span> (<span class="in">`sha256: 4b227777...`</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Última entrada encerrada: <span class="in">`#14820`</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pacote conferido no Glacier (<span class="in">`index.jsonl`</span> linha 1): <span class="in">`sha256: e3b0c442...`</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>*(No Ciclo 1, esta seção registra `GENESE_INICIAL`, sem predecessor).*</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Manifesto de Arquivos Mantidos Vivos (SHA-256)</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Caminho relativo em <span class="in">`hbn/`</span> <span class="pp">|</span> SHA-256 <span class="pp">|</span> Entrada de origem <span class="pp">|</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`config/protocol.toml`</span> <span class="pp">|</span> <span class="in">`a1b2...`</span> <span class="pp">|</span> <span class="in">`ciclo-1#1`</span> <span class="pp">|</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`config/keys/titular-2026.pub`</span> <span class="pp">|</span> <span class="in">`c3d4...`</span> <span class="pp">|</span> <span class="in">`ciclo-1#1`</span> <span class="pp">|</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rules/20261001T120000Z-010a0-titular-regra-saldo.md`</span> <span class="pp">|</span> <span class="in">`e5f6...`</span> <span class="pp">|</span> <span class="in">`ciclo-1#42`</span> <span class="pp">|</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`glacier/index.jsonl`</span> <span class="pp">|</span> <span class="in">`7890...`</span> <span class="pp">|</span> <span class="in">`ciclo-1#14820`</span> <span class="pp">|</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Fatos e Decisões Vigentes Consolidados</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">ciclo-1#42</span><span class="co">]</span> Regra de cálculo de saldo: &quot;<span class="dt">&lt;</span><span class="kw">citação</span><span class="ot"> exata da decisão do titular</span><span class="dt">&gt;</span>&quot;</span></code></pre></div>
+<hr />
+<h2 id="7-diagnóstico-do-especialista">7. DIAGNÓSTICO DO
+ESPECIALISTA</h2>
+<p>As <strong>7 perguntas da r1 cobrem bem a operação cotidiana, mas não
+bastam</strong> para uma auditoria externa rigorosa (tribunal de contas,
+perícia de segurança ou retomada do sistema sem os autores dez anos
+depois — P14). Um auditor independente precisa encontrar <strong>em
+menos de 3 minutos</strong> mais estas <strong>6 respostas</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pergunta adicional obrigatória</th>
+<th>Onde o especialista encontra na hora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>8</strong></td>
+<td><strong><code>status.md</code> (<code>estado.md</code>) está
+sincronizado com o livro ou está defasado?</strong></td>
+<td>Cabeçalho da 1ª linha de <code>hbn/status.md</code>
+(`ultima_entrada: 1420</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td><strong>A quem pertencem as chaves que assinaram os selos e houve
+rotação/revogação?</strong></td>
+<td><code>hbn/config/keys/</code> (chaves públicas ativas e revogadas)
+cruzado com eventos <code>CHAVE_*</code> no <code>ledger.jsonl</code>.
+Sem isso, uma assinatura válida não prova autoria do titular (P5).</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td><strong>Qual commit/binário em produção corresponde a qual cadeia P2
+completa
+(<code>regra → ficha → código → prova → recibo</code>)?</strong></td>
+<td><code>hbn/receipts/</code> (campo obrigatório
+<code>git_commit</code> / <code>git_tree_sha256</code> em cada recibo) +
+seção "Versão Viva Selada" em <code>hbn/status.md</code>.</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td><strong>Quais perguntas estão abertas esperando o humano agora e
+quem está segurando o bastão?</strong></td>
+<td>Topo de <code>hbn/status.md</code> (bastões ativos com horário de
+início) e topo de <code>hbn/talks/INDEX.md</code> (perguntas abertas do
+Entreviste-me — P5).</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td><strong>Houve tentativas bloqueadas de escrita fora de escopo,
+incidentes ou voltas executadas (P6)?</strong></td>
+<td>Seção "Alertas e Voltas no Ciclo" em <code>hbn/status.md</code> +
+filtro por tipo <code>RECUSA_ESCOPO</code>, <code>INCIDENTE</code> e
+<code>VOLTA_P6</code> em <code>hbn/ledger/ledger.jsonl</code>.</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td><strong>Como confiro tudo do zero se a ferramenta <code>hbn</code>
+não existir mais daqui a 20 anos (P14)?</strong></td>
+<td><code>hbn/README.md</code> (algoritmo passo a passo com ferramentas
+POSIX padrão
+<code>sha256sum</code>/<code>openssl</code>/<code>ssh-keygen</code>) +
+<code>hbn/config/schemas/</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-as-cinco-perguntas-abertas-seção-5">8. AS CINCO PERGUNTAS
+ABERTAS (seção 5)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pergunta</th>
+<th>Recomendação</th>
+<th>Motivo direto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Nome da pasta na raiz</td>
+<td><strong>A — <code>hbn/</code></strong></td>
+<td>Curta (3 letras, padrão FHS como <code>etc</code>/<code>var</code>),
+visível (atende o titular e elimina a caixa-preta <code>.hbn/</code>),
+economiza caracteres no <code>MAX_PATH</code> do Windows e não colide
+com pastas de negócio (ao contrário de <code>protocolo/</code>, comum em
+sistemas públicos/jurídicos).</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Idioma dos nomes das pastas</td>
+<td><strong>B — Inglês desde já</strong> <em>(para nomes fixos de
+pastas; conteúdo humano no idioma local)</em></td>
+<td>O FHS só virou padrão mundial porque <code>/etc</code>,
+<code>/var/log</code> e <code>/tmp</code> são idênticos no mundo
+inteiro. Adotar português agora (A) força migração futura quebrando
+scripts e caminhos citados em livros antigos; apelidos/symlinks (C)
+quebram no Windows/Git e criam dois caminhos para o mesmo hash; escolha
+livre (D) destrói o diagnóstico universal. P13 é atendido pelo conteúdo,
+<code>README</code> local e mensagens da ferramenta em português.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Padrão de data</td>
+<td><strong>A evoluída (A+C) —
+<code>AAAAMMDDTHHMMSSZ-mmmrr-...</code></strong></td>
+<td>Mantém UTC ISO 8601 básico legível e livre de problemas de
+fuso/horário de verão (eliminando B), sem opacidade de ULID (D) nem
+bloqueio central do sequencial (E), enquanto o bloco
+<code>-mmmrr-</code> resolve a ordenação intra-segundo e elimina a
+corrida do sufixo <code>-2</code>.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Perguntas e respostas</td>
+<td><strong>D — <code>talks/AAAA-MM/</code> com arquivos vizinhos
+imutáveis + <code>INDEX.md</code> gerado</strong></td>
+<td>Mantém todas as virtudes de A (contexto vizinho e imutabilidade do
+SHA-256 de cada pergunta/resposta citada no livro). Um arquivo mutável
+por conversa (B) invalida hashes anteriores a cada append e gera
+conflito concorrente; pastas por tema (C) recriam árvores subjetivas. O
+único subnível <code>AAAA-MM/</code> resolve a escala sem
+taxonomia.</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>O livro</td>
+<td><strong>A — Um único <code>ledger.jsonl</code> por ciclo</strong>
+<em>(com selos parciais em <code>seals/</code>)</em></td>
+<td>A 1 KB/linha, mesmo 100.000 entradas pesam ~100 MB — varridos e
+verificados em &lt; 0,3s por Rust/<code>jq</code>, com cadeia linear
+simples sem costura frágil entre arquivos mensais (B). Um arquivo por
+entrada (C) esgota inodes e degrada o Git. Quando o ciclo cresce, a
+própria exúvia faz o corte limpo.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-riscos-do-mais-grave-ao-menos-grave">9. RISCOS (do mais grave
+ao menos grave)</h2>
+<ol type="1">
+<li><strong>[CRÍTICO] Falsa sensação de segurança por falta de trava no
+nível do SO</strong>: adiar a trava técnica ("entra na fila") permite
+que qualquer IA rodando com o UID do usuário edite
+<code>ledger.jsonl</code>, apague arquivos na raiz ou leia segredos
+listados em <code>config/</code>. <em>Mitigação</em>: sandbox
+<code>ro</code> + segredos fora do VFS + escrita no livro exclusiva via
+<code>hbn-gate</code> + <code>hbn verify</code> antes do aceite.</li>
+<li><strong>[ALTO] Corrupção ou bifurcação da corrente de hashes por
+escrita concorrente no <code>ledger.jsonl</code></strong>: duas chamadas
+simultâneas lendo o mesmo último hash quebram o encadeamento ou misturam
+bytes JSON. <em>Mitigação</em>: escritor único serializado com
+<code>flock</code> exclusivo, releitura do último hash sob lock e
+<code>fsync</code> a cada entrada.</li>
+<li><strong>[ALTO] Perda irreversível na Exúvia por conferência
+superficial ou omissão de chaves históricas</strong>: apagar o ciclo
+local após simples <code>exit 0</code> de rede, ou não manter
+<code>config/keys/</code> antigas e <code>glacier/index.jsonl</code>
+cumulativo, inviabiliza recuperação e auditoria futura (viola P1 e P14).
+<em>Mitigação</em>: 2 destinos independentes + releitura completa com
+SHA-256 antes do expurgo local + preservação perpétua de chaves públicas
+e do índice.</li>
+<li><strong>[ALTO] Crescimento perpétuo de <code>.git/objects</code>
+apesar da Exúvia</strong>: apagar arquivos de <code>hbn/</code> no novo
+ciclo limpa o diretório de trabalho, mas o Git do projeto retém todos os
+blobs passados para sempre. Com milhares de recibos/dia, clones e
+worktrees P6 ficarão pesados. <em>Mitigação</em>: manter em
+<code>hbn/</code> apenas texto/JSON enxuto (logs brutos gigantes fora do
+Git ou em LFS, referenciados por SHA-256 no recibo) ou permitir
+<code>hbn/</code> como repositório/submódulo Git acoplado por hash.</li>
+<li><strong>[MÉDIO-ALTO] Dupla fonte de verdade entre
+<code>fila/</code>/<code>estado.md</code> e
+<code>livro.jsonl</code></strong>: se <code>fila/</code> for editada
+manualmente ou <code>estado.md</code> ficar defasado após erro, humanos
+e IAs operam sobre estado falso. <em>Mitigação</em>: eliminar
+<code>fila/</code> mutável (usar <code>specs/</code> imutáveis + estado
+derivado do livro) e gravar o hash da última linha do livro no topo de
+<code>status.md</code>.</li>
+<li><strong>[MÉDIO] Degradação de diretórios planos e perda de ordem
+intra-segundo</strong>: dezenas de milhares de arquivos na mesma pasta
+travam listagens/commits e estouram contexto de IAs, enquanto nomes com
+resolução de 1s embaralham eventos do mesmo segundo. <em>Mitigação</em>:
+subnível único <code>AAAA-MM/</code> + bloco <code>-mmmrr-</code> no
+nome + <code>INDEX.md</code> gerado.</li>
+<li><strong>[MÉDIO] Incompatibilidade entre Windows, macOS e
+Linux</strong>: acentos (NFC/NFD), variação de maiúsculas/minúsculas,
+caminhos &gt; 260 caracteres ou symlinks quebram clones e hashes
+multiplataforma. <em>Mitigação</em>: ASCII 7-bit estrito, nomes ≤ 100
+bytes e zero symlinks.</li>
+<li><strong>[MÉDIO-BAIXO] Bifurcação internacional do padrão (dialeto PT
+vs EN)</strong>: lançar pastas em português e traduzir depois dividirá
+ferramentas e auditorias em duas árvores incompatíveis.
+<em>Mitigação</em>: fixar nomes de diretórios em inglês já na v1.</li>
+</ol>
+<hr />
+<h2 id="10-versão-do-primeiro-dia">10. VERSÃO DO PRIMEIRO DIA</h2>
+<p>Lista exata criada por <code>hbn init</code> no instante zero ao
+aderir ao protocolo (<strong>10 pastas e 14 arquivos leves</strong>,
+&lt; 20 KB, zero papel de IA pré-autorizado sem ato explícito do titular
+— P5):</p>
+<pre class="text"><code>hbn/
+  README.md                                                    # mapa fixo do protocolo + instruções de verificação offline (P14)
+  status.md                                                    # gerado da linha 1 do livro (Ciclo 1, 0 fichas abertas, hash da linha 1)
+  config/
+    protocol.toml                                              # versão (inviolável), algoritmos (sha256, ed25519), regras de bloqueio
+    keys/
+      titular.pub                                              # chave pública do titular (chave privada permanece fora do projeto)
+    schemas/
+      ledger-v1.schema.json                                    # esquema aberto das entradas e selos (P8/P14)
+  roles/
+    titular.toml                                               # único papel inicial; cada IA só entra por cadastro assinado pelo titular
+  ledger/
+    &lt;UTC&gt;-000a0-titular-genesis-cycle-0001.md                  # documento de criação inaugural (GENESE_INICIAL)
+    &lt;UTC&gt;-000a0-titular-genesis-cycle-0001.md.sig              # assinatura digital do titular sobre a gênese
+    ledger.jsonl                                               # linha #1: evento GENESE citando o sha256 do documento de criação
+    seals/
+      &lt;UTC&gt;-001a0-titular-seal-genesis-0001.json               # selo inaugural do Ciclo 1 assinado pelo titular
+  rules/
+    .gitkeep                                                   # pronta para receber regras normativas (P2)
+  specs/
+    .gitkeep                                                   # pronta para receber fichas/ordens de trabalho (P2)
+  talks/
+    INDEX.md                                                   # gerado: 0 perguntas abertas (subpastas AAAA-MM/ nascem na 1ª pergunta)
+  deliveries/
+    .gitkeep                                                   # subpastas &lt;papel&gt;/AAAA-MM/ nascem apenas quando o titular cria o papel
+  receipts/
+    .gitkeep                                                   # subpastas AAAA-MM/ nascem no 1º recibo emitido
+  glacier/
+    index.jsonl                                                # arquivo vazio (0 bytes = 0 ciclos arquivados; projeto está no Ciclo 1)
+  scratch/
+    .gitignore                                                 # contém &quot;*&quot; e &quot;!.gitignore&quot; (rascunhos jamais entram no Git ou na exúvia)</code></pre>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>

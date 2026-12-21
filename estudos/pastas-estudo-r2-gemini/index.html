@@ -1,0 +1,1423 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="O que precisa ser construído para o protocolo cumprir cada princípio, e como ajudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fila de desenvolvimento">
+  <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta property="og:url" content="https://usehbn.org/fila/">
+  <meta property="og:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fila de desenvolvimento">
+  <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
+  <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
+  <title>Estudo aprofundado r2: chaves, conversas e entregas · useHBN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
+  <link rel="stylesheet" href="/estilo.css">
+  
+  <link rel="stylesheet" href="/principios.css">
+  
+</head>
+<body><div role="note" class="aviso-previa"><strong>Versão em validação.</strong> Este é o useHBN v4 em revisão pública: o conteúdo ainda pode mudar, e o instalador e a versão oficial v4.0.0 ainda não foram lançados. Comentários: <a href="https://github.com/rwv8gscs8g-blip/usehbn/issues">issues</a>.</div>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="48px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a>
+      <nav class="main-nav" aria-label="Navegação principal"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav>
+      <details class="mobile-menu"><summary>Menu</summary><nav class="mobile-menu__links" aria-label="Navegação no celular"><a href="/#o-que-e">O que é</a>
+<a href="/como-funciona/">Como funciona</a>
+<a href="/temas/">22 temas</a>
+<a href="/seguranca/">Segurança</a>
+<a href="/prova/">Prova</a>
+<a href="/decisoes/">Decisões</a>
+<a class="nav-cta" href="/comece/">Experimente agora</a>
+
+  <a class="nav-lang" href="/en/principios/" lang="en" hreflang="en" aria-label="English">EN</a>
+
+</nav></details>
+      <a class="mobile-cta" href="/comece/">Experimente agora</a>
+    </div>
+  </header>
+  <main id="main">
+<article class="container">
+<p><a href="/estudos/">← Estudos</a></p><h1>Estudo aprofundado r2: chaves, conversas e entregas</h1><p><em>Gemini (Google) · 21/12/2026</em></p><p><strong>Estudo de apoio, não regra.</strong> Texto produzido por IA em 21/12/2026 a pedido do titular, publicado como está. Vale o que foi decidido nos princípios e módulos; o que for proposta aqui só vale depois da decisão do titular, registrada no livro.</p><hr><p><code>HOT_VERSION: versao_4_0_0 (contexto do diretório ativo; leitura de disco omitida por ordem expressa do titular: "NÃO use ferramentas de arquivo") | BOOT: omitido-por-ordem-do-titular | CONFIRMACAO_DISCO: NAO</code></p>
+<p>Abaixo está o estudo técnico completo para decisão do titular sobre a
+<strong>proposta r2</strong> do padrão de diretórios <code>hbn/</code>,
+mantendo todas as decisões já firmadas no <strong>LIVRO 1104</strong>
+(raiz visível <code>hbn/</code>, nomes de pastas do padrão em inglês e
+ASCII minúsculo, conteúdo dos arquivos no idioma do autor, hora em UTC,
+um livro-razão por ciclo que só cresce com elos de conferência e selo
+com a digital do titular, preservação da numeração inviolável de versão
+do aplicativo e controle humano inegociável).</p>
+<hr />
+<h2 id="estudo-1--chaves-e-nomes-para-qualquer-dispositivo">ESTUDO 1 —
+CHAVES E NOMES PARA QUALQUER DISPOSITIVO</h2>
+<h3 id="11-limites-físicos-e-lógicos-por-dispositivo-e-meio">1.1.
+Limites físicos e lógicos por dispositivo e meio</h3>
+<p>Para que um projeto <code>hbn/</code> rode sem adaptação desde um
+servidor Linux até um pendrive FAT32, celular, extrator ZIP legado do
+Windows ou arquivo frio no Glacier, o gargalo real é dado pela
+interseção abaixo:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ambiente / Meio</th>
+<th style="text-align: left;">Limite do Nome
+(<code>basename</code>)</th>
+<th style="text-align: left;">Limite do Caminho Total</th>
+<th style="text-align: left;">Restrição Técnica Determinante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows (Win32
+<code>MAX_PATH</code>)</strong></td>
+<td style="text-align: left;">255 chars</td>
+<td style="text-align: left;"><strong>260 chars</strong>
+(<code>259</code> úteis + <code>NUL</code>)</td>
+<td style="text-align: left;">Sem <code>LongPathsEnabled</code> ativo
+por padrão, ferramentas Win32, scripts legados e exploradores falham
+acima de 259 caracteres. Proíbe <code>con</code>, <code>prn</code>,
+<code>aux</code>, <code>nul</code>, <code>com1..9</code>,
+<code>lpt1..9</code>, <code>&lt;&gt;:"/|?*</code> e ponto/espaço final.
+Case-insensitive.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pendrives FAT32
+(VFAT)</strong></td>
+<td style="text-align: left;">255 UTF-16</td>
+<td style="text-align: left;"><strong>260 chars</strong> (via
+Windows)</td>
+<td style="text-align: left;"><strong>Não suporta symlinks.</strong>
+Cada entrada de nome longo (LFN) ocupa <code>ceil(tam/13) + 1</code>
+slots de 32 bytes na tabela da pasta (teto físico de 65.536 slots por
+pasta: ~9.300 arquivos de 70 chars).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pendrives exFAT</strong></td>
+<td style="text-align: left;">255 UTF-16</td>
+<td style="text-align: left;">32.760 chars (260 via Win32)</td>
+<td style="text-align: left;"><strong>Não suporta symlinks.</strong>
+Case-insensitive.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS (APFS / HFS+)</strong></td>
+<td style="text-align: left;">255 bytes</td>
+<td style="text-align: left;">1.024 bytes (<code>PATH_MAX</code>)</td>
+<td style="text-align: left;">Case-insensitive por padrão; HFS+
+normaliza Unicode em NFD (evitado 100% por ASCII puro).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linux (ext4 / XFS /
+Btrfs)</strong></td>
+<td style="text-align: left;">255 bytes (<strong>143 bytes</strong> com
+<code>eCryptfs</code>)</td>
+<td style="text-align: left;">4.096 bytes (<code>PATH_MAX</code>)</td>
+<td style="text-align: left;">Pastas pessoais criptografadas com
+<code>eCryptfs</code> cortam o <code>basename</code> em <strong>143
+bytes</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android (F2FS / FUSE /
+SD)</strong></td>
+<td style="text-align: left;">255 bytes (143 cripto legada)</td>
+<td style="text-align: left;">4.096 bytes (260 em SD FAT32)</td>
+<td style="text-align: left;">O prefixo do armazenamento compartilhado
+(<code>/storage/emulated/0/Documents/...</code>) já consome <strong>50 a
+80 chars</strong> antes da raiz do projeto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS / iPadOS (APFS
+Sandbox)</strong></td>
+<td style="text-align: left;">255 bytes</td>
+<td style="text-align: left;">1.024 bytes</td>
+<td style="text-align: left;">O prefixo de AppGroup/Files
+(<code>/private/var/mobile/Containers/Shared/AppGroup/&lt;UUID-36&gt;/File Provider Storage/...</code>)
+consome <strong>110 a 130 chars</strong> antes do projeto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nuvem (S3, Glacier, OneDrive,
+Drive, Dropbox)</strong></td>
+<td style="text-align: left;">255 bytes</td>
+<td style="text-align: left;"><strong>400 chars</strong>
+(OneDrive/SharePoint); 1.024 (S3/Glacier)</td>
+<td style="text-align: left;">Sincronizadores atômicos criam arquivos
+temporários na mesma pasta acrescentando <strong>15 a 20 bytes</strong>
+ao nome (ex.: <code>.syncthing.&lt;nome&gt;.tmp</code>,
+<code>.rclone-tmp-XXXXXXXX</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Compactados (<code>tar</code> /
+<code>zip</code>)</strong></td>
+<td style="text-align: left;"><strong>100 bytes</strong>
+(<code>tar</code> POSIX <code>ustar</code> puro); 255
+(<code>pax</code>)</td>
+<td style="text-align: left;"><strong>255 bytes</strong>
+(<code>ustar</code> <code>155+100</code>); <strong>259 chars</strong>
+(ZIP nativo Windows)</td>
+<td style="text-align: left;">No <code>tar</code> <code>ustar</code>
+clássico (P1/P14 sem extensões <code>pax</code>), o campo
+<code>name</code> tem exatos <strong>100 bytes</strong>. O extrator ZIP
+nativo do Windows falha se
+<code>destino + caminho_interno &gt; 259</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mídia óptica P1 (M-DISC /
+Blu-ray)</strong></td>
+<td style="text-align: left;">255 bytes (UDF) / 64–103 (Joliet)</td>
+<td style="text-align: left;">240–1.023 chars</td>
+<td style="text-align: left;">UDF (padrão moderno de Blu-ray/M-DISC)
+aceita 255 bytes; Joliet clássico corta em 64 (estrito) ou 103
+(relaxado).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Git</strong></td>
+<td style="text-align: left;">255 bytes (<strong>250 úteis</strong> por
+<code>.lock</code>)</td>
+<td style="text-align: left;"><strong>260 chars</strong> no Windows
+padrão</td>
+<td style="text-align: left;">O Git cria
+<code>&lt;arquivo&gt;.lock</code> (+5 bytes) e sofre corrupção de índice
+em <code>core.ignorecase</code> se houver mistura de
+maiúsculas/minúsculas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Terminais estreitos (SSH, celular,
+console)</strong></td>
+<td style="text-align: left;"><strong>80 colunas</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Acima de 80 colunas, <code>ls -1</code>,
+<code>git status</code> e <code>tree</code> quebram linha e degradam a
+leitura humana direta (P13).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusão matemática dos tetos seguros:</strong></p>
+<ol type="1">
+<li><strong>Teto seguro do nome do arquivo (<code>basename</code>):
+<code>80</code> caracteres</strong> (<code>100</code> bytes do campo
+<code>name</code> do <code>tar</code> POSIX <code>ustar</code> menos
+<code>20</code> bytes reservados para invólucros temporários de
+sincronização atômica <code>.syncthing.*.tmp</code> /
+<code>.rclone</code> / <code>.lock</code> / <code>.sha256</code>; cabe
+inteiro em 1 linha de terminal de 80 colunas e fica abaixo dos 143 bytes
+do <code>eCryptfs</code>). Nome típico: <strong>50 a 62
+caracteres</strong> (cabe até no Joliet estrito de 64 chars).</li>
+<li><strong>Teto seguro do caminho relativo (<code>hbn/...</code> a
+partir da raiz do projeto): <code>140</code> caracteres</strong>
+(<code>259</code> caracteres úteis do Windows <code>MAX_PATH</code>
+menos <code>19</code> bytes de arquivo temporário de sync menos
+<strong><code>100</code> caracteres livres</strong> para o caminho da
+pasta do projeto na máquina do usuário, como
+<code>C:\Users\maria.silva\Projetos\credenciamento\</code>).</li>
+<li><strong>Regra estrutural derivada:</strong> <strong>proibição total
+de links simbólicos (<code>symlinks</code>)</strong> no padrão
+<code>hbn/</code>, pois FAT32, exFAT, S3/Glacier e Windows sem modo
+desenvolvedor não os suportam de forma portátil.</li>
+</ol>
+<hr />
+<h3 id="12-comparação-das-7-famílias-de-chaves">1.2. Comparação das 7
+famílias de chaves</h3>
+<blockquote>
+<p>Nota sobre o formato Astra/Gemini da r1: para cumprir estritamente a
+regra do LIVRO 1104 (<strong>"só ASCII minúsculo nos nomes"</strong>),
+os separadores ISO 8601 <code>T</code> e <code>Z</code> devem ser
+gravados em minúsculo (<code>t</code> e <code>z</code>, permitido pela
+RFC 3339 / ISO 8601-1), ex.: <code>20261221t043033z</code>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Estratégia de Chave</th>
+<th style="text-align: left;">Unicidade (concorrente/offline)</th>
+<th style="text-align: left;">Ordenação (<code>ls</code> / ASCII)</th>
+<th style="text-align: left;">Funciona Offline?</th>
+<th style="text-align: left;">Legibilidade Humana (P13)</th>
+<th style="text-align: left;">Tamanho da Chave (só prefixo ID)</th>
+<th style="text-align: left;">Risco de Relógio Errado</th>
+<th style="text-align: left;">Complexidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Sequencial central</strong>
+<em>(Astra r1: <code>utc16-seq12</code>)</em></td>
+<td style="text-align: left;"><strong>Alta só online</strong>; colide se
+dois nós gerarem offline sem trava central.</td>
+<td style="text-align: left;"><strong>Excelente</strong> (tempo + ordem
+global exata).</td>
+<td style="text-align: left;"><strong>Não.</strong> Exige serviço único
+online para emitir o número.</td>
+<td style="text-align: left;"><strong>Alta</strong> (data/hora clara +
+número de ordem).</td>
+<td style="text-align: left;"><strong>29 chars</strong>
+(<code>16+1+12</code>)</td>
+<td style="text-align: left;"><strong>Baixo na sequência</strong>, médio
+no rótulo de tempo do emissor.</td>
+<td style="text-align: left;"><strong>Alta</strong> em sistema
+distribuído (ponto único de falha e bloqueio offline).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Relógio + aleatório
+curto</strong> <em>(Gemini r1: <code>utc16-mmmrr</code>)</em></td>
+<td style="text-align: left;"><strong>Frágil em rajada</strong>:
+<code>rr</code> em base36 = só 1.296 valores/ms; com 51 eventos no mesmo
+ms, chance de colisão é <strong>&gt; 62%</strong> (paradoxo do
+aniversário).</td>
+<td style="text-align: left;"><strong>Boa entre ms</strong>, aleatória
+dentro do mesmo ms.</td>
+<td style="text-align: left;"><strong>Sim</strong>, sem
+coordenação.</td>
+<td style="text-align: left;"><strong>Média-Alta</strong> (data/hora
+legível; <code>rr</code> opaco e sem indicar origem).</td>
+<td style="text-align: left;"><strong>22 chars</strong>
+(<code>16+1+5</code>)</td>
+<td style="text-align: left;"><strong>Alto</strong>: relógio travado ou
+zerado multiplica colisões e bagunça a ordem.</td>
+<td style="text-align: left;"><strong>Muito baixa</strong> (só relógio +
+RNG).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. UUIDv7</strong> <em>(RFC 9562
+hex com hífens)</em></td>
+<td style="text-align: left;"><strong>Altíssima</strong> (74 bits
+aleatórios/contador por ms).</td>
+<td style="text-align: left;"><strong>Boa</strong> por milissegundo (hex
+big-endian).</td>
+<td style="text-align: left;"><strong>Sim.</strong></td>
+<td style="text-align: left;"><strong>Péssima</strong>
+(<code>0193e6b8-7a1c-...</code> é ilegível a olho nu sem
+conversor).</td>
+<td style="text-align: left;"><strong>36 chars</strong> (consome 45% do
+orçamento de 80 chars).</td>
+<td style="text-align: left;"><strong>Médio</strong>: salto para trás
+quebra causalidade no prefixo de 48 bits.</td>
+<td style="text-align: left;"><strong>Baixa</strong> (bibliotecas
+prontas).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. ULID</strong> <em>(Crockford
+Base32 minúsculo)</em></td>
+<td style="text-align: left;"><strong>Altíssima</strong> (80 bits
+aleatórios/monotônicos por ms).</td>
+<td style="text-align: left;"><strong>Boa</strong> por
+milissegundo.</td>
+<td style="text-align: left;"><strong>Sim.</strong></td>
+<td style="text-align: left;"><strong>Ruim</strong>
+(<code>01jfd8k9m2...</code> não revela data nem nó ao leitor
+humano).</td>
+<td style="text-align: left;"><strong>26 chars</strong></td>
+<td style="text-align: left;"><strong>Médio</strong>: atraso de relógio
+desloca ordenação; estouro raro se monotônico.</td>
+<td style="text-align: left;"><strong>Baixa.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Snowflake puro</strong> <em>(64
+bits em decimal/base36)</em></td>
+<td style="text-align: left;"><strong>Total (100%)</strong> se cada nó
+tiver <code>node_id</code> único + contador monotônico.</td>
+<td style="text-align: left;"><strong>Boa</strong> se largura fixa com
+zeros à esquerda.</td>
+<td style="text-align: left;"><strong>Sim</strong>, desde que o nó já
+tenha seu <code>node_id</code>.</td>
+<td style="text-align: left;"><strong>Péssima</strong>
+(<code>18703498127...</code> esconde data e nó; época de 41 bits expira
+em ~69 anos, violando P1).</td>
+<td style="text-align: left;"><strong>13 a 20 chars</strong></td>
+<td style="text-align: left;"><strong>Alto sem persistência</strong>: se
+o relógio voltar e o processo reiniciar, pode repetir ID.</td>
+<td style="text-align: left;"><strong>Média</strong> (exige alocação de
+nó e proteção de relógio).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. UTC + ms + ID do nó + seq
+HLC</strong> <em>(Proposta r2)</em></td>
+<td style="text-align: left;"><strong>Total nos nós registrados
+(100%)</strong> e <span class="math inline"> &gt; 99, 99999999%</span>
+em nós efêmeros autônomos (<span
+class="math inline">1, 57 × 10<sup>9</sup></span> nós × 1.296
+seq/ms).</td>
+<td style="text-align: left;"><strong>Excelente</strong>: ordena por
+segundo e <strong>milissegundo entre microsserviços</strong>,
+desempatando por nó e sequência ASCII.</td>
+<td style="text-align: left;"><strong>Sim, 100%</strong> (nós
+registrados e nós efêmeros nascidos offline).</td>
+<td style="text-align: left;"><strong>Máxima</strong>: humano lê data,
+hora, ms, origem (<code>nó</code>) e sequência direto no
+<code>ls</code>; válido até o ano <code>9999</code>.</td>
+<td style="text-align: left;"><strong>30 chars</strong>
+(<code>16+1+3+1+6+1+2</code>, apenas +1 char que Astra r1).</td>
+<td style="text-align: left;"><strong>Controlado por HLC</strong>:
+relógio lógico local nunca anda para trás; livro registra desvio na
+reconciliação.</td>
+<td style="text-align: left;"><strong>Média-Baixa</strong> (~60 linhas
+em Rust sem dependências externas).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Hash de conteúdo</strong>
+<em>(SHA-256 truncado ou cheio)</em></td>
+<td style="text-align: left;"><strong>Determinística</strong> sobre os
+bytes (conteúdos iguais geram mesmo nome).</td>
+<td style="text-align: left;"><strong>Nula</strong> (ordem alfabética
+aleatória; destrói linha do tempo no <code>ls</code>).</td>
+<td style="text-align: left;"><strong>Sim.</strong></td>
+<td style="text-align: left;"><strong>Péssima</strong> (hexadecimal
+opaco; impede gravar o próprio ID dentro do arquivo).</td>
+<td style="text-align: left;"><strong>16 a 64 chars</strong></td>
+<td style="text-align: left;"><strong>Nenhum</strong> (independe de
+relógio).</td>
+<td style="text-align: left;"><strong>Baixa</strong>, mas inadequada
+como chave primária de nome (seu lugar correto é <strong>dentro</strong>
+do livro e manifestos).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ideia-chave da síntese r2:</strong> separar a <strong>chave
+de nascimento do arquivo</strong> (descentralizada, imutável, gerada
+offline por qualquer microsserviço sem bloqueio) do <strong>número
+sequencial do livro-razão (<code>ledger_seq</code>)</strong> (atribuído
+na reconciliação do ciclo em <code>ledger.jsonl</code>). Assim mantemos
+100% da auditabilidade sequencial pedida por Astra e 100% da autonomia
+sem serviço central pedida por Gemini, eliminando o risco de colisão de
+<code>mmmrr</code> e preservando a ordem em milissegundos entre
+microsserviços diferentes.</p>
+<hr />
+<h3 id="13-formato-final-exato-proposto-e-orçamento-campo-a-campo">1.3.
+Formato final exato proposto e orçamento campo a campo</h3>
+<h4 id="formato-do-nome-de-arquivo-basename--80-caracteres">Formato do
+nome de arquivo (<code>basename</code> ≤ 80 caracteres)</h4>
+<pre class="text"><code>&lt;utc&gt;-&lt;ms&gt;-&lt;no&gt;-&lt;seq&gt;-&lt;autor&gt;-&lt;assunto&gt;.&lt;ext&gt;</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Ordem</th>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: center;">Tam. Mín–Máx</th>
+<th style="text-align: left;">Formato / Alfabeto</th>
+<th style="text-align: left;">Papel e Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>&lt;utc&gt;</code></td>
+<td style="text-align: center;"><strong>16</strong> (fixo)</td>
+<td style="text-align: left;"><code>aaaammddthhmmssz</code>
+(<code>0-9</code>, <code>t</code>, <code>z</code>)</td>
+<td style="text-align: left;">Data e hora UTC até o segundo (aceita
+segundo bissexto <code>60</code>). Válido até <code>9999</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Hífen</td>
+<td style="text-align: left;">Separador.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>&lt;ms&gt;</code></td>
+<td style="text-align: center;"><strong>3</strong> (fixo)</td>
+<td style="text-align: left;"><code>000</code> a <code>999</code>
+(<code>0-9</code>)</td>
+<td style="text-align: left;">Milissegundo UTC. Garante que chamada e
+resposta entre 2 microsserviços no mesmo segundo ordenem certo no
+<code>ls</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Hífen</td>
+<td style="text-align: left;">Separador.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>&lt;no&gt;</code></td>
+<td style="text-align: center;"><strong>6</strong> (fixo)</td>
+<td style="text-align: left;"><code>[0-9a-z]{6}</code> (base36)</td>
+<td style="text-align: left;">Identificador do nó/microsserviço gerador
+(<code>0..9</code> inicial = registrado; <code>a..z</code> inicial =
+autônomo/efêmero).</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Hífen</td>
+<td style="text-align: left;">Separador.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>&lt;seq&gt;</code></td>
+<td style="text-align: center;"><strong>2</strong> (fixo)</td>
+<td style="text-align: left;"><code>00</code> a <code>zz</code> (base36:
+<code>0</code> a <code>1.295</code>)</td>
+<td style="text-align: left;">Contador monotônico local dentro do mesmo
+milissegundo (1,296 milhão de eventos/s por nó). Em ASCII,
+<code>'0'..'9' &lt; 'a'..'z'</code>, mantendo ordem numérica exata.</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Hífen</td>
+<td style="text-align: left;">Separador após a
+<code>&lt;chave&gt;</code> única de 30 chars.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>&lt;autor&gt;</code></td>
+<td style="text-align: center;"><strong>2 a 12</strong></td>
+<td style="text-align: left;"><code>[a-z][a-z0-9]{1,11}</code></td>
+<td style="text-align: left;">Quem produziu (<code>titular</code>,
+<code>astra</code>, <code>gemini</code>, <code>carbon</code>,
+<code>svcauth</code>). <strong>Sem hífen interno</strong>, tornando a
+extração <code>split('-')</code> dos 5 primeiros campos 100% sem
+ambiguidade.</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;"><code>-</code></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Hífen</td>
+<td style="text-align: left;">Separador.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>&lt;assunto&gt;</code></td>
+<td style="text-align: center;"><strong>1 a 28</strong></td>
+<td style="text-align: left;"><code>kebab-case</code>
+<code>[a-z0-9]</code> e <code>-</code> simples</td>
+<td style="text-align: left;">Resumo humano curto
+(<code>decisao-pastas-r2</code>, <code>ficha-042-login</code>). Sem
+<code>--</code> nem hífen nas pontas.</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>.&lt;ext&gt;</code></td>
+<td style="text-align: center;"><strong>2 a 8</strong> <em>(com o
+ponto)</em></td>
+<td style="text-align: left;"><code>.[a-z0-9]{1,7}</code> ou
+<code>.[a-z0-9]{1,3}.[a-z0-9]{1,3}</code></td>
+<td style="text-align: left;">Extensão aberta (<code>.md</code>,
+<code>.json</code>, <code>.jsonl</code>, <code>.patch</code>,
+<code>.sha256</code>, <code>.tar.zst</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>TOTAL</strong></td>
+<td
+style="text-align: left;"><strong><code>basename</code></strong></td>
+<td style="text-align: center;"><strong>37 a 80 chars</strong></td>
+<td style="text-align: left;"><strong>100% ASCII minúsculo</strong></td>
+<td
+style="text-align: left;"><strong><code>30 (chave) + 1 + 12 + 1 + 28 + 8 = 80</code>
+caracteres exatos no limite máximo.</strong></td>
+</tr>
+</tbody>
+</table>
+<h4
+id="orçamento-do-caminho-completo-max_path--259-caracteres-úteis">Orçamento
+do caminho completo (<code>MAX_PATH</code> ≤ 259 caracteres úteis)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Camada do Caminho</th>
+<th style="text-align: left;">Exemplo Mais Profundo na Árvore
+<code>hbn/</code></th>
+<th style="text-align: center;">Orçamento Máximo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Prefixo hospedeiro fora do
+projeto</strong></td>
+<td
+style="text-align: left;"><code>C:\Users\maria.silva\Projetos\credenciamento\</code>
+<em>(ou sandbox iOS/Android)</em></td>
+<td style="text-align: center;"><strong>100 chars</strong> <em>(no
+Windows)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Raiz + área +
+ciclo</strong></td>
+<td style="text-align: left;"><code>hbn/deliveries/c00001/</code>
+(<code>4 + 11 + 7</code>)</td>
+<td style="text-align: center;"><strong>22 chars</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Pasta contêiner
+(cápsula/data+fio)</strong></td>
+<td
+style="text-align: left;"><code>20261221t043033z-412-0001a2-00/</code>
+(<code>31</code>) <em>(ou <code>2026-12-21/t-043033412-0001a2/</code> =
+<code>31</code>)</em></td>
+<td style="text-align: center;"><strong>31 chars</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Subpasta interna da
+cápsula</strong></td>
+<td style="text-align: left;"><code>proofs/</code> (<code>7</code>)
+<em>(ou <code>items/</code> = <code>6</code>)</em></td>
+<td style="text-align: center;"><strong>7 chars</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Nome do arquivo
+(<code>basename</code>)</strong></td>
+<td
+style="text-align: left;"><code>20261221t043033z-510-a8f3k2-00-carbon-prova-carga-ficha042.md</code></td>
+<td style="text-align: center;"><strong>80 chars</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Subtotal do caminho relativo
+<code>hbn/...</code></em></td>
+<td style="text-align: left;"><em>Soma das camadas 2 + 3 + 4 + 5
+(<code>22 + 31 + 7 + 80</code>)</em></td>
+<td style="text-align: center;"><strong><code>140</code> chars (teto
+relativo)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Reserva para temporário
+sync/lock</strong></td>
+<td style="text-align: left;"><code>.rclone-tmp-12345678</code> /
+<code>.syncthing.&lt;nome&gt;.tmp</code></td>
+<td style="text-align: center;"><strong>19 chars</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TOTAL NO SISTEMA DE
+ARQUIVOS</strong></td>
+<td style="text-align: left;"><code>100 + 140 + 19</code></td>
+<td style="text-align: center;"><strong><code>259</code> chars
+(<code>+1 NUL = 260</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3
+id="14-regra-de-geração-por-microsserviço-e-reconciliação-no-livro">1.4.
+Regra de geração por microsserviço e reconciliação no livro</h3>
+<h4
+id="a-como-cada-serviço-ou-máquina-ganha-seu-identificador-no-6-chars-base36">A.
+Como cada serviço ou máquina ganha seu identificador
+<code>&lt;no&gt;</code> (6 chars base36)</h4>
+<p>O espaço <code>[0-9a-z]{6}</code> (<span
+class="math inline">36<sup>6</sup> = 2.176.782.336</span>
+identificadores) é dividido pelo <strong>primeiro
+caractere</strong>:</p>
+<ol type="1">
+<li><strong>Nós registrados (<code>000001</code> a <code>9zzzzz</code> —
+604,6 milhões de vagas, colisão zero):</strong>
+<ul>
+<li>Estações humanas, servidores fixos e microsserviços conhecidos
+recebem um código determinístico registrado em
+<code>hbn/trust/nodes.jsonl</code> junto com a chave pública Ed25519 do
+nó e seu nome funcional (ex.: <code>000001</code> = estação do titular,
+<code>0001a2</code> = serviço <code>credenciamento-api</code>).</li>
+</ul></li>
+<li><strong>Nós autônomos / efêmeros / nascidos 100% offline
+(<code>a00000</code> a <code>zzzzzz</code> — 1,572 bilhão de vagas, sem
+servidor central):</strong>
+<ul>
+<li>Quando um contêiner efêmero, agente em nuvem ou notebook em campo
+inicia sem cadastro prévio, ele gera localmente um par de chaves Ed25519
+(ou semente de boot <code>CSPRNG</code> de 256 bits) e calcula
+<code>SHA-256(pubkey_ed25519 || boot_nonce)</code>.</li>
+<li>Converte os primeiros bits em um prefixo
+<code>[a-z][0-9a-z]{5}</code> (ex.: <code>k8f3m2</code>) e grava seu
+cartão de apresentação autodescritivo em
+<code>hbn/local/spool/node-k8f3m2.json</code> contendo a chave pública
+completa de 256 bits.</li>
+</ul></li>
+</ol>
+<h4
+id="b-relógio-lógico-híbrido-hlc-por-nó-proteção-contra-relógio-atrasado-e-rajadas">B.
+Relógio Lógico Híbrido (HLC) por nó (proteção contra relógio atrasado e
+rajadas)</h4>
+<p>Cada nó mantém em <code>hbn/local/hlc-&lt;no&gt;.state</code> apenas
+dois inteiros: <code>(last_ms, last_seq)</code>, além de conhecer
+<code>floor_ms = max(BUILD_TIMESTAMP_MS, ultimo_ms_visto_no_ledger_local)</code>:</p>
+<ol type="1">
+<li>Lê
+<code>now_ms = max(relogio_utc_sistema_ms(), floor_ms)</code>.</li>
+<li>Se <code>now_ms &gt; last_ms</code>: define
+<code>last_ms = now_ms</code> e <code>last_seq = 0</code>
+(<code>00</code>).</li>
+<li>Se <code>now_ms &lt;= last_ms</code> <em>(mesmo milissegundo
+<strong>ou relógio do sistema voltou para trás</strong>)</em>: mantém
+<code>last_ms</code> e incrementa <code>last_seq += 1</code>.</li>
+<li>Se <code>last_seq &gt; 1295</code> (<code>zz</code>, mais de 1.296
+arquivos no mesmo ms em um único nó): avança <code>last_ms += 1</code> e
+zera <code>last_seq = 0</code>.</li>
+<li>Persiste <code>(last_ms, last_seq)</code> atomicamente antes de
+criar o arquivo.</li>
+</ol>
+<h4 id="c-como-o-livro-razão-cyclescnnnnledgerjsonl-reconcilia">C. Como
+o livro-razão (<code>cycles/cNNNN/ledger.jsonl</code>) reconcilia</h4>
+<ol type="1">
+<li><strong>Imutabilidade do nome de nascimento:</strong> arquivos
+criados offline <strong>nunca são renomeados</strong> ao sincronizar;
+assim nenhum hash, assinatura ou referência interna da corrente P2 se
+quebra.</li>
+<li><strong>Fila sem conflito Git:</strong> nós offline ou
+microsserviços paralelos gravam seus arquivos finais nas pastas de
+destino (cujos nomes nunca colidem) e depositam recibos pendentes em
+<code>hbn/local/spool/</code>.</li>
+<li><strong>Linearização no livro do ciclo:</strong> o passo de
+reconciliação varre os novos itens, confere <code>sha256</code> e
+assinatura do nó, verifica se já existe a <code>&lt;chave&gt;</code> no
+livro (se mesma chave + mesmo <code>sha256</code> = idempotência; se
+mesma chave + <code>sha256</code> diferente = trava imediata de
+anomalia/colisão), e acrescenta uma linha ao
+<code>cycles/cNNNN/ledger.jsonl</code> contendo:
+<ul>
+<li><code>ledger_seq</code>: inteiro sequencial estrito do ciclo
+(<code>1, 2, 3...</code>);</li>
+<li><code>prev_hash</code>: <code>sha256</code> da linha anterior do
+<code>ledger.jsonl</code> (<strong>elo de conferência</strong>);</li>
+<li><code>key</code>, <code>path</code>, <code>sha256</code> do
+arquivo;</li>
+<li><code>created_at</code> (hora declarada na
+<code>&lt;chave&gt;</code>) e <code>recorded_at</code> (hora UTC da
+reconciliação) + <code>clock_skew_ms</code> (marcando
+<code>offline_sync: true</code> ou quarentena se o desvio ultrapassar a
+política de <code>trust/policy.json</code>).</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="15-expressão-regular-de-validação-e-exemplos">1.5. Expressão
+regular de validação e exemplos</h3>
+<p>Compatível com <strong>Rust <code>regex</code> / RE2 / POSIX
+ERE</strong> (tempo linear <span
+class="math inline"><em>O</em>(<em>n</em>)</span>, sem
+<em>lookahead</em> e imune a ReDoS):</p>
+<pre class="regex"><code>^[0-9]{4}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])t([01][0-9]|2[0-3])[0-5][0-9]([0-5][0-9]|60)z-[0-9]{3}-[0-9a-z]{6}-[0-9a-z]{2}-[a-z][a-z0-9]{1,11}-[a-z0-9]([a-z0-9-]{0,26}[a-z0-9])?(\.[a-z0-9]{1,7}|\.[a-z0-9]{1,3}\.[a-z0-9]{1,3})$</code></pre>
+<p><em>(Regra complementar determinística no validador:
+<code>nome.len() &lt;= 80</code>, <code>!nome.contains("--")</code>,
+validação de dia real do calendário como <code>29/fev</code>, e caminho
+relativo <code>caminho.len() &lt;= 140</code>).</em></p>
+<p><strong>Exemplos concretos:</strong></p>
+<ul>
+<li><strong>Válido (decisão humana — 62 chars):</strong>
+<code>20261221t043033z-412-000001-00-titular-decisao-estrutura-r2.md</code></li>
+<li><strong>Válido (microsserviço efêmero offline em rajada — 59
+chars):</strong>
+<code>20261221t043033z-412-k8f3m2-0a-svcauth-prova-token-expira.json</code></li>
+<li><strong>Válido (pacote frio de exúvia — 57 chars):</strong>
+<code>20261231t235950z-008-000001-00-titular-exuvia-c0001.tar.zst</code></li>
+<li><strong>Inválido (rejeitado — maiúsculas
+<code>T</code>/<code>Z</code> e <code>_</code>):</strong>
+<code>20261221T043033Z-412-000001-00-titular-decisao_r2.md</code></li>
+<li><strong>Inválido (rejeitado — hífen dentro de
+<code>&lt;autor&gt;</code>):</strong>
+<code>20261221t043033z-412-000001-00-svc-auth-prova.json</code></li>
+</ul>
+<hr />
+<h2
+id="estudo-2--partição-das-conversas-perguntas-respostas-e-decisões-juntas">ESTUDO
+2 — PARTIÇÃO DAS CONVERSAS (perguntas, respostas e decisões juntas)</h2>
+<h3 id="21-comparação-das-7-propostas">2.1. Comparação das 7
+propostas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Proposta</th>
+<th style="text-align: left;">Comportamento: 10 / 1.000 / 100.000
+reg./dia</th>
+<th style="text-align: left;">Humano achar decisão (P5/P13)</th>
+<th style="text-align: left;">IA recuperar contexto</th>
+<th style="text-align: left;">Git e Sincronização</th>
+<th style="text-align: left;">Exúvia e Glacier (P1)</th>
+<th style="text-align: left;">Principais Vantagens e Desvantagens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Blocos de 1.000 números do
+livro</strong> <em>(Astra r1: <code>000000-000999/</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> 1 pasta a cada 100
+dias.<br><strong>1k/d:</strong> 1 pasta/dia.<br><strong>100k/d:</strong>
+100 pastas/dia (<strong>36.500 pastas/ano</strong> na mesma raiz, quebra
+FAT32).</td>
+<td style="text-align: left;"><strong>Ruim:</strong> número de bloco não
+diz data nem assunto; exige consultar índice antes.</td>
+<td style="text-align: left;"><strong>Ruim:</strong> uma conversa longa
+fica picotada quando o bloco vira de <code>0999</code> para
+<code>1000</code>, misturada com outros assuntos.</td>
+<td style="text-align: left;"><strong>Ruim offline:</strong> impossível
+saber em qual pasta gravar offline antes de o livro central
+numerar!</td>
+<td style="text-align: left;"><strong>Médio:</strong> só corta limpo se
+o ciclo fechar exatamente em múltiplo de 1.000 (raríssimo).</td>
+<td style="text-align: left;">(+) Tamanho fixo por pasta.<br>(−)
+<strong>Incompatível com geração offline</strong>; mistura fios
+distintos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Por mês
+<code>AAAA-MM/</code></strong> <em>(Gemini r1:
+<code>2026-12/</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> 300 arq./mês
+(ótimo).<br><strong>1k/d:</strong> <strong>30.000 arq./pasta</strong>
+(quebra limite ~10k de FAT32 e trava GUIs).<br><strong>100k/d:</strong>
+<strong>3 milhões arq./pasta</strong> (colapso total).</td>
+<td style="text-align: left;"><strong>Médio:</strong> acha o mês, mas
+precisa filtrar dezenas de milhares de arquivos misturados.</td>
+<td style="text-align: left;"><strong>Ruim em escala:</strong> perguntas
+e respostas de 50 conversas simultâneas ficam intercaladas por horário
+na mesma pasta.</td>
+<td style="text-align: left;"><strong>Ruim acima de 1k/d:</strong>
+objeto <code>tree</code> do Git fica gigante a cada commit.</td>
+<td style="text-align: left;"><strong>Ruim:</strong> ciclos não
+coincidem com o dia 1º do mês; congelar um ciclo obriga a partir pastas
+mensais ao meio.</td>
+<td style="text-align: left;">(+) Simples para projetos
+minúsculos.<br>(−) <strong>Quebra FAT32 já em 1.000/dia</strong> e não
+alinha com ciclos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Sem partição + índice</strong>
+<em>(<code>threads/</code> plano + <code>index.jsonl</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> quebra FAT32 em 3
+anos.<br><strong>1k/d:</strong> quebra FAT32 em <strong>11
+dias</strong>.<br><strong>100k/d:</strong> quebra FAT32 em <strong>2,5
+horas</strong>.</td>
+<td style="text-align: left;"><strong>Ruim sem ferramenta:</strong>
+impossível navegar visualmente; depende 100% de busca no índice.</td>
+<td style="text-align: left;"><strong>Médio:</strong> depende de ler
+<code>index.jsonl</code> inteiro para remontar os turnos do fio.</td>
+<td style="text-align: left;"><strong>Péssimo:</strong> conflito
+constante de merge no <code>index.jsonl</code> único e <code>tree</code>
+gigante no Git.</td>
+<td style="text-align: left;"><strong>Péssimo:</strong> exige reescrever
+o índice global e pinçar arquivos soltos ao congelar um ciclo.</td>
+<td style="text-align: left;">(+) Zero subpastas no dia 1.<br>(−)
+<strong>Inviável em qualquer escala real.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Por ciclo puro</strong>
+<em>(<code>threads/c0001/</code>)</em></td>
+<td style="text-align: left;"><em>(Ciclo de 14
+dias)</em><br><strong>10/d:</strong> 140 arq.
+(ótimo).<br><strong>1k/d:</strong> <strong>14.000 arq.</strong> (quebra
+FAT32!).<br><strong>100k/d:</strong> <strong>1,4 milhão arq.</strong>
+(colapso).</td>
+<td style="text-align: left;"><strong>Médio:</strong> isola o ciclo, mas
+mistura todos os assuntos dentro dele.</td>
+<td style="text-align: left;"><strong>Ruim acima de 1k/d:</strong>
+intercalação de conversas paralelas na mesma pasta.</td>
+<td style="text-align: left;"><strong>Bom entre ciclos</strong>, pesado
+dentro de ciclos longos.</td>
+<td style="text-align: left;"><strong>Excelente:</strong> fechou e selou
+<code>c0001</code>, a pasta inteira vira exúvia imutável!</td>
+<td style="text-align: left;">(+) Alinhamento perfeito com LIVRO 1104 e
+P1.<br>(−) Estoura pasta única a partir de 1.000/dia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Por conversa/fio puro</strong>
+<em>(<code>threads/&lt;id-fio&gt;/</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> ~2 pastas/dia
+(ótimo).<br><strong>1k/d:</strong> ~100 pastas/dia
+(<strong>36.500/ano</strong> na raiz, quebra
+FAT32).<br><strong>100k/d:</strong> ~5.000 pastas/dia
+(<strong>1,8M/ano</strong>, colapso).</td>
+<td style="text-align: left;"><strong>Bom no fio</strong>, <strong>ruim
+por data/ciclo</strong> (difícil achar "o que foi decidido na terça" sem
+índice).</td>
+<td style="text-align: left;"><strong>Excelente:</strong>
+<code>ls</code> dentro do fio entrega exatamente pergunta → respostas →
+decisão na ordem!</td>
+<td style="text-align: left;"><strong>Bom</strong> dentro do fio; raiz
+<code>threads/</code> incha com milhares de subpastas ao longo dos
+meses.</td>
+<td style="text-align: left;"><strong>Ruim:</strong> sem pasta de ciclo
+acima, exige caçar quais fios pertencem ao ciclo encerrado.</td>
+<td style="text-align: left;">(+) Mantém pergunta, resposta e decisão
+fisicamente juntas.<br>(−) Raiz explode em quantidade de pastas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Por Ano/Mês/Dia</strong>
+<em>(<code>threads/AAAA/MM/DD/</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> 10 arq./pasta (3
+níveis para poucos arquivos).<br><strong>1k/d:</strong> 1.000 arq./pasta
+(bom).<br><strong>100k/d:</strong> <strong>100.000 arq. na pasta do
+dia</strong> (quebra FAT32 em 10x!).</td>
+<td style="text-align: left;"><strong>Bom por data</strong>, mas se a
+decisão saiu no dia seguinte à pergunta, <strong>separa a decisão da
+pergunta</strong>!</td>
+<td style="text-align: left;"><strong>Médio-Ruim:</strong> conversa que
+atravessa <code>23:59Z</code> fica partida em dias/meses/anos
+diferentes.</td>
+<td style="text-align: left;"><strong>Bom até 1k/d</strong>, degrada em
+100k/d.</td>
+<td style="text-align: left;"><strong>Médio:</strong> ciclo que fecha às
+<code>15:00Z</code> divide a pasta <code>DD/</code> entre dois
+ciclos!</td>
+<td style="text-align: left;">(+) Determinístico offline.<br>(−)
+<strong>Separa pergunta e decisão que viram a meia-noite</strong> e
+falha em 100k/dia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Híbrida: Ciclo → Dia UTC de
+abertura → Fio</strong> <em>(Recomendada:
+<code>threads/c0001/AAAA-MM-DD/&lt;id-fio&gt;/</code>)</em></td>
+<td style="text-align: left;"><strong>10/d:</strong> 1–3 pastas de fio
+no dia (3–10 arq./fio).<br><strong>1k/d:</strong> ~50–150 fios no dia
+(~10 arq./fio).<br><strong>100k/d:</strong> ~4.000 fios no dia × ~25
+arq./fio (<strong>cabe no FAT32</strong>, que suporta <strong>21.845
+pastas curtas <code>t-...</code>/dia</strong> × ~10.000 arq./fio!).</td>
+<td style="text-align: left;"><strong>Excelente:</strong> decisões ficam
+junto da conversa <strong>e</strong> usam prefixo <code>-decisao-</code>
+no assunto + índice <code>cycles/c0001/decisions.jsonl</code>.</td>
+<td style="text-align: left;"><strong>Máxima:</strong> a IA abre 1 única
+pasta (<code>&lt;id-fio&gt;/</code>) e lê toda a cadeia pergunta →
+respostas → decisão sem ruído de outros temas.</td>
+<td style="text-align: left;"><strong>Excelente:</strong> zero conflito
+entre fios paralelos ou nós offline; árvores Git pequenas e locais.</td>
+<td style="text-align: left;"><strong>Perfeito:</strong>
+<code>threads/c0001/</code> congela inteira de uma só vez após o selo do
+ciclo, sem cortar nenhuma pasta ao meio.</td>
+<td style="text-align: left;">(+) Une ciclo (P1), data offline,
+isolamento de contexto e escala até 100k/dia.<br>(−) 3 níveis claros sob
+<code>threads/</code> (+1 nível que <code>AAAA-MM/</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-recomendação-do-estudo-2-e-funcionamento-exato">2.2.
+Recomendação do Estudo 2 e funcionamento exato</h3>
+<p><strong>Recomendação:</strong> <strong>Proposta 7 —
+<code>hbn/threads/cNNNN/AAAA-MM-DD/&lt;id-fio&gt;/</code></strong>
+(complementada pelo índice linear
+<code>hbn/cycles/cNNNN/decisions.jsonl</code>).</p>
+<ul>
+<li><strong>Identificador da pasta do fio (<code>&lt;id-fio&gt;</code>,
+18 chars):</strong> <code>t-&lt;hhmmssmmm&gt;-&lt;no6&gt;</code> (ex.:
+<code>t-043033412-000001</code>), usando a hora UTC e o nó do
+<strong>primeiro turno que abriu a conversa</strong>, sob a pasta
+<code>AAAA-MM-DD</code> da abertura.</li>
+<li><strong>Perguntas, respostas e decisões sempre juntas:</strong>
+mesmo que as IAs respondam minutos depois e o titular assine a decisão
+na manhã seguinte, todos os turnos daquele diálogo são gravados
+<strong>dentro da mesma pasta <code>&lt;id-fio&gt;/</code></strong>,
+mantendo a história completa em um único diretório.</li>
+<li><strong>Regra de virada de ciclo:</strong> quando <code>c0001</code>
+recebe o selo do titular, <code>threads/c0001/</code> torna-se
+<strong>estritamente imutável</strong>. Se um debate precisar continuar
+no ciclo <code>c0002</code>, abre-se
+<code>threads/c0002/&lt;nova-data&gt;/&lt;mesmo-id-fio&gt;/</code> com
+referência <code>continues_from</code> no cabeçalho do primeiro
+arquivo.</li>
+<li><strong>Marcação explícita de decisão humana:</strong> todo arquivo
+de decisão do titular usa <code>&lt;assunto&gt;</code> iniciado por
+<code>decisao-</code> (ex.:
+<code>...-titular-decisao-chaves-r2.md</code>) e gera entrada em
+<code>cycles/cNNNN/decisions.jsonl</code>, permitindo localizar qualquer
+decisão tanto por <code>grep</code>/<code>find</code> direto nos nomes
+quanto pelo índice do ciclo.</li>
+</ul>
+<hr />
+<h2 id="estudo-3--organização-das-entregas-das-ias">ESTUDO 3 —
+ORGANIZAÇÃO DAS ENTREGAS DAS IAs</h2>
+<h3 id="31-comparação-das-5-propostas">3.1. Comparação das 5
+propostas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Proposta</th>
+<th style="text-align: left;">Rastreabilidade da Corrente P2
+(<code>regra→ficha→código→testes→prova→recibo</code>)</th>
+<th style="text-align: left;">Achar sem os autores (P14)</th>
+<th style="text-align: left;">Várias IAs na mesma entrega</th>
+<th style="text-align: left;">Auditoria Externa</th>
+<th style="text-align: left;">Exúvia e Glacier (P1)</th>
+<th style="text-align: left;">Principais Vantagens e Desvantagens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Cápsula por entrega
+plana</strong> <em>(Astra r1:
+<code>deliveries/&lt;id-entrega&gt;/</code>)</em></td>
+<td style="text-align: left;"><strong>Alta dentro da entrega:</strong>
+manifesto, artefatos, provas e recibo estão juntos na mesma pasta.</td>
+<td style="text-align: left;"><strong>Média:</strong> fácil inspecionar
+1 entrega conhecida; lento para descobrir <em>quais</em> entregas
+atendem à <code>ficha-042</code> sem varrer todas as pastas.</td>
+<td style="text-align: left;"><strong>Excelente:</strong> todas as IAs
+depositam na mesma cápsula com seus nomes <code>&lt;autor&gt;</code> em
+cada arquivo.</td>
+<td style="text-align: left;"><strong>Muito boa:</strong> basta exportar
+1 pasta autossuficiente.</td>
+<td style="text-align: left;"><strong>Ruim em longo prazo:</strong> sem
+pasta de ciclo, <code>deliveries/</code> acumula milhares de cápsulas de
+ciclos antigos e ativos misturadas (quebra FAT32 após ~20k
+entregas).</td>
+<td style="text-align: left;">(+) Unidade atômica perfeita de prova e
+recibo.<br>(−) Falta partição por ciclo e índice reverso P2.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Por papel e mês</strong>
+<em>(Gemini r1:
+<code>deliveries/&lt;papel&gt;/AAAA-MM/</code>)</em></td>
+<td style="text-align: left;"><strong>Quebrada:</strong> separa o código
+(<code>coder/</code>), os testes (<code>tester/</code>), a auditoria
+(<code>auditor/</code>) e o recibo em árvores diferentes (e até meses
+diferentes na virada do mês!).</td>
+<td style="text-align: left;"><strong>Ruim:</strong> exige saber qual
+papel executou e remontar peças espalhadas; taxonomia de
+<code>&lt;papel&gt;</code> deriva com o tempo.</td>
+<td style="text-align: left;"><strong>Péssima:</strong> fragmenta o
+trabalho colaborativo de 3 IAs em 3 diretórios distantes.</td>
+<td style="text-align: left;"><strong>Ruim:</strong> impossível entregar
+uma pasta única de prova ao auditor externo.</td>
+<td style="text-align: left;"><strong>Ruim:</strong> meses cortam ciclos
+ao meio e espalham cada ciclo por várias pastas
+<code>&lt;papel&gt;/</code>.</td>
+<td style="text-align: left;">(+) Fácil contar quantos arquivos um papel
+gerou no mês.<br>(−) <strong>Destrói a integridade física da entrega e
+de P2.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Por ordem de trabalho</strong>
+<em>(<code>deliveries/&lt;id-ordem&gt;/</code>)</em></td>
+<td style="text-align: left;"><strong>Boa</strong>, desde que haja
+subpastas por tentativa; confusa se tentativas rejeitadas ficarem soltas
+junto da aprovada.</td>
+<td style="text-align: left;"><strong>Média:</strong> acha pela ordem
+despachada, mas para achar por <code>regra</code> ou <code>ficha</code>
+ainda precisa de índice.</td>
+<td style="text-align: left;"><strong>Boa:</strong> agrupa as IAs
+acionadas naquela ordem.</td>
+<td style="text-align: left;"><strong>Média:</strong> mistura
+rascunhos/tentativas recusadas com a entrega final aceita se não houver
+cápsula por entrega.</td>
+<td style="text-align: left;"><strong>Média-Ruim:</strong> ordens
+canceladas ou reprogramadas entre ciclos criam ambiguidade no corte de
+exúvia.</td>
+<td style="text-align: left;">(+) Reflete o despacho humano.<br>(−) 1
+ordem pode gerar <em>N</em> entregas parciais ou tentativas
+recusadas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Por ficha /
+funcionalidade</strong>
+<em>(<code>deliveries/&lt;id-ficha&gt;/</code>)</em></td>
+<td style="text-align: left;"><strong>Boa para uma ficha
+isolada</strong>, <strong>ruim para entregas transversais</strong> (ex.:
+correção de segurança que afeta 4 fichas ao mesmo tempo — exige duplicar
+ou usar symlink proibido).</td>
+<td style="text-align: left;"><strong>Boa por funcionalidade</strong>;
+difícil responder "o que foi entregue no ciclo 3?".</td>
+<td style="text-align: left;"><strong>Boa</strong> dentro de uma
+subentrega da ficha.</td>
+<td style="text-align: left;"><strong>Média:</strong> a pasta da ficha
+mistura entregas de 2026 com manutenções de 2029.</td>
+<td style="text-align: left;"><strong>Péssima (inviável):</strong> como
+uma funcionalidade recebe melhorias por anos, a pasta
+<code>ficha-042/</code> nunca fecha para ir inteira à exúvia!</td>
+<td style="text-align: left;">(+) Visão histórica da feature.<br>(−)
+<strong>Impede congelamento limpo por ciclo</strong> e falha em entregas
+multificha.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Híbrida: Cápsula por Entrega no
+Ciclo + Índice P2</strong> <em>(Recomendada:
+<code>deliveries/c0001/&lt;chave-entrega&gt;/</code> +
+<code>cycles/c0001/deliveries.jsonl</code>)</em></td>
+<td style="text-align: left;"><strong>Total e verificável:</strong> cada
+cápsula guarda manifesto P2 completo, patches/artefatos, provas, teste
+de volta (P6) e recibo humano; o índice <code>.jsonl</code> cruza
+<code>regra ↔︎ ficha ↔︎ ordem ↔︎ entrega ↔︎ recibo</code>.</td>
+<td style="text-align: left;"><strong>Máxima:</strong>
+<code>grep "ficha-042" hbn/cycles/*/deliveries.jsonl</code> acha todas
+as entregas em milissegundos sem depender de ninguém.</td>
+<td style="text-align: left;"><strong>Excelente:</strong> código da IA
+1, teste da IA 2, auditoria da IA 3 e recibo do titular convivem na
+mesma cápsula, identificados pelo <code>&lt;autor&gt;</code> no nome de
+cada arquivo.</td>
+<td style="text-align: left;"><strong>Perfeita:</strong> cada cápsula é
+um dossiê fechado, verificável com <code>sha256sum</code> e selado no
+livro do ciclo.</td>
+<td style="text-align: left;"><strong>Perfeita:</strong>
+<code>deliveries/c0001/</code> congela inteira junto com
+<code>cycles/c0001/</code> e <code>threads/c0001/</code>.</td>
+<td style="text-align: left;">(+) Preserva a cápsula atômica de Astra,
+resolve escala/FAT32/Exúvia por ciclo e dá busca instantânea por ficha,
+ordem ou papel via índice aberto.</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="32-recomendação-do-estudo-3-e-anatomia-da-cápsula-de-entrega">3.2.
+Recomendação do Estudo 3 e anatomia da cápsula de entrega</h3>
+<p><strong>Recomendação:</strong> <strong>Proposta 5 —
+<code>hbn/deliveries/cNNNN/&lt;chave-entrega&gt;/</code></strong>
+combinada ao índice append-only
+<strong><code>hbn/cycles/cNNNN/deliveries.jsonl</code></strong>.</p>
+<p>Cada pasta <code>&lt;chave-entrega&gt;</code> usa exatamente os
+<strong>30 caracteres da chave universal</strong> do Estudo 1 (ex.:
+<code>20261221t061500z-104-0001a2-00/</code>) e contém estrutura interna
+fixa e previsível:</p>
+<pre class="text"><code>hbn/deliveries/c0001/20261221t061500z-104-0001a2-00/
+├── manifest.json   # Elo P2: IDs de rules, specs (fichas), work_order, thread, commit Git, lista de IAs/papéis e SHA-256 de tudo na cápsula
+├── items/          # Artefatos entregues (patches/diffs, relatórios, esquemas, scripts; cada arquivo com &lt;chave&gt;-&lt;autor&gt;-&lt;assunto&gt;.&lt;ext&gt;)
+├── proofs/         # Evidências verificáveis: logs de compilação/testes, auditorias independentes de outras IAs e prova de volta testada (P6)
+└── receipt.json    # Recibo final do humano (P5): status (&quot;accepted&quot; | &quot;rejected&quot;), hash do manifest.json, timestamp UTC e assinatura/referência no ledger</code></pre>
+<blockquote>
+<p><strong>Separação limpa com o código do projeto:</strong> o
+código-fonte vivo do aplicativo continua na estrutura nativa da
+linguagem na raiz do repositório (<code>src/</code>,
+<code>tests/</code>, <code>Cargo.toml</code>, etc., sem interferir na
+numeração inviolável de versão queimada na compilação). A pasta
+<code>items/</code> guarda o <code>patch</code>/referência exata de
+commit ou artefato documental produzido pelas IAs naquela entrega.</p>
+</blockquote>
+<hr />
+<h2 id="síntese-final-para-decisão-do-titular">SÍNTESE FINAL PARA
+DECISÃO DO TITULAR</h2>
+<h3 id="i-tabela-resumo-das-recomendações">(i) TABELA-RESUMO DAS
+RECOMENDAÇÕES</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Estudo</th>
+<th style="text-align: left;">Decisão Recomendada para a r2</th>
+<th style="text-align: left;">Formato / Caminho Exato</th>
+<th style="text-align: left;">Motivo Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Estudo 1</strong><br><em>(Chaves e
+Limites)</em></td>
+<td style="text-align: left;"><strong>UTC + ms + Nó base36 + Seq
+HLC</strong> <em>(nascimento descentralizado)</em> reconciliado com
+<strong><code>ledger_seq</code></strong> no livro do ciclo. Tetos:
+<strong><code>80</code> chars</strong> (<code>basename</code>) e
+<strong><code>140</code> chars</strong> (<code>hbn/...</code>).</td>
+<td
+style="text-align: left;"><code>&lt;utc16&gt;-&lt;ms3&gt;-&lt;no6&gt;-&lt;seq2&gt;-&lt;autor&gt;-&lt;assunto&gt;.&lt;ext&gt;</code><br>Ex.:
+<code>20261221t043033z-412-0001a2-00-astra-ficha-042.md</code></td>
+<td style="text-align: left;">Funciona 100% offline e em microsserviços
+paralelos sem colisão, ordena em milissegundos entre serviços, é legível
+a olho nu (P13) e cabe em Windows <code>MAX_PATH</code> 260, FAT32,
+<code>tar</code> <code>ustar</code> (100B), <code>eCryptfs</code>, iOS e
+terminal de 80 colunas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Estudo
+2</strong><br><em>(Conversas)</em></td>
+<td style="text-align: left;"><strong>Partição Híbrida: Ciclo → Dia UTC
+de abertura → Fio</strong>, com perguntas, respostas e decisões na mesma
+pasta do fio + índice de decisões no ciclo.</td>
+<td
+style="text-align: left;"><code>hbn/threads/cNNNN/AAAA-MM-DD/t-&lt;hhmmssmmm&gt;-&lt;no6&gt;/</code></td>
+<td style="text-align: left;">Mantém pergunta, respostas e decisão
+juntas mesmo virando a meia-noite, dá contexto exato à IA em 1 pasta,
+suporta até <strong>100.000 reg./dia</strong> até em FAT32 e congela
+limpo por ciclo na Exúvia/Glacier.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Estudo 3</strong><br><em>(Entregas
+das IAs)</em></td>
+<td style="text-align: left;"><strong>Cápsula Autônoma por Entrega
+dentro do Ciclo + Índice Remissivo P2</strong> no ciclo.</td>
+<td
+style="text-align: left;"><code>hbn/deliveries/cNNNN/&lt;chave30&gt;/</code><br>+
+<code>hbn/cycles/cNNNN/deliveries.jsonl</code></td>
+<td style="text-align: left;">Mantém manifesto, artefatos de múltiplas
+IAs, provas (incluindo volta P6) e recibo humano juntos para auditoria
+externa e P14, busca rápido por regra/ficha/papel sem symlinks e congela
+inteiro com o ciclo.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="ii-árvore-r2-completa-em-inglês-hbn">(ii) ÁRVORE r2 COMPLETA EM
+INGLÊS (<code>hbn/</code>)</h3>
+<pre class="text"><code>&lt;project-root&gt;/
+├── (arquivos normais do projeto: src/, tests/, Cargo.toml, .gitignore, etc.)
+└── hbn/
+    ├── readme.md                          # Guia autossuficiente de leitura e auditoria offline sem os autores (P13, P14)
+    ├── current-cycle.txt                  # Ponteiro simples de 1 linha indicando o ciclo aberto (ex.: &quot;c0001&quot;)
+    │
+    ├── trust/                             # Governança, identidade pública e registro de nós (NUNCA guarda chaves privadas)
+    │   ├── policy.json                    # Versão do layout hbn, tetos de caminho (80/140), tolerância de relógio e regras de retenção
+    │   ├── holders.jsonl                  # Digitais / chaves públicas do titular e humanos autorizados a assinar recibos e selos (P5)
+    │   └── nodes.jsonl                    # Registro de nós/microsserviços (000001..9zzzzz) e chaves públicas de nós efêmeros (a00000..zzzzzz)
+    │
+    ├── rules/                             # Elo 1 de P2 (Regras): normas de negócio, leis e invariantes aprovados pelo titular
+    │   └── &lt;chave&gt;-&lt;autor&gt;-&lt;assunto&gt;.md
+    │
+    ├── specs/                             # Elo 2 de P2 (Fichas): especificações verificáveis, critérios de aceite e plano de volta (P6)
+    │   └── &lt;chave&gt;-&lt;autor&gt;-&lt;assunto&gt;.md
+    │
+    ├── cycles/                            # Um subdiretório por ciclo de governança (c0001, c0002...; independente da versão do app)
+    │   └── c0001/
+    │       ├── open.json                  # Abertura do ciclo (UTC, referência ao selo do ciclo anterior e escopo autorizado)
+    │       ├── ledger.jsonl               # Livro-razão do ciclo: só cresce, 1 evento/linha, com ledger_seq e prev_hash SHA-256
+    │       ├── decisions.jsonl            # Índice remissivo das decisões humanas tomadas no ciclo (aponta para threads/)
+    │       ├── deliveries.jsonl           # Índice remissivo P2 do ciclo (cruza regra, ficha, ordem, papéis/IAs, entrega e recibo)
+    │       ├── seal.json                  # Criado SOMENTE no fechamento: raiz SHA-256 do livro, totais e metadados do selo
+    │       └── seal.sig                   # Assinatura criptográfica (digital do titular) sobre seal.json
+    │
+    ├── threads/                           # Conversas: perguntas, respostas das IAs e decisões do titular fisicamente juntas
+    │   └── c0001/
+    │       └── 2026-12-21/
+    │           └── t-043033412-000001/
+    │               ├── 20261221t043033z-412-000001-00-titular-pergunta-escopo-r2.md
+    │               ├── 20261221t043110z-085-0001a2-00-astra-proposta-escopo-r2.md
+    │               ├── 20261221t043145z-902-0001b4-00-gemini-revisao-escopo-r2.md
+    │               └── 20261221t050200z-014-000001-00-titular-decisao-escopo-r2.md
+    │
+    ├── deliveries/                        # Cápsulas autônomas de entregas das IAs por ciclo
+    │   └── c0001/
+    │       └── 20261221t061500z-104-0001a2-00/
+    │           ├── manifest.json          # Vínculos P2 (rules, specs, thread, commit), lista de IAs/papéis e hashes SHA-256
+    │           ├── items/                 # Patches, artefatos e documentos gerados pelas IAs participantes
+    │           ├── proofs/                # Logs de testes, auditorias cruzadas e comprovação de volta testada (P6)
+    │           └── receipt.json           # Recibo humano de aceite ou recusa (P5) vinculado ao livro-razão
+    │
+    ├── exuvia/                            # Preservação fria (P1 - Glacier / Deep Freeze / M-DISC)
+    │   ├── c0000-example.manifest.json    # (Criado só ao congelar ciclos encerrados: inventário + URI Glacier/mídia + SHA-256 do .tar.zst)
+    │   └── c0000-example.seal.json        # Cópia permanente do selo assinado do ciclo congelado para manter a cadeia verificável no Git
+    │
+    └── local/                             # VISÍVEL para o humano, porém listado no .gitignore (estado exclusivo da máquina local)
+        ├── hlc-000001.state               # Último (ms, seq) do relógio lógico híbrido deste nó
+        └── spool/                         # Fila visível de registros/cartões de nós gerados offline aguardando reconciliação no ledger</code></pre>
+<hr />
+<h3 id="iii-o-que-um-projeto-cria-no-primeiro-dia">(iii) O QUE UM
+PROJETO CRIA NO PRIMEIRO DIA</h3>
+<p>Para favorecer adoção mundial imediata (zero pastas vazias com
+<code>.gitkeep</code>, menos de <strong>8 KB</strong> no total,
+compatível com Git desde o primeiro segundo), um projeto novo cria no
+Dia 1 apenas <strong>8 arquivos iniciais</strong> (as pastas
+<code>rules/</code>, <code>specs/</code>,
+<code>threads/c0001/...</code>, <code>deliveries/c0001/...</code> e
+<code>exuvia/</code> surgem conforme a primeira regra, ficha, conversa,
+entrega e congelamento acontecem):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">Arquivo Criado no Dia 1</th>
+<th style="text-align: center;">Versionado no Git?</th>
+<th style="text-align: left;">Conteúdo Concreto Inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>.gitignore</code> <em>(adição de 1
+linha)</em></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">Linha <code>hbn/local/</code> para não
+misturar estado transitório de máquina com histórico oficial.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>hbn/readme.md</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">Resumo de 1 página em texto puro
+explicando o layout <code>hbn/</code>, o formato das chaves e como
+auditar <code>ledger.jsonl</code> com ferramentas padrão
+(<code>sha256sum</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>hbn/current-cycle.txt</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"><code>c0001</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>hbn/trust/policy.json</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">Versão <code>"hbn-fs/2.0"</code>, tetos
+(<code>basename_max: 80</code>, <code>relpath_max: 140</code>), UTC
+obrigatório e limite de alerta de deriva de relógio
+(<code>max_online_skew_ms: 5000</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>hbn/trust/holders.jsonl</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">1ª linha com identificador, papel
+(<code>titular</code>) e digital/chave pública de verificação do humano
+responsável.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>hbn/trust/nodes.jsonl</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">1ª linha registrando o nó
+<code>000001</code> (máquina inicial) e sua chave pública de
+verificação.</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td
+style="text-align: left;"><code>hbn/cycles/c0001/open.json</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">Termo de abertura do ciclo
+<code>c0001</code> com timestamp UTC, <code>prev_cycle_seal: null</code>
+e digital do titular.</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td
+style="text-align: left;"><code>hbn/cycles/c0001/ledger.jsonl</code></td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">Linha <code>ledger_seq: 1</code>
+(<code>prev_hash: "0000...0000"</code>) registrando os hashes SHA-256
+iniciais de <code>trust/</code> e <code>open.json</code>. <em>(Além de
+<code>hbn/local/hlc-000001.state</code> local não versionado).</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="iv-riscos-remanescentes-e-mitigações">(iv) RISCOS REMANESCENTES
+E MITIGAÇÕES</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risco Remanescente</th>
+<th style="text-align: left;">Causa Raiz</th>
+<th style="text-align: left;">Mitigação Concreta na r2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Prefixo hospedeiro extremo no
+Windows (<code>&gt; 100</code> chars antes da raiz do
+projeto)</strong></td>
+<td style="text-align: left;">Se o usuário clonar/extrair o projeto
+dentro de pastas corporativas muito profundas (ex.: 150 chars antes de
+<code>hbn/</code>), a soma com <code>140</code> chars relativos pode
+ultrapassar <code>259</code> no Win32 legado.</td>
+<td style="text-align: left;">O orçamento já reserva <code>100</code>
+chars livres para a máquina hospedeira; comando de diagnóstico
+(<code>hbn check</code>) alerta no Windows se
+<code>len(raiz_projeto) &gt; 100</code> e orienta usar raiz curta
+(<code>C:\proj\...</code>) ou habilitar
+<code>LongPathsEnabled</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Conflito de merge no Git em
+<code>ledger.jsonl</code> se dois branches encadearem
+<code>prev_hash</code> ao mesmo tempo</strong></td>
+<td style="text-align: left;">Duas máquinas que gravassem direto no
+mesmo <code>ledger.jsonl</code> desconectadas criariam duas linhas
+distintas apontando para o mesmo <code>prev_hash</code>
+(bifurcação).</td>
+<td style="text-align: left;"><strong>Regra operacional
+estrita:</strong> nós offline e microsserviços gravam apenas seus
+arquivos imutáveis em <code>threads/</code> e <code>deliveries/</code> +
+recibos em <code>hbn/local/spool/</code>. Somente o passo determinístico
+de reconciliação lineariza entradas novas em
+<code>ledger.jsonl</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Relógio de hardware adulterado
+ou sem bateria em nó offline</strong></td>
+<td style="text-align: left;">O nome de nascimento
+<code>&lt;utc&gt;</code> não muda depois de assinado; um nó com relógio
+anos atrás ou à frente ficaria fora da posição real na ordenação por
+nome.</td>
+<td style="text-align: left;">Piso obrigatório <code>MIN_EPOCH</code> no
+código gerador (nunca inferior à compilação nem ao último livro visto),
+HLC monotônico em <code>hbn/local/</code>, gravação dupla
+<code>created_at</code> vs <code>recorded_at</code> +
+<code>clock_skew_ms</code> no livro e quarentena automática para desvios
+fora de <code>trust/policy.json</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Vazamento de dados
+pessoais/sigilosos no campo <code>&lt;assunto&gt;</code> do nome do
+arquivo</strong></td>
+<td style="text-align: left;">Nomes de arquivos permanecem visíveis em
+índices (<code>ledger.jsonl</code>, <code>deliveries.jsonl</code>) e
+listagens mesmo quando o conteúdo vai para arquivo frio.</td>
+<td style="text-align: left;">Política explícita em
+<code>trust/policy.json</code> + validador: <code>&lt;autor&gt;</code>
+usa identificador funcional e <code>&lt;assunto&gt;</code> usa código de
+ficha/tema técnico (<code>ficha-042-credenciamento</code>), sendo
+proibido incluir CPF, nomes de cidadãos ou segredos no nome do
+arquivo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Custo de inodes e requisições
+<code>PUT</code> em nuvem sob 100.000 registros/dia</strong></td>
+<td style="text-align: left;">100.000 arquivos pequenos/dia geram 36,5
+milhões de arquivos/ano; subir milhões de objetos soltos para S3/Glacier
+encarece armazenamento frio e esgota inodes locais
+(<code>df -i</code>).</td>
+<td style="text-align: left;">Ao selar cada ciclo, a passagem para
+<strong>Exúvia</strong> empacota <code>cycles/cNNNN</code>,
+<code>threads/cNNNN</code> e <code>deliveries/cNNNN</code> em <strong>um
+único <code>.tar.zst</code> determinístico</strong> por ciclo no
+Glacier, mantendo no Git apenas <code>exuvia/cNNNN.manifest.json</code>
+e <code>cNNNN.seal.json</code> (~2 KB).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Confusão entre número de ciclo
+(<code>c0001</code>) e versão do aplicativo</strong></td>
+<td style="text-align: left;">Equipes novas podem confundir o contador
+de ciclos do livro-razão com a versão compilada do software.</td>
+<td style="text-align: left;">Documentado em <code>hbn/readme.md</code>
+e <code>trust/policy.json</code>: <code>cNNNN</code> identifica
+exclusivamente o <strong>ciclo do livro-razão
+<code>hbn/</code></strong>; a numeração inviolável de versão do
+aplicativo continua regida pelo processo de compilação do projeto,
+apenas referenciada nos manifestos de entrega quando aplicável.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="/" aria-label="useHbn, página inicial"><img class="brand-mark" src="/marca/png/simbolo-sem-fundo-64.png" srcset="/marca/png/simbolo-sem-fundo-64.png 64w, /marca/png/simbolo-sem-fundo-96.png 96w, /marca/png/simbolo-sem-fundo-128.png 128w" sizes="64px" width="64" height="64" alt=""><span class="brand-name">use<span class="brand-name-accent">Hbn</span></span></a><p>Você decide, a IA executa. O registro fica.</p></div>
+      <div><h2>Entenda</h2><ul>
+        <li><a href="/conceitos/">Glossário</a></li>
+        <li><a href="/principios/">Princípios</a></li>
+        <li><a href="/estado/">Lista completa do estado</a></li>
+        <li><a href="/decisoes/">Decisões</a></li>
+      </ul></div>
+      <div><h2>Participe</h2><ul>
+        <li><a href="/exercicio/">Para estudantes</a></li>
+        <li><a href="/comece/#com-disco">Instalar com disco</a></li>
+        <li><a href="/contribuir/">Contribuir</a></li>
+        <li><a href="/licenca/">Licença AGPL-3.0</a></li>
+        <li><a href="/marca/">Marca</a></li>
+        <li><a href="https://github.com/rwv8gscs8g-blip/usehbn" rel="noopener noreferrer">Repositório</a></li>
+        <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+      </ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>Versão 4.0.0 em preparação. <a href="/prova/">Veja o que já vale hoje <span aria-hidden="true">→</span></a></span></div>
+  </footer>
+</body>
+</html>
