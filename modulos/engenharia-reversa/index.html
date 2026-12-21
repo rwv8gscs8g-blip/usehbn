@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="description" content="">
+  <meta name="description" content="Engenharia reversa: módulo do useHBN nas sete etapas de documentação.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Engenharia reversa">
   <meta property="og:description" content="Protocolo aberto para pensar e decidir com as IAs.">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Engenharia reversa">
   <meta name="twitter:description" content="Protocolo aberto para pensar e decidir com as IAs.">
   <meta name="twitter:image" content="https://usehbn.org/marca/png/redes-og-1200x630.png">
-  <title>Engenharia reversa · useHBN</title>
+  <title>Engenharia reversa · Módulo · useHBN</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/marca/png/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/marca/png/icone-180.png">
   <link rel="stylesheet" href="/estilo.css">
@@ -62,95 +62,45 @@
     </div>
   </header>
   <main id="main">
-
-<div class="wrap">
+<div class="wrap principles-page">
   <nav class="breadcrumb" aria-label="Você está em">
-    <a href="/">Início</a><span aria-hidden="true">/</span>
-    <a href="/temas/">22 temas</a><span aria-hidden="true">/</span>
-    <span aria-current="page">Engenharia reversa</span>
+    <a href="/">Início</a><span aria-hidden="true">/</span><a href="/modulos/">Módulos</a><span aria-hidden="true">/</span><span aria-current="page">Engenharia reversa</span>
   </nav>
   <header class="page-intro">
-    
-<span class="status vision">Destino</span><span class="theme-header-scope">Método portátil ainda não demonstrado.</span>
-
-
-    <h1>Engenharia reversa</h1>
-    
+    <span class="status decided">Decidido</span><span class="theme-header-scope">Primeira versão aprovada pelo titular em 21/12/2026. Melhorias incrementais seguem.</span>
+    <h1>Módulo · Engenharia reversa</h1>
+    <p class="lead">Permitir manter e reescrever um sistema com segurança mesmo sem documentação ou autores originais: primeiro se prova o que ele faz de verdade, depois se muda.</p>
   </header>
-  <div class="detail-layout">
-    <article class="prose article-copy">
-      
-      
-
-<section class="theme-detail-intro" aria-label="Tema em resumo">
-  <p class="module-num">22 / 22 · Tema</p>
-  <h2>O que este tema faz por você</h2>
-  <p>Permitir manutenção segura mesmo quando documentação e autores originais não estão disponíveis.</p>
-  <p><span class="status vision">Destino</span> Método portátil ainda não demonstrado.</p>
-  <dl class="theme-meta">
-    <div><dt>O que falta</dt><dd>Definir amostras seguras, testes de regressão e revisão de caso autorizado.</dd></div>
-    <div><dt>Decisão do autor</dt><dd>Pendente — aguardando entrevista do autor</dd></div>
-    <div><dt>Onde está</dt><dd><a href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/05-modulos/engenharia-reversa/VISAO.md" rel="noopener noreferrer">Fonte pública da v4</a></dd></div>
-  </dl>
-  <p><a href="/temas/#tema-22">Volte ao mapa dos 22 temas <span aria-hidden="true">→</span></a></p>
-</section>
-
-
-
-      <p><a href="/conceitos/engenharia-reversa/">Conceito: origem, estado e evolução</a>.</p>
-<p><strong>Estado desta página: VISÃO.</strong> Há fontes de método, não um adaptador genérico pronto. A licença escolhida para a v4 é AGPLv3. <sup class="footnote-reference"><a href="#cat">1</a></sup> <sup class="footnote-reference"><a href="#s9">2</a></sup></p>
-<h2 id="o-que-existe-hoje">O que existe hoje</h2>
-<p>Engenharia reversa, neste tema, é estudar software legado por comportamento, testes e evidências antes de mudar sua estrutura. A intenção antiga deve ser tratada como hipótese quando não houver prova. <sup class="footnote-reference"><a href="#cat">1</a></sup></p>
-<p>O catálogo da v3 citava um projeto consumidor como caso de uso, sem auditoria independente do piloto nem prova de adaptador portátil. A v4 preserva no <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/04-radar/VISAO.md">Radar</a> uma ficha <strong>HISTÓRICA</strong> sobre testes de caracterização; ela descreve uma técnica a investigar, não uma função entregue. <sup class="footnote-reference"><a href="#cat">1</a></sup> <sup class="footnote-reference"><a href="#radar">3</a></sup> <sup class="footnote-reference"><a href="#ficha">4</a></sup></p>
-<p>O tema saiu do catálogo histórico e ganhou esta visão própria na pedra fundadora, conforme o acréscimo 2 do briefing. O <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/MAPA.md">mapa da v4</a> distingue fontes históricas de módulos prontos, e o <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/04-radar/VISAO.md">Radar</a> preserva fichas com aviso de defeitos. Nenhuma dessas mudanças valida um método genérico de engenharia reversa. <sup class="footnote-reference"><a href="#brief">5</a></sup> <sup class="footnote-reference"><a href="#mapa">6</a></sup> <sup class="footnote-reference"><a href="#radar">3</a></sup> <sup class="footnote-reference"><a href="#cat">1</a></sup></p>
-<h2 id="como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</h2>
-<p>Veja também <a href="/modulos/radar/">Radar</a>. A relação descrita na visão não cria garantia nova.</p>
-<h2 id="para-onde-vai">Para onde vai</h2>
-<p>Permitir manutenção segura quando documentação ou autores originais não estão disponíveis, preservando o que o sistema realmente faz antes de refatorar. <sup class="footnote-reference"><a href="#cat">1</a></sup> <sup class="footnote-reference"><a href="#ficha">4</a></sup></p>
-<p>Definir captura de comportamento com amostras seguras, testes de regressão, limites legais, tratamento de dados protegidos e registro explícito das hipóteses sobre decisões antigas. Um caso real autorizado precisaria de revisão independente antes de virar método anunciado. <sup class="footnote-reference"><a href="#cat">1</a></sup> <sup class="footnote-reference"><a href="#ficha">4</a></sup></p>
-<h2 id="linha-de-evolucao">Linha de evolução</h2>
-<ol>
-<li><strong>Feito:</strong> O catálogo da v3 citava um projeto consumidor como caso de uso, sem auditoria independente do piloto nem prova de adaptador portátil.</li>
-<li><strong>Próxima Quarta:</strong> A fonte não fixa data; propõe: Escolher um caso pequeno com dados sintéticos ou autorizados, registrar comportamento antes da mudança e comparar depois.</li>
-<li><strong>Depois (VISÃO):</strong> Definir captura de comportamento com amostras seguras, testes de regressão, limites legais, tratamento de dados protegidos e registro explícito das hipóteses sobre decisões antigas.</li>
-</ol>
-<h2 id="onde-esta-no-codigo">Onde está no código</h2>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/05-modulos/engenharia-reversa/VISAO.md">Visão do tema</a>. A visão não equivale a código executável entregue.</p>
-<h2 id="como-contribuir">Como contribuir</h2>
-<p>Escolher um caso pequeno com dados sintéticos ou autorizados, registrar comportamento antes da mudança e comparar depois. Quem contribuir pode propor um exemplo reproduzível, um teste de regressão e um critério de quando a evidência é suficiente; a decisão de adotar continua humana. <sup class="footnote-reference"><a href="#cat">1</a></sup> <sup class="footnote-reference"><a href="#ficha">4</a></sup></p>
-<p>Se a intenção original se perdeu, que grau de evidência bastaria para propor uma mudança? O catálogo deixou a resposta em aberto. <sup class="footnote-reference"><a href="#cat">1</a></sup></p>
-<h2 id="fontes">Fontes</h2>
-<div class="footnote-definition" id="cat"><sup class="footnote-definition-label">1</sup>
-<p>Catálogo histórico de 25/09, <code>versao_3_0_0/site/data/temas.toml</code>, tema 22; <code>versao_3_0_0/core/07-projetos-membrana.md</code>, “Dogfooding como prova”. Proveniência externa à v4; os arquivos não foram copiados integralmente neste pacote.</p>
-</div>
-<div class="footnote-definition" id="ficha"><sup class="footnote-definition-label">4</sup>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/04-radar/fichas/characterization-tests.md">Ficha histórica de testes de caracterização</a>, especialmente “Por que está no radar” e “O que precisa para avançar de estado”.</p>
-</div>
-<div class="footnote-definition" id="radar"><sup class="footnote-definition-label">3</sup>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/04-radar/VISAO.md">Visão do Radar</a> e <a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/04-radar/AVISO.md">aviso sobre as fichas</a>.</p>
-</div>
-<div class="footnote-definition" id="mapa"><sup class="footnote-definition-label">6</sup>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/MAPA.md">Mapa público da v4</a>, item 5.21 e estados.</p>
-</div>
-<div class="footnote-definition" id="brief"><sup class="footnote-definition-label">5</sup>
-<p><code>BRIEFING-DE-DESIGN.md</code>, acréscimo 2. Proveniência da oficina, externa ao pacote público.</p>
-</div>
-<div class="footnote-definition" id="s9"><sup class="footnote-definition-label">2</sup>
-<p><a rel="noopener noreferrer" href="https://github.com/rwv8gscs8g-blip/usehbn/blob/main/versao_4_0_0/08-historia/entrevistas/serie-009.md">Série 9</a>, respostas 13 e 15.</p>
-</div>
-<p><em>Licença: AGPLv3 para este texto público; fontes históricas conservam sua licença própria.</em></p>
-
-    </article>
-    
-    <aside class="side-panel"><h2>Nesta página</h2><ul><li><a href="#o-que-existe-hoje">O que existe hoje</a></li><li><a href="#como-se-liga-aos-outros-modulos">Como se liga aos outros módulos</a></li><li><a href="#para-onde-vai">Para onde vai</a></li><li><a href="#linha-de-evolucao">Linha de evolução</a></li><li><a href="#onde-esta-no-codigo">Onde está no código</a></li><li><a href="#como-contribuir">Como contribuir</a></li><li><a href="#fontes">Fontes</a></li></ul></aside>
-    
-  </div>
-  
-  <nav class="page-switcher" aria-label="Páginas anterior e próxima">
-    <a href="https://usehbn.org/modulos/aprendizado-sem-vazamento/"><small>← Anterior</small>Aprendizado sem vazamento</a>
-    <a href="https://usehbn.org/modulos/marcadores/"><small>Próximo →</small>Marcadores</a>
-  </nav>
-  
+  <article class="principles-content">
+    <div class="principles-context">
+      <p><strong>Uma única versão da verdade.</strong> Esta página é o ponto de leitura do que foi decidido sobre o módulo Engenharia reversa. Textos anteriores que divergirem desta página são histórico.</p>
+      <p><strong>Para quem chega agora.</strong> O useHBN é um protocolo aberto para manter o humano no controle do trabalho feito com IAs. Os <a href="/principios/">princípios</a> dizem o que deve valer; os módulos são as peças que fazem isso acontecer.</p>
+    </div>
+    <h2>O método: sete etapas de documentação</h2>
+    <p>Cada princípio e cada módulo passa por sete etapas: intenção humana, rastreabilidade, texto proposto, proteção efetiva, demonstração, Entreviste-me e evidências. <a href="/principios/p5/">Veja o método completo no P5</a>.</p>
+    <h2>1. Intenção humana</h2>
+    <blockquote><p><strong>Antes de reescrever, capturar o comportamento real do sistema antigo — telas, dados, mensagens e regras. Cada comportamento vira ficha e teste. A versão nova nasce idêntica e só melhora depois de provar a igualdade, com decisão da pessoa.</strong></p></blockquote>
+    <p>Dela derivam 5 regras:</p><ul><li>a fonte de verdade é o comportamento observado e testado; intenção antiga sem prova é hipótese;</li><li>cada item da ficha é marcado como observado, derivado, inferido ou desconhecido;</li><li>cada ficha leva o código de conferência do arquivo original analisado e uma lista de lacunas abertas;</li><li>a versão nova passa nos mesmos testes antes de qualquer melhoria, e as lacunas são resolvidas antes;</li><li>as amostras usam dados sintéticos, nunca dados reais.</li></ul>
+    <p><strong>Como verificar:</strong> para cada tela ou regra da versão nova, dá para mostrar a ficha, o comportamento antigo de onde veio, sua marca e o teste que prova a igualdade?</p>
+    <h2>2. Rastreabilidade</h2><p>Na v4 havia só uma ficha histórica sobre testes de caracterização. Nesta fase, o Credenciamento passa do Excel (C9.2) ao Rust (V208), que nasce idêntico em telas, dados e mensagens; as fichas da V13 e as baterias de testes já fazem esse papel. Em 21/12/2026 o titular decidiu o método de seis passos com marcas, depois do estudo do REA.</p>
+    <h2>3. Texto proposto</h2><p>Seis passos (decisão do titular, 21/12/2026), com o Credenciamento como primeiro caso: (1) inventário de telas, dados, mensagens e regras do sistema antigo; (2) uma ficha por funcionalidade, com marcas e lacunas; (3) testes de caracterização com dados sintéticos; (4) a versão nova passa nos mesmos testes; (5) auditoria cruzada da igualdade; (6) só então melhorias, cada uma pelo ciclo e com decisão da pessoa.</p><p>As marcas vieram do estudo do REA (Reverse Engineer Anything): cada item é observado (visto no sistema antigo), derivado (calculado a partir do observado), inferido (hipótese) ou desconhecido (ainda sem explicação). Cada ficha leva o código de conferência (SHA-256) do original analisado e a lista de lacunas abertas.</p><p>O REA ficou no Radar na etapa 2, como estudo concluído, para só observar (Astra e Gemini, 21/12/2026): não lê VBA, formulários nem fórmulas do Excel; traz muitos pacotes e dá ao agente amplo poder sobre o computador. Não é instalado; um ensaio isolado só acontece se surgir um sistema antigo sem código-fonte.</p><p>Onde ficam: fichas em hbn/specs/; testes e recibos em hbn/deliveries/&lt;ciclo&gt;/; o comportamento antigo capturado em hbn/archive/ ou no Glacier. Quando a regra é crítica, como o rodízio, a ficha pode virar especificação provada (Rattle, Verus).</p><p>Como vira código: o guardião recusa liberar versão nova sem os testes de caracterização verdes e sem lacunas resolvidas, e recusa melhoria antes da igualdade provada. Prova: testes negativos.</p>
+    <h2>4. Proteção efetiva</h2>
+    <table class="principles-table"><thead><tr><th>Tipo</th><th>O que existe</th></tr></thead><tbody>
+      <tr><td>Mecanismo técnico já demonstrado</td><td>As fichas da V13 e as baterias de testes; a regra de dados sintéticos; a V208 nascida idêntica à C9.2.</td></tr>
+      <tr><td>Ainda é só regra escrita</td><td>As marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião ainda são regra escrita.</td></tr>
+    </tbody></table>
+    <h2>5. Demonstração</h2>
+    <ul><li><strong>A IA age:</strong> capturar o comportamento, marcar cada item e escrever a ficha e o teste.</li><li><strong>A IA para:</strong> melhorar a versão nova antes de provar a igualdade, ou tratar uma inferência como fato.</li></ul>
+    <h2>6. Entreviste-me</h2>
+    <p>A pergunta desta etapa já foi respondida pelo titular:</p>
+    <ol><li><p>Qual é o método?</p><p><strong>Decidido pelo titular em 21/12/2026:</strong> Seis passos com marcas (observado, derivado, inferido, desconhecido), código de conferência do original e lista de lacunas; Credenciamento como primeiro caso; REA no Radar, só observar.</p></li></ol>
+    <h2>7. Evidências</h2>
+    <ul><li><strong>Real:</strong> as fichas da V13 e as baterias; a V208 nascida idêntica à C9.2; os estudos do REA.</li><li><strong>Ainda não demonstrado:</strong> as marcas por item, o código de conferência por ficha, a lista de lacunas e as recusas do guardião.</li></ul>
+    <p><strong>Onde está a prova:</strong> nos registros da fábrica, que ainda não estão abertos à comunidade. Abrir essas provas, com dados fictícios, está na fila (G-2).</p>
+    <h2>Fila de desenvolvimento ligada a este módulo</h2>
+    <ol><li><strong>ER-1</strong> ○ proposto — Inventário de comportamento: telas, dados, mensagens e regras.</li><li><strong>ER-2</strong> ○ proposto — Fichas com marcas, código de conferência e lacunas.</li><li><strong>ER-3</strong> ○ proposto — Testes de caracterização com dados sintéticos.</li><li><strong>ER-4</strong> ○ proposto — Igualdade provada e auditada.</li><li><strong>ER-5</strong> ○ proposto — Guardião recusa melhoria antes da igualdade.</li><li><strong>ER-6</strong> ○ proposto — Credenciamento documentado como primeiro caso.</li></ol>
+    <p><a href="/fila/#modulos">Veja a fila completa e candidate-se a ajudar →</a></p>
+  </article>
 </div>
 </main>
   <footer class="site-footer">
