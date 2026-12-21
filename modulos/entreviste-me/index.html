@@ -202,11 +202,25 @@
 </section>
 <section class="cap" id="conferencia">
 <h2 id="como-o-usehbn-orienta-a-entrevista"><span>05</span>Como o useHBN orienta a entrevista</h2>
-<p>A preencher</p>
+<p><span class="status decided">Decidido</span> em 21/12/2026 pelo titular, nas sete etapas da trilha única.</p>
+<ul>
+<li><strong>A intenção vem primeiro.</strong> A pessoa explica o que quer, e a IA procura captar essa intenção antes de propor qualquer solução.</li>
+<li><strong>Uma pergunta por vez</strong>, com cinco alternativas: a A recomendada e o motivo; B, C e D com o ganho e o limite de cada uma; a E para a pessoa escrever a própria resposta.</li>
+<li><strong>Antes de perguntar, a IA explica</strong> o que a resposta muda: custo, impacto e o que se vê no resultado.</li>
+<li><strong>A pessoa escolhe o modo</strong> (P3): Rápida, Assistir, Manual, Faça você mesmo ou Livre.</li>
+<li><strong>A IA não inventa regras.</strong> Quando falta uma regra, ela registra a dúvida como pergunta. Uma pergunta só fecha com resposta da pessoa; silêncio e demora não decidem.</li>
+<li><strong>A recomendação é honesta.</strong> A IA não usa a alternativa A para empurrar a pessoa: mostra os limites de cada caminho, inclusive da A.</li>
+<li><strong>Tudo fica gravado</strong> (decisão do titular): cada pergunta e cada resposta vão automaticamente para <code>hbn/threads/&lt;ciclo&gt;/&lt;dia&gt;/&lt;conversa&gt;/</code>, e a decisão vai para o livro com as palavras exatas. Qualquer IA retoma a entrevista lendo a conversa, com a leitura mínima enviada pelo próprio programa. Quando a resposta autoriza um ato, ela vira o hearback, e o ato segue o <a href="/modulos/readback-e-hearback/">Readback e hearback</a>.</li>
+<li><strong>Como vira código:</strong> um módulo Rust grava cada pergunta e resposta e monta a leitura mínima de retomada. Prova: uma entrevista retomada em outro aplicativo mostra as mesmas perguntas abertas, e nenhuma fechada sem resposta.</li>
+</ul>
 </section>
 <section class="cap" id="prova">
 <h2 id="o-que-funciona-hoje"><span>06</span>O que funciona hoje</h2>
-<p>A preencher</p>
+<ul>
+<li><strong>Real:</strong> toda a trilha do site foi decidida assim — os princípios P1 a P14 e os módulos publicados saíram de caixas de escolha com a A recomendada, e as decisões foram para o livro de decisões, com mais de 1.100 entradas e as citações exatas.</li>
+<li><strong>Limites:</strong> os botões dependem do chat (o Claude Code mostra a caixa de escolha; outros chats mostram as alternativas A a E em texto); a gravação automática em <code>hbn/threads/</code> ainda não existe; a retomada em outro aplicativo ainda não foi testada.</li>
+</ul>
+<p><strong>Fila do módulo:</strong> EM-1 formato aberto de cada pergunta e resposta · EM-2 gravação automática · EM-3 retomada em outro aplicativo · EM-4 teste negativo (nenhuma pergunta fecha sem resposta) · EM-5 alternativas em texto para chats sem botões. Veja a <a href="/fila/#modulos">fila de desenvolvimento</a>.</p>
 </section>
 <nav class="em-final" aria-label="Fim da leitura">
 <a href="#main">↑ Início</a>
